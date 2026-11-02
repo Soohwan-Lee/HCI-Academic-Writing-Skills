@@ -147,8 +147,11 @@ absent relation is not itself a defect; use it only when the argument depends on
 
 ## Original hypothetical example: group-level inference
 
-Assumed supplied evidence for this illustration: an interview study contains reports
-of greater willingness to speak; it contains no observed group-performance measure.
+Assumed supplied evidence for this illustration: in an interview study, participants
+reported feeling more willing to challenge the group's initial preference when the
+interface let them prepare a response privately, and several described speaking up
+as less socially risky. The study contains no observation of the discussion and no
+group-decision or performance measure.
 
 Before: “Our results highlight the transformative potential of the interface.
 Participants felt more confident. This improves inclusive group decision-making.
