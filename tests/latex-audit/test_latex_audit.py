@@ -94,6 +94,36 @@ class AuditTests(unittest.TestCase):
             self.assertEqual(run.returncode, code)
             self.assertIn('scope', json.loads(run.stdout))
 
+    def test_hci_todo_category_message_and_no_duplicate(self):
+        result = self.temporary(r'''\begin{document}
+% HCI-TODO[evidence]: verify the condition contrast
+\input{sections/rw}
+% TODO: plain author note
+\end{document}
+% HCI-TODO[literature]: notes after the document remain authoring reminders
+''', {'sections/rw.tex': '% HCI-TODO: no category given\nText.\n'})
+        marks = [(i['code'], i['file'], i['line'], i['message']) for i in result['issues']]
+        self.assertEqual(marks, [
+            ('hci_todo', 'main.tex', 2, '[evidence] verify the condition contrast'),
+            ('hci_todo', 'main.tex', 6, '[literature] notes after the document remain authoring reminders'),
+            ('todo', 'main.tex', 4, 'Authoring marker: TODO'),
+            ('hci_todo', 'sections/rw.tex', 1, '[unspecified] no category given')])
+
+    def test_todos_cli_report(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory) / 'main.tex'
+            root.write_text('\\begin{document}\n% HCI-TODO[evidence]: verify N\n'
+                            '% HCI-TODO[evidence]: verify p\n\\ref{missing}\n\\end{document}\n')
+            run = subprocess.run([sys.executable, str(SCRIPT), str(root), '--todos'],
+                                 capture_output=True, text=True)
+            self.assertEqual(run.returncode, 0, run.stdout)
+            self.assertNotIn('unresolved_reference', run.stdout)
+            self.assertIn('main.tex:2 [hci_todo] [evidence] verify N', run.stdout)
+            self.assertIn('2 unresolved marker(s) in 1 TeX files (evidence: 2)', run.stdout)
+            data = json.loads(subprocess.run([sys.executable, str(SCRIPT), str(root), '--todos', '--json'],
+                                             capture_output=True, text=True).stdout)
+            self.assertEqual(data['summary'], {'evidence': 2})
+
 
 if __name__ == '__main__':
     unittest.main()

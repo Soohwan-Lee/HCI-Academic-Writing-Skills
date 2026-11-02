@@ -77,7 +77,9 @@ python3 /path/to/hci-academic-writing/scripts/latex_audit.py paper.tex --json
 
 Pass `--project-dir` when the compilation working directory differs from the root
 file's parent. The helper reads literal local includes and bibliography entries,
-reports TODOs, and checks reference/key consistency. It does not expand TeX or
+reports TODOs (`HCI-TODO` markers with their category and note), and checks
+reference/key consistency. Before submission or when the author asks what remains
+open, `--todos` lists only authoring markers with a per-category count. It does not expand TeX or
 judge factual citation support. Dynamic macros/conditionals can downgrade findings
 to warnings. A clean report is not proof of compilation or correct scholarship.
 

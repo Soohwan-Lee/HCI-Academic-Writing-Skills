@@ -9,6 +9,9 @@ import sys
 COMMAND = re.compile(r'\\([A-Za-z]+)\*?')
 VERBATIM = re.compile(r'\\begin\{(verbatim\*?|Verbatim|lstlisting|minted|comment)\}')
 DYNAMIC = re.compile(r'[\\#$~{}]')
+TODO = re.compile(r'\b(?:TODO|FIXME|TBD|XXX)\b')
+# Evidence/literature gaps left by the skill, e.g. % HCI-TODO[evidence]: verify N.
+HCI_TODO = re.compile(r'HCI-TODO(?:\[([^\]\n]*)\])?:?[ \t]*([^\n]*)')
 
 
 def masked(text, comments=True):
@@ -177,9 +180,19 @@ def audit(root, project_dir=None):
         document_end = re.search(r'\\end\s*\{document\}', clean)
         if document_end:
             clean = clean[:document_end.end()]
-        # TODOs in ordinary comments are useful authoring reminders; exclude literal environments.
-        for match in re.finditer(r'\b(?:TODO|FIXME|TBD|XXX)\b', masked(raw, comments=False)):
-            issue('warning', 'todo', path, raw, match.start(), 'Authoring marker: ' + match.group())
+        # TODOs in ordinary comments, including after \end{document}, are authoring
+        # reminders; exclude literal environments.
+        markers = masked(raw, comments=False)
+        skill_spans = []
+        for match in HCI_TODO.finditer(markers):
+            skill_spans.append(match.span())
+            category = (match.group(1) or 'unspecified').strip() or 'unspecified'
+            note = match.group(2).strip()
+            issue('warning', 'hci_todo', path, raw, match.start(),
+                  f'[{category}] {note}' if note else f'[{category}]')
+        for match in TODO.finditer(markers):
+            if not any(a <= match.start() < b for a, b in skill_spans):
+                issue('warning', 'todo', path, raw, match.start(), 'Authoring marker: ' + match.group())
         for name, value, offset, _ in commands(clean):
             if name in {'newcommand', 'renewcommand', 'def', 'gdef', 'edef', 'newenvironment', 'includeonly', 'IfFileExists', 'import', 'subimport', 'inputfrom', 'subinputfrom', 'if', 'ifdefined', 'iffalse', 'iftrue'} or name.startswith('if'):
                 uncertain['execution'] = True
@@ -251,13 +264,33 @@ def audit(root, project_dir=None):
                 warnings=sum(i['severity'] == 'warning' for i in issues))
 
 
+TODO_CODES = {'hci_todo', 'todo', 'todo_command'}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('root', help='Explicit root .tex file')
     parser.add_argument('--project-dir', help='Compile working directory; defaults to root parent')
     parser.add_argument('--json', action='store_true', help='Print JSON instead of concise text')
+    parser.add_argument('--todos', action='store_true',
+                        help='Report only authoring markers (HCI-TODO, TODO, \\todo) with a category summary')
     args = parser.parse_args()
     result = audit(args.root, args.project_dir)
+    if args.todos:
+        marks = [i for i in result['issues'] if i['code'] in TODO_CODES]
+        counts = {}
+        for item in marks:
+            key = item['message'][1:].split(']', 1)[0] if item['code'] == 'hci_todo' else item['code']
+            counts[key] = counts.get(key, 0) + 1
+        if args.json:
+            print(json.dumps(dict(root=result['root'], files=result['files'], markers=marks,
+                                  summary=counts), ensure_ascii=False, indent=2))
+        else:
+            for item in marks:
+                print(f"{item['file']}:{item['line']} [{item['code']}] {item['message']}")
+            detail = ', '.join(f'{k}: {v}' for k, v in sorted(counts.items()))
+            print(f"{len(marks)} unresolved marker(s) in {len(result['files'])} TeX files" + (f' ({detail})' if detail else ''))
+        return 0
     if args.json:
         print(json.dumps(result, ensure_ascii=False, indent=2))
     else:
