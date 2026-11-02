@@ -97,6 +97,16 @@ When a fact is unknown, omit it or place the **whole missing proposition** in a
 draft comment. Do not assert a plausible fact and append “verify this” as a repair.
 Optional methodological suggestions must remain separate from manuscript facts.
 
+Silence in the supplied material is not a fact about the study. "Results are not
+available" does not mean an analysis was not performed, and "no measurements are
+supplied" does not mean nothing was measured. Note the gap in drafting reasoning or
+leave the question in a draft comment. Keep the scope of each stated absence:
+a missing baseline in one study says nothing about another. Preserve quantifier and
+unit scope when rewording: "during" is not "throughout", "publications" are not
+"studies", and an observation at a threshold is not one above it. Outline and
+planning comments are read as plans for this paper, so they follow the same rule:
+do not assign sampling strategies, component roles or procedures the material lacks.
+
 State the positive contribution and the boundaries needed to interpret it. Keep
 rejected overclaims in revision reasoning; do not append every unperformed test or
 absent outcome to finished prose. A boundary belongs in the manuscript when it

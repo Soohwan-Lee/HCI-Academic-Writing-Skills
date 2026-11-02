@@ -69,6 +69,15 @@ explicitly explains why pooled classification and held-out-user performance answ
 different questions. [P22, WirePrint](https://doi.org/10.1145/2642918.2647359)
 uses an intermediate comparison to separate mechanisms behind an advantage.
 
+**Original hypothetical example: unreported is not unperformed.** Assumed packet:
+a gesture recognizer reached 91% accuracy on sessions recorded the same day;
+cross-day results are not available; no fatigue data are supplied. Before: "Because
+no cross-day evaluation was conducted and we did not measure fatigue, ..." After:
+"We report accuracy for gestures recorded within the same day. This describes
+recognition under those recording conditions, not stability across days."
+`% HCI-TODO[evidence]: state whether cross-day recognition or fatigue was assessed.`
+The rewrite keeps the inferential boundary without inventing what the authors did.
+
 Separate favorable-case selection from representative sampling. [P92, Comic
 Captioning](https://doi.org/10.1145/3640543.3645154) selects the three highest-accuracy
 strips for its main study; this examines potential under favorable conditions,
