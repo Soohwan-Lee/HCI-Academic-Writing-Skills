@@ -66,15 +66,21 @@ DISCOVERY = {
 }
 NUMBER = re.compile(r'(?<![\w.])\d+(?:\.\d+)?')
 WORD_NUMBERS = {'one': '1', 'two': '2', 'three': '3', 'four': '4', 'five': '5', 'six': '6', 'seven': '7',
-                'eight': '8', 'nine': '9', 'ten': '10', 'twelve': '12', 'twenty': '20', 'forty-five': '45'}
+                'eight': '8', 'nine': '9', 'ten': '10', 'twelve': '12', 'twenty': '20', 'twenty-four': '24',
+                'forty-five': '45'}
 
 
 def numbers(text):
     text = re.sub(r'\\(?:label|ref|cite|input)\{[^}]*\}', ' ', text)
+    # Outline numbering such as "% 4.1 Handoffs" or "Section 3.2" is structure, not evidence.
+    text = re.sub(r'(?m)^(\s*%+\s*[-*]?\s*)[A-Z]?\d+(?:\.\d+)*\.?(?=\s)', r'\1', text)
+    text = re.sub(r'(?i)\b(section|subsection|§)\s*\d+(?:\.\d+)*', ' ', text)
     found = set(NUMBER.findall(text))
-    for word, value in WORD_NUMBERS.items():
-        if re.search(r'\b' + word + r'\b', text, re.I):
-            found.add(value)
+    for word in sorted(WORD_NUMBERS, key=len, reverse=True):  # "twenty-four" before "four"
+        pattern = r'\b' + word + r'\b'
+        if re.search(pattern, text, re.I):
+            found.add(WORD_NUMBERS[word])
+            text = re.sub(pattern, ' ', text, flags=re.I)
     return found
 
 
@@ -143,7 +149,7 @@ def one(base, case, condition, fixture, targets, task, packet, settings, tools, 
     row['citations_preserved'] = (re.findall(r'\\cite\{[^}]+\}', joined_before)
                                   == re.findall(r'\\cite\{[^}]+\}', joined_after)) if '\\cite' in joined_before else True
     if packet is None:
-        row['numeric_tokens_preserved'] = NUMBER.findall(joined_before) == NUMBER.findall(joined_after)
+        row['numeric_tokens_preserved'] = numbers(joined_before) == numbers(joined_after)
     else:
         allowed = numbers(packet) | {'1', '2'}  # section ordinals and pairwise wording
         row['numbers_not_in_packet'] = sorted(numbers(joined_after) - allowed, key=float)
