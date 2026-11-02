@@ -172,30 +172,32 @@ copy these assumed findings.
 ## Two-paragraph example: interpret an excerpt, then change perspective
 
 **Entirely hypothetical training material, including the quotation. Never insert it
-as participant evidence.** Assume a supplied packet contains a maker's account,
-“I leave a note on the broken printer so the next person doesn't start over,” and
-a coordinator's account that these notes are collected only during a weekly check.
-It contains no observations of actual repair times.
+as participant evidence.** Assume a supplied packet contains a volunteer translator's
+account, “I mark the sentences I wasn't sure about so the reviewer looks there
+first,” and a reviewer's account that they review documents in deadline order and
+read each one from the beginning. It contains no measures of translation quality.
 
-Paragraph 1: “The maker described the printer note as a handoff to the next person:
-‘I leave a note on the broken printer so the next person doesn't start over.’
-The phrase ‘start over’ frames the note as preserving work already done, beyond
-identifying a faulty machine. In this account, leaving the note transfers the next
-step to an anticipated reader.”
+Paragraph 1: “The translator described their marks as directions for a later reader:
+‘I mark the sentences I wasn't sure about so the reviewer looks there first.’
+The phrase ‘looks there first’ frames the mark as setting the reviewer's order of
+attention, beyond flagging uncertainty. In this account, marking transfers part of
+the judgment about uncertainty to an anticipated reviewer.”
 
-Paragraph 2: “That anticipated reader does not necessarily encounter the note when
-it is left. The coordinator described collecting notes during a weekly check.
-Read together, the accounts locate a timing mismatch between leaving a handoff and
-receiving it. They suggest an analytical question about how the coordination routine
-makes responsibility visible between those moments.”
+Paragraph 2: “That anticipated reviewer does not necessarily read in the order the
+marks propose. The reviewer described working through documents by deadline and
+from the beginning. Read together, the accounts locate a mismatch between where
+uncertainty is signaled and how review attention is allocated. They suggest an
+analytical question about how the review routine makes a translator's uncertainty
+visible.”
 
 The first paragraph locates the speaker, provides the excerpt, extracts a specific
 feature of its wording, and develops the interpretation. The second inherits
-“anticipated reader,” changes perspective, introduces the contrasting account and
-raises a relational question. The two accounts do not establish how long any repair
-took. Keep that check in drafting reasoning unless the manuscript makes a timing
-claim needing correction. A stronger institutional explanation would require further
-material about the coordination routine; the last sentence makes that step a question.
+“anticipated reviewer,” changes perspective, introduces the contrasting account and
+raises a relational question. The two accounts do not establish whether marked
+passages were reviewed less carefully or whether quality changed. Keep that check in
+drafting reasoning unless the manuscript makes a quality claim needing correction.
+A stronger institutional explanation would require further material about the review
+routine; the last sentence makes that step a question.
 
 This is one possible handoff, not a mandatory claim–quote–contrast formula. A rich
 vignette may require sustained narration, and a verified quantitative result may
