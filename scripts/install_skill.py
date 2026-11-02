@@ -29,12 +29,26 @@ def check_path(path):
             raise ValueError(f'Ancestor is not a directory: {part}')
 
 
+def generated(relative):
+    """Host/runtime artifacts that are never part of the skill bundle.
+
+    Hidden entries (e.g. .DS_Store, agent state directories) and Python bytecode
+    are skipped in both the source and an installed copy, so running the bundled
+    script after installation does not make a later reinstall report a conflict.
+    """
+    parts = relative.parts
+    return (any(part.startswith('.') or part == '__pycache__' for part in parts)
+            or relative.suffix in ('.pyc', '.pyo'))
+
+
 def snapshot(root):
     check_path(root)
     if not root.is_dir():
         raise ValueError(f'Not a directory: {root}')
     files = {}
     for path in sorted(root.rglob('*')):
+        if generated(path.relative_to(root)):
+            continue
         if path.is_symlink():
             raise ValueError(f'Symlink entry refused: {path}')
         if path.is_dir():

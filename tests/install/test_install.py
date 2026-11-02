@@ -55,6 +55,26 @@ class InstallTests(unittest.TestCase):
             installer.install('codex', 'project', self.root, True)
         self.assertEqual((self.root / '.agents').read_text(), 'user settings')
 
+    def test_generated_artifacts_skipped_and_reinstall_stays_identical(self):
+        import shutil
+        source = self.root / 'source' / installer.NAME
+        shutil.copytree(installer.SOURCE, source,
+                        ignore=shutil.ignore_patterns('.*', '__pycache__', '*.pyc'))
+        (source / '.omc' / 'state').mkdir(parents=True)
+        (source / '.omc' / 'state' / 'session.json').write_text('{}')
+        (source / '.DS_Store').write_bytes(b'x')
+        (source / 'scripts' / '__pycache__').mkdir()
+        (source / 'scripts' / '__pycache__' / 'latex_audit.cpython-313.pyc').write_bytes(b'x')
+        base = self.root / 'project'
+        base.mkdir()
+        dest = Path(installer.install('codex', 'project', base, True, source)['destination'])
+        names = {p.relative_to(dest).as_posix() for p in dest.rglob('*')}
+        self.assertFalse(any(n.startswith('.') or '__pycache__' in n for n in names), names)
+        # Running the bundled script after installation creates bytecode in the copy.
+        (dest / 'scripts' / '__pycache__').mkdir()
+        (dest / 'scripts' / '__pycache__' / 'latex_audit.cpython-313.pyc').write_bytes(b'y')
+        self.assertEqual(installer.install('codex', 'project', base, True, source)['status'], 'identical')
+
     def test_symlink_ancestor_and_broken_destination(self):
         outside = self.root / 'outside'
         outside.mkdir()
