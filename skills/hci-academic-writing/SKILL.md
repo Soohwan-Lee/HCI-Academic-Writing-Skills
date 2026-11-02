@@ -86,6 +86,8 @@ Load only the matching support route(s):
 Read [section architecture](references/sections.md) for abstract/intro/RW/discussion
 work, [paragraph flow](references/paragraphs.md) for local revision, [word budgets](references/word-budgets.md)
 for length planning, and [LaTeX workflow](references/latex-workflow.md) before file edits.
+When the author supplies Korean notes or asks in Korean for English manuscript text,
+also read [Korean-to-English drafting](references/korean-drafting.md).
 
 ## Maintain the evidence contract
 
