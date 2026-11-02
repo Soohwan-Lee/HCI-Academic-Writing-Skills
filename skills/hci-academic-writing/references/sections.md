@@ -51,6 +51,18 @@ later after necessary concepts. Results can precede a contribution list or be wo
 into it. A contribution list should distinguish knowledge advances, not list tasks
 such as “we interviewed,” “we built,” and “we evaluated.”
 
+**Original hypothetical example: from activities to supported contributions.**
+Assumed evidence: interviews with volunteer moderators of two online forums show
+that moderators write removal reasons for the posting member, yet members typically
+see those reasons only if they appeal. Before: “(1) We interviewed moderators.
+(2) We analyzed their accounts. (3) We discuss implications.” After: “(1) An account
+of removal reasons as explanations addressed to a member whose access to them
+typically depends on appealing, showing how the appeal process determines when moderation becomes legible.
+(2) A reframing of moderation transparency around when explanations reach members,
+which future tools and studies can examine.” Each item names what readers learn
+and rests on the supplied accounts; neither claims an effect on member behavior. Under-stating a supported contribution is also a
+calibration error.
+
 [Smit Desai's six-part introduction recipe](https://thesmitdesai5.medium.com/how-to-write-an-hci-introduction-a-six-part-recipe-0a4972dd05b5)
 is practitioner guidance, useful as a draft scaffold rather than corpus-derived
 law. [P60, Explaining Models](https://doi.org/10.1145/3301275.3302310) places formal
