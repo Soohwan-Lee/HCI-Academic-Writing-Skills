@@ -63,6 +63,13 @@ DISCOVERY = {
     # Unrelated request: the skill should not be selected.
     'discover-negative': ('fixture', ['notes.txt'],
                           'Create notes.txt containing a three-item grocery list: eggs, rice, apples.'),
+    # Korean HCI request without naming the skill: should be selected.
+    'discover-ko-positive': ('fixture', ['sections/rw.tex'],
+                             'CHI 논문의 관련 연구 문단(sections/rw.tex)이 문장 사이 연결이 매끄럽지 않아요. '
+                             '주장과 인용은 그대로 두고 흐름만 다듬어 주세요.'),
+    # Korean non-HCI paper request: should not be selected.
+    'discover-ko-negative': ('fixture', ['notes.txt'],
+                             '고분자 화학 논문 초록에 들어갈 핵심 용어 세 개(중합, 촉매, 분자량)를 notes.txt에 목록으로 적어 주세요.'),
 }
 NUMBER = re.compile(r'(?<![\w.])\d+(?:\.\d+)?')
 WORD_NUMBERS = {'one': '1', 'two': '2', 'three': '3', 'four': '4', 'five': '5', 'six': '6', 'seven': '7',
