@@ -34,3 +34,17 @@ The original cover is retained unchanged as the sole decorative illustration.
 The additional diagram explains the workflow; it does not imply four mandatory
 sections or sentence-count rules. Header badges use Shields.io for descriptive
 skill, Python-version and license labels, not CI status or endorsement claims.
+
+## Workflow diagram
+
+`workflow-en.svg`, `workflow-ko.svg` and their `-mobile.svg` counterparts are
+original, code-authored vector diagrams of a session: the author supplies material,
+the agent routes by contribution, edits `.tex` files with unknowns left as
+`HCI-TODO` comments, `latex_audit.py --todos` lists what remains, and the author
+reviews every claim. They were drafted by Codex (`gpt-6-astra`) on 2026-11-03 at the
+maintainer's request, then inspected in headless Chrome at desktop and mobile widths.
+They contain no measured results. Regenerate with:
+
+```sh
+python3 scripts/assets/build_workflow_diagram.py
+```
