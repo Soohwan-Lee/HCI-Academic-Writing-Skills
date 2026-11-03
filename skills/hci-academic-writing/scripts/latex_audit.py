@@ -265,6 +265,9 @@ def audit(root, project_dir=None):
 
 
 TODO_CODES = {'hci_todo', 'todo', 'todo_command'}
+TRAVERSAL_CODES = {'missing_tex', 'unreadable_tex', 'cyclic_include', 'root_outside_project',
+                   'outside_project', 'unsupported_dynamic_include'}
+TRAVERSAL_ERRORS = {'missing_tex', 'unreadable_tex', 'cyclic_include', 'root_outside_project'}
 
 
 def main():
@@ -273,24 +276,32 @@ def main():
     parser.add_argument('--project-dir', help='Compile working directory; defaults to root parent')
     parser.add_argument('--json', action='store_true', help='Print JSON instead of concise text')
     parser.add_argument('--todos', action='store_true',
-                        help='Report only authoring markers (HCI-TODO, TODO, \\todo) with a category summary')
+                        help='Report authoring markers (HCI-TODO, TODO, \\todo) with a category summary; exits 1 if TeX files could not be read')
     args = parser.parse_args()
     result = audit(args.root, args.project_dir)
     if args.todos:
         marks = [i for i in result['issues'] if i['code'] in TODO_CODES]
+        # A marker list is only as complete as the traversal; surface why files were skipped.
+        traversal = [i for i in result['issues'] if i['code'] in TRAVERSAL_CODES]
+        failed = (not result['files'] or any(i['code'] in TRAVERSAL_ERRORS for i in traversal))
         counts = {}
         for item in marks:
             key = item['message'][1:].split(']', 1)[0] if item['code'] == 'hci_todo' else item['code']
             counts[key] = counts.get(key, 0) + 1
         if args.json:
             print(json.dumps(dict(root=result['root'], files=result['files'], markers=marks,
-                                  summary=counts), ensure_ascii=False, indent=2))
+                                  summary=counts, traversal=traversal, complete=not failed),
+                             ensure_ascii=False, indent=2))
         else:
             for item in marks:
                 print(f"{item['file']}:{item['line']} [{item['code']}] {item['message']}")
             detail = ', '.join(f'{k}: {v}' for k, v in sorted(counts.items()))
             print(f"{len(marks)} unresolved marker(s) in {len(result['files'])} TeX files" + (f' ({detail})' if detail else ''))
-        return 0
+            for item in traversal:
+                print(f"{item['severity'].upper()} {item['file']}:{item['line']} [{item['code']}] {item['message']}")
+            if failed:
+                print('Incomplete: some TeX files could not be read; markers in them are not listed.')
+        return 1 if failed else 0
     if args.json:
         print(json.dumps(result, ensure_ascii=False, indent=2))
     else:

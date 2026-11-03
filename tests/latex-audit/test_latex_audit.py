@@ -124,6 +124,19 @@ class AuditTests(unittest.TestCase):
                                              capture_output=True, text=True).stdout)
             self.assertEqual(data['summary'], {'evidence': 2})
 
+    def test_todos_reports_unreadable_traversal(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory) / 'main.tex'
+            root.write_text('\\begin{document}\n\\input{sections/missing}\n% HCI-TODO[evidence]: x\n\\end{document}\n')
+            run = subprocess.run([sys.executable, str(SCRIPT), str(root), '--todos'],
+                                 capture_output=True, text=True)
+            self.assertEqual(run.returncode, 1, run.stdout)
+            self.assertIn('[missing_tex]', run.stdout)
+            self.assertIn('Incomplete', run.stdout)
+            missing = subprocess.run([sys.executable, str(SCRIPT), str(Path(directory) / 'nope.tex'), '--todos'],
+                                     capture_output=True, text=True)
+            self.assertEqual(missing.returncode, 1, missing.stdout)
+
 
 if __name__ == '__main__':
     unittest.main()
