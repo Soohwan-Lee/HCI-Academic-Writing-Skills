@@ -55,9 +55,10 @@ such as “we interviewed,” “we built,” and “we evaluated.”
 Assumed evidence: interviews with volunteer moderators of two online forums show
 that moderators write removal reasons for the posting member, yet members typically
 see those reasons only if they appeal. Before: “(1) We interviewed moderators.
-(2) We analyzed their accounts. (3) We discuss implications.” After: “(1) An account
-of removal reasons as explanations addressed to a member whose access to them
-typically depends on appealing, showing how the appeal process determines when moderation becomes legible.
+(2) We analyzed their accounts. (3) We discuss implications.” After: “(1) An account,
+from volunteer moderators of two forums, of removal reasons as explanations written
+for posting members who typically see them only if they appeal, tying when an
+explanation is delivered to the appeal process.
 (2) A reframing of moderation transparency around when explanations reach members,
 which future tools and studies can examine.” Each item names what readers learn
 and rests on the supplied accounts; neither claims an effect on member behavior. Under-stating a supported contribution is also a

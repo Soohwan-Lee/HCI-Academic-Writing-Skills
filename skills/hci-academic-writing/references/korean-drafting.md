@@ -30,7 +30,7 @@ not a default tone:
 Do not strengthen a tentative Korean note into a finding, and do not add English
 hedges that the Korean claim did not have. Keep subjects explicit in English when
 Korean omitted them; if the actor is unclear in the notes, leave the question in a
-draft comment rather than choosing one.
+`% HCI-TODO[evidence]: ...` comment rather than choosing one.
 
 ## Quotations and participant material
 

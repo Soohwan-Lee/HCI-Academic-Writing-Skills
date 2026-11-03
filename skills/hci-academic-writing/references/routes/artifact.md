@@ -120,7 +120,7 @@ identities. The principle is earned through examples, not just asserted first.
 **Hypothetical revision:** “Our system enables seamless collaboration” becomes
 “The prototype synchronizes the displayed annotations across the two connected
 clients. The timing test characterizes update delay under the tested network
-conditions; collaboration quality remains to be evaluated.” Use actual measured
+conditions; it does not establish collaboration quality.” Use actual measured
 values if supplied. This distinguishes a technical capability from a social effect.
 
 ## Execute

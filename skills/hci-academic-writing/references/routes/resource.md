@@ -82,7 +82,7 @@ essential evidence, not an implementation appendix to remove automatically.
 **Original hypothetical revision:** “Our diverse dataset generalizes to all group
 interactions” becomes “The corpus contains discussions from the three recruited
 settings. Its speaker and turn annotations support analysis of participation in
-those settings; performance on other group types has not been assessed.” Add the
+those settings; they do not establish performance on other group types.” Add the
 actual verified counts and distributions rather than filling in plausible numbers.
 
 ## Execute and review

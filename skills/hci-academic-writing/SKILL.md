@@ -122,8 +122,10 @@ citation scope, strengthened wording and apparent contradictions; do not add TOD
 solely because an unchanged cited source was not opened.
 
 A BibTeX entry verifies neither its
-content nor the claim attached to it. Mark missing substantive evidence with a
-concise comment, such as `% HCI-TODO[evidence]: verify the condition contrast`.
+content nor the claim attached to it. Write every draft comment that
+asks the author to resolve something as `% HCI-TODO[category]: ...`, for example
+`% HCI-TODO[evidence]: verify the condition contrast` or `[literature]`, `[method]`,
+`[venue]`. The bundled `latex_audit.py --todos` lists only markers in this form.
 Do not leave unsupported factual assertions polished into apparently final prose.
 
 Preserve the author's terminology and epistemological commitments where coherent.

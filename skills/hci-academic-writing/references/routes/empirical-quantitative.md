@@ -15,7 +15,7 @@ Before changing an existing ACM `.tex` manuscript, locate the actual study desig
 | Which explanatory model accounts for behavior? | Candidate derivation, discriminatory evidence, evaluation and unresolved alternatives | Fit versus explanation; selection versus independent assessment |
 | Does an evaluation proxy support the intended inference? | Explicit target construct, proxy and comparable evidence about their relationship | A mismatch does not make every use of the proxy invalid |
 
-Write the contribution at the strongest level supported by that table. If essential evidence is missing, use a visible working placeholder or editorial comment; do not manufacture results to complete the narrative. Discuss analyses the manuscript actually reports. Statistical test selection requires the study's analytical expertise and assumptions; this module does not prescribe a test from a paper genre.
+Write the contribution at the strongest level supported by that table. If essential evidence is missing, leave a `% HCI-TODO[evidence]: ...` comment; do not manufacture results to complete the narrative. Discuss analyses the manuscript actually reports. Statistical test selection requires the study's analytical expertise and assumptions; this module does not prescribe a test from a paper genre.
 
 ## Choose a section spine
 
