@@ -26,6 +26,7 @@ stream logs stay under ignored `.local/ab/`.
 |---|---|---|---|
 | `--restricted`, project settings | **No** | Model found `.claude/skills` by globbing | not invoked |
 | project settings, no `--restricted` | **Yes** | **Skill tool invoked** | **not invoked** |
+| same, Korean prompts | **Yes** | **Skill tool invoked** (CHI related-work request) | **not invoked** (polymer-chemistry abstract terms) |
 
 The earlier "skill absent from catalog" observation in [README.md](README.md) was
 caused by the test configuration (`--setting-sources ''` and `--restricted`), not
@@ -61,3 +62,37 @@ Observations:
 
 `numbers_not_in_packet` is a heuristic flag for review: it ignores outline numbering
 but can still list cross-references inside planning comments.
+
+### Leakage found after the baseline
+
+`references/paragraphs.md` contained the same printer-note quotation and handoff
+scenario as probe A. The baseline relational-probe advantage may partly reflect
+that leakage. The example was replaced with an unrelated scenario before the
+revised run (commit `b2328b8`), and the skill bundle no longer contains probe
+packet text. The reused probes are regression checks, not held-out validation.
+
+## Revised skill vs. no skill (2026-11-03)
+
+The skill was revised only where the baseline showed failures: the evidence
+contract now treats unreported details as unknown, limits stated absences to their
+scope, preserves quantifier/unit scope and applies to planning comments (commit
+`7502901`), with one matching example; a contribution-list example and a broader
+description were also added. The four cases were rerun once with the revised skill
+and compared against the baseline no-skill outputs, with balanced X/Y assignment.
+
+| Case | Codex preference | Gemini preference | Fabrications revised skill / no-skill (Codex · Gemini) |
+|---|---|---|---|
+| existing-citations | tie | no-skill (flow) | 0/0 · 0/0 |
+| compress-results | no-skill (narrow: clearer value labels) | skill (kept cost qualifier) | 0/0 · 0/0 |
+| probe-relational | **skill** | **skill** | 2/8 · 0/6 |
+| probe-capability | **skill** | **skill** | 0/5 · 1/5 |
+
+In the capability probe the revised skill output kept "not available" information
+as unknown and left the tilt-selection rationale unconfirmed; the no-skill output
+again asserted that time, overshoot and held-out evaluation were not measured.
+Scoped wording edits remain comparable with and without the skill.
+
+Limits: one run per cell, a single drafting model, model raters only, reused
+probes, and a no-skill baseline taken from the earlier run rather than rerun.
+These results motivate the evidence-contract change; they do not establish a
+general effect size.

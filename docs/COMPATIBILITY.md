@@ -121,3 +121,9 @@ unverified in that restricted configuration. Codex and Antigravity live discover
 editing have not been tested. See [file-edit results](../tests/behavior/README.md)
 and [semantic failures](../tests/behavior/SEMANTIC-REPORT.md). Documentation and
 filesystem layout compatibility should not be read as equal behavioral validation.
+
+On 2026-11-03 a separate check found that `--restricted` hides project skills from
+the Claude Code catalog. With project settings enabled and without `--restricted`,
+the skill was listed and invoked for unnamed English and Korean HCI requests, and
+not invoked for an unrelated request or a non-HCI Korean paper request. This is one
+run per prompt on one CLI version. See the [A/B and discovery report](../tests/behavior/AB-REPORT.md).

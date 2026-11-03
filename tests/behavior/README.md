@@ -79,7 +79,8 @@ This run demonstrates explicit named-skill **file loading and application**: log
 show Glob/Read access to the installed SKILL.md and relevant reference files.
 It does **not** demonstrate automatic discovery or slash-command activation. The
 initialization catalogs omitted this skill under the restricted configuration.
-That observation is recorded without assuming why the host omitted it.
+That observation is recorded without assuming why the host omitted it. A later check traced this to `--restricted`, which hides project skills; see
+[AB-REPORT.md](AB-REPORT.md#discovery-check-2026-11-03).
 
 Two successful edits do not establish performance on whole papers, other research
 traditions, different models, or future CLI versions. No no-skill control was run,
