@@ -6,17 +6,24 @@
 
 <p align="center">
   <strong>Build the argument. Shape the paper. Revise the prose.</strong><br>
-  Contribution-aware writing skill for ACM LaTeX manuscripts
+  An agent skill that helps Codex, Claude Code and Antigravity write HCI papers<br>
+  the way the contribution needs, with explicit guards against unsupported claims.
 </p>
 
 <p align="center">
   <a href="skills/hci-academic-writing/SKILL.md"><img src="https://img.shields.io/badge/Agent_Skill-HCI_Writing-173f3c?style=flat-square" alt="Agent skill for HCI writing"></a>
+  <a href="#what-has-been-tested"><img src="https://img.shields.io/badge/Local_tests-21_passing-65736d?style=flat-square" alt="21 local installer and audit tests pass"></a>
   <a href="docs/COMPATIBILITY.md"><img src="https://img.shields.io/badge/Python-3.9%2B-65736d?style=flat-square" alt="Installer requires Python 3.9 or later"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-b75b3e?style=flat-square" alt="MIT license"></a>
 </p>
 
 <p align="center">
-  <a href="README.ko.md">한국어</a> · <a href="#quick-start">Quick start</a> · <a href="#the-structure-follows-the-contribution">Structure</a> · <a href="#try-it-on-your-manuscript">Examples</a> · <a href="#what-the-guidance-is-based-on">Evidence</a>
+  <a href="README.ko.md">한국어</a> ·
+  <a href="#quick-start">Quick start</a> ·
+  <a href="#what-you-can-ask">Examples</a> ·
+  <a href="#the-structure-follows-the-contribution">How it works</a> ·
+  <a href="#what-has-been-tested">Testing</a> ·
+  <a href="#faq">FAQ</a>
 </p>
 
 <p align="center">
@@ -25,87 +32,153 @@
 
 <p align="center"><sub>CHI · CSCW · UIST · DIS · IUI &nbsp;/&nbsp; Systems · Empirical · Sociotechnical · RtD · Concepts · Reviews</sub></p>
 
-Guides AI coding agents—Codex, Claude Code and Antigravity—to work inside your manuscript folder and edit the actual `.tex` files you will upload to Overleaf. You supply the research materials, draft and task; the skill loads only the writing references needed ([tested scope for each host](docs/COMPATIBILITY.md)).
+You keep your manuscript where it is. The agent works in that folder and edits the `.tex` files you upload to Overleaf; the skill tells it **how HCI papers argue** and **how to handle what your material does not say**. You supply the notes, results and the task. You stay the author.
 
----
+## Why use a skill instead of just asking an AI?
 
-## What this skill helps you do
+General-purpose models write fluent academic prose. The skill adds explicit guidance for three risks that matter in HCI papers:
 
-- **Frame** — Clarify the paper's knowledge claim, supporting evidence and boundaries; plan section purposes, subsection order, paragraph roles and logical transitions.
-- **Draft** — Turn study notes into grounded manuscript text with missing facts left explicit (`% HCI-TODO[evidence]: ...`); reorganize related work around the unresolved problem and relationships among prior approaches rather than a list of papers.
-- **Revise** — Repair paragraph order, sentence connections and referents; cut passages to a word limit while retaining consequential claims, evidence and uncertainty; tie review responses to evidence and concrete manuscript changes.
+| | Writing risk | What the skill asks the agent to do |
+|---|---|---|
+| **Structure** | Defaulting to Introduction → Method → Results for every paper | Choose the structure from the **knowledge contribution**: a system, an interpretive account, a design inquiry, a concept or a review each argue differently |
+| **Evidence** | Turning "results are not available" into "no evaluation was performed", or adding "semi-structured" to interviews (both seen in our tests) | Keep **unknowns as unknowns**: say only what the material supports and leave the rest as `% HCI-TODO[evidence]: …` |
+| **Claims** | Listing activities as contributions ("we interviewed, we built, we evaluated") | State **what readers learn**, with the boundaries that change how it should be read |
 
-The deliverable is usually a direct edit to your manuscript, accompanied by a short explanation of what changed. A small wording task stays small; it does not require a full-paper planning exercise.
+A small request stays small: polishing one paragraph does not trigger a whole-paper plan.
+
+<picture>
+  <source media="(max-width: 600px)" srcset="assets/workflow-en-mobile.svg">
+  <img src="assets/workflow-en.svg" width="1000" alt="Workflow: you supply notes, draft and scope; the agent with the skill routes by contribution and loads only the needed guides; it edits the .tex files and leaves unknown facts as HCI-TODO comments; latex_audit.py --todos lists what remains; you review every claim.">
+</picture>
 
 ## Quick start
 
-Requires an existing manuscript folder, a supported AI coding agent and **Python 3.9+** for the installer (no third-party Python packages). This repository provides the skill bundle; your agent supplies the model and editing tools.
+You need a manuscript folder, an AI coding agent (Codex, Claude Code or Antigravity) and **Python 3.9+** for the installer. No third-party packages.
 
-### 1. Get the repository
+**1. Get the skill**
 
 ```sh
 git clone https://github.com/Soohwan-Lee/HCI-Academic-Writing-Skills.git
 cd HCI-Academic-Writing-Skills
 ```
 
-### 2. Install into your manuscript folder
-
-Replace `/path/to/paper` with the folder containing your ACM project and select your host:
+**2. Install it into your paper folder** (replace `/path/to/paper`)
 
 ```sh
-# Preview a Codex installation; writes nothing.
-python3 scripts/install_skill.py --host codex --scope project --project-root /path/to/paper
-
-# Install for Codex.
-python3 scripts/install_skill.py --host codex --scope project --project-root /path/to/paper --apply
-
-# Or install for Claude Code.
+# Claude Code
 python3 scripts/install_skill.py --host claude-code --scope project --project-root /path/to/paper --apply
+
+# Codex
+python3 scripts/install_skill.py --host codex --scope project --project-root /path/to/paper --apply
 ```
 
-- **Antigravity and paths:** Use `--host antigravity-app`, `antigravity-ide` or `antigravity-cli`. Codex and Antigravity project installs write to `.agents/skills/hci-academic-writing/`; Claude Code writes to `.claude/skills/hci-academic-writing/`.
-- **Safe updates:** Without `--apply`, the installer previews changes and refuses conflicting files. Move any older copy outside directories scanned for skills before reinstalling—do not keep a renamed backup inside a scanned skill directory. See [installation and compatibility](docs/COMPATIBILITY.md) for personal installs, exact paths and tested behavior.
+Leave out `--apply` to preview without writing anything. For Antigravity use `--host antigravity-app`, `antigravity-ide` or `antigravity-cli`. The installer never overwrites an existing different copy.
 
-### 3. Open the paper folder and request the skill
-
-Switch to your manuscript project rather than this skill repository:
+**3. Open your paper folder and ask**
 
 ```sh
 cd /path/to/paper
 ```
 
-Start a fresh agent session there, name `hci-academic-writing` explicitly, and verify that the agent reads the intended `SKILL.md`. If automatic discovery fails, ask it to read `.claude/skills/hci-academic-writing/SKILL.md` (Claude Code) or `.agents/skills/hci-academic-writing/SKILL.md` (Codex / Antigravity) explicitly and apply those instructions:
+Start a new agent session there and describe the task in plain words:
 
-> Use hci-academic-writing. The root is main.tex. Read sections/related-work.tex and revise it around the unresolved problem. Preserve existing claims and citation attachments. Improve paragraph order and sentence connections, then edit the file and summarize the changes.
+> Our CHI paper's related-work section in sections/related-work.tex reads like a list. Reorganize it around the problem we address. Keep every claim attached to its citation.
+
+In a limited Claude Code check with project settings enabled, the skill was selected automatically for unnamed HCI requests in English and Korean ([discovery check](tests/behavior/AB-REPORT.md#discovery-check-2026-11-03)). To be sure, and in Codex or Antigravity, start with "Use hci-academic-writing." and confirm that the agent reads its `SKILL.md`.
 
 <details>
-<summary><strong>Installed folder layout and bundle notes</strong></summary>
+<summary><strong>Installed layout, updates and other options</strong></summary>
 
-Your manuscript keeps its existing layout:
+Your manuscript keeps its layout; the skill is added as a hidden folder:
 
 ```text
 my-paper/
 ├── main.tex
 ├── sections/
-│   ├── introduction.tex
-│   ├── related-work.tex
-│   └── ...
 ├── references.bib
-└── .claude/skills/hci-academic-writing/  # or .agents/skills/ for Codex & Antigravity
+└── .claude/skills/hci-academic-writing/   # .agents/skills/ for Codex and Antigravity
     ├── SKILL.md
     ├── references/
-    └── scripts/
+    └── scripts/latex_audit.py
 ```
 
-The installed bundle is self-contained: you do not need the full research corpus or Zotero library to use it. Compiling requires your TeX toolchain, uploading to Overleaf is a separate step, and the ACM template is not included.
+- The guidance and checker are installed locally; the full research corpus is not needed. Whether your agent needs a network connection depends on its host and model. The ACM template and TeX toolchain are not included.
+- **Updating:** move the old copy out of any folder the agent scans for skills, then install again. Do not leave a renamed backup inside a skill folder.
+- Personal (global) installs, exact paths per host and tested behavior: [installation and compatibility](docs/COMPATIBILITY.md).
 
 </details>
 
+## What you can ask
+
+Tell the agent the root file, what it may edit, what evidence it has and any word limit. Name the venue and track when format matters.
+
+<details>
+<summary><strong>Plan a paper beyond generic headings</strong></summary>
+
+> Read main.tex and my study notes. Identify the primary contribution and propose an outline suited to it. For every section, give its purpose and subsection order. For the central section, plan each paragraph's claim, supporting material and handoff to the next paragraph.
+
+</details>
+
+<details>
+<summary><strong>Turn interview findings into an interpretive discussion</strong></summary>
+
+> Draft sections/discussion.tex from the supplied interview findings. Explain how the relationships we observed extend or complicate the concepts already introduced. Keep participant accounts, our interpretation and proposed implications distinguishable. Do not turn every finding into a system requirement.
+
+</details>
+
+<details>
+<summary><strong>Write a system evaluation without overclaiming</strong></summary>
+
+> Draft the evaluation framing in sections/evaluation.tex from my notes. Keep the controlled study and the open-ended sessions separate, report each metric under its actual name, and mark any detail my notes do not contain as an HCI-TODO.
+
+</details>
+
+<details>
+<summary><strong>Develop a research-through-design argument</strong></summary>
+
+> Read the design diary and annotated artifact images. Organize the RtD argument around what making and reflection taught us. Propose subsections and paragraph roles that connect material encounters to design understanding, including unresolved tensions.
+
+</details>
+
+<details>
+<summary><strong>Compress a passage to a word limit</strong></summary>
+
+> Cut the results paragraph in sections/results.tex to at most 150 words. Keep estimates, uncertainty, null results and analysis units. Report how you counted words.
+
+</details>
+
+<details>
+<summary><strong>Draft from Korean notes or respond to reviewers</strong></summary>
+
+> 연구 노트(notes/interview-ko.md)를 바탕으로 sections/findings.tex의 첫 번째 결과 문단을 영어로 써 주세요. 용어는 용어집을 따르고, 노트에 없는 내용은 HCI-TODO로 남겨 주세요.
+
+> Map each comment in reviews.txt to an answer, the supporting evidence and the manuscript change. Make the edits that writing can honestly resolve, and list requests that need new analysis.
+
+</details>
+
+These are example requests, not measured results. The agent should preserve citation keys, labels, macros and anything outside the requested scope.
+
+### Before you submit: list what is still open
+
+Every unknown the agent leaves is a `% HCI-TODO[category]: …` comment. The bundled read-only checker lists them across the TeX files it can reach through literal `\input`/`\include` paths. Run it from your manuscript folder; for Codex or Antigravity replace `.claude` with `.agents`, and use your own root file name:
+
+```sh
+python3 .claude/skills/hci-academic-writing/scripts/latex_audit.py main.tex --todos
+```
+
+Example output:
+
+```text
+sections/intro.tex:42 [hci_todo] [literature] support the claim that little prior work studies group dissent
+sections/evaluation.tex:17 [hci_todo] [evidence] state whether cross-day recognition was assessed
+2 unresolved marker(s) in 6 TeX files (evidence: 1, literature: 1)
+```
+
+Without `--todos` it also checks includes, labels, references and citation keys. It never edits or compiles your files.
+
 ## The structure follows the contribution
 
-An interview can inform a system, support a sociotechnical interpretation or help develop a concept. Those papers need different arguments even when they use similar methods or target the same venue.
-
-The skill separates **contribution, method, topic, venue and manuscript form**, then plans four connected levels together:
+An interview study can inform a system, support a sociotechnical interpretation or develop a concept. Those papers need different arguments even when they share a method or a venue. The skill separates **contribution, method, topic, venue and manuscript form**, then plans four levels together:
 
 <picture>
   <source media="(max-width: 600px)" srcset="assets/writing-levels-en-mobile.svg">
@@ -125,99 +198,107 @@ Source-backed examples illustrate alternative progressions:
 | **Dataset or research resource** | Construction → characterization → task-specific utility → reuse conditions |
 | **Interpretive literature review** | Selection and analysis → thematic findings → conceptual synthesis → research agenda |
 
-These are conditional choices, not required templates for a venue. The [architecture guide](skills/hci-academic-writing/references/architectures.md) explains when each helps, and the [contribution catalogue](skills/hci-academic-writing/references/contribution-catalogue.md) also covers participatory change, critique, methods, replication and hybrid contributions.
-
-Shared references address abstracts, introductions, related work that positions and supports the contribution, discussion, paragraph development and sentence flow. Topic-first paragraphs help when a claim is immediately intelligible; narrative or delayed interpretation can serve other purposes. An 8,000-word allocation is a planning aid, not a universal HCI convention.
-
-## Try it on your manuscript
-
-Give the agent the root file, edit scope, available evidence and any word limit. Include the venue/track and official requirements when the task concerns submission format.
+These are choices, not venue templates. The [architecture guide](skills/hci-academic-writing/references/architectures.md) explains when each helps; the [contribution catalogue](skills/hci-academic-writing/references/contribution-catalogue.md) also covers participatory change, critique, methods, replication and hybrids.
 
 <details>
-<summary><strong>Plan a paper beyond generic headings</strong></summary>
+<summary><strong>What is inside the skill</strong></summary>
 
-> Use hci-academic-writing. Read main.tex and my study notes. Identify the primary contribution and propose an outline suited to it. For every section, give its purpose and subsection order. For the central section, plan each paragraph's claim, supporting material and handoff to the next paragraph. Explain any consequential alternative structure before editing the outline.
-
-</details>
-
-<details>
-<summary><strong>Turn findings into an interpretive discussion</strong></summary>
-
-> Use hci-academic-writing. Draft the discussion in sections/discussion.tex from the supplied interview findings. Explain how the observed relationships extend or complicate the concepts already introduced. Keep participant accounts, our interpretation and proposed implications distinguishable. Do not turn every finding into a system requirement.
-
-</details>
-
-<details>
-<summary><strong>Develop a design argument</strong></summary>
-
-> Use hci-academic-writing. Read the design diary and annotated artifact images. Help organize the RtD argument around what making and reflection taught us. Propose subsections and paragraph roles that connect material encounters to design understanding, including tensions and unresolved interpretations.
+| File | Loaded when |
+|---|---|
+| [`SKILL.md`](skills/hci-academic-writing/SKILL.md) | Always: task routing and the evidence contract |
+| [`routes/*.md`](skills/hci-academic-writing/references/routes/) | The paper's main claim is quantitative, qualitative, artifact, design, conceptual, method, resource, review or hybrid |
+| [`architectures.md`](skills/hci-academic-writing/references/architectures.md) | Choosing or revising section and subsection order |
+| [`sections.md`](skills/hci-academic-writing/references/sections.md), [`paragraphs.md`](skills/hci-academic-writing/references/paragraphs.md) | Abstract, introduction, related work, discussion; paragraph and sentence flow |
+| [`contribution-catalogue.md`](skills/hci-academic-writing/references/contribution-catalogue.md), [`sociotechnical.md`](skills/hci-academic-writing/references/sociotechnical.md) | Framing or changing what the paper claims |
+| [`review-responses.md`](skills/hci-academic-writing/references/review-responses.md), [`word-budgets.md`](skills/hci-academic-writing/references/word-budgets.md) | Rebuttals and revisions; length planning and compression |
+| [`korean-drafting.md`](skills/hci-academic-writing/references/korean-drafting.md) | Korean notes or Korean requests for English text |
+| [`latex-workflow.md`](skills/hci-academic-writing/references/latex-workflow.md), [`scripts/latex_audit.py`](skills/hci-academic-writing/scripts/latex_audit.py) | Before and after editing files |
 
 </details>
-
-<details>
-<summary><strong>Write a literature synthesis</strong></summary>
-
-> Use hci-academic-writing. Use my review protocol and extraction table to plan the findings and synthesis sections. Distinguish what the corpus contains from the cross-paper interpretation. Choose a structure suited to the review's actual purpose and procedure; do not assume it is a systematic review.
-
-</details>
-
-<details>
-<summary><strong>Revise or compress a passage</strong></summary>
-
-> Use hci-academic-writing. Edit the selected results paragraph in sections/results.tex to at most 150 words. Preserve estimates, uncertainty, any null or nonsignificant findings and analysis units. Keep absence-of-effect evidence distinct from a nonsignificant test. Report the counting convention and any material changes.
-
-</details>
-
-These are example requests, not measured performance claims. The agent should preserve bibliography keys, labels, macros and unrelated edits. Unknown facts belong in explicit draft comments such as `% HCI-TODO[evidence]: ...`, not plausible invented prose.
 
 ## What the guidance is based on
 
-The repository contains **128 full-text analytical notes**: CHI 41, CSCW 25, UIST 18, DIS 21 and IUI 21, plus one COMPASS and one Findings of EMNLP paper. Sources include award-recognized work, established research lineages and contrasting forms of inquiry. Award evidence is recorded separately from writing analysis.
-
-Within that collection, **12 deeper structure maps** trace actual section/subsection order and selected complete paragraph sequences, with sentence-level analysis. They connect observed writing choices to conditional drafting guidance. They do not mean that every paragraph of all 128 papers has been mapped.
+The repository contains **128 full-text analytical notes**: CHI 41, CSCW 25, UIST 18, DIS 21 and IUI 21, plus one COMPASS and one Findings of EMNLP paper, chosen to contrast forms of inquiry. **12 deeper structure maps** trace section order, complete paragraph sequences and sentence-level flow in selected passages. Summaries of all twelve ship with the skill.
 
 | Evidence | Where to inspect it |
 |---|---|
-| **Paper selection, sources and analytical notes** | [Corpus](research/CORPUS.md) · [coverage audit](research/COVERAGE-AUDIT.md) |
-| **Hierarchy, paragraph roles and sentence flow** | [Structure maps](research/structure-maps/README.md) |
-| **Cross-paper interpretation** | [Synthesis](research/SYNTHESIS.md) · [portable corpus index](skills/hci-academic-writing/references/corpus-index.md) |
-| **Quantitative length observations** | [Measurements](research/measurements/README.md): seven body/section examples and 32 selected paragraphs in 14 papers |
-| **Decisions and revisions** | [Active plan](docs/STRUCTURE-ANALYSIS-PLAN.md) · [review log](docs/REVIEW-LOG.md) |
+| Paper selection, sources and notes | [Corpus](research/CORPUS.md) · [coverage audit](research/COVERAGE-AUDIT.md) |
+| Hierarchy, paragraph roles and sentence flow | [Structure maps](research/structure-maps/README.md) |
+| Cross-paper interpretation | [Synthesis](research/SYNTHESIS.md) · [corpus index](skills/hci-academic-writing/references/corpus-index.md) |
+| Length observations | [Measurements](research/measurements/README.md): 7 body/section examples, 32 paragraphs in 14 papers |
+| Decisions and reviews | [Active plan](docs/STRUCTURE-ANALYSIS-PLAN.md) · [review log](docs/REVIEW-LOG.md) |
 
-This is a purposive teaching collection, with AI-assisted analysis and integration review. It is not a representative sample or independently human-validated coding study. Paragraph lengths and section allocations are not established norms. New papers are added when they resolve a meaningful gap, not to reach a numerical target.
+This is a purposive teaching collection analyzed with AI assistance and reviewed during integration. It is not a representative sample, and it does not establish paragraph lengths or section ratios as norms.
 
 ## What has been tested
 
 | Layer | Current evidence |
 |---|---|
-| **Installation and LaTeX reference/dependency checks** | 18 automated tests; isolated host-specific installation layouts |
-| **Claude Code file editing** | Two scoped edits in a multi-file ACM fixture, with explicit skill loading and successful compilation |
-| **Codex / Antigravity live editing** | Not yet tested |
-| **Automatic skill discovery** | Not established by the restricted Claude test; explicit named requests were tested |
-| **Whole-paper architectural writing quality** | Broader contribution-specific writing probes remain to be completed |
+| **Installer and LaTeX checker** | 21 automated tests: host-specific layouts, safe reinstall, include/citation/label checks, `HCI-TODO` reporting |
+| **Automatic discovery (Claude Code)** | Selected for unnamed English and Korean HCI requests; not selected for unrelated or non-HCI requests |
+| **With vs. without the skill (Claude Code)** | In two drafting probes, both blinded model raters preferred the revised skill; unsupported details per output were 0–2 with the skill vs. 5–8 without. Scoped wording edits were comparable. One run per case ([report](tests/behavior/AB-REPORT.md)) |
+| **Codex / Antigravity live editing** | Not yet tested; both were used as blinded raters only |
 
-The [file-edit report](tests/behavior/README.md) records actual behavior. Other generation trials exposed unsupported claims; the [semantic report](tests/behavior/SEMANTIC-REPORT.md) records failures and revisions. Review the agent's changes as an author. No controlled study establishes publication benefits or overall writing-quality gains.
+Details: [A/B and discovery report](tests/behavior/AB-REPORT.md) · [file-edit checks](tests/behavior/README.md) · [semantic failure log](tests/behavior/SEMANTIC-REPORT.md).
 
-## Development priorities
+**Honest summary:** the skill does not make an agent infallible. In generative drafting, agents with and without the skill still introduced unsupported details. Read every change as the author before you submit.
 
-The skill is usable now, with continuing work on depth and validation:
+## FAQ
 
-1. Compare more **within-family alternatives**, especially RtD, empirical organization and review structures.
-2. Test outline selection, section drafting and paragraph restructuring in multi-file ACM projects.
-3. Expand comparable length measurements before drawing stronger quantitative guidance.
-4. Verify ordinary-session discovery and editing across hosts.
+<details>
+<summary><strong>Will it write my paper for me?</strong></summary>
 
-The [active plan](docs/STRUCTURE-ANALYSIS-PLAN.md) tracks these gates. Expanding from 128 to 200 papers is not a completion requirement.
+It drafts and revises text from material you supply: notes, results, transcripts, a draft. The skill instructs the agent never to invent studies, participants, quotations, statistics or citations, and to omit unknown facts or mark them as `HCI-TODO` comments. Instructions are not guarantees, so review the output for unsupported details.
 
-## Contribute and reuse
+</details>
 
-Corrections, contrasting exemplars and real authoring failure cases are welcome. See [contribution guidelines](CONTRIBUTING.md).
+<details>
+<summary><strong>Does it find or check references?</strong></summary>
 
-Original project code and writing are [MIT licensed](LICENSE); linked papers retain their own rights. Source PDFs, private Zotero records and model transcripts are not distributed. [Visual provenance](assets/README.md) documents the cover, logo and diagrams.
+It does not search for literature. The checker reports citation keys missing from your `.bib`, not whether a source supports a claim. The skill tells the agent to keep existing citations attached to their claims and to verify new or changed claims against sources; author review is still needed.
 
-To run local checks:
+</details>
+
+<details>
+<summary><strong>Do I need LaTeX or Overleaf?</strong></summary>
+
+The skill is built for ACM LaTeX projects, and the checker reads `.tex` files. You can also paste a draft or notes into the conversation and ask for revised text.
+
+</details>
+
+<details>
+<summary><strong>Which venues and paper types does it cover?</strong></summary>
+
+Guidance and examples come from CHI, CSCW, UIST, DIS and IUI papers across systems, empirical, sociotechnical, research-through-design, conceptual, method, resource and review contributions. Always check the current call for papers for format rules.
+
+</details>
+
+<details>
+<summary><strong>Does it work in Korean?</strong></summary>
+
+Yes, for requests. Ask in Korean and supply Korean notes; it drafts the English manuscript text with a fixed term glossary and keeps the strength of Korean hedges such as `~로 보인다`. README: [한국어](README.ko.md).
+
+</details>
+
+## Roadmap
+
+1. Compare more alternative structures within the same contribution type, especially RtD, empirical and review papers.
+2. Repeat the with/without comparison with more cases and a human rater.
+3. Test live editing in Codex and Antigravity.
+4. Expand comparable length measurements before giving stronger quantitative guidance.
+
+The [active plan](docs/STRUCTURE-ANALYSIS-PLAN.md) tracks these gates.
+
+## Contributing and license
+
+Corrections, contrasting exemplars and real authoring failures are welcome; see the [contribution guidelines](CONTRIBUTING.md).
+
+Original code and writing are [MIT licensed](LICENSE); linked papers keep their own rights. Source PDFs, private Zotero records and model transcripts are not distributed. [Visual provenance](assets/README.md) documents the cover, logo and diagrams.
+
+Run these from the cloned HCI-Academic-Writing-Skills folder:
 
 ```sh
+# Local checks
 python3 -m unittest discover -s tests/install -v
 python3 -m unittest discover -s tests/latex-audit -v
 python3 scripts/build_corpus_index.py --check

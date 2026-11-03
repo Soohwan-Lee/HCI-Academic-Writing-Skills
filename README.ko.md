@@ -6,17 +6,24 @@
 
 <p align="center">
   <strong>논증을 세우고, 논문을 구성하고, 문장을 다듬습니다.</strong><br>
-  ACM LaTeX 원고를 위한 기여 중심 라이팅 스킬
+  Codex, Claude Code, Antigravity가 HCI 논문을 기여 유형에 맞게 쓰도록 돕는 에이전트 스킬<br>
+  근거 없는 주장을 피하도록 명시적으로 안내합니다.
 </p>
 
 <p align="center">
   <a href="skills/hci-academic-writing/SKILL.md"><img src="https://img.shields.io/badge/Agent_Skill-HCI_Writing-173f3c?style=flat-square" alt="Agent skill for HCI writing"></a>
-  <a href="docs/COMPATIBILITY.md"><img src="https://img.shields.io/badge/Python-3.9%2B-65736d?style=flat-square" alt="Installer requires Python 3.9 or later"></a>
+  <a href="#어디까지-검증했나요"><img src="https://img.shields.io/badge/Local_tests-21_passing-65736d?style=flat-square" alt="설치·LaTeX 점검 로컬 테스트 21개 통과"></a>
+  <a href="docs/COMPATIBILITY.md"><img src="https://img.shields.io/badge/Python-3.9%2B-65736d?style=flat-square" alt="설치 스크립트는 Python 3.9 이상 필요"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-b75b3e?style=flat-square" alt="MIT license"></a>
 </p>
 
 <p align="center">
-  <a href="README.md">English</a> · <a href="#빠른-시작">빠른 시작</a> · <a href="#기여에-따라-논문의-구조가-달라집니다">구조 원리</a> · <a href="#내-원고에-적용하기">사용 예시</a> · <a href="#어떤-분석을-바탕으로-만들었나요">분석 근거</a>
+  <a href="README.md">English</a> ·
+  <a href="#빠른-시작">빠른 시작</a> ·
+  <a href="#이렇게-요청하세요">요청 예시</a> ·
+  <a href="#기여에-따라-논문의-구조가-달라집니다">작동 원리</a> ·
+  <a href="#어디까지-검증했나요">검증</a> ·
+  <a href="#자주-묻는-질문">FAQ</a>
 </p>
 
 <p align="center">
@@ -25,199 +32,273 @@
 
 <p align="center"><sub>CHI · CSCW · UIST · DIS · IUI &nbsp;/&nbsp; 시스템 · 실증 · 사회기술 · RtD · 개념 · 리뷰</sub></p>
 
-Codex, Claude Code, Antigravity 같은 AI 코딩 에이전트가 연구자의 논문 폴더에서 작업하며, Overleaf에 업로드할 실제 `.tex` 파일을 수정하도록 안내합니다. 연구 자료·초안·작업 요청은 저자가 제공하고, 스킬은 작업에 필요한 라이팅 참고 지침만 선택적으로 불러옵니다([호스트별 검증 범위](docs/COMPATIBILITY.md)).
+원고 폴더는 그대로 둡니다. 에이전트가 그 폴더 안에서 Overleaf에 올릴 `.tex` 파일을 직접 수정하고, 스킬은 **HCI 논문이 어떻게 논증하는지**와 **자료에 없는 내용을 어떻게 다룰지**를 알려 줍니다. 연구 노트, 결과, 작업 요청은 저자가 제공하며, 저자는 끝까지 저자입니다.
 
----
+## 그냥 AI에게 부탁하면 안 되나요?
 
-## 무엇을 도와주나요?
+범용 모델도 매끄러운 학술 문장은 잘 씁니다. 이 스킬은 HCI 논문에서 중요한 세 가지 위험에 대한 지침을 더합니다.
 
-- **논증 설계 (Frame)** — 논문이 새롭게 밝히는 주장, 뒷받침하는 근거, 주장의 경계를 분명히 하고 섹션·하위섹션 순서와 문단별 역할, 논리적 연결을 계획합니다.
-- **초안 작성 (Draft)** — 연구 노트를 바탕으로 근거에 기반한 원고를 작성하되 확인되지 않은 사실은 명시적으로 비워 두며(`% HCI-TODO[evidence]: ...`), 논문 나열식 related work를 연구 문제와 기존 접근 간 관계 중심으로 종합합니다.
-- **원고 다듬기 (Revise)** — 문단 순서와 문장 간 연결·지시 대상을 정돈하고, 핵심 주장·근거·불확실성을 유지한 채 분량을 압축하며, 리뷰 답변을 근거와 실제 원고 수정에 연결합니다.
+| | 집필 시 주의할 문제 | 스킬이 에이전트에게 요구하는 것 |
+|---|---|---|
+| **구조** | 모든 논문을 습관적으로 서론 → 방법 → 결과로 구성 | **지식 기여**에 맞춰 구조를 고릅니다. 시스템, 해석적 설명, 디자인 탐구, 개념, 리뷰는 논증 방식이 다릅니다 |
+| **근거** | "결과가 제공되지 않음"을 "평가를 수행하지 않음"으로 바꾸거나, 인터뷰를 임의로 "semi-structured"로 서술(두 가지 모두 테스트에서 관찰됨) | **모르는 것은 모르는 채로** 둡니다. 자료가 뒷받침하는 만큼만 쓰고 나머지는 `% HCI-TODO[evidence]: …`로 남깁니다 |
+| **주장** | "인터뷰했다, 만들었다, 평가했다"처럼 한 일을 기여로 나열 | **독자가 새로 알게 되는 것**을 쓰고, 해석을 바꾸는 범위 조건만 함께 밝힙니다 |
 
-보통 결과물은 **원고 파일의 수정과 변경 이유에 대한 짧은 설명**입니다. 문장 일부를 다듬는 작은 요청에 논문 전체의 계획 수립을 요구하지 않습니다.
+작은 요청은 작게 처리합니다. 문단 하나를 다듬는 데 논문 전체 계획을 요구하지 않습니다.
+
+<picture>
+  <source media="(max-width: 600px)" srcset="assets/workflow-ko-mobile.svg">
+  <img src="assets/workflow-ko.svg" width="1000" alt="작업 흐름: 저자가 연구 노트, 초안, 작업 범위를 제공하면 에이전트와 스킬이 기여 유형에 맞는 지침만 불러와 .tex를 수정하고, 모르는 사실은 HCI-TODO 주석으로 남깁니다. latex_audit.py --todos로 남은 항목을 확인하고, 모든 주장은 저자가 직접 검토합니다.">
+</picture>
 
 ## 빠른 시작
 
-기존 논문 폴더, 지원되는 AI 코딩 에이전트, 설치 스크립트를 실행할 **Python 3.9 이상**이 필요합니다(별도 Python 패키지 불필요). 이 저장소는 스킬 묶음을 제공하며, 모델과 파일 편집 기능은 사용하는 에이전트가 제공합니다.
+원고 폴더, AI 코딩 에이전트(Codex, Claude Code, Antigravity), 설치 스크립트를 실행할 **Python 3.9 이상**이 필요합니다. 별도 패키지는 필요하지 않습니다.
 
-### 1. 저장소 받기
+**1. 스킬 받기**
 
 ```sh
 git clone https://github.com/Soohwan-Lee/HCI-Academic-Writing-Skills.git
 cd HCI-Academic-Writing-Skills
 ```
 
-### 2. 논문 폴더에 설치하기
-
-`/path/to/paper`를 ACM 프로젝트가 있는 폴더로 바꾸고 사용하는 에이전트를 선택합니다.
+**2. 원고 폴더에 설치하기** (`/path/to/paper`를 실제 경로로 바꾸세요)
 
 ```sh
-# Codex 설치 미리보기: 파일을 쓰지 않습니다.
-python3 scripts/install_skill.py --host codex --scope project --project-root /path/to/paper
-
-# Codex용 설치
-python3 scripts/install_skill.py --host codex --scope project --project-root /path/to/paper --apply
-
-# 또는 Claude Code용 설치
+# Claude Code
 python3 scripts/install_skill.py --host claude-code --scope project --project-root /path/to/paper --apply
+
+# Codex
+python3 scripts/install_skill.py --host codex --scope project --project-root /path/to/paper --apply
 ```
 
-- **Antigravity 및 설치 경로:** Antigravity는 `--host antigravity-app`, `antigravity-ide`, `antigravity-cli` 중 사용하는 환경을 선택합니다. 프로젝트 설치 위치는 Codex·Antigravity의 경우 `.agents/skills/hci-academic-writing/`, Claude Code의 경우 `.claude/skills/hci-academic-writing/`입니다.
-- **안전한 업데이트:** `--apply` 없이는 미리보기만 수행하며, 기존 파일과 충돌하면 덮어쓰지 않습니다. 이전 버전을 업데이트하려면 기존 설치본을 검토해 호스트가 스킬을 검색하는 폴더 밖으로 옮긴 뒤 다시 설치하세요(스킬 검색 폴더 안에 이름만 바꾼 백업을 남기지 마세요). 개인용 설치, 정확한 경로, 검증 범위는 [설치·호환성 문서](docs/COMPATIBILITY.md)에 있습니다.
+`--apply`를 빼면 아무것도 쓰지 않고 미리보기만 합니다. Antigravity는 `--host antigravity-app`, `antigravity-ide`, `antigravity-cli` 중 하나를 쓰세요. 이미 다른 내용의 설치본이 있으면 덮어쓰지 않습니다.
 
-### 3. 논문 폴더를 열고 스킬 사용 요청하기
-
-**라이팅 스킬 저장소가 아니라 논문 프로젝트 폴더로 이동한 뒤** 새 에이전트 세션을 시작합니다.
+**3. 원고 폴더를 열고 요청하기**
 
 ```sh
 cd /path/to/paper
 ```
 
-`hci-academic-writing`을 명시하고, 에이전트가 해당 `SKILL.md`를 실제로 읽는지 확인합니다. 자동으로 찾지 못하면 Claude Code는 `.claude/skills/hci-academic-writing/SKILL.md`, Codex·Antigravity는 `.agents/skills/hci-academic-writing/SKILL.md`를 직접 읽고 지침을 적용하도록 요청하세요.
+그 폴더에서 새 에이전트 세션을 열고 평소 말로 요청하세요.
 
-> hci-academic-writing을 사용해. 루트 파일은 main.tex야. sections/related-work.tex를 읽고 아직 해결되지 않은 연구 문제를 중심으로 재구성해. 기존 주장과 인용의 연결은 유지해. 문단 순서와 문장 간 흐름을 개선해서 파일을 수정하고, 변경 사항을 요약해.
+> CHI 논문의 관련 연구(sections/related-work.tex)가 논문 나열처럼 읽혀요. 우리가 다루는 문제를 중심으로 재구성해 주세요. 각 주장과 인용의 연결은 그대로 유지해 주세요.
+
+프로젝트 설정을 켠 제한된 Claude Code 점검에서는 스킬 이름 없이 영어와 한국어로 HCI 작업을 요청했을 때 스킬이 자동으로 선택됐습니다([자동 발견 확인](tests/behavior/AB-REPORT.md#discovery-check-2026-11-03)). 확실히 하려면, 그리고 Codex나 Antigravity에서는 "Use hci-academic-writing."으로 시작하고 에이전트가 `SKILL.md`를 읽는지 확인하세요.
 
 <details>
-<summary><strong>설치 후 폴더 구조와 번들 참고 사항</strong></summary>
+<summary><strong>설치 후 폴더 구조, 업데이트, 기타 옵션</strong></summary>
 
-기존 원고 구조는 그대로 유지됩니다.
+원고 구조는 그대로이고, 스킬은 숨김 폴더로 추가됩니다.
 
 ```text
 my-paper/
 ├── main.tex
 ├── sections/
-│   ├── introduction.tex
-│   ├── related-work.tex
-│   └── ...
 ├── references.bib
-└── .claude/skills/hci-academic-writing/  # Codex·Antigravity는 .agents/skills/
+└── .claude/skills/hci-academic-writing/   # Codex·Antigravity는 .agents/skills/
     ├── SKILL.md
     ├── references/
-    └── scripts/
+    └── scripts/latex_audit.py
 ```
 
-설치된 묶음만으로 스킬을 사용할 수 있으며, 전체 논문 분석 자료나 Zotero 라이브러리는 필요하지 않습니다. 컴파일에는 TeX 도구가 필요하고, Overleaf 업로드는 별도 작업이며, ACM 템플릿은 포함되어 있지 않습니다.
+- 지침과 점검 도구는 로컬에 설치되며 전체 연구 코퍼스는 필요하지 않습니다. 에이전트의 네트워크 필요 여부는 호스트와 모델에 따라 다릅니다. ACM 템플릿과 TeX 도구는 포함하지 않습니다.
+- **업데이트:** 기존 설치본을 에이전트가 스킬을 찾는 폴더 밖으로 옮긴 뒤 다시 설치하세요. 이름만 바꾼 백업을 스킬 폴더 안에 남기지 마세요.
+- 개인(global) 설치, 호스트별 정확한 경로, 검증 범위는 [설치·호환성 문서](docs/COMPATIBILITY.md)를 참고하세요.
 
 </details>
+
+## 이렇게 요청하세요
+
+루트 파일, 수정해도 되는 범위, 가지고 있는 근거, 분량 제한을 알려 주세요. 형식이 중요하면 학회와 트랙도 함께 알려 주세요.
+
+<details>
+<summary><strong>뻔한 목차를 넘어 논문 구조 설계하기</strong></summary>
+
+> main.tex와 연구 노트를 읽고 이 논문의 핵심 기여를 파악한 뒤 그에 맞는 개요를 제안해 주세요. 섹션마다 역할과 하위섹션 순서를 정하고, 핵심 섹션은 문단별로 주장, 뒷받침 자료, 다음 문단으로의 연결을 계획해 주세요.
+
+</details>
+
+<details>
+<summary><strong>인터뷰 결과를 해석적 discussion으로 발전시키기</strong></summary>
+
+> 제공한 인터뷰 결과를 바탕으로 sections/discussion.tex를 작성해 주세요. 우리가 관찰한 관계가 앞에서 소개한 개념을 어떻게 확장하거나 복잡하게 만드는지 설명하고, 참여자의 말, 우리의 해석, 제안하는 시사점을 구분해 주세요. 모든 발견을 시스템 요구사항으로 바꾸지는 마세요.
+
+</details>
+
+<details>
+<summary><strong>과장 없이 시스템 평가 서술하기</strong></summary>
+
+> 노트를 바탕으로 sections/evaluation.tex의 평가 도입부를 써 주세요. 통제 실험과 자유 탐색 세션은 구분하고, 각 지표는 실제 이름으로 보고하고, 노트에 없는 세부사항은 HCI-TODO로 남겨 주세요.
+
+</details>
+
+<details>
+<summary><strong>Research-through-Design 논증 구성하기</strong></summary>
+
+> 디자인 일지와 주석을 단 결과물 이미지를 읽고, 만들고 성찰하면서 배운 것을 중심으로 RtD 논증을 구성해 주세요. 재료와의 만남이 디자인 이해로 이어지도록 하위섹션과 문단 역할을 제안하고, 해결되지 않은 긴장도 포함해 주세요.
+
+</details>
+
+<details>
+<summary><strong>분량 제한에 맞춰 압축하기</strong></summary>
+
+> sections/results.tex의 결과 문단을 150단어 이내로 줄여 주세요. 추정치, 불확실성, 유의하지 않은 결과, 분석 단위는 유지하고, 단어를 어떻게 셌는지 알려 주세요.
+
+</details>
+
+<details>
+<summary><strong>한국어 노트로 영어 원고 쓰기, 리뷰에 답하기</strong></summary>
+
+> 연구 노트(notes/interview-ko.md)를 바탕으로 sections/findings.tex의 첫 번째 결과 문단을 영어로 써 주세요. 용어는 용어집을 따르고, 노트에 없는 내용은 HCI-TODO로 남겨 주세요.
+
+> reviews.txt의 각 코멘트를 답변, 뒷받침 근거, 원고 수정 사항과 연결해 주세요. 글쓰기로 정직하게 해결할 수 있는 수정은 직접 하고, 새 분석이 필요한 요청은 따로 정리해 주세요.
+
+</details>
+
+요청 예시일 뿐 성능을 측정한 결과는 아닙니다. 에이전트는 인용 키, 레이블, 매크로, 요청 범위 밖의 내용을 그대로 유지해야 합니다.
+
+### 제출 전: 남은 항목 확인하기
+
+에이전트가 남긴 미확인 사항은 모두 `% HCI-TODO[category]: …` 주석입니다. 함께 설치되는 읽기 전용 점검 도구가 리터럴 `\input`/`\include` 경로로 찾을 수 있는 TeX 파일에서 이를 모아 보여 줍니다. 원고 폴더에서 실행하고, Codex·Antigravity는 `.claude`를 `.agents`로, `main.tex`는 실제 루트 파일명으로 바꾸세요.
+
+```sh
+python3 .claude/skills/hci-academic-writing/scripts/latex_audit.py main.tex --todos
+```
+
+예시 출력:
+
+```text
+sections/intro.tex:42 [hci_todo] [literature] support the claim that little prior work studies group dissent
+sections/evaluation.tex:17 [hci_todo] [evidence] state whether cross-day recognition was assessed
+2 unresolved marker(s) in 6 TeX files (evidence: 1, literature: 1)
+```
+
+`--todos` 없이 실행하면 include, 레이블, 참조, 인용 키도 함께 점검합니다. 파일을 수정하거나 컴파일하지는 않습니다.
 
 ## 기여에 따라 논문의 구조가 달라집니다
 
-인터뷰는 시스템 설계에 필요한 요구를 찾을 수도, 사회기술적 현상을 해석할 수도, 새로운 개념을 발전시킬 수도 있습니다. 방법이나 제출 학회가 같더라도 논증의 구조는 달라집니다.
-
-이 스킬은 **기여, 연구 방법, 주제, 학회, 원고 형식**을 구분하고, 다음 네 수준을 연결해 글을 계획합니다.
+인터뷰 연구는 시스템 설계의 근거가 될 수도, 사회기술적 해석을 뒷받침할 수도, 새로운 개념을 발전시킬 수도 있습니다. 같은 방법을 쓰거나 같은 학회에 제출하더라도, 기여가 다르면 필요한 논증 방식도 달라집니다. 스킬은 **기여, 방법, 주제, 학회, 원고 형식**을 구분한 뒤 네 단계를 함께 계획합니다.
 
 <picture>
   <source media="(max-width: 600px)" srcset="assets/writing-levels-ko-mobile.svg">
-  <img src="assets/writing-levels-ko.svg" width="1000" alt="기여를 연구 방법·주제·학회·원고 형식과 구분한 뒤, 섹션의 역할, 하위섹션의 질문 순서, 문단의 주장과 근거, 문장의 연결을 함께 설계합니다.">
+  <img src="assets/writing-levels-ko.svg" width="1000" alt="기여를 방법·주제·학회·형식과 구분한 뒤 섹션의 역할, 하위섹션의 질문, 문단의 주장과 근거, 문장 간 연결을 함께 계획합니다.">
 </picture>
 
-실제 논문에서 분석한 구조에는 다음과 같은 대안이 있습니다.
+실제 논문 분석에서 나온 대안적 전개 방식의 예시입니다.
 
-| 논증의 성격 | 가능한 전개 예시 |
+| 논증 유형 | 가능한 전개 방식 |
 |---|---|
-| **새로운 인터랙션 역량** | 인터랙션 역량 개요 → 설계 근거 → 구현 → 역량별 평가 |
-| **Formative inquiry에 기반한 시스템** | 탐색적 조사 결과 → 설계 원칙·결정 → 시스템 → 서로 다른 평가 질문 |
-| **성찰적 디자인 / pictorial** | 상황과 실천 → 성찰의 관점 → 재료·시각적 사례 → 사례 간 해석 |
-| **사회기술적 이해** | 상황에 놓인 경험 → 관계와 긴장 → 개념적 해석 → 함의 |
-| **역사적 탐구** | 시대별 서술 → 시대를 가로지르는 분석 차원 → 함의와 방법론적 성찰 |
-| **개념 개발** | 개념의 계보 → 탐색용 디자인 → 참여자의 해석 → 개념적 설명 |
+| **새로운 상호작용 기능** | 기능 개요 → 설계 근거 → 구현 → 기능별 평가 |
+| **형성적 연구에 기반한 시스템** | 형성적 연구 결과 → 설계 방향 → 시스템 → 서로 다른 평가 질문 |
+| **성찰적 디자인 / 픽토리얼** | 실천 맥락 → 성찰의 관점 → 재료·시각 사례 → 사례 간 해석 |
+| **사회기술적 이해** | 맥락 속 경험 → 관계와 긴장 → 개념적 해석 → 시사점 |
+| **역사적 탐구** | 시기별 사례 → 시기를 가로지르는 분석 차원 → 시사점과 방법론적 성찰 |
+| **개념 개발** | 개념의 계보 → 예시 디자인 → 참여자의 해석 → 개념적 설명 |
 | **데이터셋·연구 자원** | 구축 → 특성 분석 → 과제별 활용 검증 → 재사용 조건 |
-| **해석적 문헌 리뷰** | 선정과 분석 → 주제별 결과 → 개념적 종합 → 후속 연구 의제 |
+| **해석적 문헌 리뷰** | 선정과 분석 → 주제별 결과 → 개념적 종합 → 연구 의제 |
 
-학회별 필수 템플릿이 아니라, 논증의 목적에 따라 선택할 수 있는 구조입니다. [구조 가이드](skills/hci-academic-writing/references/architectures.md)는 각 구조가 언제 도움이 되는지 설명하고, [기여 유형 목록](skills/hci-academic-writing/references/contribution-catalogue.md)은 참여적 변화, 비판, 방법론, 재현 연구, 복합 기여도 다룹니다.
-
-공통 자료는 abstract, introduction, 연구의 위치와 논증 근거를 세우는 related work, discussion, 문단 전개와 문장 연결을 다룹니다. 두괄식은 주장을 바로 이해할 수 있을 때 유용하지만, 서사나 뒤늦게 드러나는 해석이 필요한 문단도 있습니다. 8,000단어 기준의 분량 배분은 계획을 돕는 참고안이며, HCI 논문 전체에 적용되는 규칙은 아닙니다.
-
-## 내 원고에 적용하기
-
-루트 파일, 수정 범위, 사용할 근거, 분량 제한을 알려주세요. 제출 형식을 다룰 때는 학회·트랙과 공식 요구사항도 함께 제공합니다.
+학회별 필수 템플릿이 아니라 선택지입니다. [구조 가이드](skills/hci-academic-writing/references/architectures.md)는 각 방식이 언제 유용한지 설명하고, [기여 카탈로그](skills/hci-academic-writing/references/contribution-catalogue.md)는 참여적 변화, 비판, 방법론, 재현 연구, 복합 기여도 다룹니다.
 
 <details>
-<summary><strong>큰 제목만 나열하지 않는 개요 만들기</strong></summary>
+<summary><strong>스킬에 들어 있는 것</strong></summary>
 
-> hci-academic-writing을 사용해. main.tex와 연구 노트를 읽고 중심 기여를 파악해서 적합한 개요를 제안해. 각 섹션의 목적과 하위섹션 순서를 적어줘. 핵심 섹션은 문단별 주장, 뒷받침할 자료, 다음 문단으로 이어지는 이유까지 계획해. 개요를 수정하기 전에 중요한 대안 구조가 있다면 차이를 설명해.
-
-</details>
-
-<details>
-<summary><strong>연구 결과를 해석적 논의로 발전시키기</strong></summary>
-
-> hci-academic-writing을 사용해. 제공한 인터뷰 분석 결과로 sections/discussion.tex를 작성해. 관찰한 관계가 앞서 소개한 개념을 어떻게 확장하거나 복잡하게 만드는지 설명해. 참여자의 경험, 우리의 해석, 제안하는 함의를 구분해. 모든 결과를 시스템 요구사항으로 바꾸지는 마.
-
-</details>
-
-<details>
-<summary><strong>디자인 연구의 논증 구성하기</strong></summary>
-
-> hci-academic-writing을 사용해. 디자인 일지와 주석이 달린 산출물 이미지를 읽고, 만들기와 성찰에서 무엇을 배웠는지를 중심으로 RtD 논증을 구성해. 재료와의 만남이 디자인 이해로 이어지도록 하위섹션과 문단 역할을 제안해. 긴장과 해결되지 않은 해석도 포함해.
+| 파일 | 불러오는 시점 |
+|---|---|
+| [`SKILL.md`](skills/hci-academic-writing/SKILL.md) | 항상: 작업 분기와 근거 규칙 |
+| [`routes/*.md`](skills/hci-academic-writing/references/routes/) | 핵심 주장이 정량, 정성, 시스템, 디자인, 개념, 방법론, 연구 자원, 리뷰, 복합 중 무엇인지에 따라 |
+| [`architectures.md`](skills/hci-academic-writing/references/architectures.md) | 섹션·하위섹션 순서를 정하거나 바꿀 때 |
+| [`sections.md`](skills/hci-academic-writing/references/sections.md), [`paragraphs.md`](skills/hci-academic-writing/references/paragraphs.md) | 초록, 서론, 관련 연구, discussion, 문단·문장 흐름 |
+| [`contribution-catalogue.md`](skills/hci-academic-writing/references/contribution-catalogue.md), [`sociotechnical.md`](skills/hci-academic-writing/references/sociotechnical.md) | 논문의 주장을 정하거나 바꿀 때 |
+| [`review-responses.md`](skills/hci-academic-writing/references/review-responses.md), [`word-budgets.md`](skills/hci-academic-writing/references/word-budgets.md) | 리뷰 답변과 수정, 분량 계획과 압축 |
+| [`korean-drafting.md`](skills/hci-academic-writing/references/korean-drafting.md) | 한국어 노트나 한국어 요청으로 영어 원고를 쓸 때 |
+| [`latex-workflow.md`](skills/hci-academic-writing/references/latex-workflow.md), [`scripts/latex_audit.py`](skills/hci-academic-writing/scripts/latex_audit.py) | 파일 수정 전후 |
 
 </details>
-
-<details>
-<summary><strong>문헌 리뷰의 종합 구성하기</strong></summary>
-
-> hci-academic-writing을 사용해. 리뷰 프로토콜과 논문별 추출표로 결과·종합 섹션을 계획해. 수집한 문헌의 특성과 논문들을 가로지르는 해석을 구분해. 실제 리뷰 목적과 절차에 맞는 구조를 선택하고, 무조건 systematic review라고 가정하지 마.
-
-</details>
-
-<details>
-<summary><strong>문단 수정·압축하기</strong></summary>
-
-> hci-academic-writing을 사용해. sections/results.tex의 선택한 문단을 150단어 이내로 수정해. 추정치, 불확실성, 영(null) 결과와 통계적으로 유의하지 않은 결과, 분석 단위를 유지해. 효과가 없다는 근거와 검정의 비유의성을 구분해. 단어 수를 센 기준과 의미 있는 변경 사항을 알려줘.
-
-</details>
-
-위 내용은 사용 요청 예시이며, 성능 향상을 측정한 결과가 아닙니다. 에이전트는 인용 키, label, macro와 관련 없는 수정 사항을 보존하도록 안내됩니다. 알 수 없는 사실은 그럴듯한 문장으로 채우지 않고 `% HCI-TODO[evidence]: ...` 같은 초안 주석에 남기도록 합니다.
 
 ## 어떤 분석을 바탕으로 만들었나요?
 
-**본문을 분석한 논문 노트 128편**이 있습니다. CHI 41편, CSCW 25편, UIST 18편, DIS 21편, IUI 21편과 COMPASS·Findings of EMNLP 각 1편입니다. 수상 논문, 축적된 연구 계보, 서로 다른 연구 형식을 포함하며, 수상 여부의 근거는 라이팅 분석과 별도로 기록합니다.
+**논문 128편의 전문 분석 노트**가 있습니다. CHI 41편, CSCW 25편, UIST 18편, DIS 21편, IUI 21편, 그리고 COMPASS와 Findings of EMNLP 각 1편으로, 서로 다른 연구 방식을 대비할 수 있게 골랐습니다. 이 중 **12편의 심층 구조 지도**는 선택한 부분의 섹션 순서, 전체 문단 흐름, 문장 단위 연결을 추적합니다. 12편의 요약은 스킬 설치본에 함께 들어 있습니다.
 
-이 중 **12개 심층 구조 맵**은 실제 섹션·하위섹션 순서와 선택한 구간의 전체 문단 전개, 문장별 흐름을 추적합니다. 관찰한 구조를 조건별 작성 지침에 연결한 자료입니다. 128편의 모든 문단을 이 깊이로 분석했다는 의미는 아닙니다.
-
-| 근거 | 확인할 자료 |
+| 근거 | 확인할 곳 |
 |---|---|
-| **논문 선정, 출처, 분석 노트** | [코퍼스](research/CORPUS.md) · [범위 점검](research/COVERAGE-AUDIT.md) |
-| **계층 구조, 문단 역할, 문장 흐름** | [구조 맵](research/structure-maps/README.md) |
-| **논문 간 종합** | [분석 종합](research/SYNTHESIS.md) · [스킬 내 논문 색인](skills/hci-academic-writing/references/corpus-index.md) |
-| **분량의 정량 관찰** | [측정 자료](research/measurements/README.md): 본문·섹션 사례 7편, 14편에서 선택한 문단 32개 |
-| **결정과 수정 과정** | [현재 계획](docs/STRUCTURE-ANALYSIS-PLAN.md) · [검토 기록](docs/REVIEW-LOG.md) |
+| 논문 선정, 출처, 분석 노트 | [코퍼스](research/CORPUS.md) · [커버리지 점검](research/COVERAGE-AUDIT.md) |
+| 위계, 문단 역할, 문장 흐름 | [구조 지도](research/structure-maps/README.md) |
+| 논문 간 해석 | [종합](research/SYNTHESIS.md) · [코퍼스 색인](skills/hci-academic-writing/references/corpus-index.md) |
+| 분량 관찰 | [측정](research/measurements/README.md): 본문·섹션 예시 7편, 14편의 문단 32개 |
+| 결정과 리뷰 기록 | [현재 계획](docs/STRUCTURE-ANALYSIS-PLAN.md) · [리뷰 로그](docs/REVIEW-LOG.md) |
 
-교육적 목적에 따라 선정한 사례 모음이며, AI를 활용해 분석하고 통합 과정에서 검토했습니다. 대표 표본이나 독립적인 사람의 코딩으로 검증한 연구는 아닙니다. 문단 길이와 섹션 비율을 확정된 규범으로 제시하지 않습니다. 새 논문은 편수를 채우기보다 중요한 빈틈을 해결할 때 추가합니다.
+교육용으로 의도적으로 고른 사례 모음이며, AI의 도움을 받아 분석하고 통합 과정에서 검토했습니다. 대표 표본이 아니며, 문단 길이나 섹션 비율을 규범으로 제시하지 않습니다.
 
 ## 어디까지 검증했나요?
 
 | 구분 | 현재 근거 |
 |---|---|
-| **설치·LaTeX 참조 및 파일 의존성 점검** | 자동 테스트 18개, 격리된 폴더에서 호스트별 설치 경로 검증 |
-| **Claude Code 파일 편집** | 여러 파일로 구성된 ACM 테스트 원고에서 제한된 수정 2건 수행, 명시적 스킬 로딩과 컴파일 성공 |
-| **Codex·Antigravity 실제 편집** | 아직 검증하지 않음 |
-| **스킬 자동 발견** | 제한된 Claude 테스트에서 확인하지 못함. 이름을 명시한 요청은 검증함 |
-| **논문 전체의 구조적 작성 품질** | 기여별 개요·섹션 작성 검증을 더 수행해야 함 |
+| **설치 스크립트와 LaTeX 점검 도구** | 자동 테스트 21개: 호스트별 설치 경로, 안전한 재설치, include·인용·레이블 점검, `HCI-TODO` 보고 |
+| **자동 발견 (Claude Code)** | 스킬 이름 없이 영어·한국어로 HCI 작업을 요청하면 선택됨. 관련 없는 요청과 HCI가 아닌 논문 요청에서는 선택되지 않음 |
+| **스킬 있음 vs 없음 (Claude Code)** | 구조 설계 과제 2개에서 두 블라인드 모델 채점자 모두 수정한 스킬을 택했습니다. 결과물 하나당 근거 없는 세부사항이 스킬 있음 0–2개, 없음 5–8개였습니다. 범위가 정해진 문장 편집은 비슷했습니다. 과제당 1회 실행([보고서](tests/behavior/AB-REPORT.md)) |
+| **Codex·Antigravity 실제 편집** | 아직 검증하지 않음. 두 도구는 블라인드 채점자로만 사용 |
 
-[파일 편집 보고서](tests/behavior/README.md)에 실제 동작을 기록했습니다. 다른 생성 실험에서는 근거 없는 주장이 나타났으며, [의미 검토 보고서](tests/behavior/SEMANTIC-REPORT.md)에 실패와 수정을 남겼습니다. 저자로서 에이전트의 변경 내용을 검토해야 합니다. 출판 성과나 전반적인 글쓰기 품질 향상을 입증한 대조 실험은 없습니다.
+자세한 내용: [A/B·자동 발견 보고서](tests/behavior/AB-REPORT.md) · [파일 편집 점검](tests/behavior/README.md) · [의미 실패 기록](tests/behavior/SEMANTIC-REPORT.md)
 
-## 앞으로 보강할 작업
+**솔직한 요약:** 스킬이 에이전트를 완벽하게 만들지는 않습니다. 생성형 초안 작성에서는 스킬 유무와 관계없이 근거 없는 세부사항이 나타났습니다. 제출 전에 모든 변경을 저자로서 직접 읽어 보세요.
 
-지금 사용할 수 있는 스킬이며, 분석의 깊이와 검증을 계속 보강하고 있습니다.
+## 자주 묻는 질문
 
-1. 특히 RtD, 실증 연구, 리뷰에서 **같은 기여 유형 안의 서로 다른 전개 방식**을 더 비교합니다.
-2. 여러 파일로 구성된 ACM 프로젝트에서 개요 선택, 섹션 작성, 문단 재구성을 검증합니다.
-3. 비교 가능한 분량 측정을 늘린 뒤 정량적 지침을 보강합니다.
-4. 일반적인 사용자 세션에서 호스트별 스킬 발견과 실제 편집을 확인합니다.
+<details>
+<summary><strong>논문을 대신 써 주나요?</strong></summary>
 
-진행 기준은 [현재 계획](docs/STRUCTURE-ANALYSIS-PLAN.md)에 기록합니다. 128편을 200편으로 늘리는 것은 완료 조건이 아닙니다.
+저자가 제공한 자료(노트, 결과, 녹취록, 초안)로 원고를 쓰고 고칩니다. 스킬은 연구, 참여자, 인용문, 통계, 참고문헌을 지어내지 말고, 모르는 사실은 생략하거나 `HCI-TODO` 주석으로 표시하도록 지시합니다. 지시가 곧 보장은 아니므로 결과물에 근거 없는 세부사항이 없는지 검토하세요.
 
-## 기여와 재사용
+</details>
+
+<details>
+<summary><strong>참고문헌을 찾거나 검증하나요?</strong></summary>
+
+문헌을 검색하지는 않습니다. 점검 도구는 `.bib`에 없는 인용 키를 알려 줄 뿐, 출처가 주장을 뒷받침하는지는 판단하지 않습니다. 스킬은 기존 인용을 해당 주장에 붙은 그대로 유지하고, 새로 추가하거나 바꾼 주장은 출처와 대조하도록 지시합니다. 저자의 검토는 여전히 필요합니다.
+
+</details>
+
+<details>
+<summary><strong>LaTeX나 Overleaf가 꼭 필요한가요?</strong></summary>
+
+ACM LaTeX 프로젝트에 맞춰 만들었고, 점검 도구도 `.tex` 파일을 읽습니다. 초안이나 노트를 대화에 붙여 넣고 수정된 문장을 받을 수도 있습니다.
+
+</details>
+
+<details>
+<summary><strong>어떤 학회와 논문 유형을 다루나요?</strong></summary>
+
+CHI, CSCW, UIST, DIS, IUI 논문에서 나온 지침과 사례로, 시스템, 실증, 사회기술, RtD, 개념, 방법론, 연구 자원, 리뷰 기여를 다룹니다. 형식 규칙은 항상 최신 Call for Papers를 확인하세요.
+
+</details>
+
+<details>
+<summary><strong>한국어로 써도 되나요?</strong></summary>
+
+네. 한국어로 요청하고 한국어 노트를 주면, 용어집을 고정하고 `~로 보인다` 같은 한국어 표현의 주장 강도를 유지하면서 영어 원고를 씁니다.
+
+</details>
+
+## 앞으로의 계획
+
+1. 같은 기여 유형 안에서 서로 다른 구조를 더 비교합니다. 특히 RtD, 실증 연구, 리뷰.
+2. 더 많은 과제와 사람 채점자로 스킬 있음/없음 비교를 반복합니다.
+3. Codex와 Antigravity에서 실제 편집을 검증합니다.
+4. 비교 가능한 분량 측정을 늘린 뒤 정량적 지침을 보강합니다.
+
+진행 기준은 [현재 계획](docs/STRUCTURE-ANALYSIS-PLAN.md)에 기록합니다.
+
+## 기여와 라이선스
 
 분석 오류 수정, 대비되는 좋은 사례, 실제 집필에서 발견한 실패 사례를 환영합니다. [기여 안내](CONTRIBUTING.md)를 참고하세요.
 
-프로젝트에서 작성한 코드와 문서는 [MIT 라이선스](LICENSE)로 제공합니다. 연결된 논문의 권리는 각 원저작물에 있습니다. 원문 PDF, 개인 Zotero 기록, 모델 대화 원문은 배포하지 않습니다. 표지, 로고, 다이어그램은 [시각 자료 출처](assets/README.md)에 설명되어 있습니다.
+직접 작성한 코드와 문서는 [MIT 라이선스](LICENSE)로 제공하며, 연결된 논문의 권리는 각 원저작물에 있습니다. 원문 PDF, 개인 Zotero 기록, 모델 대화 원문은 배포하지 않습니다. 표지, 로고, 다이어그램의 출처는 [시각 자료 출처](assets/README.md)에 있습니다.
 
-로컬 검증 명령:
+아래 명령은 복제한 HCI-Academic-Writing-Skills 저장소 폴더에서 실행하세요.
 
 ```sh
+# 로컬 점검
 python3 -m unittest discover -s tests/install -v
 python3 -m unittest discover -s tests/latex-audit -v
 python3 scripts/build_corpus_index.py --check
