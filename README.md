@@ -12,7 +12,7 @@
 
 <p align="center">
   <a href="skills/hci-academic-writing/SKILL.md"><img src="https://img.shields.io/badge/Agent_Skill-HCI_Writing-173f3c?style=flat-square" alt="Agent skill for HCI writing"></a>
-  <a href="#what-has-been-tested"><img src="https://img.shields.io/badge/Local_tests-21_passing-65736d?style=flat-square" alt="21 local installer and audit tests pass"></a>
+  <a href="#what-has-been-tested"><img src="https://img.shields.io/badge/Local_tests-22_passing-65736d?style=flat-square" alt="22 local installer and audit tests pass"></a>
   <a href="docs/COMPATIBILITY.md"><img src="https://img.shields.io/badge/Python-3.9%2B-65736d?style=flat-square" alt="Installer requires Python 3.9 or later"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-b75b3e?style=flat-square" alt="MIT license"></a>
 </p>
@@ -160,7 +160,7 @@ These are example requests, not measured results. The agent should preserve cita
 
 ### Before you submit: list what is still open
 
-Every unknown the agent leaves is a `% HCI-TODO[category]: …` comment. The bundled read-only checker lists them across the TeX files it can reach through literal `\input`/`\include` paths. Run it from your manuscript folder; for Codex or Antigravity replace `.claude` with `.agents`, and use your own root file name:
+The skill tells the agent to leave questions for you as `% HCI-TODO[category]: …` comments. The bundled read-only checker lists them across the TeX files it can reach through literal `\input`/`\include` paths. Run it from your manuscript folder; for Codex or Antigravity replace `.claude` with `.agents`, and use your own root file name:
 
 ```sh
 python3 .claude/skills/hci-academic-writing/scripts/latex_audit.py main.tex --todos
@@ -234,9 +234,9 @@ This is a purposive teaching collection analyzed with AI assistance and reviewed
 
 | Layer | Current evidence |
 |---|---|
-| **Installer and LaTeX checker** | 21 automated tests: host-specific layouts, safe reinstall, include/citation/label checks, `HCI-TODO` reporting |
-| **Automatic discovery (Claude Code)** | Selected for unnamed English and Korean HCI requests; not selected for unrelated or non-HCI requests |
-| **With vs. without the skill (Claude Code)** | In two drafting probes, both blinded model raters preferred the revised skill; unsupported details per output were 0–2 with the skill vs. 5–8 without. Scoped wording edits were comparable. One run per case ([report](tests/behavior/AB-REPORT.md)) |
+| **Installer and LaTeX checker** | 22 automated tests: host-specific layouts, safe reinstall, include/citation/label checks, `HCI-TODO` reporting |
+| **Automatic discovery (Claude Code)** | In one check per prompt with project settings enabled: selected for unnamed English and Korean HCI requests; not selected for an unrelated or a non-HCI paper request |
+| **With vs. without the skill (Claude Code)** | On two drafting probes reused as regression checks (not held-out), both blinded model raters preferred the revised skill; unsupported details per output were 0–1 with the skill vs. 3–7 without. Scoped wording edits were comparable. One run per case ([report](tests/behavior/AB-REPORT.md)) |
 | **Codex / Antigravity live editing** | Not yet tested; both were used as blinded raters only |
 
 Details: [A/B and discovery report](tests/behavior/AB-REPORT.md) · [file-edit checks](tests/behavior/README.md) · [semantic failure log](tests/behavior/SEMANTIC-REPORT.md).
@@ -276,7 +276,7 @@ Guidance and examples come from CHI, CSCW, UIST, DIS and IUI papers across syste
 <details>
 <summary><strong>Does it work in Korean?</strong></summary>
 
-Yes, for requests. Ask in Korean and supply Korean notes; it drafts the English manuscript text with a fixed term glossary and keeps the strength of Korean hedges such as `~로 보인다`. README: [한국어](README.ko.md).
+You can write requests and notes in Korean. The agent drafts the manuscript text in English, keeps one English term per construct, and preserves the strength of Korean hedges such as `~로 보인다`. README: [한국어](README.ko.md).
 
 </details>
 

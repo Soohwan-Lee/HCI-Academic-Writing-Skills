@@ -12,7 +12,7 @@
 
 <p align="center">
   <a href="skills/hci-academic-writing/SKILL.md"><img src="https://img.shields.io/badge/Agent_Skill-HCI_Writing-173f3c?style=flat-square" alt="Agent skill for HCI writing"></a>
-  <a href="#어디까지-검증했나요"><img src="https://img.shields.io/badge/Local_tests-21_passing-65736d?style=flat-square" alt="설치·LaTeX 점검 로컬 테스트 21개 통과"></a>
+  <a href="#어디까지-검증했나요"><img src="https://img.shields.io/badge/Local_tests-22_passing-65736d?style=flat-square" alt="설치·LaTeX 점검 로컬 테스트 22개 통과"></a>
   <a href="docs/COMPATIBILITY.md"><img src="https://img.shields.io/badge/Python-3.9%2B-65736d?style=flat-square" alt="설치 스크립트는 Python 3.9 이상 필요"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-b75b3e?style=flat-square" alt="MIT license"></a>
 </p>
@@ -160,7 +160,7 @@ my-paper/
 
 ### 제출 전: 남은 항목 확인하기
 
-에이전트가 남긴 미확인 사항은 모두 `% HCI-TODO[category]: …` 주석입니다. 함께 설치되는 읽기 전용 점검 도구가 리터럴 `\input`/`\include` 경로로 찾을 수 있는 TeX 파일에서 이를 모아 보여 줍니다. 원고 폴더에서 실행하고, Codex·Antigravity는 `.claude`를 `.agents`로, `main.tex`는 실제 루트 파일명으로 바꾸세요.
+스킬은 에이전트가 저자에게 확인할 사항을 `% HCI-TODO[category]: …` 주석으로 남기도록 지시합니다. 함께 설치되는 읽기 전용 점검 도구가 리터럴 `\input`/`\include` 경로로 찾을 수 있는 TeX 파일에서 이를 모아 보여 줍니다. 원고 폴더에서 실행하고, Codex·Antigravity는 `.claude`를 `.agents`로, `main.tex`는 실제 루트 파일명으로 바꾸세요.
 
 ```sh
 python3 .claude/skills/hci-academic-writing/scripts/latex_audit.py main.tex --todos
@@ -234,9 +234,9 @@ sections/evaluation.tex:17 [hci_todo] [evidence] state whether cross-day recogni
 
 | 구분 | 현재 근거 |
 |---|---|
-| **설치 스크립트와 LaTeX 점검 도구** | 자동 테스트 21개: 호스트별 설치 경로, 안전한 재설치, include·인용·레이블 점검, `HCI-TODO` 보고 |
-| **자동 발견 (Claude Code)** | 스킬 이름 없이 영어·한국어로 HCI 작업을 요청하면 선택됨. 관련 없는 요청과 HCI가 아닌 논문 요청에서는 선택되지 않음 |
-| **스킬 있음 vs 없음 (Claude Code)** | 구조 설계 과제 2개에서 두 블라인드 모델 채점자 모두 수정한 스킬을 택했습니다. 결과물 하나당 근거 없는 세부사항이 스킬 있음 0–2개, 없음 5–8개였습니다. 범위가 정해진 문장 편집은 비슷했습니다. 과제당 1회 실행([보고서](tests/behavior/AB-REPORT.md)) |
+| **설치 스크립트와 LaTeX 점검 도구** | 자동 테스트 22개: 호스트별 설치 경로, 안전한 재설치, include·인용·레이블 점검, `HCI-TODO` 보고 |
+| **자동 발견 (Claude Code)** | 프로젝트 설정을 켜고 요청마다 1회씩 점검: 스킬 이름 없는 영어·한국어 HCI 요청에서 선택됨. 관련 없는 요청과 HCI가 아닌 논문 요청에서는 선택되지 않음 |
+| **스킬 있음 vs 없음 (Claude Code)** | 회귀 점검용으로 재사용한 초안 작성 과제 2개(홀드아웃 아님)에서 두 블라인드 모델 채점자 모두 수정한 스킬을 택했습니다. 결과물 하나당 근거 없는 세부사항이 스킬 있음 0–1개, 없음 3–7개였습니다. 범위가 정해진 문장 편집은 비슷했습니다. 과제당 1회 실행([보고서](tests/behavior/AB-REPORT.md)) |
 | **Codex·Antigravity 실제 편집** | 아직 검증하지 않음. 두 도구는 블라인드 채점자로만 사용 |
 
 자세한 내용: [A/B·자동 발견 보고서](tests/behavior/AB-REPORT.md) · [파일 편집 점검](tests/behavior/README.md) · [의미 실패 기록](tests/behavior/SEMANTIC-REPORT.md)
@@ -274,9 +274,9 @@ CHI, CSCW, UIST, DIS, IUI 논문에서 나온 지침과 사례로, 시스템, �
 </details>
 
 <details>
-<summary><strong>한국어로 써도 되나요?</strong></summary>
+<summary><strong>한국어로 요청해도 되나요?</strong></summary>
 
-네. 한국어로 요청하고 한국어 노트를 주면, 용어집을 고정하고 `~로 보인다` 같은 한국어 표현의 주장 강도를 유지하면서 영어 원고를 씁니다.
+요청과 연구 노트는 한국어로 써도 됩니다. 원고 본문은 영어로 쓰며, 개념마다 영어 용어를 하나로 고정하고 `~로 보인다` 같은 한국어 표현의 주장 강도를 그대로 옮깁니다.
 
 </details>
 

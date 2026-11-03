@@ -637,3 +637,30 @@ The raster cover is unchanged. Diagram replay, XML, links, disclosures, mobile l
 image loading, corpus-index consistency and whitespace checks passed. Detailed
 [delegation and review record](reviews/2026-10-31-gemini-visual.md) distinguishes source
 critique, actual Gemini edits and root's final visual/semantic checks.
+
+## Plan review, paired A/B and README rewrite — 2026-11-03
+
+Claude Opus 5.5 reviewed the skill and proposed an eleven-item plan. Codex
+`gpt-6-astra` (medium) and Antigravity `gemini-4-argon-high` reviewed it read-only.
+Both showed that roughly a third duplicated existing guidance (positive-contribution
+rule, offline structure-map summaries, HCI-TODO detection, P125/P134 exemplars),
+and found defects the plan missed: the installer copied hidden/bytecode files, and
+`--setting-sources ''`/`--restricted` explained the earlier discovery failure. The
+plan was reordered to measure before adding rules; venue-convention, examples-file,
+footer-checklist, SKILL.md rewrite and exemplar-replacement items were dropped.
+
+Measured first: a paired runner (`run_ab.py`) compared no-skill and skill outputs on
+four cases; Codex and Gemini rated blinded packets. Scoped edits tied; both
+conditions turned unreported details into claims of absence. Only that observed
+failure motivated a new evidence-contract paragraph. A probe-scenario leak in
+`paragraphs.md` was found and removed. After revision, both raters preferred the
+skill on the two drafting probes (masked ratings: 0–1 vs. 3–7 unsupported details).
+A later Gemini review found that HCI-TODO syntax unblinded raters; packets now mask
+it and ratings were redone. It also found `--todos` hiding unreadable includes and
+three examples contradicting the new rule; all were fixed. Claude Code discovery was
+verified for unnamed English and Korean HCI requests without `--restricted`.
+
+READMEs were rewritten for first-time readers with a Codex-drafted workflow diagram;
+Codex checked claims against the repository and guarantees were softened to
+guidance. Limits: one run per cell, one drafting model, model raters only, reused
+probes. Codex/Antigravity live editing remains untested.

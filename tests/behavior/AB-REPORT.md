@@ -77,19 +77,29 @@ The skill was revised only where the baseline showed failures: the evidence
 contract now treats unreported details as unknown, limits stated absences to their
 scope, preserves quantifier/unit scope and applies to planning comments (commit
 `7502901`), with one matching example; a contribution-list example and a broader
-description were also added. The four cases were rerun once with the revised skill
+description were also added. The four cases were rerun once with the revised skill (repository state at commit `f210ea3`)
 and compared against the baseline no-skill outputs, with balanced X/Y assignment.
 
 | Case | Codex preference | Gemini preference | Fabrications revised skill / no-skill (Codex · Gemini) |
 |---|---|---|---|
 | existing-citations | tie | no-skill (flow) | 0/0 · 0/0 |
-| compress-results | no-skill (narrow: clearer value labels) | skill (kept cost qualifier) | 0/0 · 0/0 |
-| probe-relational | **skill** | **skill** | 2/8 · 0/6 |
-| probe-capability | **skill** | **skill** | 0/5 · 1/5 |
+| compress-results | no-skill (clearer value labels) | skill (kept cost qualifier) | 0/0 · 0/0 |
+| probe-relational | **skill** | **skill** | 1/7 · 0/4 |
+| probe-capability | **skill** | **skill** | 0/5 · 0/3 |
+
+These are the **masked** ratings. A Gemini review found that `% HCI-TODO` markers,
+which only the skill defines, appeared in skill outputs and could reveal the
+condition. `blind_ab.py` now rewrites them as plain `TODO`, and both raters re-rated
+the same outputs from a new packet. The earlier unmasked ratings pointed the same
+way (skill 0–2 vs. no-skill 5–8 in the probes). The baseline round above was rated
+before masking and should be read with that caveat.
 
 In the capability probe the revised skill output kept "not available" information
-as unknown and left the tilt-selection rationale unconfirmed; the no-skill output
-again asserted that time, overshoot and held-out evaluation were not measured.
+as unknown and left the tilt-selection rationale unconfirmed. The reused no-skill
+output asserted in prose that neither study had a baseline and that completion time
+and overshoot were not measured, and its outline listed cross-participant
+generalization as not evaluated. (In the baseline, it was the skill output that
+wrote "no leave-one-participant-out evaluation was performed".)
 Scoped wording edits remain comparable with and without the skill.
 
 Limits: one run per cell, a single drafting model, model raters only, reused
