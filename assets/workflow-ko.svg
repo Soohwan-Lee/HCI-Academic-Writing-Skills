@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1000" height="260" viewBox="0 0 1000 260" role="img" aria-labelledby="title desc">
 <title id="title">근거를 넣으면, 검토할 수 있는 .tex 수정이 나옵니다</title>
-<desc id="desc">1. 내가 제공: 연구 노트·초안·작업 범위 → 2. 에이전트 + 스킬: 기여 유형에 맞는 지침 → 3. .tex 수정: 모르는 사실은 % HCI-TODO → 4. 점검: latex_audit.py --todos → 5. 저자 검토: 모든 주장을 직접 확인</desc>
+<desc id="desc">1. 내가 제공: 연구 노트·초안·작업 범위 → 2. 에이전트 + 스킬: 기여 유형에 맞는 지침 → 3. .tex 수정: 모르는 사실은 % HCI-TODO → 4. 점검: latex_audit.py --todos → 5. 저자 검토: 모든 주장을 직접 확인</desc>
 <defs><pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="0.65" fill="#dfd9cd"/></pattern></defs>
 <rect x="0.75" y="0.75" width="998.5" height="258.5" rx="20" fill="#f7f5ef" stroke="#dedad0" stroke-width="1.5"/>
 <rect x="1.5" y="1.5" width="997" height="257" rx="19" fill="url(#dots)"/>
@@ -12,7 +12,8 @@
 <rect x="14" y="16" width="30" height="24" rx="6" fill="#173f3c"/>
 <text x="21" y="32" font-size="11.5" font-weight="700" letter-spacing="0" fill="#ffffff">01</text>
 <text x="14" y="72" font-size="18" font-weight="700" letter-spacing="0" fill="#173f3c">내가 제공</text>
-<text x="14" y="103" font-size="11.7" font-weight="400" letter-spacing="0" fill="#65736d">연구 노트·초안·작업 범위</text>
+<text x="14" y="100" font-size="14" font-weight="400" letter-spacing="0" fill="#65736d">연구 노트·초안·작업</text>
+<text x="14" y="118" font-size="14" font-weight="400" letter-spacing="0" fill="#65736d">범위</text>
 </g>
 <path d="M204 166.0 H215" stroke="#173f3c" stroke-width="1.8"/>
 <polygon points="220,166.0 214,162.0 214,170.0" fill="#173f3c"/>
@@ -21,7 +22,8 @@
 <rect x="14" y="16" width="30" height="24" rx="6" fill="#173f3c"/>
 <text x="21" y="32" font-size="11.5" font-weight="700" letter-spacing="0" fill="#ffffff">02</text>
 <text x="14" y="72" font-size="18" font-weight="700" letter-spacing="0" fill="#173f3c">에이전트 + 스킬</text>
-<text x="14" y="103" font-size="12" font-weight="400" letter-spacing="0" fill="#65736d">기여 유형에 맞는 지침</text>
+<text x="14" y="100" font-size="14" font-weight="400" letter-spacing="0" fill="#65736d">기여 유형에 맞는</text>
+<text x="14" y="118" font-size="14" font-weight="400" letter-spacing="0" fill="#65736d">지침</text>
 </g>
 <path d="M396 166.0 H407" stroke="#173f3c" stroke-width="1.8"/>
 <polygon points="412,166.0 406,162.0 406,170.0" fill="#173f3c"/>
@@ -30,7 +32,8 @@
 <rect x="14" y="16" width="30" height="24" rx="6" fill="#173f3c"/>
 <text x="21" y="32" font-size="11.5" font-weight="700" letter-spacing="0" fill="#ffffff">03</text>
 <text x="14" y="72" font-size="18" font-weight="700" letter-spacing="0" fill="#173f3c">.tex 수정</text>
-<text x="14" y="103" font-size="11.0" font-weight="400" letter-spacing="0" fill="#65736d">모르는 사실은 % HCI-TODO</text>
+<text x="14" y="100" font-size="14" font-weight="400" letter-spacing="0" fill="#65736d">모르는 사실은</text>
+<text x="14" y="118" font-size="14" font-weight="400" letter-spacing="0" fill="#65736d">% HCI-TODO</text>
 </g>
 <path d="M588 166.0 H599" stroke="#173f3c" stroke-width="1.8"/>
 <polygon points="604,166.0 598,162.0 598,170.0" fill="#173f3c"/>
@@ -39,7 +42,8 @@
 <rect x="14" y="16" width="30" height="24" rx="6" fill="#173f3c"/>
 <text x="21" y="32" font-size="11.5" font-weight="700" letter-spacing="0" fill="#ffffff">04</text>
 <text x="14" y="72" font-size="18" font-weight="700" letter-spacing="0" fill="#173f3c">점검</text>
-<text x="14" y="103" font-size="11.0" font-weight="400" letter-spacing="0" fill="#65736d">latex_audit.py --todos</text>
+<text x="14" y="100" font-size="14" font-weight="400" letter-spacing="0" fill="#65736d">latex_audit.py</text>
+<text x="14" y="118" font-size="14" font-weight="400" letter-spacing="0" fill="#65736d">--todos</text>
 </g>
 <path d="M780 166.0 H791" stroke="#b75b3e" stroke-width="1.8"/>
 <polygon points="796,166.0 790,162.0 790,170.0" fill="#b75b3e"/>
@@ -48,6 +52,7 @@
 <rect x="14" y="16" width="30" height="24" rx="6" fill="#b75b3e"/>
 <text x="21" y="32" font-size="11.5" font-weight="700" letter-spacing="0" fill="#ffffff">05</text>
 <text x="14" y="72" font-size="18" font-weight="700" letter-spacing="0" fill="#b75b3e">저자 검토</text>
-<text x="14" y="103" font-size="12" font-weight="400" letter-spacing="0" fill="#65736d">모든 주장을 직접 확인</text>
+<text x="14" y="100" font-size="14" font-weight="400" letter-spacing="0" fill="#65736d">모든 주장을 직접</text>
+<text x="14" y="118" font-size="14" font-weight="400" letter-spacing="0" fill="#65736d">확인</text>
 </g>
 </g></svg>

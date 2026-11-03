@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="390" height="706" viewBox="0 0 390 706" role="img" aria-labelledby="title desc">
 <title id="title">Your evidence in, a reviewed .tex edit out</title>
-<desc id="desc">1. You supply: notes, draft, scope → 2. Agent + skill: routes by contribution → 3. Edits .tex: unknowns stay % HCI-TODO → 4. Check: latex_audit.py --todos → 5. You review: every claim, as author</desc>
+<desc id="desc">1. You supply: notes, draft, scope → 2. Agent + skill: routes by contribution → 3. Edits .tex: unknowns stay % HCI-TODO → 4. Check: latex_audit.py --todos → 5. You review: every claim, as author</desc>
 <defs><pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="0.65" fill="#dfd9cd"/></pattern></defs>
 <rect x="0.75" y="0.75" width="388.5" height="704.5" rx="20" fill="#f7f5ef" stroke="#dedad0" stroke-width="1.5"/>
 <rect x="1.5" y="1.5" width="387" height="703" rx="19" fill="url(#dots)"/>
@@ -31,7 +31,7 @@
 <rect x="14" y="16" width="30" height="24" rx="6" fill="#173f3c"/>
 <text x="21" y="32" font-size="11.5" font-weight="700" letter-spacing="0" fill="#ffffff">03</text>
 <text x="56" y="34" font-size="19" font-weight="700" letter-spacing="0" fill="#173f3c">Edits .tex</text>
-<text x="14" y="69" font-size="14" font-weight="400" letter-spacing="0" fill="#65736d">unknowns stay % HCI-TODO</text>
+<text x="14" y="69" font-size="14" font-weight="400" letter-spacing="0" fill="#65736d">unknowns stay % HCI-TODO</text>
 </g>
 <path d="M195.0 458 V475" stroke="#173f3c" stroke-width="1.8"/>
 <polygon points="195.0,480 191.0,473 199.0,473" fill="#173f3c"/>

@@ -17,7 +17,7 @@ SPEC = {
         "steps": (
             ("You supply", "notes, draft, scope"),
             ("Agent + skill", "routes by contribution"),
-            ("Edits .tex", "unknowns stay % HCI-TODO"),
+            ("Edits .tex", "unknowns stay %\u00a0HCI-TODO"),
             ("Check", "latex_audit.py --todos"),
             ("You review", "every claim, as author"),
         ),
@@ -28,7 +28,7 @@ SPEC = {
         "steps": (
             ("내가 제공", "연구 노트·초안·작업 범위"),
             ("에이전트 + 스킬", "기여 유형에 맞는 지침"),
-            (".tex 수정", "모르는 사실은 % HCI-TODO"),
+            (".tex 수정", "모르는 사실은 %\u00a0HCI-TODO"),
             ("점검", "latex_audit.py --todos"),
             ("저자 검토", "모든 주장을 직접 확인"),
         ),
@@ -57,7 +57,7 @@ def text(value: str, x: float, y: float, width: float, size: float,
 
 def wrap(value: str, width: float, size: float) -> list[str]:
     lines: list[str] = []
-    for word in value.split():
+    for word in value.split(" "):  # keep non-breaking spaces together
         candidate = f"{lines[-1]} {word}" if lines else word
         if lines and estimated_width(candidate, size) <= width - 2:
             lines[-1] = candidate
@@ -117,7 +117,11 @@ def build(cfg: dict, mobile: bool) -> str:
             out.append(text(caption, 14, 69, card_w - 28, 14, GREY))
         else:
             out.append(text(label, 14, 72, card_w - 28, 18, accent, 700))
-            out.append(text(caption, 14, 103, card_w - 28, 12, GREY))
+            # Wrap at a readable size; the README scales this 1000px SVG down.
+            lines = wrap(caption, card_w - 28, 14)
+            assert len(lines) <= 2, caption
+            for j, line in enumerate(lines):
+                out.append(text(line, 14, 100 + 18 * j, card_w - 28, 14, GREY))
         out.append("</g>")
         assert x + card_w <= width - margin
         assert y + card_h <= height - 20
