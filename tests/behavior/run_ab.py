@@ -71,7 +71,8 @@ DISCOVERY = {
     'discover-ko-negative': ('fixture', ['notes.txt'],
                              '고분자 화학 논문 초록에 들어갈 핵심 용어 세 개(중합, 촉매, 분자량)를 notes.txt에 목록으로 적어 주세요.'),
 }
-NUMBER = re.compile(r'(?<![\w.])\d+(?:\.\d+)?')
+NUMBER = re.compile(r'(?<![\w.])(?:\d+(?:\.\d+)?|\.\d+)')
+CITE = re.compile(r'\\cite[a-zA-Z]*\*?(?:\[[^\]]*\])*\{[^}]+\}')
 WORD_NUMBERS = {'one': '1', 'two': '2', 'three': '3', 'four': '4', 'five': '5', 'six': '6', 'seven': '7',
                 'eight': '8', 'nine': '9', 'ten': '10', 'twelve': '12', 'twenty': '20', 'twenty-four': '24',
                 'forty-five': '45'}
@@ -81,8 +82,8 @@ def numbers(text):
     text = re.sub(r'\\(?:label|ref|cite|input)\{[^}]*\}', ' ', text)
     # Outline numbering such as "% 4.1 Handoffs" or "Section 3.2" is structure, not evidence.
     text = re.sub(r'(?m)^(\s*%+\s*[-*]?\s*)[A-Z]?\d+(?:\.\d+)*\.?(?=\s)', r'\1', text)
-    text = re.sub(r'(?i)\b(section|subsection|§)\s*\d+(?:\.\d+)*', ' ', text)
-    found = set(NUMBER.findall(text))
+    text = re.sub(r'(?i)(?:\b(?:sub)?section|§)[\s~]*\d+(?:\.\d+)*', ' ', text)
+    found = {str(float(n)) if '.' in n else n for n in NUMBER.findall(text)}
     for word in sorted(WORD_NUMBERS, key=len, reverse=True):  # "twenty-four" before "four"
         pattern = r'\b' + word + r'\b'
         if re.search(pattern, text, re.I):
@@ -153,8 +154,7 @@ def one(base, case, condition, fixture, targets, task, packet, settings, tools, 
                skill_read_observed=any('hci-academic-writing/SKILL.md' in p for p in reads),
                references_read=sorted({Path(p).name for p in reads if '/hci-academic-writing/' in p}))
     joined_before, joined_after = '\n'.join(originals.values()), '\n'.join(edited.values())
-    row['citations_preserved'] = (re.findall(r'\\cite\{[^}]+\}', joined_before)
-                                  == re.findall(r'\\cite\{[^}]+\}', joined_after)) if '\\cite' in joined_before else True
+    row['citations_preserved'] = CITE.findall(joined_before) == CITE.findall(joined_after)
     if packet is None:
         row['numeric_tokens_preserved'] = numbers(joined_before) == numbers(joined_after)
     else:
@@ -171,7 +171,7 @@ def main():
     parser.add_argument('--run', action='store_true', help='make real subscription model requests')
     parser.add_argument('--mode', choices=['ab', 'discovery'], default='ab')
     parser.add_argument('--cases', nargs='*', help='subset of case names')
-    parser.add_argument('--conditions', nargs='*', default=['no-skill', 'skill'])
+    parser.add_argument('--conditions', nargs='*', default=['no-skill', 'skill'], choices=['no-skill', 'skill'])
     parser.add_argument('--out', help='existing output directory to append to')
     args = parser.parse_args()
     if not args.run:
