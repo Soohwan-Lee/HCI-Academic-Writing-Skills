@@ -220,4 +220,6 @@ exemplars into explicit structural choices:
 
 Participatory infrastructure (`S09`) and resource/benchmark construction (`S10`) currently retain
 single deep maps; no optimal length distribution, pooled word allocation, or venue-wide
-prevalence claim follows from these twenty qualitative maps.
+prevalence claim follows from these twenty qualitative maps. For quantitative NLP,
+motif scans, and visual profiles across all 128 notes and 12 body-measured PDFs, see the
+[quantitative NLP & visual analysis report](ANALYSIS-REPORT.md).
