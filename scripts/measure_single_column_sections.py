@@ -474,7 +474,7 @@ def main() -> int:
 
     data = build_measurements(args.papers_dir)
     args.out.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    print(json.dumps({"status": "wrote", "papers": len(data["papers"]), "out": str(args.out.relative_to(ROOT))}))
+    print(json.dumps({"status": "wrote", "papers": len(data["papers"]), "out": str(args.out.resolve().relative_to(ROOT) if args.out.resolve().is_relative_to(ROOT) else args.out)}))
     return 0
 
 

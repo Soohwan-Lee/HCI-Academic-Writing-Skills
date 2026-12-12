@@ -765,7 +765,7 @@ def main() -> int:
         return 0
 
     args.out.write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    print(json.dumps({"status": "wrote", "out": str(args.out.relative_to(ROOT)), "papers": result["metadata"]["total_papers"]}))
+    print(json.dumps({"status": "wrote", "out": str(args.out.resolve().relative_to(ROOT) if args.out.resolve().is_relative_to(ROOT) else args.out), "papers": result["metadata"]["total_papers"]}))
     return 0
 
 
