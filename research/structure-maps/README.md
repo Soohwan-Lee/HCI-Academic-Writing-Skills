@@ -21,6 +21,8 @@ every paragraph in a manuscript. See the [active plan](../../docs/STRUCTURE-ANAL
 | [S12 Social Transparency](S12-social-transparency.md) | Concept development through design exploration | Lineage → illustrative design → interpretations → conceptual account | Complete six-paragraph design exploration | Two paragraphs |
 | [S13 Mechanical Sympathy](S13-mechanical-sympathy.md) | Prose RtD articulating relational design qualities | Stance → literature → method/case → quality-by-quality extensions → horizontal grounding | Oscillations (§5.2) and horizontal grounding (§6) | Two paragraphs |
 | [S14 Morse Things](S14-morse-things.md) | Material speculation with priming deployment and workshop | Stance/background → counterfactual object → priming vs. workshop → dialectical findings → philosophical discussion | `Our Study` role split and `Discussion` | Two paragraphs |
+| [S15 Understanding Touch](S15-understanding-touch.md) | Multi-study sequential elimination funnel | Problem/model preview → 4 sequential steps (interviews → models → elimination → fresh evaluation) → engineering translation | Step 1 interviews and Step 4 fresh evaluation | Two paragraphs |
+| [S16 Do Datasets Have Politics?](S16-dataset-politics.md) | Documentary sociotechnical analysis to value tensions | Positionality-first methods → 3-level documentary findings → 4 value trade-offs + counterexamples + recommendations | §3 Methods pipeline and §5.1 Efficiency over Care | Two paragraphs |
 
 Coverage is currently narrow. These first twelve cases illustrate a contrast, not
 saturation, representativeness, or completed coverage of artifact and RtD families.
