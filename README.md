@@ -198,7 +198,13 @@ Source-backed examples illustrate alternative progressions:
 | **Dataset or research resource** | Construction → characterization → task-specific utility → reuse conditions |
 | **Interpretive literature review** | Selection and analysis → thematic findings → conceptual synthesis → research agenda |
 
-These are choices, not venue templates. The [architecture guide](skills/hci-academic-writing/references/architectures.md) explains when each helps; the [contribution catalogue](skills/hci-academic-writing/references/contribution-catalogue.md) also covers participatory change, critique, methods, replication and hybrids.
+These are choices, not venue templates. The [architecture guide](skills/hci-academic-writing/references/architectures.md) explains when each helps (including optional Mermaid/arrow dependency schematics before drafting); the [contribution catalogue](skills/hci-academic-writing/references/contribution-catalogue.md) also covers participatory change, critique, methods, replication and hybrids.
+
+<p align="center">
+  <a href="research/ANALYSIS-REPORT.md#7-visual-paper-structuring-blueprint--conceptual-system-design"><img src="assets/paper-structuring-flow-en.svg" width="1000" alt="Schematic blueprint showing four stages from raw notes and isolated knowledge objects through a dependency gate and six conditional S01–S20 spine archetypes to four-level outlining and Swap Test / latex_audit verification."></a>
+</p>
+
+See the [visual blueprint and conceptual tool design](research/ANALYSIS-REPORT.md#7-visual-paper-structuring-blueprint--conceptual-system-design) for how these four stages translate into schematic outlines (and could later inform a dedicated structuring canvas).
 
 <details>
 <summary><strong>What is inside the skill</strong></summary>

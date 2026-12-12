@@ -198,7 +198,13 @@ sections/evaluation.tex:17 [hci_todo] [evidence] state whether cross-day recogni
 | **데이터셋·연구 자원** | 구축 → 특성 분석 → 과제별 활용 검증 → 재사용 조건 |
 | **해석적 문헌 리뷰** | 선정과 분석 → 주제별 결과 → 개념적 종합 → 연구 의제 |
 
-학회별 필수 템플릿이 아니라 선택지입니다. [구조 가이드](skills/hci-academic-writing/references/architectures.md)는 각 방식이 언제 유용한지 설명하고, [기여 카탈로그](skills/hci-academic-writing/references/contribution-catalogue.md)는 참여적 변화, 비판, 방법론, 재현 연구, 복합 기여도 다룹니다.
+학회별 필수 템플릿이 아니라 선택지입니다. [구조 가이드](skills/hci-academic-writing/references/architectures.md)는 각 방식이 언제 유용한지(집필 전 선택적 Mermaid·화살표 의존성 도식 포함) 설명하고, [기여 카탈로그](skills/hci-academic-writing/references/contribution-catalogue.md)는 참여적 변화, 비판, 방법론, 재현 연구, 복합 기여도 다룹니다.
+
+<p align="center">
+  <a href="research/ANALYSIS-REPORT.md#7-visual-paper-structuring-blueprint--conceptual-system-design"><img src="assets/paper-structuring-flow-ko.svg" width="1000" alt="원자료 입력과 지식 객체 분리, 의존성 질문 관문, S01–S20 기반 6대 조건부 논증 척추 대조, 4단계 개요 및 맞바꾸기 시험·latex_audit 검증을 연결한 논문 구조화 도식도."></a>
+</p>
+
+위 4단계 구조화 흐름과 향후 도식화 도구 구상은 [시각적 청사진 및 개념 설계](research/ANALYSIS-REPORT.md#7-visual-paper-structuring-blueprint--conceptual-system-design)에서 확인할 수 있습니다.
 
 <details>
 <summary><strong>스킬에 들어 있는 것</strong></summary>

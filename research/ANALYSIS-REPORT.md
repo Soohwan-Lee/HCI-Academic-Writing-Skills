@@ -180,6 +180,11 @@ Every empirical finding above feeds concrete behavior in `skills/hci-academic-wr
    vs. construct harmonization in `review`) with explicit claim-scope checks.
 3. **Balanced length awareness:** [word-budgets.md](../skills/hci-academic-writing/references/word-budgets.md)
    pairs the 12 PDF-verified allocations with explicit warnings against pooling across formats.
+4. **Optional pre-draft visual blueprint:** Under `Produce an actionable outline`,
+   [architectures.md](../skills/hci-academic-writing/references/architectures.md) also
+   lets the agent emit a compact dependency diagram (Mermaid or arrow lines inside working
+   notes) mapping each planned section's knowledge output, prerequisite edges, and open
+   `HCI-TODO[evidence]` gaps before prose expands.
 
 To reproduce all numbers and figures locally (requires `.local/papers/` PDFs for PDF hash
 checks; notes/JSON/SVGs verify offline):
@@ -189,3 +194,47 @@ python3 scripts/measure_single_column_sections.py --check research/measurements/
 python3 scripts/analyze_corpus_nlp.py --check research/measurements/nlp-analysis.json
 python3 scripts/assets/build_analysis_visuals.py --check
 ```
+
+---
+
+## 7. Visual Paper-Structuring Blueprint & Conceptual System Design
+
+![Contribution-First HCI Structuring Blueprint from Raw Evidence to Audited Outline](../assets/paper-structuring-flow-en.svg)
+
+Turning the corpus findings (`S01–S20`, 8 route vocabularies, and guardrail motifs) into a
+practical visual workflow highlights four connected stages:
+
+1. **Evidence & claim intake:** Inventory available code, transcripts, logs, and figures;
+   separate the primary knowledge contribution from method, venue label, and manuscript
+   format; mark gaps explicitly as `% HCI-TODO[evidence]`.
+2. **Dependency gate:** Ask what readers must grasp first before subsequent claims hold
+   (`dependency_first_order`: `44.5%` of corpus notes).
+3. **Conditional spine selection (`S01–S20`):** Pick or blend a starting spine matching the
+   claim (e.g., capability-first `S01`, formative-first `S03`, sequential elimination
+   `S15`, prose/speculative RtD `S13/S14`, comparative conceptual `S19`, harmonized method
+   review `S18/S20`).
+4. **Four-level planning & verification:** Co-design sections, subsection questions,
+   paragraph claim–evidence units, and sentence handoffs—backed by the **Swap Test**,
+   **Claim–Evidence Ledger** (`93.0%`), and `latex_audit.py --todos`.
+
+### Conceptual architecture for a future visual structuring tool (concept only)
+
+If this static skill repository were later paired with an interactive authoring interface
+(no runtime app is built here), the corpus infrastructure already defines three natural
+building blocks:
+
+1. **Claim & Evidence Graph Canvas:** Authors drag raw artifact/study nodes onto a canvas
+   that enforces route-agnostic dependency edges (`A → B: why A before B`) and warns
+   whenever an edge relies on missing material, emitting unresolved `HCI-TODO` anchors.
+2. **Live Swap-Test & Reference Inspector:** Reordering blocks automatically previews how
+   prerequisite dependencies break or become redundant, while displaying relevant exemplar
+   contrast spines (`S01–S20`) and non-pooled 12-paper role distributions (`Protocols A–D`)
+   purely as interpretive reference—never as fixed target percentages.
+3. **LaTeX Round-Trip Map (`latex_audit.py` bridge):** Parsing `\section`/`\subsection`
+   hierarchies, `\input` trees, `% HCI-TODO[category]` counts, and bibliography keys from
+   a working project renders an up-to-date architectural diagram synced directly to `.tex`
+   files.
+
+Keeping the active deliverable as a **portable plain-text skill and reproducible static
+SVG/JSON suite** preserves compatibility across Claude Code, Codex, and Antigravity with
+zero web server, state-sync overhead, or premature UI lock-in.
