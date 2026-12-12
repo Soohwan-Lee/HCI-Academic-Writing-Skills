@@ -75,9 +75,29 @@ class CompareOutlineTests(unittest.TestCase):
         cases = {
             "Study Design": "M", "Design Implications": "D", "Related Work and Background": "L",
             "Findings": "F", "Dataset Construction": "A", "Concluding Remarks": "C", "Ruminations": "?",
+            "Ideation of the Interface": "M", "Research Site: A Village": "L", "Usage Scenario": "A",
+            "Descriptive Statistics": "F", "Related Research": "L",
         }
         for title, role in cases.items():
             self.assertEqual(co.infer_role(title), role, title)
+
+    def test_sections_after_conclusion_are_treated_as_back_matter(self):
+        main = write(self.project, "main.tex",
+                     "\\begin{document}\\section{Introduction}\\section{Conclusion}"
+                     "\\section{Implementation Details}\\section{Additional Results}\\end{document}")
+        sections, warnings = co.read_outline(main)
+        self.assertEqual([s["role"] for s in sections], ["O", "C"])
+        self.assertTrue(any("after the conclusion" in w and "Additional Results" in w for w in warnings))
+
+    def test_back_matter_statements_are_skipped(self):
+        for title in ["Generative AI Use Disclosure", "LLM Usage Statement", "Ethics and Privacy Statement",
+                      "Author Contributions", "Funding", "Data Availability", "Conflicts of Interest"]:
+            self.assertTrue(co.SKIP.search(title), title)
+        for title in ["Problem Statement", "AI Literacy Workshops", "Funding Allocation Study"]:
+            self.assertFalse(co.SKIP.search(title), title)
+
+    def test_escaped_characters_kept_in_titles(self):
+        self.assertEqual(co.clean_title(r"Discussion \& Implications"), "Discussion & Implications")
 
     def test_unknown_titles_left_out_and_reported(self):
         main = write(self.project, "main.tex",

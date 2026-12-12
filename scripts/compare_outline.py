@@ -32,15 +32,20 @@ ROLE_NAMES = {
     "O": "opening", "L": "literature", "M": "method", "A": "contribution object",
     "F": "findings/evaluation", "D": "discussion", "C": "conclusion",
 }
-SKIP = re.compile(r"acknowledg|references|bibliograph|appendix|appendices|supplementa", re.I)
+SKIP = re.compile(
+    r"acknowledg|references|bibliograph|appendix|appendices|supplementa"
+    r"|disclosure|\b(?:ai|genai|generative ai|llm)\b.*\b(?:use|usage)\b|ethics.*statement|ethics and data"
+    r"|author contributions?|^funding$|data availability|conflicts? of interest|competing interests",
+    re.I,
+)
 ROLE_RULES = [
     ("O", re.compile(r"\bintroduction\b|^motivation$", re.I)),
     ("C", re.compile(r"\bconclu|closing remarks|final remarks", re.I)),
     ("D", re.compile(r"discussion|implication|limitation|future work|lessons|reflection|recommendation|provocation|design consideration", re.I)),
-    ("L", re.compile(r"related work|background|literature|prior work|theoretical|foundation", re.I)),
-    ("M", re.compile(r"method|study design|procedure|participants|data collection|formative|need[- ]finding|research design|positionality|corpus|protocol", re.I)),
-    ("F", re.compile(r"result|finding|evaluation|experiment|study|validation|performance|benchmark|analysis", re.I)),
-    ("A", re.compile(r"system|design|implementation|architecture|interface|toolkit|prototype|dataset|framework|model|technique|algorithm|concept|overview|pipeline", re.I)),
+    ("L", re.compile(r"related work|related research|background|literature|prior work|theoretical|foundation|research site|context", re.I)),
+    ("M", re.compile(r"method|study design|procedure|participants|data collection|formative|need[- ]finding|research design|positionality|corpus|protocol|ideation|co-?design|design process|design workshop", re.I)),
+    ("F", re.compile(r"result|finding|evaluation|experiment|study|validation|performance|benchmark|analysis|statistic", re.I)),
+    ("A", re.compile(r"system|design|implementation|architecture|interface|toolkit|prototype|dataset|framework|model|technique|algorithm|concept|overview|pipeline|scenario|walkthrough", re.I)),
 ]
 SECTION = re.compile(r"\\section\*?\s*(?:\[[^\]]*\])?\s*\{")
 INCLUDE = re.compile(r"\\(?:input|include)\s*\{([^}]+)\}")
@@ -85,7 +90,8 @@ def expand(path: pathlib.Path, project: pathlib.Path, seen: set[pathlib.Path], w
 
 
 def clean_title(raw: str) -> str:
-    title = re.sub(r"\\[a-zA-Z]+\*?\s*(\[[^\]]*\])?", " ", raw)
+    title = re.sub(r"\\([&%$#_])", r"\1", raw)
+    title = re.sub(r"\\[a-zA-Z]+\*?\s*(\[[^\]]*\])?", " ", title)
     title = re.sub(r"[{}~]", " ", title)
     return re.sub(r"\s+", " ", title).strip()
 
@@ -109,6 +115,12 @@ def read_outline(tex: pathlib.Path) -> tuple[list[dict], list[str]]:
         if not title or SKIP.search(title):
             continue
         sections.append({"title": title, "role": infer_role(title)})
+    closing = next((i for i, sec in enumerate(sections) if sec["role"] == "C"), None)
+    if closing is not None and closing + 1 < len(sections):
+        dropped = sections[closing + 1:]
+        sections = sections[:closing + 1]
+        warnings.append(f"treated {len(dropped)} section(s) after the conclusion as back matter: "
+                        + ", ".join(sec["title"] for sec in dropped))
     return sections, warnings
 
 
