@@ -130,9 +130,9 @@ Claude review of this revision is claimed.
 | Remaining priority | Completion evidence needed |
 |---|---|
 | Within-family structural alternatives | `S13–S20` added within-family contrasts across RtD, empirical, documentary/sociotechnical, review, conceptual, and method families; single-map `S09`/`S10` and non-sequential hybrids remain open |
-| Architectural writing behavior | Actual multi-file ACM outline, section-drafting and paragraph-restructuring tasks, with semantic review and recorded repairs |
-| Quantitative guidance | Expanded from 7 to 12 reproducible body/section papers (added Protocol D single-column `P09, P118, P123, P134, P135`) plus stdlib NLP analysis ([ANALYSIS-REPORT.md](../research/ANALYSIS-REPORT.md)); cross-format pooling remains intentionally prohibited |
-| Host behavior | Ordinary-session discovery and scoped editing evidence for each supported host; installation tests alone are insufficient |
+| Architectural writing behavior | Paired single-run checks exist on Claude Code (`probe-relational`, `probe-capability`) and live isolated Antigravity file edits (`selector-rtd`, `selector-audit`, `intro-system`, `intro-empirical`; [AB-REPORT.md](../tests/behavior/AB-REPORT.md)); multi-run cross-host reruns and human rater evaluation remain open |
+| Quantitative guidance | Expanded from 7 to 12 reproducible body/section papers (added Protocol D single-column `P09, P118, P123, P134, P135`), stdlib NLP & spine/intro analyses, and AI-to-AI second-coder Cohen's κ ([ANALYSIS-REPORT.md](../research/ANALYSIS-REPORT.md)); cross-format pooling remains intentionally prohibited and human inter-rater coding remains open |
+| Host behavior | Claude Code discovery + editing and Antigravity project-installed editing tested on pilot fixtures; Codex live editing and ordinary interactive-session discovery across all hosts remain open |
 
 README rewriting is complete for the current state; keep its evidence table synchronized
 as these gates advance. Paper acquisition is conditional on those gaps, not a quota.

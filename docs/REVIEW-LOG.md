@@ -727,8 +727,8 @@ motif regexes and the log-odds stoplist still need a label/topic ablation before
   Mermaid blocks were rendered with mermaid.js without errors.
 - **Introduction moves** (`intro-moves.json`, `analyze_intro_moves.py`, `build_intro_anatomy.py`):
   single-analyst coding of 75 notes with ten CARS-derived moves. Gap before response in
-  {gb['gap_first']}/{gb['papers_with_both']}, contribution statement closing in {cc['closing']}/{cc['papers_with_contribution']}, {d['distinct_sequences']} distinct orders; method/findings previews
-  {round(pr['empirical']*100)}% empirical vs {round(pr['systems_resources']*100)}% systems. `sections.md` gained a general paragraph stating these
+  38/38, contribution statement closing in 35/38, 59 distinct orders; method/findings previews
+  69% empirical vs 25% systems. `sections.md` gained a general paragraph stating these
   regularities; no paper IDs were added, so evidence usage is unchanged.
 - **Outline comparison** (`scripts/compare_outline.py`, 8 tests): keyword role inference for
   `\section` titles, include-following with cycle and outside-project guards, and ranked
@@ -738,7 +738,7 @@ motif regexes and the log-odds stoplist still need a label/topic ablation before
 ## Outline tool validation on arXiv sources — 2026-12-12
 
 - Ran `compare_outline.py` on 17 corpus arXiv sources and 38 unseen recent `cs.HC` manuscripts
-  ([record](OUTLINE-TOOL-VALIDATION.md)). Before revision: 37/38 roles agreed with hand coding for
+  ([record](OUTLINE-TOOL-VALIDATION.md)). Before revision: 37/38 roles agreed with the single-analyst AI spine coding for
   five mapped papers (one unrecognized), 6.6% and 17.3% of titles unrecognized.
 - Revisions: added generic keywords found in the tuning set; from the unseen set, skipped
   back-matter statements (AI-use disclosures, ethics statements, funding, data availability) and
@@ -746,3 +746,46 @@ motif regexes and the log-odds stoplist still need a label/topic ablation before
   the unseen figure is no longer strictly held-out. Three tests added (39 in total).
 - A ten-manuscript spot check found two wrong roles, both journal-style method subsections.
 - `sections.md`: replaced "your purpose" with "the paper's purpose".
+
+## Outline parser fixes, blind AI second-coder κ, Antigravity A/B probes, and interactive atlas — 2026-12-12
+
+- **Pre-existing markdown defects fixed:** Replaced uninterpolated Python placeholders (`{gb[...]}`,
+  `{d[...]}`) left in `docs/REVIEW-LOG.md` and `research/SYNTHESIS.md`, updated stale `7` body-section
+  counts in `research/SYNTHESIS.md` and `research/COVERAGE-AUDIT.md` to `12`, added `build_analysis_visuals.py --check`
+  to the SVG replay rows in `assets/README.md`, and replaced misleading "hand coding" wording across
+  `README.md`, `README.ko.md` and `docs/OUTLINE-TOOL-VALIDATION.md` with "single-analyst AI spine coding".
+- **`compare_outline.py` fixes & 56-source arXiv replay (+4 tests → 43 total):** Added IEEE VGTC
+  `\firstsection` parsing (recovering omitted `Introduction` headings in `2611.37505`, `2611.40717`
+  and `2612.00309`, two of which were in the 10-paper spot check), `\backmatter` /
+  `\begin{appendices}` / bibliography cutoffs (preventing `2611.37021`'s post-`\backmatter` inline
+  Supplementary Information sections `S1–S12` from being misread as main-body method/findings
+  headings), method-setup and bare-`User Study`-before-`Results` disambiguation, and `--project-dir`
+  for nested root files (`2611.39986`). Re-measured outside `/tmp` without executing any downloaded
+  files: tuning `2.5%` (`3/121`, `38/38` mapped role agreement), unseen `7.0%` (`18/258`; `6.8%`
+  `18/264` with `--project-dir`), 0 missing introductions and 0 wrong recognized roles in the
+  10-manuscript spot check ([OUTLINE-TOOL-VALIDATION.md](OUTLINE-TOOL-VALIDATION.md)).
+- **Independent blind AI second-coder check (`Cohen's κ`, NOT human validation):** Coded stripped raw
+  `S01–S20` maps and all 128 `P01–P135` notes in isolated blind subagents audited via
+  `transcript.jsonl` (`0` reads of `spines.json`, `flows.json`, `intro-moves.json`, measurements or
+  reports), preserving primary files untouched ([second-coder.json](../research/structure-maps/second-coder.json),
+  [analyze_intercoder_reliability.py](../scripts/analyze_intercoder_reliability.py) →
+  [intercoder-reliability.json](../research/measurements/intercoder-reliability.json)). Top-level
+  spine 7-role `κ = 0.9609` (`145/150`, `20/20` section counts identical; 4/5 disagreements in RtD),
+  fixed flow nodes `κ = 0.9404` (`101/106`), end-to-end flow role presence `κ = 0.5744` (Coder 1
+  omits leading `O` in 17/20 summaries), shared 75-note intro move presence `κ = 0.6680`, and
+  128-note inclusion `κ = 0.0657` (`75/75` shared plus `50` additional prose-described introductions
+  eligible under Coder 2; `G < R` replicates at `95.3%` / `93.2%`, `sections.md` softened from
+  "every case" to "nearly every case").
+- **Paired A/B test of Quick Architecture Selector & Introduction guidance:** Added probes C–F
+  (`selector-rtd`, `selector-audit`, `intro-system`, `intro-empirical`) and `--host codex` support
+  to `tests/behavior/run_ab.py` plus internal-ID masking in `blind_ab.py`. Because both Claude Code
+  and Codex CLI returned 5-hour subscription usage-limit errors (`resets 2026-12-13 00:50–00:51 KST`)
+  and paid API fallback is prohibited, live editing was executed across 8 isolated Antigravity
+  projects (`0` path escapes, `0` `latex_audit.py` errors, `architectures.md` and `sections.md`
+  loaded in `4/4` skill runs). Blinded X/Y rating preferred `skill` on `4/4` cases (`0–1` vs. `0–4`
+  unsupported details; same-model-family rater and residual `TODO(...)` cue caveats disclosed in
+  [AB-REPORT.md](../tests/behavior/AB-REPORT.md)). Not verified: Claude Code and Codex execution on
+  probes C–F, and human rater evaluation.
+- **Offline bilingual interactive atlas:** Built [build_interactive_atlas.py](../scripts/assets/build_interactive_atlas.py)
+  generating zero-dependency [docs/atlas.html](atlas.html) (`--check`), inspected in headless Chrome
+  at desktop (`1360px`) and mobile (`390px`) widths with automated E2E DOM filter/tab/modal checks.

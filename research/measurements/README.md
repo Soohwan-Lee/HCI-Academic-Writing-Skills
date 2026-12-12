@@ -169,6 +169,10 @@ tables, captions, and footnotes. For normalized 6-role visual comparisons alongs
 - [evidence-usage.json](evidence-usage.json) maps which analyzed papers the skill files cite.
 - [intro-moves.json](intro-moves.json) describes introduction move order coded from 75 notes in
   [../structure-maps/intro-moves.json](../structure-maps/intro-moves.json).
+- [intercoder-reliability.json](intercoder-reliability.json) computes AI-to-AI Cohen's κ between
+  the untouched primary codings (`spines.json`, `flows.json`, `intro-moves.json`) and an independent
+  blind AI second coder ([../structure-maps/second-coder.json](../structure-maps/second-coder.json));
+  this tests codebook consistency across two AI models, not human inter-rater reliability.
 
 These describe analysis notes, coded maps and the skill bundle. They add no PDF measurements
 and must not be read as venue frequencies or writing targets.

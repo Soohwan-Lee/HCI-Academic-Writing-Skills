@@ -14,8 +14,11 @@ with `python3 scripts/assets/build_flow_atlas.py`.
 Korean version: [contribution-flows-ko.svg](../../assets/contribution-flows-ko.svg). Heading-level
 spines and their comparison: [structure-spines.svg](../../assets/structure-spines.svg).
 Introduction move coding for 75 notes, including fifteen of these maps' Introduction rows, is in
-[intro-moves.json](intro-moves.json) ([figure](../../assets/intro-anatomy-en.svg)). To compare a
-manuscript's own outline with these maps, run
+[intro-moves.json](intro-moves.json) ([figure](../../assets/intro-anatomy-en.svg)). Independent
+blind AI second-coder annotations (without modifying the primary files) live in
+[second-coder.json](second-coder.json) ([Cohen's κ report](../ANALYSIS-REPORT.md#5e-ai-to-ai-inter-coder-reliability-cohens-κ-across-spines-flows-and-introductions);
+AI-to-AI check, not human validation). Explore flows, spines, introductions and notes interactively
+in [docs/atlas.html](../../docs/atlas.html), or compare a manuscript's own outline from the CLI:
 `python3 scripts/compare_outline.py path/to/main.tex`.
 
 | Map | Contribution/form | Hierarchy | Complete local paragraph maps | Sentence maps |

@@ -12,7 +12,7 @@
 
 <p align="center">
   <a href="skills/hci-academic-writing/SKILL.md"><img src="https://img.shields.io/badge/Agent_Skill-HCI_Writing-173f3c?style=flat-square" alt="Agent skill for HCI writing"></a>
-  <a href="#what-has-been-tested"><img src="https://img.shields.io/badge/Local_tests-39_passing-65736d?style=flat-square" alt="39 local installer, audit and outline tests pass"></a>
+  <a href="#what-has-been-tested"><img src="https://img.shields.io/badge/Local_tests-43_passing-65736d?style=flat-square" alt="43 local installer, audit and outline tests pass"></a>
   <a href="docs/COMPATIBILITY.md"><img src="https://img.shields.io/badge/Python-3.9%2B-65736d?style=flat-square" alt="Installer requires Python 3.9 or later"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-b75b3e?style=flat-square" alt="MIT license"></a>
 </p>
@@ -206,7 +206,7 @@ All twenty mapped papers, grouped by structural family, show how argument paths 
   <a href="research/structure-maps/README.md"><img src="assets/contribution-flows-en.svg" width="1000" alt="Contribution flow atlas: the argument path of each of the 20 structure maps condensed into 4–6 role-coloured steps and grouped by structural family, from artifact and empirical work to design, conceptual, critical, method, resource and review papers."></a>
 </p>
 
-Introductions share a small grammar but no template. In 75 coded introductions the gap came before the paper's response every time both appeared (38/38), and a contribution statement closed the introduction in 35/38. Otherwise the 75 followed 59 distinct orders. What changes with the contribution is the preview: 69% of empirical introductions preview method or findings, but only 25% of systems introductions do; those name the system instead ([§5d](research/ANALYSIS-REPORT.md#5d-introduction-move-order-across-75-analysis-notes)).
+Introductions share a small grammar but no template. In 75 coded introductions the gap came before the paper's response in all 38 single-coder cases containing both (and 93–95% under a blind second AI coder), and a contribution statement closed the introduction in 35/38 (89–91% under the second AI coder). Otherwise the 75 followed 59 distinct orders. What changes with the contribution is the preview: 69% of empirical introductions preview method or findings, but only 25% of systems introductions do; those name the system instead ([§5d](research/ANALYSIS-REPORT.md#5d-introduction-move-order-across-75-analysis-notes), [§5e](research/ANALYSIS-REPORT.md#5e-ai-to-ai-inter-coder-reliability-cohens-κ-across-spines-flows-and-introductions)).
 
 <p align="center">
   <a href="research/ANALYSIS-REPORT.md#5d-introduction-move-order-across-75-analysis-notes"><img src="assets/intro-anatomy-en.svg" width="1000" alt="Introduction anatomy: ten introduction moves placed by mean position with transitions between them, move prevalence by contribution group, and five coded introductions from a system, an experiment, a qualitative study, a review and a design paper."></a>
@@ -218,7 +218,7 @@ To compare your own manuscript's top-level outline with the twenty maps, run thi
 python3 scripts/compare_outline.py path/to/main.tex
 ```
 
-It infers a role for each `\section` title, lists the closest maps with their argument flow, and names where the order differs (`--roles` overrides the inferred roles). Treat a difference as a question to check against the map, not as an error. On 17 public arXiv sources of corpus papers and 38 unseen recent `cs.HC` manuscripts, 2.5% and 8.6% of section titles were left unrecognized, and inferred roles matched the hand coding of the five mapped papers with sources; manuscripts with a plain Opening–Literature–Method–Findings–Discussion–Conclusion outline tie with several maps ([validation](docs/OUTLINE-TOOL-VALIDATION.md)).
+It infers a role for each `\section` (and IEEE VGTC `\firstsection`) title, stops at `\appendix`, `\backmatter` or bibliography commands, lists the closest maps with their argument flow, and names where the order differs (`--roles` overrides the inferred roles; `--project-dir` handles nested root files). Treat a difference as a question to check against the map, not as an error. On 17 public arXiv sources of corpus papers and 38 unseen recent `cs.HC` manuscripts (39 with `--project-dir`), 2.5% and 7.0% (6.8% across 39) of section titles were left unrecognized, and inferred roles matched the single-analyst AI spine coding (`spines.json`) of the five mapped papers with sources; manuscripts with a plain Opening–Literature–Method–Findings–Discussion–Conclusion outline tie with several maps ([validation](docs/OUTLINE-TOOL-VALIDATION.md)). You can also filter flows, section spines, coded introductions and all 128 notes offline in the bilingual [interactive atlas (`docs/atlas.html`)](docs/atlas.html).
 
 <details>
 <summary><strong>Four-stage structuring blueprint</strong></summary>
@@ -261,8 +261,10 @@ The repository contains **128 full-text analytical notes**: CHI 41, CSCW 25, UIS
 | Hierarchy, paragraph roles and sentence flow | [Structure maps (`S01–S20`)](research/structure-maps/README.md) |
 | Cross-paper interpretation | [Synthesis](research/SYNTHESIS.md) · [corpus index](skills/hci-academic-writing/references/corpus-index.md) |
 | NLP & visual corpus analysis | [Analysis report](research/ANALYSIS-REPORT.md) · [nlp-analysis.json](research/measurements/nlp-analysis.json): describes what the analysis notes emphasize, not norms of the source papers |
-| Introduction move order | [Move coding](research/structure-maps/intro-moves.json) · [move analysis](research/measurements/intro-moves.json): 75 notes, single-analyst coding |
+| Interactive explorer (offline HTML) | [Interactive atlas (`docs/atlas.html`)](docs/atlas.html): bilingual filtering across flows, section spines, introduction moves and 128 notes, plus a browser-local outline matcher |
+| Introduction move order | [Move coding](research/structure-maps/intro-moves.json) · [move analysis](research/measurements/intro-moves.json): 75 notes, single-AI-analyst coding |
 | Structure spines and skill evidence use | [Coded spines](research/structure-maps/spines.json) · [spine comparison](research/measurements/structure-spines.json) · [papers cited by the skill](research/measurements/evidence-usage.json) |
+| AI-to-AI second-coder check (Cohen's κ) | [Blind second coder](research/structure-maps/second-coder.json) · [reliability report](research/measurements/intercoder-reliability.json): spines κ = 0.961, fixed flow nodes κ = 0.940 (end-to-end flow role presence κ = 0.574), intro move presence κ = 0.668 (AI-to-AI consistency, not human validation) |
 | Length observations | [Measurements](research/measurements/README.md): 12 body/section examples across 4 protocols, 32 paragraphs in 14 papers |
 | Decisions and reviews | [Active plan](docs/STRUCTURE-ANALYSIS-PLAN.md) · [review log](docs/REVIEW-LOG.md) |
 
@@ -273,17 +275,19 @@ What the corpus analyses add, with their limits ([report](research/ANALYSIS-REPO
 - **Routes are distinguishable, unevenly.** A held-out analysis note's route can be recovered from its words with 76% balanced accuracy (65% after removing route-label words; chance 12.5%). Method notes are not separable, and resource notes are separable only through label words ([robustness checks](assets/robustness-checks.svg)).
 - **Similarity maps carry a size effect.** Centroid similarity rises with route size (Spearman 0.79), so small routes look farther apart than they are.
 - **Top-level headings hide the contrasts.** Six of the 20 maps collapse to the same Opening–Literature–Method–Findings–Discussion–Conclusion spine across different families; family does not predict the top-level spine (p = 0.33). The differences that matter sit at subsection and paragraph level ([coded spines](assets/structure-spines.svg)).
-- **Introductions share a grammar, not an order.** The gap precedes the response in 38/38 coded introductions, but 75 introductions follow 59 orders; what varies with contribution type is whether method or findings are previewed ([introduction anatomy](assets/intro-anatomy-en.svg)).
+- **Introductions share a grammar, not an order.** The gap precedes the response in 38/38 primary-coded introductions (and >93% under a blind second AI coder across 75 shared and 125 eligible notes), while 75 introductions follow 59 orders; what varies with contribution type is whether method or findings are previewed ([introduction anatomy](assets/intro-anatomy-en.svg)).
+- **AI-to-AI coding agrees on roles, less on condensation and screening.** An independent blind AI coder matched top-level section roles at κ = 0.961 (145/150; 4 of 5 differences in RtD) and fixed flow-step roles at κ = 0.940 (101/106), versus κ = 0.668 on introduction move presence and κ = 0.574 on end-to-end flow condensation; human inter-rater validation has not been performed ([§5e](research/ANALYSIS-REPORT.md#5e-ai-to-ai-inter-coder-reliability-cohens-κ-across-spines-flows-and-introductions)).
 - **The skill draws on 89 of 128 notes.** Artifact and qualitative notes are used least in proportion; verified-award and unverified papers are cited at the same rate ([evidence use](assets/evidence-usage.svg)).
 
 ## What has been tested
 
 | Layer | Current evidence |
 |---|---|
-| **Installer, LaTeX checker and outline comparison** | 39 automated tests: host-specific layouts, safe reinstall, include/citation/label checks, `HCI-TODO` reporting, outline role inference and map matching |
+| **Installer, LaTeX checker and outline comparison** | 43 automated tests: host-specific layouts, safe reinstall, include/citation/label checks, `HCI-TODO` reporting, `\section`/`\firstsection` role inference, `\backmatter` boundaries and map matching |
 | **Automatic discovery (Claude Code)** | In one check per prompt with project settings enabled: selected for unnamed English and Korean HCI requests; not selected for an unrelated or a non-HCI paper request |
 | **With vs. without the skill (Claude Code)** | On two drafting probes reused as regression checks (not held-out), both blinded model raters preferred the revised skill; unsupported details per output were 0–1 with the skill vs. 3–7 without. Scoped wording edits were comparable. One run per case ([report](tests/behavior/AB-REPORT.md)) |
-| **Codex / Antigravity live editing** | Not yet tested; both were used as blinded raters only |
+| **Selector & introduction probes (Antigravity live editing)** | On four new held-out probes testing `architectures.md` (`selector-rtd`, `selector-audit`) and `sections.md` (`intro-system`, `intro-empirical`), all 8 isolated Antigravity file edits passed `latex_audit.py` and scope checks; a blinded read-only rater preferred the skill on 4/4 cases (0–1 vs. 0–4 unsupported details; same-model-family rater caveat; [report](tests/behavior/AB-REPORT.md#architecture-selector-and-introduction-guidance-probes--antigravity-live-run-2026-12-12)) |
+| **Codex live editing & cross-host C–F reruns** | Codex live editing remains untested (used as blinded rater on the earlier round; 5-hour subscription limits prevented Claude Code and Codex execution on probes C–F) |
 
 Details: [A/B and discovery report](tests/behavior/AB-REPORT.md) · [file-edit checks](tests/behavior/README.md) · [semantic failure log](tests/behavior/SEMANTIC-REPORT.md).
 
@@ -329,11 +333,11 @@ You can write requests and notes in Korean. The agent drafts the manuscript text
 ## Roadmap
 
 1. Expand remaining single-map families (participatory infrastructure `S09`, resource construction `S10`) and non-sequential mixed-methods hybrids.
-2. Repeat the with/without comparison with more cases and a human rater.
-3. Test live editing in Codex and Antigravity.
+2. Repeat the with/without comparison across hosts (including Claude Code and Codex reruns of probes C–F) with more cases and a human rater.
+3. Test live file editing in Codex.
 4. Harmonize across formats and expand beyond the 12 non-pooled body/section examples before giving stronger quantitative guidance.
-5. Draw further contrasts from the 24 uncited artifact and qualitative notes, and behavior-test the quick architecture selector.
-6. Have a second coder check the spine, flow and introduction-move coding, and try the outline comparison on real manuscripts.
+5. Draw further contrasts from the 24 uncited artifact and qualitative notes.
+6. Obtain human inter-rater validation for the spine, flow and introduction-move coding (currently checked only between two AI coders).
 
 The [active plan](docs/STRUCTURE-ANALYSIS-PLAN.md) tracks these gates.
 
@@ -358,4 +362,6 @@ python3 scripts/assets/build_analysis_visuals.py --check
 python3 scripts/analyze_intro_moves.py --check research/measurements/intro-moves.json
 python3 scripts/assets/build_flow_atlas.py --check
 python3 scripts/assets/build_intro_anatomy.py --check
+python3 scripts/analyze_intercoder_reliability.py --check research/measurements/intercoder-reliability.json
+python3 scripts/assets/build_interactive_atlas.py --check
 ```

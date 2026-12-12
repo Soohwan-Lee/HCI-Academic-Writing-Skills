@@ -14,7 +14,8 @@ with byte-identical verification (`--check`):
 - Corpus analytics JSON: `python3 scripts/analyze_corpus_nlp.py` (source: [nlp-analysis.json](measurements/nlp-analysis.json))
 - Structure-spine comparison: `python3 scripts/analyze_structure_spines.py` (source: [structure-spines.json](measurements/structure-spines.json))
 - Skill evidence usage: `python3 scripts/analyze_evidence_usage.py` (source: [evidence-usage.json](measurements/evidence-usage.json))
-- Vector figures (10 SVGs): `python3 scripts/assets/build_analysis_visuals.py`
+- AI-to-AI inter-coder reliability: `python3 scripts/analyze_intercoder_reliability.py` (source: [intercoder-reliability.json](measurements/intercoder-reliability.json))
+- Vector figures (14 SVGs) & interactive atlas ([docs/atlas.html](../docs/atlas.html)): `python3 scripts/assets/build_analysis_visuals.py`, `build_flow_atlas.py`, `build_intro_anatomy.py`, `build_interactive_atlas.py`
 
 ---
 
@@ -321,6 +322,37 @@ into a sequence to follow.
 
 ---
 
+## 5e. AI-to-AI Inter-Coder Reliability (Cohen's κ) Across Spines, Flows and Introductions
+
+Because `spines.json`, `flows.json` and `intro-moves.json` were originally produced by a single AI
+coder (Claude Opus 5.5), an independent blind second AI coder (Gemini 4 Carbon High) re-coded the
+raw `S01–S20` maps (with generated `Flow at a glance` blocks stripped) and all 128 `P01–P135`
+analysis notes without reading any of the three existing JSON files
+([second-coder.json](structure-maps/second-coder.json);
+[analyze_intercoder_reliability.py](../scripts/analyze_intercoder_reliability.py) →
+[intercoder-reliability.json](measurements/intercoder-reliability.json)). Existing primary codings
+were not overwritten. **Epistemic boundary:** this measures codebook consistency between two AI
+models, **not** human inter-rater validation.
+
+| Layer & unit | Metric | Observed ($P_o$) | Cohen's κ (95% CI) | Substantive takeaway |
+|---|---|---:|---:|---|
+| **Spines** (`150` top-level sections across `S01–S20`) | 7-role multi-class κ | `96.7%` (`145/150`) | **`0.961`** (`[0.927, 0.995]`) | `20/20` identical section counts; `17/20` identical collapsed spines (mean edit dist `0.041`). 4 of 5 disagreements sit in RtD (`S02`, `S13` `A` vs `F`). Same 6 maps match `OLMFDC`; family `p = 0.369`. |
+| **Flows — fixed nodes** (`106` unlabeled steps from `flows.json`) | 7-role multi-class κ | `95.3%` (`101/106`) | **`0.940`** (`[0.890, 0.991]`) | Role labels on given condensed steps are highly stable (`5` boundary disagreements: RtD `A/F`, gap `L/O`, model `A/D`). |
+| **Flows — end-to-end condensation** (`20` maps × `7` roles = `140` cells) | Role-presence binary κ | `79.3%` (`111/140`) | **`0.574`** (`[0.443, 0.705]`) | Closing role agrees in `19/20` (`κ = 0.487`), but opening role diverges (`κ = 0.000`, `3/20`) because Coder 1 omitted `Opening (O)` in `17/20` 4–6 step summaries while Coder 2 included `O` in `20/20` (stripping leading `O` cuts collapsed edit distance from `0.286` to `0.158`). Confirms flows are editorial summaries. |
+| **Intro moves — note inclusion** (`128` corpus notes) | Eligibility (`≥3` ordered moves) κ | `60.9%` (`78/128`) | **`0.066`** (`[-0.006, 0.138]`) | Coder 2 judged all `75/75` of Coder 1's notes eligible **plus 50 additional notes** (`125/128` total, e.g. `P01`, `P05`, `P08`, `P09`) that embed ordered moves in narrative prose. Exposes Coder 1's stricter implicit screening threshold. |
+| **Intro moves — move presence** (`75` shared notes × `10` moves = `750` cells) | Pooled binary κ | `83.2%` (`624/750`) | **`0.668`** (`[0.617, 0.720]`) | Highest on explicit `Q` (`0.813`), `R` (`0.645`), `P` (`0.626`), `H` (`0.591`); opening move 10-class `κ = 0.651` (`65/75`), closing move `κ = 0.378` (`42/75`), mean sequence edit dist `0.311`. |
+
+**Do §5d's regularities survive the second AI coder and the wider 125-note pool?** Yes, with slightly
+softer bounds: gap precedes first response in **`95.3%` (`41/43`)** on the shared 75 notes and
+**`93.2%` (`69/74`)** across all 125 eligible notes (vs. `100%` `38/38` in Coder 1); contribution
+statements close the introduction (before optional roadmaps) in **`89.3%` (`50/56`)** and
+**`91.5%` (`75/82`)** (vs. `92.1%` `35/38`); collapsed orders remain highly diverse (`73/75` and
+`116/125`); and empirical papers preview method or findings roughly `37–40` percentage points more
+often than systems/resource papers (`89.7%` vs. `50.0%` on `n = 75`; `85.7%` vs. `48.6%` on
+`n = 125`).
+
+---
+
 ## 6. Direct Connection to the Drafting Skill & Reproducibility
 
 The analyses above are descriptive context for the skill; only items 1, 3, 4 and 5 below
@@ -345,15 +377,19 @@ has been behavior-tested as a drafting aid:
 5. **Introduction order without a template:** [sections.md](../skills/hci-academic-writing/references/sections.md)
    summarizes §5d: gap before response, contribution statement last, and previews that depend on
    the contribution, while keeping the existing adaptable sequence.
-6. **Outline comparison outside the skill:** [compare_outline.py](../scripts/compare_outline.py)
-   reads a manuscript's `\section` headings, infers O/L/M/A/F/D/C roles and lists the closest
-   `S01–S20` maps with their flows and the differences in order. It is a repository tool, not part
-   of the installed skill. [Validation on 55 arXiv sources](../docs/OUTLINE-TOOL-VALIDATION.md):
-   2.5% (tuning) and 8.6% (unseen) of titles unrecognized; 38/38 roles agree for the five mapped
-   papers with sources, which also informed the keyword revision.
+6. **Outline comparison and interactive atlas outside the skill:** [compare_outline.py](../scripts/compare_outline.py)
+   reads a manuscript's `\section` and IEEE VGTC `\firstsection` headings, stops at `\appendix`,
+   `\backmatter` or bibliography commands, infers O/L/M/A/F/D/C roles and lists the closest
+   `S01–S20` maps with their flows and order differences. [docs/atlas.html](../docs/atlas.html)
+   exposes the same matcher alongside bilingual filters across flows, spines, introductions and all
+   128 notes. Both are repository tools, not part of the installed skill.
+   [Validation on 56 arXiv sources](../docs/OUTLINE-TOOL-VALIDATION.md): 2.5% (3/121 tuning) and
+   7.0% (18/258 unseen; 6.8% with `--project-dir` on nested root `2611.39986`) of titles
+   unrecognized; 38/38 roles agree with the single-analyst AI spine coding (`spines.json`) for the
+   five mapped papers with sources (in-sample after error inspection).
 
 To reproduce all numbers and figures locally (requires `.local/papers/` PDFs for PDF hash
-checks; notes/JSON/SVGs verify offline):
+checks; notes/JSON/SVGs/HTML verify offline):
 
 ```sh
 python3 scripts/measure_single_column_sections.py --check research/measurements/single-column-sections.json
@@ -364,6 +400,8 @@ python3 scripts/assets/build_analysis_visuals.py --check
 python3 scripts/analyze_intro_moves.py --check research/measurements/intro-moves.json
 python3 scripts/assets/build_flow_atlas.py --check
 python3 scripts/assets/build_intro_anatomy.py --check
+python3 scripts/analyze_intercoder_reliability.py --check research/measurements/intercoder-reliability.json
+python3 scripts/assets/build_interactive_atlas.py --check
 ```
 
 ---

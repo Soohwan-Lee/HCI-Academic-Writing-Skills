@@ -12,7 +12,7 @@
 
 <p align="center">
   <a href="skills/hci-academic-writing/SKILL.md"><img src="https://img.shields.io/badge/Agent_Skill-HCI_Writing-173f3c?style=flat-square" alt="Agent skill for HCI writing"></a>
-  <a href="#어디까지-검증했나요"><img src="https://img.shields.io/badge/Local_tests-39_passing-65736d?style=flat-square" alt="설치·LaTeX 점검·구조 비교 로컬 테스트 39개 통과"></a>
+  <a href="#어디까지-검증했나요"><img src="https://img.shields.io/badge/Local_tests-43_passing-65736d?style=flat-square" alt="설치·LaTeX 점검·구조 비교 로컬 테스트 43개 통과"></a>
   <a href="docs/COMPATIBILITY.md"><img src="https://img.shields.io/badge/Python-3.9%2B-65736d?style=flat-square" alt="설치 스크립트는 Python 3.9 이상 필요"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-b75b3e?style=flat-square" alt="MIT license"></a>
 </p>
@@ -206,7 +206,7 @@ sections/evaluation.tex:17 [hci_todo] [evidence] state whether cross-day recogni
   <a href="research/structure-maps/README.md"><img src="assets/contribution-flows-ko.svg" width="1000" alt="기여 유형별 논증 흐름 아틀라스: 구조 지도 20편 각각의 논증 경로를 기능 역할 색으로 구분한 4–6단계로 압축하고, 아티팩트·실증부터 디자인·개념·비판·방법·자원·리뷰 논문까지 구조 패밀리별로 묶은 그림."></a>
 </p>
 
-도입부에는 작은 공통 문법이 있지만 템플릿은 없습니다. 도입부 75편을 코딩해 보니, 공백과 이 논문의 응답이 둘 다 나오는 경우에는 언제나 공백이 먼저 왔고(38/38), 기여 진술이 있으면 35/38편에서 그것으로 도입부를 닫았습니다. 그 밖에는 75편이 서로 다른 순서 59가지를 따랐습니다. 기여 유형에 따라 달라지는 것은 무엇을 미리 보여 주느냐입니다. 실증 논문은 69%가 방법이나 결과를 예고하지만 시스템 논문은 25%만 그렇고, 대신 시스템 자체를 제시합니다([§5d](research/ANALYSIS-REPORT.md#5d-introduction-move-order-across-75-analysis-notes)).
+도입부에는 작은 공통 문법이 있지만 템플릿은 없습니다. 도입부 75편을 코딩해 보니, 공백과 이 논문의 응답이 둘 다 나오는 경우 1차 AI 코딩 38/38편 모두(블라인드 2차 AI 코더에서는 93–95%) 공백이 먼저 왔고, 기여 진술이 있으면 35/38편(2차 코더 89–91%)에서 그것으로 도입부를 닫았습니다. 그 밖에는 75편이 서로 다른 순서 59가지를 따랐습니다. 기여 유형에 따라 달라지는 것은 무엇을 미리 보여 주느냐입니다. 실증 논문은 69%가 방법이나 결과를 예고하지만 시스템 논문은 25%만 그렇고, 대신 시스템 자체를 제시합니다([§5d](research/ANALYSIS-REPORT.md#5d-introduction-move-order-across-75-analysis-notes), [§5e](research/ANALYSIS-REPORT.md#5e-ai-to-ai-inter-coder-reliability-cohens-κ-across-spines-flows-and-introductions)).
 
 <p align="center">
   <a href="research/ANALYSIS-REPORT.md#5d-introduction-move-order-across-75-analysis-notes"><img src="assets/intro-anatomy-ko.svg" width="1000" alt="도입부 해부도: 도입부 Move 10개를 평균 위치에 놓고 Move 사이 전이를 그린 흐름, 기여 유형별 Move 사용 비율, 시스템·실험·질적 연구·리뷰·디자인 논문 다섯 편의 도입부 순서."></a>
@@ -218,7 +218,7 @@ sections/evaluation.tex:17 [hci_todo] [evidence] state whether cross-day recogni
 python3 scripts/compare_outline.py path/to/main.tex
 ```
 
-각 `\section` 제목의 역할을 추정하고, 가장 가까운 지도와 그 논증 흐름, 그리고 순서가 어디서 다른지 보여 줍니다(`--roles`로 추정 역할을 직접 지정할 수 있습니다). 차이는 오류가 아니라, 해당 지도와 대조해 확인할 질문으로 보십시오. corpus 논문의 공개 arXiv 원본 17편과 처음 보는 최근 `cs.HC` 원고 38편에 적용했을 때, 역할을 추정하지 못한 섹션 제목은 각각 2.5%와 8.6%였습니다. 원본이 있는 구조 지도 논문 5편에서는 추정 역할이 기존 코딩과 일치했습니다. 다만 도입–문헌–방법–결과–논의–결론처럼 평범한 구조의 원고는 여러 지도와 동률이 됩니다([검증 기록](docs/OUTLINE-TOOL-VALIDATION.md)).
+각 `\section`(및 IEEE VGTC `\firstsection`) 제목의 역할을 추정하고 `\appendix`·`\backmatter`·참고문헌 명령에서 본문을 끊은 뒤, 가장 가까운 지도와 그 논증 흐름, 그리고 순서가 어디서 다른지 보여 줍니다(`--roles`로 역할을 직접 지정하고, `--project-dir`로 하위 폴더 루트 파일을 처리할 수 있습니다). 차이는 오류가 아니라 해당 지도와 대조해 확인할 질문으로 보십시오. corpus 논문의 공개 arXiv 원본 17편과 처음 보는 최근 `cs.HC` 원고 38편(`--project-dir` 포함 시 39편)에 적용했을 때, 역할을 추정하지 못한 섹션 제목은 각각 2.5%와 7.0%(39편 기준 6.8%)였습니다. 원본이 있는 구조 지도 논문 5편에서는 추정 역할이 단일 AI 분석자 척추 코딩(`spines.json`, 사람 수작업 코딩 아님)과 일치했습니다. 다만 도입–문헌–방법–결과–논의–결론처럼 평범한 구조의 원고는 여러 지도와 동률이 됩니다([검증 기록](docs/OUTLINE-TOOL-VALIDATION.md)). 또한 오프라인 한·영 [인터랙티브 아틀라스 (`docs/atlas.html`)](docs/atlas.html)에서 흐름·구조 척추·도입부·노트 128편을 필터로 함께 탐색할 수 있습니다.
 
 <details>
 <summary><strong>4단계 구조화 청사진</strong></summary>
@@ -261,8 +261,10 @@ python3 scripts/compare_outline.py path/to/main.tex
 | 위계, 문단 역할, 문장 흐름 | [구조 지도 (`S01–S20`)](research/structure-maps/README.md) |
 | 논문 간 해석 | [종합](research/SYNTHESIS.md) · [코퍼스 색인](skills/hci-academic-writing/references/corpus-index.md) |
 | NLP · 시각화 코퍼스 분석 | [분석 보고서](research/ANALYSIS-REPORT.md) · [nlp-analysis.json](research/measurements/nlp-analysis.json): 원 논문의 규범이 아니라 분석 노트가 무엇을 강조하는지 기술 |
-| 도입부 Move 순서 | [Move 코딩](research/structure-maps/intro-moves.json) · [Move 분석](research/measurements/intro-moves.json): 노트 75편, 단일 분석자 코딩 |
+| 인터랙티브 탐색기 (오프라인 HTML) | [인터랙티브 아틀라스 (`docs/atlas.html`)](docs/atlas.html): 흐름·구조 척추·도입부 Move·노트 128편 한·영 교차 필터 및 브라우저 로컬 목차 비교 |
+| 도입부 Move 순서 | [Move 코딩](research/structure-maps/intro-moves.json) · [Move 분석](research/measurements/intro-moves.json): 노트 75편, 단일 AI 분석자 코딩 |
 | 구조 척추와 스킬의 근거 활용 | [척추 코딩](research/structure-maps/spines.json) · [척추 비교](research/measurements/structure-spines.json) · [스킬이 인용하는 논문](research/measurements/evidence-usage.json) |
+| AI 간 2차 코딩 일치도 (Cohen's κ) | [블라인드 2차 코딩](research/structure-maps/second-coder.json) · [일치도 분석](research/measurements/intercoder-reliability.json): 섹션 척추 κ = 0.961, 고정 흐름 노드 κ = 0.940(독립 요약 역할 포함 κ = 0.574), 도입부 Move 존재 κ = 0.668(AI 간 일치도이며 사람 검증 아님) |
 | 분량 관찰 | [측정](research/measurements/README.md): 본문·섹션 예시 12편(4개 프로토콜), 14편의 문단 32개 |
 | 결정과 리뷰 기록 | [현재 계획](docs/STRUCTURE-ANALYSIS-PLAN.md) · [리뷰 로그](docs/REVIEW-LOG.md) |
 
@@ -273,17 +275,19 @@ python3 scripts/compare_outline.py path/to/main.tex
 - **기여 경로는 구분되지만 고르지 않습니다.** 분석 노트 하나를 빼고 나머지로 학습했을 때, 단어만으로 그 노트의 경로를 균형 정확도 76%로 맞힙니다(경로 이름 단어를 빼면 65%, 우연 수준 12.5%). 방법론 노트는 구분되지 않고, 데이터셋·자원 노트는 경로 이름 단어 덕분에만 구분됩니다([견고성 점검](assets/robustness-checks.svg)).
 - **유사도 지도에는 표본 크기 효과가 섞여 있습니다.** 경로 중심 벡터의 유사도는 경로에 속한 노트 수가 많을수록 커집니다(Spearman 0.79). 그래서 작은 경로가 실제보다 멀어 보입니다.
 - **최상위 헤딩만 보면 차이가 가려집니다.** 구조 지도 20편 중 6편은 패밀리가 달라도 똑같이 도입–문헌–방법–결과–논의–결론 척추로 접힙니다. 패밀리로 최상위 척추를 예측할 수 없고(p = 0.33), 집필에 중요한 차이는 하위 섹션과 문단 수준에 있습니다([척추 코딩](assets/structure-spines.svg)).
-- **도입부는 순서가 아니라 문법을 공유합니다.** 코딩한 도입부에서 공백은 38/38편 모두 응답보다 먼저 오지만, 75편의 순서는 59가지입니다. 기여 유형에 따라 달라지는 것은 방법이나 결과를 미리 보여 주느냐입니다([도입부 해부도](assets/intro-anatomy-ko.svg)).
+- **도입부는 순서가 아니라 문법을 공유합니다.** 1차 코딩한 도입부 38/38편(블라인드 2차 AI 코더 기준 75편 및 적격 125편에서 93% 이상)에서 공백이 응답보다 먼저 오지만, 75편의 순서는 59가지입니다. 기여 유형에 따라 달라지는 것은 방법이나 결과를 미리 보여 주느냐입니다([도입부 해부도](assets/intro-anatomy-ko.svg)).
+- **AI 간 2차 코딩은 섹션 역할에서는 높고, 편집 요약·노트 선별에서는 낮습니다.** 원본만 본 독립 AI 코더와의 일치도는 최상위 섹션 역할 κ = 0.961(145/150; 불일치 5건 중 4건이 RtD), 고정 흐름 단계 역할 κ = 0.940(101/106), 도입부 Move 존재 κ = 0.668, 독립 4–6단계 흐름 요약 역할 포함 κ = 0.574였습니다. 사람 코더 검증은 아직 수행하지 않았습니다([§5e](research/ANALYSIS-REPORT.md#5e-ai-to-ai-inter-coder-reliability-cohens-κ-across-spines-flows-and-introductions)).
 - **스킬은 128편 중 89편을 인용합니다.** 아티팩트와 질적 연구 노트의 활용 비율이 가장 낮고, 수상이 확인된 논문과 미확인 논문의 인용 비율은 같습니다([근거 활용](assets/evidence-usage.svg)).
 
 ## 어디까지 검증했나요?
 
 | 구분 | 현재 근거 |
 |---|---|
-| **설치 스크립트, LaTeX 점검, 원고 구조 비교 도구** | 자동 테스트 39개: 호스트별 설치 경로, 안전한 재설치, include·인용·레이블 점검, `HCI-TODO` 보고, 섹션 역할 추정과 구조 지도 비교 |
+| **설치 스크립트, LaTeX 점검, 원고 구조 비교 도구** | 자동 테스트 43개: 호스트별 설치 경로, 안전한 재설치, include·인용·레이블 점검, `HCI-TODO` 보고, `\section`/`\firstsection` 역할 추정, `\backmatter` 경계 처리, 구조 지도 비교 |
 | **자동 발견 (Claude Code)** | 프로젝트 설정을 켜고 요청마다 1회씩 점검: 스킬 이름 없는 영어·한국어 HCI 요청에서 선택됨. 관련 없는 요청과 HCI가 아닌 논문 요청에서는 선택되지 않음 |
 | **스킬 있음 vs 없음 (Claude Code)** | 회귀 점검용으로 재사용한 초안 작성 과제 2개(홀드아웃 아님)에서 두 블라인드 모델 채점자 모두 수정한 스킬을 택했습니다. 결과물 하나당 근거 없는 세부사항이 스킬 있음 0–1개, 없음 3–7개였습니다. 범위가 정해진 문장 편집은 비슷했습니다. 과제당 1회 실행([보고서](tests/behavior/AB-REPORT.md)) |
-| **Codex·Antigravity 실제 편집** | 아직 검증하지 않음. 두 도구는 블라인드 채점자로만 사용 |
+| **빠른 구조 선택표·도입부 지침 점검 (Antigravity 실제 편집)** | `architectures.md`(`selector-rtd`, `selector-audit`)와 `sections.md`(`intro-system`, `intro-empirical`)를 검증하는 신규 홀드아웃 과제 4개(격리 실행 8건) 모두 `latex_audit.py` 오류 0건·범위 보존 통과. 블라인드 채점자가 4/4건 모두 스킬 출력을 선호(근거 없는 세부사항 0–1개 vs 0–4개. 동일 모델군 채점 한계 명시; [보고서](tests/behavior/AB-REPORT.md#architecture-selector-and-introduction-guidance-probes--antigravity-live-run-2026-12-12)) |
+| **Codex 실제 편집 및 C–F 교차 호스트 재실행** | Codex 실제 편집은 아직 미검증(이전 라운드 블라인드 채점자로만 사용. 이번 C–F 실행 시점에는 Claude Code·Codex 모두 5시간 구독 한도에 걸려 유료 API 폴백 없이 미실행) |
 
 자세한 내용: [A/B·자동 발견 보고서](tests/behavior/AB-REPORT.md) · [파일 편집 점검](tests/behavior/README.md) · [의미 실패 기록](tests/behavior/SEMANTIC-REPORT.md)
 
@@ -329,11 +333,11 @@ CHI, CSCW, UIST, DIS, IUI 논문에서 나온 지침과 사례로, 시스템, �
 ## 앞으로의 계획
 
 1. 단일 맵만 있는 패밀리(참여 인프라 `S09`, 데이터셋 자원 `S10`)와 비순차 혼합연구 하이브리드 대조를 보강합니다.
-2. 더 많은 과제와 사람 채점자로 스킬 있음/없음 비교를 반복합니다.
-3. Codex와 Antigravity에서 실제 편집을 검증합니다.
+2. 호스트 간(Claude Code·Codex의 C–F 재실행 포함) 더 많은 과제와 사람 채점자로 스킬 있음/없음 비교를 반복합니다.
+3. Codex에서 실제 파일 편집을 검증합니다.
 4. 현재 비통합 본문·섹션 예시 12편을 넘어 형식 간 비교 가능 측정을 보강한 뒤 정량 지침을 강화합니다.
-5. 아직 인용하지 않은 아티팩트·질적 연구 노트 24편에서 대조 사례를 더 끌어오고, 빠른 구조 선택표의 실제 동작을 검증합니다.
-6. 구조 척추·흐름·도입부 Move 코딩을 두 번째 코더가 검증하고, 원고 구조 비교 도구를 실제 원고에 적용해 봅니다.
+5. 아직 인용하지 않은 아티팩트·질적 연구 노트 24편에서 대조 사례를 더 끌어옵니다.
+6. 구조 척추·흐름·도입부 Move 코딩에 대해 사람 코더 간 일치도 검증을 수행합니다(현재는 두 AI 코더 간 일치도만 점검).
 
 진행 기준은 [현재 계획](docs/STRUCTURE-ANALYSIS-PLAN.md)에 기록합니다.
 
@@ -358,4 +362,6 @@ python3 scripts/assets/build_analysis_visuals.py --check
 python3 scripts/analyze_intro_moves.py --check research/measurements/intro-moves.json
 python3 scripts/assets/build_flow_atlas.py --check
 python3 scripts/assets/build_intro_anatomy.py --check
+python3 scripts/analyze_intercoder_reliability.py --check research/measurements/intercoder-reliability.json
+python3 scripts/assets/build_interactive_atlas.py --check
 ```
