@@ -200,11 +200,22 @@ sections/evaluation.tex:17 [hci_todo] [evidence] state whether cross-day recogni
 
 학회별 필수 템플릿이 아니라 선택지입니다. [구조 가이드](skills/hci-academic-writing/references/architectures.md)는 각 방식이 언제 유용한지(집필 전 선택적 Mermaid·화살표 의존성 도식 포함) 설명하고, [기여 카탈로그](skills/hci-academic-writing/references/contribution-catalogue.md)는 참여적 변화, 비판, 방법론, 재현 연구, 복합 기여도 다룹니다.
 
+구조 지도 20편 전체를 구조 패밀리별로 묶어 보면, 같은 기여 유형 안에서도 논증 경로가 어떻게 다른지 보입니다([구조 지도](research/structure-maps/README.md). 각 지도 첫머리에도 흐름 도식이 있습니다).
+
+<p align="center">
+  <a href="research/structure-maps/README.md"><img src="assets/contribution-flows-ko.svg" width="1000" alt="기여 유형별 논증 흐름 아틀라스: 구조 지도 20편 각각의 논증 경로를 기능 역할 색으로 구분한 4–6단계로 압축하고, 아티팩트·실증부터 디자인·개념·비판·방법·자원·리뷰 논문까지 구조 패밀리별로 묶은 그림."></a>
+</p>
+
+<details>
+<summary><strong>4단계 구조화 청사진</strong></summary>
+
 <p align="center">
   <a href="research/ANALYSIS-REPORT.md#7-visual-paper-structuring-blueprint--conceptual-system-design"><img src="assets/paper-structuring-flow-ko.svg" width="1000" alt="원자료 입력과 지식 객체 분리, 의존성 질문 관문, S01–S20 기반 6대 조건부 논증 척추 대조, 4단계 개요 및 맞바꾸기 시험·latex_audit 검증을 연결한 논문 구조화 도식도."></a>
 </p>
 
-위 4단계 구조화 흐름과 향후 도식화 도구 구상은 [시각적 청사진 및 개념 설계](research/ANALYSIS-REPORT.md#7-visual-paper-structuring-blueprint--conceptual-system-design)에서 확인할 수 있습니다.
+이 4단계 구조화 흐름과 향후 도식화 도구 구상은 [시각적 청사진 및 개념 설계](research/ANALYSIS-REPORT.md#7-visual-paper-structuring-blueprint--conceptual-system-design)에서 확인할 수 있습니다.
+
+</details>
 
 <details>
 <summary><strong>스킬에 들어 있는 것</strong></summary>
@@ -326,4 +337,5 @@ python3 scripts/analyze_corpus_nlp.py --check research/measurements/nlp-analysis
 python3 scripts/analyze_structure_spines.py --check research/measurements/structure-spines.json
 python3 scripts/analyze_evidence_usage.py --check research/measurements/evidence-usage.json
 python3 scripts/assets/build_analysis_visuals.py --check
+python3 scripts/assets/build_flow_atlas.py --check
 ```

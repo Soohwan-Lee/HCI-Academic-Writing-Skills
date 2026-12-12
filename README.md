@@ -200,11 +200,22 @@ Source-backed examples illustrate alternative progressions:
 
 These are choices, not venue templates. The [architecture guide](skills/hci-academic-writing/references/architectures.md) explains when each helps (including optional Mermaid/arrow dependency schematics before drafting); the [contribution catalogue](skills/hci-academic-writing/references/contribution-catalogue.md) also covers participatory change, critique, methods, replication and hybrids.
 
+All twenty mapped papers, grouped by structural family, show how argument paths differ even within one kind of contribution ([structure maps](research/structure-maps/README.md); each map also opens with a rendered flow):
+
+<p align="center">
+  <a href="research/structure-maps/README.md"><img src="assets/contribution-flows-en.svg" width="1000" alt="Contribution flow atlas: the argument path of each of the 20 structure maps condensed into 4–6 role-coloured steps and grouped by structural family, from artifact and empirical work to design, conceptual, critical, method, resource and review papers."></a>
+</p>
+
+<details>
+<summary><strong>Four-stage structuring blueprint</strong></summary>
+
 <p align="center">
   <a href="research/ANALYSIS-REPORT.md#7-visual-paper-structuring-blueprint--conceptual-system-design"><img src="assets/paper-structuring-flow-en.svg" width="1000" alt="Schematic blueprint showing four stages from raw notes and isolated knowledge objects through a dependency gate and six conditional S01–S20 spine archetypes to four-level outlining and Swap Test / latex_audit verification."></a>
 </p>
 
 See the [visual blueprint and conceptual tool design](research/ANALYSIS-REPORT.md#7-visual-paper-structuring-blueprint--conceptual-system-design) for how these four stages translate into schematic outlines (and could later inform a dedicated structuring canvas).
+
+</details>
 
 <details>
 <summary><strong>What is inside the skill</strong></summary>
@@ -326,4 +337,5 @@ python3 scripts/analyze_corpus_nlp.py --check research/measurements/nlp-analysis
 python3 scripts/analyze_structure_spines.py --check research/measurements/structure-spines.json
 python3 scripts/analyze_evidence_usage.py --check research/measurements/evidence-usage.json
 python3 scripts/assets/build_analysis_visuals.py --check
+python3 scripts/assets/build_flow_atlas.py --check
 ```
