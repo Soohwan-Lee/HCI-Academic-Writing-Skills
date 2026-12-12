@@ -138,6 +138,61 @@ class CompareOutlineTests(unittest.TestCase):
         self.assertEqual(ops, [("only_map", "", "M")])
         self.assertIn("method section your outline lacks", co.describe(ops[0], "S03"))
 
+    def test_vgtc_firstsection_is_read_as_opening(self):
+        vgtc = (
+            "\\documentclass{vgtc}\n\\begin{document}\n"
+            "\\firstsection{Introduction}\n\\maketitle\n"
+            "\\section{Related Work}\n\\section{Method}\n"
+            "\\section{Design Patterns}\n\\section{Discussion}\n\\section{Conclusion}\n"
+            "\\end{document}\n"
+        )
+        main = write(self.project, "main.tex", vgtc)
+        sections, warnings = co.read_outline(main)
+        self.assertEqual([s["title"] for s in sections],
+                         ["Introduction", "Related Work", "Method", "Design Patterns", "Discussion", "Conclusion"])
+        self.assertEqual("".join(s["role"] for s in sections), "OLMADC")
+        self.assertEqual(warnings, [])
+
+    def test_journal_backmatter_and_post_bibliography_supplementary_skipped(self):
+        journal = (
+            "\\documentclass{sn-jnl}\n\\begin{document}\n"
+            "\\section{Introduction}\n\\section{Results}\n"
+            "\\section{Discussion}\n\\section{Materials and Methods}\n"
+            "\\backmatter\n\\bmhead{Supplementary information}\n\\bibliography{refs}\n"
+            "\\section{Conceptual basis for the evaluation dimensions}\n"
+            "\\section{Study overview and estimand}\n"
+            "\\end{document}\n"
+        )
+        main = write(self.project, "main.tex", journal)
+        sections, warnings = co.read_outline(main)
+        self.assertEqual([(s["role"], s["title"]) for s in sections],
+                         [("O", "Introduction"), ("F", "Results"),
+                          ("D", "Discussion"), ("M", "Materials and Methods")])
+        self.assertEqual(warnings, [])
+
+    def test_method_setup_headings_and_user_study_before_results(self):
+        for title in ["Experimental Setup", "Study Overview and Estimand", "Evaluation Setup"]:
+            self.assertEqual(co.infer_role(title), "M", title)
+        self.assertEqual(co.infer_role("Studying the films with viewers"), "?")
+        split_study = (
+            "\\begin{document}\\section{Introduction}\\section{Related Work}"
+            "\\section{SocialWeave Design}\\section{User Study}\\section{Results}"
+            "\\section{Discussion}\\section{Conclusion}\\end{document}"
+        )
+        main = write(self.project, "split.tex", split_study)
+        sections, _ = co.read_outline(main)
+        self.assertEqual("".join(s["role"] for s in sections), "OLAMFDC")
+
+    def test_project_dir_resolves_nested_main_includes(self):
+        main = write(self.project, "sub/MAIN.tex",
+                     "\\begin{document}\\input{sub/Writing/1-intro}\\input{../escape}\\end{document}")
+        write(self.project, "sub/Writing/1-intro.tex", "\\section{Introduction}\\section{Conclusion}")
+        code, out = run([str(main), "--project-dir", str(self.project), "--json"])
+        result = json.loads(out)
+        self.assertEqual(code, 0)
+        self.assertEqual(result["spine"], "OC")
+        self.assertTrue(any("outside project" in w for w in result["warnings"]))
+
 
 if __name__ == "__main__":
     unittest.main()

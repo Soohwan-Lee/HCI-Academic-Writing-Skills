@@ -3,10 +3,12 @@
 
 Usage:
     python3 scripts/compare_outline.py path/to/main.tex
+    python3 scripts/compare_outline.py sub/MAIN.tex --project-dir .
     python3 scripts/compare_outline.py main.tex --roles OLAMFDC   # override inferred roles
     python3 scripts/compare_outline.py main.tex --json
 
-The script reads \\section headings (following \\input and \\include inside the project),
+The script reads \\section and IEEE VGTC \\firstsection headings (following \\input and
+\\include inside the project), stops at \\appendix, \\backmatter or bibliography commands,
 infers a functional role for each from its title (O opening, L literature, M method,
 A contribution object, F findings/evaluation, D discussion, C conclusion), collapses repeats
 and ranks the S01-S20 maps by normalized edit distance to that spine. For the closest maps
@@ -43,12 +45,22 @@ ROLE_RULES = [
     ("C", re.compile(r"\bconclu|closing remarks|final remarks", re.I)),
     ("D", re.compile(r"discussion|implication|limitation|future work|lessons|reflection|recommendation|provocation|design consideration", re.I)),
     ("L", re.compile(r"related work|related research|background|literature|prior work|theoretical|foundation|research site|context", re.I)),
-    ("M", re.compile(r"method|study design|procedure|participants|data collection|formative|need[- ]finding|research design|positionality|corpus|protocol|ideation|co-?design|design process|design workshop", re.I)),
-    ("F", re.compile(r"result|finding|evaluation|experiment|study|validation|performance|benchmark|analysis|statistic", re.I)),
+    ("M", re.compile(r"method|(?:study|experiment(?:al)?|evaluation)\s+(?:design|setup|overview)|estimands?|procedure|participants|data collection|formative|need[- ]finding|research design|positionality|corpus|protocol|ideation|co-?design|design process|design workshop", re.I)),
+    ("F", re.compile(r"result|finding|evaluation|\bexperiments?\b|\bstud(?:y|ies)\b|validation|performance|benchmark|analysis|statistic", re.I)),
     ("A", re.compile(r"system|design|implementation|architecture|interface|toolkit|prototype|dataset|framework|model|technique|algorithm|concept|overview|pipeline|scenario|walkthrough", re.I)),
 ]
-SECTION = re.compile(r"\\section\*?\s*(?:\[[^\]]*\])?\s*\{")
+SECTION = re.compile(r"\\(?:first)?section\*?\s*(?:\[[^\]]*\])?\s*\{")
 INCLUDE = re.compile(r"\\(?:input|include)\s*\{([^}]+)\}")
+BACKMATTER_START = re.compile(
+    r"\\(?:appendix|backmatter|printbibliography)\b"
+    r"|\\begin\s*\{(?:appendices|thebibliography)\}"
+    r"|\\bibliography\s*\{"
+)
+BARE_STUDY = re.compile(
+    r"^(?:user\s+|empirical\s+|experimental\s+|pilot\s+|controlled\s+)?(?:stud(?:y|ies)|experiments?)$",
+    re.I,
+)
+RESULTS_HEADING = re.compile(r"\b(?:results?|findings?)\b", re.I)
 
 
 def strip_comments(text: str) -> str:
@@ -103,18 +115,29 @@ def infer_role(title: str) -> str:
     return "?"
 
 
-def read_outline(tex: pathlib.Path) -> tuple[list[dict], list[str]]:
-    project = tex.parent.resolve()
+def read_outline(tex: pathlib.Path, project_dir: pathlib.Path | None = None) -> tuple[list[dict], list[str]]:
+    resolved_tex = tex.resolve()
+    project = project_dir.resolve() if project_dir else resolved_tex.parent
     warnings: list[str] = []
-    text = expand(tex, project, set(), warnings)
+    if not resolved_tex.is_relative_to(project):
+        warnings.append(f"main file lies outside project root: {tex}")
+        return [], warnings
+    text = expand(resolved_tex, project, set(), warnings)
     body = text.split("\\begin{document}", 1)[-1].split("\\end{document}", 1)[0]
-    body = re.split(r"\\appendix\b", body, maxsplit=1)[0]
+    body = BACKMATTER_START.split(body, maxsplit=1)[0]
     sections = []
     for match in SECTION.finditer(body):
         title = clean_title(read_braced(body, match.end()))
         if not title or SKIP.search(title):
             continue
         sections.append({"title": title, "role": infer_role(title)})
+    for i in range(len(sections) - 1):
+        if (
+            sections[i]["role"] == "F"
+            and BARE_STUDY.match(sections[i]["title"])
+            and RESULTS_HEADING.search(sections[i + 1]["title"])
+        ):
+            sections[i]["role"] = "M"
     closing = next((i for i, sec in enumerate(sections) if sec["role"] == "C"), None)
     if closing is not None and closing + 1 < len(sections):
         dropped = sections[closing + 1:]
@@ -216,13 +239,16 @@ def report(sections: list[dict], spine: str, matches: list[dict], warnings: list
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Compare a manuscript outline with the S01-S20 structure maps.")
     parser.add_argument("tex", type=pathlib.Path, help="Main .tex file")
+    parser.add_argument("--project-dir", type=pathlib.Path, help="Project root for \\input/\\include (defaults to main .tex parent)")
     parser.add_argument("--roles", help="Role code per top-level section (O/L/M/A/F/D/C), overriding inference")
     parser.add_argument("--top", type=int, default=3)
     parser.add_argument("--json", action="store_true")
     args = parser.parse_args(argv)
     if not args.tex.is_file():
         parser.error(f"not a file: {args.tex}")
-    sections, warnings = read_outline(args.tex)
+    if args.project_dir and not args.project_dir.is_dir():
+        parser.error(f"not a directory: {args.project_dir}")
+    sections, warnings = read_outline(args.tex, args.project_dir)
     if args.roles:
         roles = args.roles.upper()
         if len(roles) != len(sections) or set(roles) - set(ROLE_NAMES):
