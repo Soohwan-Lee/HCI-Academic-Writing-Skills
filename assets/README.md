@@ -48,3 +48,19 @@ They contain no measured results. Regenerate with:
 ```sh
 python3 scripts/assets/build_workflow_diagram.py
 ```
+
+## Corpus and NLP analysis figures
+
+Five archival-palette analytical SVGs live alongside the overview diagrams:
+
+| Asset | Scope & source | Replay check |
+|---|---|---|
+| `corpus-landscape-en.svg`, `corpus-landscape-ko.svg` | 128-paper route × venue composition, 11-family `S01–S20` coverage, top guardrail motifs (`research/measurements/nlp-analysis.json`) | `python3 scripts/assets/build_analysis_visuals.py --check` |
+| `rhetorical-map.svg` | 2D classical MDS projection + 8×8 sublinear TF-IDF cosine matrix across writing routes | `python3 scripts/assets/build_analysis_visuals.py --check` |
+| `route-distinctive-terms.svg` | Monroe Informative Dirichlet Log-Odds distinctive terms (`DF >= 3`, `route DF >= 2`) | `python3 scripts/assets/build_analysis_visuals.py --check` |
+| `section-profiles.svg` | Non-pooled 6-role body allocations across 12 papers grouped by Protocols A–D | `python3 scripts/assets/build_analysis_visuals.py --check` |
+
+All five figures read exclusively from [nlp-analysis.json](../research/measurements/nlp-analysis.json)
+(produced by `python3 scripts/analyze_corpus_nlp.py`), retain explicit sample/archive
+disclaimers, and avoid pooling distinct extraction protocols. Inspected via rendered PNG
+previews in headless Chrome at native viewBox dimensions on 2026-12-12.

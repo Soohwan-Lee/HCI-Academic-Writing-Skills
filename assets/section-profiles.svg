@@ -1,0 +1,171 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 690" width="1200" height="690" role="img" aria-labelledby="title desc">
+  <title id="title">Extracted Body Allocations Across 12 Papers (Four Protocols — Never Pooled)</title>
+  <desc id="desc">Normalized six-role stacked bar chart grouped strictly by disclosure protocol A, B, C, and D across 12 measured corpus PDFs.</desc>
+  <defs>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="12" r="1.1" fill="#dfd9cd"/>
+    </pattern>
+  </defs>
+  <rect x="0" y="0" width="1200" height="690" rx="20" fill="#f7f5ef" stroke="#dedad0" stroke-width="1.5"/>
+  <rect x="16" y="16" width="1168" height="658" rx="14" fill="url(#dots)" opacity="0.55"/>
+  <rect x="40" y="28" width="474" height="24" rx="12" fill="#fee2e2" stroke="#fca5a5" stroke-width="1"/>
+  <text x="277.0" y="44.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="11" font-weight="700" fill="#991b1b" text-anchor="middle">INTERNAL SECTION SHARES BY PAPER · DO NOT POOL ACROSS PROTOCOLS</text>
+  <text x="40.0" y="80.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="22" font-weight="700" fill="#1c2128" text-anchor="start">Extracted Body Allocations Across 12 Papers (Four Protocols — Never Pooled)</text>
+  <text x="40.0" y="102.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="12.5" font-weight="400" fill="#4d5562" text-anchor="start">Grouped by extraction protocol (A pilot · B bbox · C dual-col spans · D single-col spans). Asterisk (*) marks spans merged by PDF reading order.</text>
+  <rect x="40" y="118" width="12" height="12" rx="3" fill="#64748b"/>
+  <text x="57.0" y="128.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="11.5" font-weight="600" fill="#1c2128" text-anchor="start">Opening / Framing</text>
+  <rect x="212" y="118" width="12" height="12" rx="3" fill="#0369a1"/>
+  <text x="229.0" y="128.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="11.5" font-weight="600" fill="#1c2128" text-anchor="start">Literature / Background</text>
+  <rect x="404" y="118" width="12" height="12" rx="3" fill="#0f766e"/>
+  <text x="421.0" y="128.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="11.5" font-weight="600" fill="#1c2128" text-anchor="start">Methods / Formative</text>
+  <rect x="576" y="118" width="12" height="12" rx="3" fill="#1d4ed8"/>
+  <text x="593.0" y="128.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="11.5" font-weight="600" fill="#1c2128" text-anchor="start">Artifact / Concept Dev.</text>
+  <rect x="768" y="118" width="12" height="12" rx="3" fill="#b45309"/>
+  <text x="785.0" y="128.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="11.5" font-weight="600" fill="#1c2128" text-anchor="start">Findings / Evaluation</text>
+  <rect x="940" y="118" width="12" height="12" rx="3" fill="#6d28d9"/>
+  <text x="957.0" y="128.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="11.5" font-weight="600" fill="#1c2128" text-anchor="start">Discussion / Closing</text>
+  <rect x="40" y="142" width="1120" height="496" rx="14" fill="#fcfbf7" stroke="#dfd9cd" stroke-width="1.2"/>
+  <text x="60.0" y="171.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.5" font-weight="700" fill="#475569" text-anchor="start">PROTOCOL A — Pilot (counts.json)</text>
+  <text x="60.0" y="193.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="12" font-weight="700" fill="#1c2128" text-anchor="start">P03 · CSCW 2021 · quantitative</text>
+  <text x="392.0" y="193.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="11" font-weight="500" fill="#68707d" text-anchor="end">9,307 tok · 7 sec</text>
+  <rect x="402.0" y="180" width="90.7" height="20" rx="2" fill="#64748b" stroke="#fcfbf7" stroke-width="0.7"/>
+  <text x="447.4" y="194.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.5" font-weight="700" fill="#ffffff" text-anchor="middle">12%</text>
+  <rect x="492.7" y="180" width="75.7" height="20" rx="2" fill="#0369a1" stroke="#fcfbf7" stroke-width="0.7"/>
+  <text x="530.6" y="194.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.5" font-weight="700" fill="#ffffff" text-anchor="middle">10%</text>
+  <rect x="568.4" y="180" width="214.5" height="20" rx="2" fill="#0f766e" stroke="#fcfbf7" stroke-width="0.7"/>
+  <text x="675.7" y="194.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.5" font-weight="700" fill="#ffffff" text-anchor="middle">29%</text>
+  <rect x="783.0" y="180" width="250.8" height="20" rx="2" fill="#b45309" stroke="#fcfbf7" stroke-width="0.7"/>
+  <text x="908.4" y="194.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.5" font-weight="700" fill="#ffffff" text-anchor="middle">34%</text>
+  <rect x="1033.8" y="180" width="98.2" height="20" rx="2" fill="#6d28d9" stroke="#fcfbf7" stroke-width="0.7"/>
+  <text x="1082.9" y="194.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.5" font-weight="700" fill="#ffffff" text-anchor="middle">13%</text>
+  <text x="60.0" y="223.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="12" font-weight="700" fill="#1c2128" text-anchor="start">P07 · CHI 2020 · conceptual *</text>
+  <text x="392.0" y="223.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="11" font-weight="500" fill="#68707d" text-anchor="end">7,009 tok · 3 sec</text>
+  <rect x="402.0" y="210" width="62.2" height="20" rx="2" fill="#64748b" stroke="#fcfbf7" stroke-width="0.7"/>
+  <text x="433.1" y="224.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.5" font-weight="700" fill="#ffffff" text-anchor="middle">9%</text>
+  <rect x="464.2" y="210" width="141.5" height="20" rx="2" fill="#0369a1" stroke="#fcfbf7" stroke-width="0.7"/>
+  <text x="534.9" y="224.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.5" font-weight="700" fill="#ffffff" text-anchor="middle">19%</text>
+  <rect x="605.7" y="210" width="526.4" height="20" rx="2" fill="#1d4ed8" stroke="#fcfbf7" stroke-width="0.7"/>
+  <text x="868.9" y="224.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.5" font-weight="700" fill="#ffffff" text-anchor="middle">72%</text>
+  <line x1="58" y1="236" x2="1142" y2="236" stroke="#dfd9cd" stroke-dasharray="4 3" stroke-width="1"/>
+  <text x="60.0" y="257.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.5" font-weight="700" fill="#475569" text-anchor="start">PROTOCOL B — Bounding-box extraction (empirical-sections.json)</text>
+  <text x="60.0" y="279.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="12" font-weight="700" fill="#1c2128" text-anchor="start">P98 · CSCW 2019 · qualitative</text>
+  <text x="392.0" y="279.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="11" font-weight="500" fill="#68707d" text-anchor="end">11,697 tok · 6 sec</text>
+  <rect x="402.0" y="266" width="42.3" height="20" rx="2" fill="#64748b" stroke="#fcfbf7" stroke-width="0.7"/>
+  <text x="423.1" y="280.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.5" font-weight="700" fill="#ffffff" text-anchor="middle">6%</text>
+  <rect x="444.3" y="266" width="79.1" height="20" rx="2" fill="#0369a1" stroke="#fcfbf7" stroke-width="0.7"/>
+  <text x="483.8" y="280.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.5" font-weight="700" fill="#ffffff" text-anchor="middle">11%</text>
+  <rect x="523.4" y="266" width="42.0" height="20" rx="2" fill="#0f766e" stroke="#fcfbf7" stroke-width="0.7"/>
+  <text x="544.4" y="280.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.5" font-weight="700" fill="#ffffff" text-anchor="middle">6%</text>
+  <rect x="565.4" y="266" width="431.1" height="20" rx="2" fill="#b45309" stroke="#fcfbf7" stroke-width="0.7"/>
+  <text x="780.9" y="280.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.5" font-weight="700" fill="#ffffff" text-anchor="middle">59%</text>
+  <rect x="996.4" y="266" width="135.6" height="20" rx="2" fill="#6d28d9" stroke="#fcfbf7" stroke-width="0.7"/>
+  <text x="1064.2" y="280.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.5" font-weight="700" fill="#ffffff" text-anchor="middle">19%</text>
+  <text x="60.0" y="309.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="12" font-weight="700" fill="#1c2128" text-anchor="start">P102 · DIS 2024 · design</text>
+  <text x="392.0" y="309.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="11" font-weight="500" fill="#68707d" text-anchor="end">11,780 tok · 9 sec</text>
+  <rect x="402.0" y="296" width="81.3" height="20" rx="2" fill="#64748b" stroke="#fcfbf7" stroke-width="0.7"/>
+  <text x="442.7" y="310.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.5" font-weight="700" fill="#ffffff" text-anchor="middle">11%</text>
+  <rect x="483.3" y="296" width="87.4" height="20" rx="2" fill="#0369a1" stroke="#fcfbf7" stroke-width="0.7"/>
+  <text x="527.0" y="310.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.5" font-weight="700" fill="#ffffff" text-anchor="middle">12%</text>
+  <rect x="570.7" y="296" width="94.8" height="20" rx="2" fill="#0f766e" stroke="#fcfbf7" stroke-width="0.7"/>
+  <text x="618.1" y="310.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.5" font-weight="700" fill="#ffffff" text-anchor="middle">13%</text>
+  <rect x="665.5" y="296" width="183.1" height="20" rx="2" fill="#1d4ed8" stroke="#fcfbf7" stroke-width="0.7"/>
+  <text x="757.0" y="310.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.5" font-weight="700" fill="#ffffff" text-anchor="middle">25%</text>
+  <rect x="848.5" y="296" width="134.0" height="20" rx="2" fill="#b45309" stroke="#fcfbf7" stroke-width="0.7"/>
+  <text x="915.6" y="310.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.5" font-weight="700" fill="#ffffff" text-anchor="middle">18%</text>
+  <rect x="982.6" y="296" width="149.5" height="20" rx="2" fill="#6d28d9" stroke="#fcfbf7" stroke-width="0.7"/>
+  <text x="1057.3" y="310.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.5" font-weight="700" fill="#ffffff" text-anchor="middle">20%</text>
+  <line x1="58" y1="322" x2="1142" y2="322" stroke="#dfd9cd" stroke-dasharray="4 3" stroke-width="1"/>
+  <text x="60.0" y="343.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.5" font-weight="700" fill="#475569" text-anchor="start">PROTOCOL C — Multi-column character spans (additional-sections.json)</text>
+  <text x="60.0" y="365.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="12" font-weight="700" fill="#1c2128" text-anchor="start">P61 · CHI 2021 · review</text>
+  <text x="392.0" y="365.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="11" font-weight="500" fill="#68707d" text-anchor="end">11,363 tok · 6 sec</text>
+  <rect x="402.0" y="352" width="38.1" height="20" rx="2" fill="#64748b" stroke="#fcfbf7" stroke-width="0.7"/>
+  <text x="421.1" y="366.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.5" font-weight="700" fill="#ffffff" text-anchor="middle">5%</text>
+  <rect x="440.1" y="352" width="89.0" height="20" rx="2" fill="#0369a1" stroke="#fcfbf7" stroke-width="0.7"/>
+  <text x="484.6" y="366.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.5" font-weight="700" fill="#ffffff" text-anchor="middle">12%</text>
+  <rect x="529.1" y="352" width="153.4" height="20" rx="2" fill="#0f766e" stroke="#fcfbf7" stroke-width="0.7"/>
+  <text x="605.8" y="366.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.5" font-weight="700" fill="#ffffff" text-anchor="middle">21%</text>
+  <rect x="682.5" y="352" width="307.2" height="20" rx="2" fill="#b45309" stroke="#fcfbf7" stroke-width="0.7"/>
+  <text x="836.1" y="366.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.5" font-weight="700" fill="#ffffff" text-anchor="middle">42%</text>
+  <rect x="989.7" y="352" width="142.4" height="20" rx="2" fill="#6d28d9" stroke="#fcfbf7" stroke-width="0.7"/>
+  <text x="1060.9" y="366.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.5" font-weight="700" fill="#ffffff" text-anchor="middle">20%</text>
+  <text x="60.0" y="395.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="12" font-weight="700" fill="#1c2128" text-anchor="start">P64 · CHI 2018 · quantitative *</text>
+  <text x="392.0" y="395.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="11" font-weight="500" fill="#68707d" text-anchor="end">8,514 tok · 5 sec</text>
+  <rect x="402.0" y="382" width="57.5" height="20" rx="2" fill="#64748b" stroke="#fcfbf7" stroke-width="0.7"/>
+  <text x="430.7" y="396.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.5" font-weight="700" fill="#ffffff" text-anchor="middle">8%</text>
+  <rect x="459.5" y="382" width="78.0" height="20" rx="2" fill="#0369a1" stroke="#fcfbf7" stroke-width="0.7"/>
+  <text x="498.5" y="396.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.5" font-weight="700" fill="#ffffff" text-anchor="middle">11%</text>
+  <rect x="537.5" y="382" width="153.4" height="20" rx="2" fill="#0f766e" stroke="#fcfbf7" stroke-width="0.7"/>
+  <text x="614.2" y="396.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.5" font-weight="700" fill="#ffffff" text-anchor="middle">21%</text>
+  <rect x="690.9" y="382" width="438.5" height="20" rx="2" fill="#b45309" stroke="#fcfbf7" stroke-width="0.7"/>
+  <text x="910.2" y="396.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.5" font-weight="700" fill="#ffffff" text-anchor="middle">60%</text>
+  <rect x="1129.4" y="382" width="2.6" height="20" rx="2" fill="#6d28d9" stroke="#fcfbf7" stroke-width="0.7"/>
+  <text x="60.0" y="425.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="12" font-weight="700" fill="#1c2128" text-anchor="start">P80 · UIST 2013 · artifact *</text>
+  <text x="392.0" y="425.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="11" font-weight="500" fill="#68707d" text-anchor="end">6,938 tok · 6 sec</text>
+  <rect x="402.0" y="412" width="193.8" height="20" rx="2" fill="#64748b" stroke="#fcfbf7" stroke-width="0.7"/>
+  <text x="498.9" y="426.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.5" font-weight="700" fill="#ffffff" text-anchor="middle">27%</text>
+  <rect x="595.8" y="412" width="445.5" height="20" rx="2" fill="#1d4ed8" stroke="#fcfbf7" stroke-width="0.7"/>
+  <text x="818.6" y="426.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.5" font-weight="700" fill="#ffffff" text-anchor="middle">61%</text>
+  <rect x="1041.3" y="412" width="90.7" height="20" rx="2" fill="#6d28d9" stroke="#fcfbf7" stroke-width="0.7"/>
+  <text x="1086.7" y="426.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.5" font-weight="700" fill="#ffffff" text-anchor="middle">12%</text>
+  <line x1="58" y1="438" x2="1142" y2="438" stroke="#dfd9cd" stroke-dasharray="4 3" stroke-width="1"/>
+  <text x="60.0" y="459.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.5" font-weight="700" fill="#475569" text-anchor="start">PROTOCOL D — Single-column disjoint spans (single-column-sections.json)</text>
+  <text x="60.0" y="481.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="12" font-weight="700" fill="#1c2128" text-anchor="start">P09 · CSCW 2021 · conceptual</text>
+  <text x="392.0" y="481.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="11" font-weight="500" fill="#68707d" text-anchor="end">7,438 tok · 5 sec</text>
+  <rect x="402.0" y="468" width="94.6" height="20" rx="2" fill="#64748b" stroke="#fcfbf7" stroke-width="0.7"/>
+  <text x="449.3" y="482.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.5" font-weight="700" fill="#ffffff" text-anchor="middle">13%</text>
+  <rect x="496.6" y="468" width="187.7" height="20" rx="2" fill="#0369a1" stroke="#fcfbf7" stroke-width="0.7"/>
+  <text x="590.4" y="482.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.5" font-weight="700" fill="#ffffff" text-anchor="middle">26%</text>
+  <rect x="684.3" y="468" width="371.9" height="20" rx="2" fill="#1d4ed8" stroke="#fcfbf7" stroke-width="0.7"/>
+  <text x="870.3" y="482.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.5" font-weight="700" fill="#ffffff" text-anchor="middle">51%</text>
+  <rect x="1056.2" y="468" width="75.8" height="20" rx="2" fill="#6d28d9" stroke="#fcfbf7" stroke-width="0.7"/>
+  <text x="1094.1" y="482.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.5" font-weight="700" fill="#ffffff" text-anchor="middle">10%</text>
+  <text x="60.0" y="511.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="12" font-weight="700" fill="#1c2128" text-anchor="start">P118 · DIS 2025 · qualitative</text>
+  <text x="392.0" y="511.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="11" font-weight="500" fill="#68707d" text-anchor="end">9,802 tok · 6 sec</text>
+  <rect x="402.0" y="498" width="53.0" height="20" rx="2" fill="#64748b" stroke="#fcfbf7" stroke-width="0.7"/>
+  <text x="428.5" y="512.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.5" font-weight="700" fill="#ffffff" text-anchor="middle">7%</text>
+  <rect x="455.0" y="498" width="62.9" height="20" rx="2" fill="#0369a1" stroke="#fcfbf7" stroke-width="0.7"/>
+  <text x="486.4" y="512.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.5" font-weight="700" fill="#ffffff" text-anchor="middle">9%</text>
+  <rect x="517.9" y="498" width="215.3" height="20" rx="2" fill="#0f766e" stroke="#fcfbf7" stroke-width="0.7"/>
+  <text x="625.5" y="512.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.5" font-weight="700" fill="#ffffff" text-anchor="middle">29%</text>
+  <rect x="733.1" y="498" width="274.3" height="20" rx="2" fill="#b45309" stroke="#fcfbf7" stroke-width="0.7"/>
+  <text x="870.3" y="512.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.5" font-weight="700" fill="#ffffff" text-anchor="middle">38%</text>
+  <rect x="1007.4" y="498" width="124.5" height="20" rx="2" fill="#6d28d9" stroke="#fcfbf7" stroke-width="0.7"/>
+  <text x="1069.7" y="512.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.5" font-weight="700" fill="#ffffff" text-anchor="middle">17%</text>
+  <text x="60.0" y="541.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="12" font-weight="700" fill="#1c2128" text-anchor="start">P123 · CSCW 2023 · review</text>
+  <text x="392.0" y="541.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="11" font-weight="500" fill="#68707d" text-anchor="end">13,029 tok · 6 sec</text>
+  <rect x="402.0" y="528" width="57.7" height="20" rx="2" fill="#64748b" stroke="#fcfbf7" stroke-width="0.7"/>
+  <text x="430.8" y="542.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.5" font-weight="700" fill="#ffffff" text-anchor="middle">8%</text>
+  <rect x="459.7" y="528" width="139.2" height="20" rx="2" fill="#0f766e" stroke="#fcfbf7" stroke-width="0.7"/>
+  <text x="529.3" y="542.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.5" font-weight="700" fill="#ffffff" text-anchor="middle">19%</text>
+  <rect x="598.9" y="528" width="259.1" height="20" rx="2" fill="#b45309" stroke="#fcfbf7" stroke-width="0.7"/>
+  <text x="728.4" y="542.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.5" font-weight="700" fill="#ffffff" text-anchor="middle">35%</text>
+  <rect x="858.0" y="528" width="274.0" height="20" rx="2" fill="#6d28d9" stroke="#fcfbf7" stroke-width="0.7"/>
+  <text x="995.0" y="542.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.5" font-weight="700" fill="#ffffff" text-anchor="middle">38%</text>
+  <text x="60.0" y="571.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="12" font-weight="700" fill="#1c2128" text-anchor="start">P134 · IUI 2024 · artifact</text>
+  <text x="392.0" y="571.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="11" font-weight="500" fill="#68707d" text-anchor="end">7,003 tok · 8 sec</text>
+  <rect x="402.0" y="558" width="73.1" height="20" rx="2" fill="#64748b" stroke="#fcfbf7" stroke-width="0.7"/>
+  <text x="438.5" y="572.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.5" font-weight="700" fill="#ffffff" text-anchor="middle">10%</text>
+  <rect x="475.1" y="558" width="95.5" height="20" rx="2" fill="#0369a1" stroke="#fcfbf7" stroke-width="0.7"/>
+  <text x="522.8" y="572.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.5" font-weight="700" fill="#ffffff" text-anchor="middle">13%</text>
+  <rect x="570.6" y="558" width="133.7" height="20" rx="2" fill="#0f766e" stroke="#fcfbf7" stroke-width="0.7"/>
+  <text x="637.4" y="572.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.5" font-weight="700" fill="#ffffff" text-anchor="middle">18%</text>
+  <rect x="704.2" y="558" width="186.5" height="20" rx="2" fill="#1d4ed8" stroke="#fcfbf7" stroke-width="0.7"/>
+  <text x="797.5" y="572.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.5" font-weight="700" fill="#ffffff" text-anchor="middle">26%</text>
+  <rect x="890.7" y="558" width="186.9" height="20" rx="2" fill="#b45309" stroke="#fcfbf7" stroke-width="0.7"/>
+  <text x="984.2" y="572.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.5" font-weight="700" fill="#ffffff" text-anchor="middle">26%</text>
+  <rect x="1077.6" y="558" width="54.4" height="20" rx="2" fill="#6d28d9" stroke="#fcfbf7" stroke-width="0.7"/>
+  <text x="1104.8" y="572.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.5" font-weight="700" fill="#ffffff" text-anchor="middle">7%</text>
+  <text x="60.0" y="601.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="12" font-weight="700" fill="#1c2128" text-anchor="start">P135 · CSCW 2021 · quantitative</text>
+  <text x="392.0" y="601.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="11" font-weight="500" fill="#68707d" text-anchor="end">12,419 tok · 6 sec</text>
+  <rect x="402.0" y="588" width="52.9" height="20" rx="2" fill="#64748b" stroke="#fcfbf7" stroke-width="0.7"/>
+  <text x="428.5" y="602.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.5" font-weight="700" fill="#ffffff" text-anchor="middle">7%</text>
+  <rect x="454.9" y="588" width="53.6" height="20" rx="2" fill="#0369a1" stroke="#fcfbf7" stroke-width="0.7"/>
+  <text x="481.7" y="602.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.5" font-weight="700" fill="#ffffff" text-anchor="middle">7%</text>
+  <rect x="508.5" y="588" width="181.1" height="20" rx="2" fill="#0f766e" stroke="#fcfbf7" stroke-width="0.7"/>
+  <text x="599.1" y="602.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.5" font-weight="700" fill="#ffffff" text-anchor="middle">25%</text>
+  <rect x="689.6" y="588" width="257.0" height="20" rx="2" fill="#b45309" stroke="#fcfbf7" stroke-width="0.7"/>
+  <text x="818.1" y="602.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.5" font-weight="700" fill="#ffffff" text-anchor="middle">35%</text>
+  <rect x="946.7" y="588" width="185.3" height="20" rx="2" fill="#6d28d9" stroke="#fcfbf7" stroke-width="0.7"/>
+  <text x="1039.3" y="602.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.5" font-weight="700" fill="#ffffff" text-anchor="middle">25%</text>
+  <text x="40.0" y="672.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="11.5" font-weight="500" fill="#68707d" text-anchor="start">* Aggregated extraction spans: P07 merges Concept + Conclusion (72.1%); P64 pairs Analysis &amp; Results/Summary; P80 merges Intro+Contributions+RW (26.6%).</text>
+</svg>

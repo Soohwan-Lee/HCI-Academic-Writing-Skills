@@ -1,0 +1,159 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" width="1200" height="680" role="img" aria-labelledby="title desc">
+  <title id="title">HCI 논문 작성 지식 맵: 128편 분석, 8개 기여 경로, 11개 구조 패밀리</title>
+  <desc id="desc">범위 한정: 의도적으로 선정한 공개 전문 논문의 수사학 코딩 노트 분석이며, SIGCHI/ACM 전체 출판 비율이나 고정 분량 규범이 아닙니다.</desc>
+  <defs>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="12" r="1.1" fill="#dfd9cd"/>
+    </pattern>
+  </defs>
+  <rect x="0" y="0" width="1200" height="680" rx="20" fill="#f7f5ef" stroke="#dedad0" stroke-width="1.5"/>
+  <rect x="16" y="16" width="1168" height="648" rx="14" fill="url(#dots)" opacity="0.55"/>
+  <rect x="40" y="30" width="356" height="24" rx="12" fill="#e6efe9" stroke="#9fc3ad" stroke-width="1"/>
+  <text x="218.0" y="46.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="11" font-weight="700" fill="#14532d" text-anchor="middle">의도적 표본 근거 아카이브 · 학회 전체 분포 아님</text>
+  <rect x="710" y="30" width="450" height="24" rx="12" fill="#f2eee4" stroke="#dfd9cd" stroke-width="1"/>
+  <text x="935.0" y="46.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="11" font-weight="600" fill="#4d5562" text-anchor="middle">수상 확인 42편 · 미확인 86편 · 연도 1992–2026 · 섹션 계측 12편</text>
+  <text x="40.0" y="82.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="22" font-weight="700" fill="#1c2128" text-anchor="start">HCI 논문 작성 지식 맵: 128편 분석, 8개 기여 경로, 11개 구조 패밀리</text>
+  <text x="40.0" y="104.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="13" font-weight="400" fill="#4d5562" text-anchor="start">128편 전문 수사학 분석 · 20개 4단계 심층 구조 맵(S01–S20) · 4개 추출 프로토콜 기반 12편 본문 섹션 계측</text>
+  <rect x="40" y="122" width="536" height="502" rx="14" fill="#fcfbf7" stroke="#dfd9cd" stroke-width="1.2"/>
+  <text x="60.0" y="150.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="15" font-weight="700" fill="#1c2128" text-anchor="start">기여 경로별 × 학회별 아카이브 구성 (n = 128)</text>
+  <text x="60.0" y="169.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="11.5" font-weight="400" fill="#68707d" text-anchor="start">각 막대는 분석 노트의 일차 기여 경로와 게재 학회를 함께 표시함 (총량 내림차순)</text>
+  <rect x="52" y="190" width="512" height="38" rx="6" fill="#f7f4ec" opacity="0.75"/>
+  <circle cx="64" cy="209" r="5" fill="#1d4ed8"/>
+  <text x="76.0" y="213.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="12" font-weight="600" fill="#1c2128" text-anchor="start">아티팩트 · 시스템 (Artifact)</text>
+  <rect x="262.0" y="197" width="22.8" height="24" rx="2" fill="#1d4ed8" stroke="#fcfbf7" stroke-width="0.8"/>
+  <text x="273.4" y="213.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.5" font-weight="700" fill="#ffffff" text-anchor="middle">3</text>
+  <rect x="284.8" y="197" width="91.2" height="24" rx="2" fill="#b45309" stroke="#fcfbf7" stroke-width="0.8"/>
+  <text x="330.4" y="213.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.5" font-weight="700" fill="#ffffff" text-anchor="middle">12</text>
+  <rect x="376.0" y="197" width="114.0" height="24" rx="2" fill="#6d28d9" stroke="#fcfbf7" stroke-width="0.8"/>
+  <text x="433.0" y="213.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.5" font-weight="700" fill="#ffffff" text-anchor="middle">15</text>
+  <text x="498.0" y="213.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="12" font-weight="700" fill="#1c2128" text-anchor="start">30 (23%)</text>
+  <circle cx="64" cy="256" r="5" fill="#0f766e"/>
+  <text x="76.0" y="260.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="12" font-weight="600" fill="#1c2128" text-anchor="start">질적 · 현장 (Qualitative)</text>
+  <rect x="262.0" y="244" width="53.2" height="24" rx="2" fill="#1d4ed8" stroke="#fcfbf7" stroke-width="0.8"/>
+  <text x="288.6" y="260.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.5" font-weight="700" fill="#ffffff" text-anchor="middle">7</text>
+  <rect x="315.2" y="244" width="98.8" height="24" rx="2" fill="#0f766e" stroke="#fcfbf7" stroke-width="0.8"/>
+  <text x="364.6" y="260.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.5" font-weight="700" fill="#ffffff" text-anchor="middle">13</text>
+  <rect x="414.0" y="244" width="38.0" height="24" rx="2" fill="#15803d" stroke="#fcfbf7" stroke-width="0.8"/>
+  <text x="433.0" y="260.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.5" font-weight="700" fill="#ffffff" text-anchor="middle">5</text>
+  <text x="460.0" y="260.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="12" font-weight="700" fill="#1c2128" text-anchor="start">25 (20%)</text>
+  <rect x="52" y="284" width="512" height="38" rx="6" fill="#f7f4ec" opacity="0.75"/>
+  <circle cx="64" cy="303" r="5" fill="#b45309"/>
+  <text x="76.0" y="307.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="12" font-weight="600" fill="#1c2128" text-anchor="start">양적 · 실험 (Quantitative)</text>
+  <rect x="262.0" y="291" width="45.6" height="24" rx="2" fill="#1d4ed8" stroke="#fcfbf7" stroke-width="0.8"/>
+  <text x="284.8" y="307.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.5" font-weight="700" fill="#ffffff" text-anchor="middle">6</text>
+  <rect x="307.6" y="291" width="22.8" height="24" rx="2" fill="#0f766e" stroke="#fcfbf7" stroke-width="0.8"/>
+  <text x="319.0" y="307.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.5" font-weight="700" fill="#ffffff" text-anchor="middle">3</text>
+  <rect x="330.4" y="291" width="7.6" height="24" rx="2" fill="#15803d" stroke="#fcfbf7" stroke-width="0.8"/>
+  <rect x="338.0" y="291" width="60.8" height="24" rx="2" fill="#b45309" stroke="#fcfbf7" stroke-width="0.8"/>
+  <text x="368.4" y="307.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.5" font-weight="700" fill="#ffffff" text-anchor="middle">8</text>
+  <text x="406.8" y="307.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="12" font-weight="700" fill="#1c2128" text-anchor="start">18 (14%)</text>
+  <circle cx="64" cy="350" r="5" fill="#6d28d9"/>
+  <text x="76.0" y="354.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="12" font-weight="600" fill="#1c2128" text-anchor="start">개념 · 이론 (Conceptual)</text>
+  <rect x="262.0" y="338" width="76.0" height="24" rx="2" fill="#1d4ed8" stroke="#fcfbf7" stroke-width="0.8"/>
+  <text x="300.0" y="354.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.5" font-weight="700" fill="#ffffff" text-anchor="middle">10</text>
+  <rect x="338.0" y="338" width="30.4" height="24" rx="2" fill="#0f766e" stroke="#fcfbf7" stroke-width="0.8"/>
+  <text x="353.2" y="354.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.5" font-weight="700" fill="#ffffff" text-anchor="middle">4</text>
+  <rect x="368.4" y="338" width="15.2" height="24" rx="2" fill="#15803d" stroke="#fcfbf7" stroke-width="0.8"/>
+  <rect x="383.6" y="338" width="7.6" height="24" rx="2" fill="#b45309" stroke="#fcfbf7" stroke-width="0.8"/>
+  <text x="399.2" y="354.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="12" font-weight="700" fill="#1c2128" text-anchor="start">17 (13%)</text>
+  <rect x="52" y="378" width="512" height="38" rx="6" fill="#f7f4ec" opacity="0.75"/>
+  <circle cx="64" cy="397" r="5" fill="#be185d"/>
+  <text x="76.0" y="401.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="12" font-weight="600" fill="#1c2128" text-anchor="start">문헌 종합 (Review)</text>
+  <rect x="262.0" y="385" width="45.6" height="24" rx="2" fill="#1d4ed8" stroke="#fcfbf7" stroke-width="0.8"/>
+  <text x="284.8" y="401.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.5" font-weight="700" fill="#ffffff" text-anchor="middle">6</text>
+  <rect x="307.6" y="385" width="38.0" height="24" rx="2" fill="#0f766e" stroke="#fcfbf7" stroke-width="0.8"/>
+  <text x="326.6" y="401.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.5" font-weight="700" fill="#ffffff" text-anchor="middle">5</text>
+  <rect x="345.6" y="385" width="7.6" height="24" rx="2" fill="#64748b" stroke="#fcfbf7" stroke-width="0.8"/>
+  <text x="361.2" y="401.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="12" font-weight="700" fill="#1c2128" text-anchor="start">12 (9%)</text>
+  <circle cx="64" cy="444" r="5" fill="#15803d"/>
+  <text x="76.0" y="448.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="12" font-weight="600" fill="#1c2128" text-anchor="start">디자인 · RtD (Design)</text>
+  <rect x="262.0" y="432" width="22.8" height="24" rx="2" fill="#1d4ed8" stroke="#fcfbf7" stroke-width="0.8"/>
+  <text x="273.4" y="448.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.5" font-weight="700" fill="#ffffff" text-anchor="middle">3</text>
+  <rect x="284.8" y="432" width="60.8" height="24" rx="2" fill="#15803d" stroke="#fcfbf7" stroke-width="0.8"/>
+  <text x="315.2" y="448.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.5" font-weight="700" fill="#ffffff" text-anchor="middle">8</text>
+  <text x="353.6" y="448.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="12" font-weight="700" fill="#1c2128" text-anchor="start">11 (9%)</text>
+  <rect x="52" y="472" width="512" height="38" rx="6" fill="#f7f4ec" opacity="0.75"/>
+  <circle cx="64" cy="491" r="5" fill="#0369a1"/>
+  <text x="76.0" y="495.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="12" font-weight="600" fill="#1c2128" text-anchor="start">방법 · 측정 (Method)</text>
+  <rect x="262.0" y="479" width="38.0" height="24" rx="2" fill="#1d4ed8" stroke="#fcfbf7" stroke-width="0.8"/>
+  <text x="281.0" y="495.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.5" font-weight="700" fill="#ffffff" text-anchor="middle">5</text>
+  <rect x="300.0" y="479" width="30.4" height="24" rx="2" fill="#15803d" stroke="#fcfbf7" stroke-width="0.8"/>
+  <text x="315.2" y="495.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.5" font-weight="700" fill="#ffffff" text-anchor="middle">4</text>
+  <text x="338.4" y="495.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="12" font-weight="700" fill="#1c2128" text-anchor="start">9 (7%)</text>
+  <circle cx="64" cy="538" r="5" fill="#7c5238"/>
+  <text x="76.0" y="542.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="12" font-weight="600" fill="#1c2128" text-anchor="start">데이터셋 · 자원 (Resource)</text>
+  <rect x="262.0" y="526" width="7.6" height="24" rx="2" fill="#1d4ed8" stroke="#fcfbf7" stroke-width="0.8"/>
+  <rect x="269.6" y="526" width="7.6" height="24" rx="2" fill="#15803d" stroke="#fcfbf7" stroke-width="0.8"/>
+  <rect x="277.2" y="526" width="22.8" height="24" rx="2" fill="#6d28d9" stroke="#fcfbf7" stroke-width="0.8"/>
+  <text x="288.6" y="542.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.5" font-weight="700" fill="#ffffff" text-anchor="middle">3</text>
+  <rect x="300.0" y="526" width="7.6" height="24" rx="2" fill="#64748b" stroke="#fcfbf7" stroke-width="0.8"/>
+  <text x="315.6" y="542.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="12" font-weight="700" fill="#1c2128" text-anchor="start">6 (5%)</text>
+  <line x1="58" y1="572" x2="558" y2="572" stroke="#dfd9cd" stroke-width="1"/>
+  <rect x="60" y="584" width="11" height="11" rx="2" fill="#1d4ed8"/>
+  <text x="75.0" y="594.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="11" font-weight="600" fill="#4d5562" text-anchor="start">CHI (41)</text>
+  <rect x="142" y="584" width="11" height="11" rx="2" fill="#0f766e"/>
+  <text x="157.0" y="594.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="11" font-weight="600" fill="#4d5562" text-anchor="start">CSCW (25)</text>
+  <rect x="224" y="584" width="11" height="11" rx="2" fill="#15803d"/>
+  <text x="239.0" y="594.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="11" font-weight="600" fill="#4d5562" text-anchor="start">DIS (21)</text>
+  <rect x="306" y="584" width="11" height="11" rx="2" fill="#b45309"/>
+  <text x="321.0" y="594.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="11" font-weight="600" fill="#4d5562" text-anchor="start">IUI (21)</text>
+  <rect x="388" y="584" width="11" height="11" rx="2" fill="#6d28d9"/>
+  <text x="403.0" y="594.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="11" font-weight="600" fill="#4d5562" text-anchor="start">UIST (18)</text>
+  <rect x="470" y="584" width="11" height="11" rx="2" fill="#64748b"/>
+  <text x="485.0" y="594.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="11" font-weight="600" fill="#4d5562" text-anchor="start">기타 (2)</text>
+  <rect x="590" y="122" width="570" height="314" rx="14" fill="#fcfbf7" stroke="#dfd9cd" stroke-width="1.2"/>
+  <text x="610.0" y="150.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="15" font-weight="700" fill="#1c2128" text-anchor="start">11개 구조 패밀리 커버리지 (S01–S20, 20개 심층 맵)</text>
+  <text x="610.0" y="169.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="11.5" font-weight="400" fill="#68707d" text-anchor="start">패밀리 내 변형 확장(S13–S20) · 단일 맵 개방 패밀리(S09, S10) 강조</text>
+  <rect x="610" y="188" width="260" height="31" rx="7" fill="#eef5f2" stroke="#86b9a6" stroke-width="1"/>
+  <text x="620.0" y="208.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="11" font-weight="600" fill="#1c2128" text-anchor="start">아티팩트 · 역량 (2)</text>
+  <text x="860.0" y="208.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="11" font-weight="700" fill="#0f766e" text-anchor="end">S01, S03</text>
+  <rect x="610" y="227" width="260" height="31" rx="7" fill="#eef5f2" stroke="#86b9a6" stroke-width="1"/>
+  <text x="620.0" y="247.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="11" font-weight="600" fill="#1c2128" text-anchor="start">실증 비교 · 순차 (2)</text>
+  <text x="860.0" y="247.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="11" font-weight="700" fill="#0f766e" text-anchor="end">S04, S15</text>
+  <rect x="610" y="266" width="260" height="31" rx="7" fill="#eef5f2" stroke="#86b9a6" stroke-width="1"/>
+  <text x="620.0" y="286.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="11" font-weight="600" fill="#1c2128" text-anchor="start">사회기술 · 문헌기록 (2)</text>
+  <text x="860.0" y="286.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="11" font-weight="700" fill="#0f766e" text-anchor="end">S05, S16</text>
+  <rect x="610" y="305" width="260" height="31" rx="7" fill="#eef5f2" stroke="#86b9a6" stroke-width="1"/>
+  <text x="620.0" y="325.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="11" font-weight="600" fill="#1c2128" text-anchor="start">디자인 · RtD (3)</text>
+  <text x="860.0" y="325.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="11" font-weight="700" fill="#0f766e" text-anchor="end">S02, S13, S14</text>
+  <rect x="610" y="344" width="260" height="31" rx="7" fill="#fef3c7" stroke="#d97706" stroke-width="1"/>
+  <text x="620.0" y="364.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="11" font-weight="600" fill="#1c2128" text-anchor="start">참여 · 실행연구 (1: 단일맵)</text>
+  <text x="860.0" y="364.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="11" font-weight="700" fill="#92400e" text-anchor="end">S09</text>
+  <rect x="610" y="383" width="260" height="31" rx="7" fill="#eef5f2" stroke="#86b9a6" stroke-width="1"/>
+  <text x="620.0" y="403.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="11" font-weight="600" fill="#1c2128" text-anchor="start">개념 · 이론 비교 (2)</text>
+  <text x="860.0" y="403.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="11" font-weight="700" fill="#0f766e" text-anchor="end">S12, S19</text>
+  <rect x="884" y="188" width="260" height="31" rx="7" fill="#eef5f2" stroke="#86b9a6" stroke-width="1"/>
+  <text x="894.0" y="208.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="11" font-weight="600" fill="#1c2128" text-anchor="start">비판 · 계보학 (2)</text>
+  <text x="1134.0" y="208.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="11" font-weight="700" fill="#0f766e" text-anchor="end">S08, S11</text>
+  <rect x="884" y="227" width="260" height="31" rx="7" fill="#eef5f2" stroke="#86b9a6" stroke-width="1"/>
+  <text x="894.0" y="247.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="11" font-weight="600" fill="#1c2128" text-anchor="start">방법 · 평가 틀 (2)</text>
+  <text x="1134.0" y="247.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="11" font-weight="700" fill="#0f766e" text-anchor="end">S07, S20</text>
+  <rect x="884" y="266" width="260" height="31" rx="7" fill="#fef3c7" stroke="#d97706" stroke-width="1"/>
+  <text x="894.0" y="286.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="11" font-weight="600" fill="#1c2128" text-anchor="start">데이터셋 · 자원 (1: 단일맵)</text>
+  <text x="1134.0" y="286.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="11" font-weight="700" fill="#92400e" text-anchor="end">S10</text>
+  <rect x="884" y="305" width="260" height="31" rx="7" fill="#eef5f2" stroke="#86b9a6" stroke-width="1"/>
+  <text x="894.0" y="325.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="11" font-weight="600" fill="#1c2128" text-anchor="start">문헌 종합 · 메타분석 (3)</text>
+  <text x="1134.0" y="325.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="11" font-weight="700" fill="#0f766e" text-anchor="end">S06, S17, S18</text>
+  <rect x="884" y="344" width="260" height="31" rx="7" fill="#ede9fe" stroke="#8b5cf6" stroke-width="1"/>
+  <text x="894.0" y="364.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="11" font-weight="600" fill="#1c2128" text-anchor="start">다중연구 하이브리드 (S15 공유)</text>
+  <text x="1134.0" y="364.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="11" font-weight="700" fill="#0f766e" text-anchor="end">S15</text>
+  <rect x="590" y="450" width="570" height="174" rx="14" fill="#fcfbf7" stroke="#dfd9cd" stroke-width="1.2"/>
+  <text x="610.0" y="476.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="14.5" font-weight="700" fill="#1c2128" text-anchor="start">128편 분석 노트 내 주요 인식론적 · 구조적 가드레일 모티프</text>
+  <text x="610.0" y="508.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="11.5" font-weight="600" fill="#1c2128" text-anchor="start">주장–근거–보증 범위 보정</text>
+  <rect x="848" y="497" width="200" height="14" rx="4" fill="#ece8dc"/>
+  <rect x="848" y="497" width="186.0" height="14" rx="4" fill="#0f766e"/>
+  <text x="1058.0" y="508.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="11.5" font-weight="700" fill="#4d5562" text-anchor="start">93.0% (119/128)</text>
+  <text x="610.0" y="538.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="11.5" font-weight="600" fill="#1c2128" text-anchor="start">문단·문장 간 연결(handoff) 점검</text>
+  <rect x="848" y="527" width="200" height="14" rx="4" fill="#ece8dc"/>
+  <rect x="848" y="527" width="121.8" height="14" rx="4" fill="#0f766e"/>
+  <text x="1058.0" y="538.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="11.5" font-weight="700" fill="#4d5562" text-anchor="start">60.9% (78/128)</text>
+  <text x="610.0" y="568.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="11.5" font-weight="600" fill="#1c2128" text-anchor="start">독자 이해 의존성 순서 배열</text>
+  <rect x="848" y="557" width="200" height="14" rx="4" fill="#ece8dc"/>
+  <rect x="848" y="557" width="89.0" height="14" rx="4" fill="#0f766e"/>
+  <text x="1058.0" y="568.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="11.5" font-weight="700" fill="#4d5562" text-anchor="start">44.5% (57/128)</text>
+  <text x="610.0" y="598.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="11.5" font-weight="600" fill="#1c2128" text-anchor="start">위치성 · 권력 · 연구윤리 성찰</text>
+  <rect x="848" y="587" width="200" height="14" rx="4" fill="#ece8dc"/>
+  <rect x="848" y="587" width="76.6" height="14" rx="4" fill="#0f766e"/>
+  <text x="1058.0" y="598.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="11.5" font-weight="700" fill="#4d5562" text-anchor="start">38.3% (49/128)</text>
+  <text x="40.0" y="652.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="11.5" font-weight="500" fill="#68707d" text-anchor="start">범위 한정: 의도적으로 선정한 공개 전문 논문의 수사학 코딩 노트 분석이며, SIGCHI/ACM 전체 출판 비율이나 고정 분량 규범이 아닙니다.</text>
+</svg>
