@@ -1,0 +1,2421 @@
+{
+  "metadata": {
+    "description": "Reproducible stdlib NLP and corpus analytics across HCI-Academic-Writing-Skills repository artifacts",
+    "total_papers": 128,
+    "total_analyses": 128,
+    "total_structure_maps": 20,
+    "total_measured_body_papers": 12,
+    "epistemic_boundary": "Analyzes 128 purposively sampled rhetorical coding notes, 20 deep structure maps, and 12 version-bound extracted PDFs across 4 protocols. Does NOT represent random venue frequencies or prescriptive IMRaD ratios."
+  },
+  "corpus_composition": {
+    "routes": {
+      "artifact": 30,
+      "qualitative": 25,
+      "quantitative": 18,
+      "conceptual": 17,
+      "review": 12,
+      "design": 11,
+      "method": 9,
+      "resource": 6
+    },
+    "venues": {
+      "CHI": 41,
+      "CSCW": 25,
+      "DIS": 21,
+      "IUI": 21,
+      "UIST": 18,
+      "COMPASS": 1,
+      "Findings of EMNLP": 1
+    },
+    "venue_by_route": {
+      "CHI": {
+        "artifact": 3,
+        "qualitative": 7,
+        "quantitative": 6,
+        "conceptual": 10,
+        "review": 6,
+        "design": 3,
+        "method": 5,
+        "resource": 1
+      },
+      "CSCW": {
+        "artifact": 0,
+        "qualitative": 13,
+        "quantitative": 3,
+        "conceptual": 4,
+        "review": 5,
+        "design": 0,
+        "method": 0,
+        "resource": 0
+      },
+      "DIS": {
+        "artifact": 0,
+        "qualitative": 5,
+        "quantitative": 1,
+        "conceptual": 2,
+        "review": 0,
+        "design": 8,
+        "method": 4,
+        "resource": 1
+      },
+      "IUI": {
+        "artifact": 12,
+        "qualitative": 0,
+        "quantitative": 8,
+        "conceptual": 1,
+        "review": 0,
+        "design": 0,
+        "method": 0,
+        "resource": 0
+      },
+      "UIST": {
+        "artifact": 15,
+        "qualitative": 0,
+        "quantitative": 0,
+        "conceptual": 0,
+        "review": 0,
+        "design": 0,
+        "method": 0,
+        "resource": 3
+      },
+      "COMPASS": {
+        "artifact": 0,
+        "qualitative": 0,
+        "quantitative": 0,
+        "conceptual": 0,
+        "review": 1,
+        "design": 0,
+        "method": 0,
+        "resource": 0
+      },
+      "Findings of EMNLP": {
+        "artifact": 0,
+        "qualitative": 0,
+        "quantitative": 0,
+        "conceptual": 0,
+        "review": 0,
+        "design": 0,
+        "method": 0,
+        "resource": 1
+      }
+    },
+    "year_bins": {
+      "<=2010": 20,
+      "2011-2015": 20,
+      "2016-2020": 36,
+      "2021-2026": 52
+    },
+    "year_bin_by_route": {
+      "<=2010": {
+        "artifact": 6,
+        "qualitative": 4,
+        "quantitative": 4,
+        "conceptual": 4,
+        "review": 0,
+        "design": 0,
+        "method": 2,
+        "resource": 0
+      },
+      "2011-2015": {
+        "artifact": 9,
+        "qualitative": 1,
+        "quantitative": 2,
+        "conceptual": 4,
+        "review": 0,
+        "design": 2,
+        "method": 2,
+        "resource": 0
+      },
+      "2016-2020": {
+        "artifact": 4,
+        "qualitative": 13,
+        "quantitative": 3,
+        "conceptual": 6,
+        "review": 2,
+        "design": 3,
+        "method": 4,
+        "resource": 1
+      },
+      "2021-2026": {
+        "artifact": 11,
+        "qualitative": 7,
+        "quantitative": 9,
+        "conceptual": 3,
+        "review": 10,
+        "design": 6,
+        "method": 1,
+        "resource": 5
+      }
+    },
+    "award_status_raw": {
+      "unverified": 86,
+      "Best Paper": 26,
+      "Honorable Mention": 11,
+      "Best Paper Honourable Mention": 1,
+      "Best Pictorial": 1,
+      "Best Student Paper": 1,
+      "Impact Recognition": 1,
+      "Method Recognition": 1
+    },
+    "award_status_grouped": {
+      "Verified award / recognition": 42,
+      "Unverified": 86
+    },
+    "structure_maps_by_family": [
+      {
+        "family_id": "artifact_capability",
+        "label": "Artifact / capability contribution",
+        "maps": [
+          "S01",
+          "S03"
+        ],
+        "count": 2
+      },
+      {
+        "family_id": "empirical_comparison",
+        "label": "Empirical explanation / comparison",
+        "maps": [
+          "S04",
+          "S15"
+        ],
+        "count": 2
+      },
+      {
+        "family_id": "situated_sociotechnical",
+        "label": "Situated / sociotechnical work",
+        "maps": [
+          "S05",
+          "S16"
+        ],
+        "count": 2
+      },
+      {
+        "family_id": "design_rtd",
+        "label": "Design / Research through Design",
+        "maps": [
+          "S02",
+          "S13",
+          "S14"
+        ],
+        "count": 3
+      },
+      {
+        "family_id": "participatory_action",
+        "label": "Participatory / action research",
+        "maps": [
+          "S09"
+        ],
+        "count": 1
+      },
+      {
+        "family_id": "conceptual_theoretical",
+        "label": "Conceptual / theoretical argument",
+        "maps": [
+          "S12",
+          "S19"
+        ],
+        "count": 2
+      },
+      {
+        "family_id": "critical_normative_historical",
+        "label": "Critical / normative / historical",
+        "maps": [
+          "S08",
+          "S11"
+        ],
+        "count": 2
+      },
+      {
+        "family_id": "method_measurement",
+        "label": "Method / measurement / framework",
+        "maps": [
+          "S07",
+          "S20"
+        ],
+        "count": 2
+      },
+      {
+        "family_id": "resource_benchmark",
+        "label": "Resource / benchmark / corpus",
+        "maps": [
+          "S10"
+        ],
+        "count": 1
+      },
+      {
+        "family_id": "literature_synthesis",
+        "label": "Literature synthesis / review",
+        "maps": [
+          "S06",
+          "S17",
+          "S18"
+        ],
+        "count": 3
+      },
+      {
+        "family_id": "hybrids_multi_study",
+        "label": "Hybrids / multiple studies (overlap with S15)",
+        "maps": [
+          "S15"
+        ],
+        "count": 1
+      }
+    ]
+  },
+  "distinctive_terms_by_route": {
+    "method": "Monroe et al. (2008) Informative Dirichlet Log-Odds z-score",
+    "min_doc_freq": 3,
+    "min_route_df": 2,
+    "min_route_count": 3,
+    "prior_strength_tokens": 500.0,
+    "filtered_vocab_size": 2670,
+    "total_filtered_tokens": 36239,
+    "routes": {
+      "artifact": {
+        "route_tokens": 8377,
+        "top_terms": [
+          {
+            "term": "implementation",
+            "z_score": 7.425,
+            "log_odds_delta": 1.6821,
+            "route_count": 51,
+            "route_df": 23,
+            "corpus_df": 44
+          },
+          {
+            "term": "interaction",
+            "z_score": 7.23,
+            "log_odds_delta": 1.3603,
+            "route_count": 61,
+            "route_df": 21,
+            "corpus_df": 48
+          },
+          {
+            "term": "capability",
+            "z_score": 6.944,
+            "log_odds_delta": 2.2547,
+            "route_count": 37,
+            "route_df": 20,
+            "corpus_df": 28
+          },
+          {
+            "term": "sensing",
+            "z_score": 6.709,
+            "log_odds_delta": 2.5591,
+            "route_count": 34,
+            "route_df": 8,
+            "corpus_df": 13
+          },
+          {
+            "term": "workflow",
+            "z_score": 6.623,
+            "log_odds_delta": 3.0223,
+            "route_count": 35,
+            "route_df": 10,
+            "corpus_df": 13
+          },
+          {
+            "term": "mechanism",
+            "z_score": 6.383,
+            "log_odds_delta": 1.2877,
+            "route_count": 51,
+            "route_df": 23,
+            "corpus_df": 46
+          },
+          {
+            "term": "evaluation",
+            "z_score": 6.16,
+            "log_odds_delta": 0.9156,
+            "route_count": 78,
+            "route_df": 25,
+            "corpus_df": 72
+          },
+          {
+            "term": "system",
+            "z_score": 5.8,
+            "log_odds_delta": 1.0381,
+            "route_count": 57,
+            "route_df": 19,
+            "corpus_df": 55
+          },
+          {
+            "term": "applications",
+            "z_score": 5.629,
+            "log_odds_delta": 1.5906,
+            "route_count": 31,
+            "route_df": 14,
+            "corpus_df": 26
+          },
+          {
+            "term": "fabrication",
+            "z_score": 5.516,
+            "log_odds_delta": 2.4604,
+            "route_count": 23,
+            "route_df": 4,
+            "corpus_df": 8
+          },
+          {
+            "term": "gesture",
+            "z_score": 5.516,
+            "log_odds_delta": 2.4604,
+            "route_count": 23,
+            "route_df": 3,
+            "corpus_df": 4
+          },
+          {
+            "term": "cost",
+            "z_score": 5.379,
+            "log_odds_delta": 2.0733,
+            "route_count": 23,
+            "route_df": 13,
+            "corpus_df": 20
+          }
+        ]
+      },
+      "qualitative": {
+        "route_tokens": 7301,
+        "top_terms": [
+          {
+            "term": "interviews",
+            "z_score": 6.788,
+            "log_odds_delta": 1.7529,
+            "route_count": 37,
+            "route_df": 21,
+            "corpus_df": 36
+          },
+          {
+            "term": "access",
+            "z_score": 6.285,
+            "log_odds_delta": 1.6827,
+            "route_count": 33,
+            "route_df": 14,
+            "corpus_df": 32
+          },
+          {
+            "term": "care",
+            "z_score": 6.144,
+            "log_odds_delta": 2.5604,
+            "route_count": 25,
+            "route_df": 7,
+            "corpus_df": 14
+          },
+          {
+            "term": "social",
+            "z_score": 5.844,
+            "log_odds_delta": 1.8655,
+            "route_count": 26,
+            "route_df": 13,
+            "corpus_df": 24
+          },
+          {
+            "term": "accounts",
+            "z_score": 5.67,
+            "log_odds_delta": 1.2367,
+            "route_count": 39,
+            "route_df": 21,
+            "corpus_df": 51
+          },
+          {
+            "term": "labor",
+            "z_score": 5.519,
+            "log_odds_delta": 1.885,
+            "route_count": 23,
+            "route_df": 5,
+            "corpus_df": 15
+          },
+          {
+            "term": "practices",
+            "z_score": 5.226,
+            "log_odds_delta": 1.4932,
+            "route_count": 26,
+            "route_df": 16,
+            "corpus_df": 31
+          },
+          {
+            "term": "participant",
+            "z_score": 5.086,
+            "log_odds_delta": 1.1938,
+            "route_count": 33,
+            "route_df": 17,
+            "corpus_df": 41
+          },
+          {
+            "term": "account",
+            "z_score": 4.931,
+            "log_odds_delta": 0.8979,
+            "route_count": 48,
+            "route_df": 20,
+            "corpus_df": 65
+          },
+          {
+            "term": "collaborative",
+            "z_score": 4.562,
+            "log_odds_delta": 2.3268,
+            "route_count": 14,
+            "route_df": 8,
+            "corpus_df": 13
+          },
+          {
+            "term": "sharing",
+            "z_score": 4.536,
+            "log_odds_delta": 3.2494,
+            "route_count": 15,
+            "route_df": 7,
+            "corpus_df": 9
+          },
+          {
+            "term": "online",
+            "z_score": 4.294,
+            "log_odds_delta": 1.8734,
+            "route_count": 14,
+            "route_df": 7,
+            "corpus_df": 14
+          }
+        ]
+      },
+      "quantitative": {
+        "route_tokens": 5175,
+        "top_terms": [
+          {
+            "term": "explanation",
+            "z_score": 8.524,
+            "log_odds_delta": 1.7439,
+            "route_count": 47,
+            "route_df": 14,
+            "corpus_df": 46
+          },
+          {
+            "term": "measurement",
+            "z_score": 7.666,
+            "log_odds_delta": 2.6601,
+            "route_count": 29,
+            "route_df": 12,
+            "corpus_df": 23
+          },
+          {
+            "term": "task",
+            "z_score": 5.838,
+            "log_odds_delta": 1.208,
+            "route_count": 36,
+            "route_df": 13,
+            "corpus_df": 40
+          },
+          {
+            "term": "hypotheses",
+            "z_score": 5.816,
+            "log_odds_delta": 2.4504,
+            "route_count": 17,
+            "route_df": 7,
+            "corpus_df": 15
+          },
+          {
+            "term": "measures",
+            "z_score": 5.503,
+            "log_odds_delta": 2.6067,
+            "route_count": 15,
+            "route_df": 12,
+            "corpus_df": 18
+          },
+          {
+            "term": "explanations",
+            "z_score": 4.962,
+            "log_odds_delta": 1.3545,
+            "route_count": 22,
+            "route_df": 9,
+            "corpus_df": 28
+          },
+          {
+            "term": "outcomes",
+            "z_score": 4.769,
+            "log_odds_delta": 1.48,
+            "route_count": 18,
+            "route_df": 11,
+            "corpus_df": 33
+          },
+          {
+            "term": "uncertainty",
+            "z_score": 4.769,
+            "log_odds_delta": 1.48,
+            "route_count": 18,
+            "route_df": 7,
+            "corpus_df": 21
+          },
+          {
+            "term": "policy",
+            "z_score": 4.529,
+            "log_odds_delta": 2.1571,
+            "route_count": 11,
+            "route_df": 2,
+            "corpus_df": 9
+          },
+          {
+            "term": "perceived",
+            "z_score": 4.44,
+            "log_odds_delta": 1.7179,
+            "route_count": 13,
+            "route_df": 8,
+            "corpus_df": 18
+          },
+          {
+            "term": "costs",
+            "z_score": 4.439,
+            "log_odds_delta": 2.3907,
+            "route_count": 10,
+            "route_df": 7,
+            "corpus_df": 12
+          },
+          {
+            "term": "step",
+            "z_score": 4.377,
+            "log_odds_delta": 1.8024,
+            "route_count": 12,
+            "route_df": 4,
+            "corpus_df": 15
+          }
+        ]
+      },
+      "conceptual": {
+        "route_tokens": 4505,
+        "top_terms": [
+          {
+            "term": "conceptual",
+            "z_score": 6.615,
+            "log_odds_delta": 1.1378,
+            "route_count": 48,
+            "route_df": 16,
+            "corpus_df": 67
+          },
+          {
+            "term": "argumentative",
+            "z_score": 5.772,
+            "log_odds_delta": 2.0545,
+            "route_count": 17,
+            "route_df": 9,
+            "corpus_df": 22
+          },
+          {
+            "term": "craft",
+            "z_score": 5.749,
+            "log_odds_delta": 2.476,
+            "route_count": 15,
+            "route_df": 2,
+            "corpus_df": 5
+          },
+          {
+            "term": "intellectual",
+            "z_score": 5.101,
+            "log_odds_delta": 2.3887,
+            "route_count": 12,
+            "route_df": 8,
+            "corpus_df": 14
+          },
+          {
+            "term": "philosophical",
+            "z_score": 4.745,
+            "log_odds_delta": 2.7528,
+            "route_count": 10,
+            "route_df": 4,
+            "corpus_df": 6
+          },
+          {
+            "term": "objection",
+            "z_score": 4.49,
+            "log_odds_delta": 2.9274,
+            "route_count": 9,
+            "route_df": 4,
+            "corpus_df": 6
+          },
+          {
+            "term": "constructive",
+            "z_score": 4.34,
+            "log_odds_delta": 1.9669,
+            "route_count": 10,
+            "route_df": 4,
+            "corpus_df": 12
+          },
+          {
+            "term": "orientation",
+            "z_score": 4.34,
+            "log_odds_delta": 1.9669,
+            "route_count": 10,
+            "route_df": 2,
+            "corpus_df": 11
+          },
+          {
+            "term": "definitions",
+            "z_score": 4.315,
+            "log_odds_delta": 1.5482,
+            "route_count": 13,
+            "route_df": 6,
+            "corpus_df": 22
+          },
+          {
+            "term": "concepts",
+            "z_score": 4.236,
+            "log_odds_delta": 1.2507,
+            "route_count": 17,
+            "route_df": 8,
+            "corpus_df": 32
+          },
+          {
+            "term": "commitments",
+            "z_score": 4.216,
+            "log_odds_delta": 1.4956,
+            "route_count": 13,
+            "route_df": 6,
+            "corpus_df": 20
+          },
+          {
+            "term": "portfolio",
+            "z_score": 4.133,
+            "log_odds_delta": 2.321,
+            "route_count": 8,
+            "route_df": 2,
+            "corpus_df": 3
+          }
+        ]
+      },
+      "review": {
+        "route_tokens": 3362,
+        "top_terms": [
+          {
+            "term": "review",
+            "z_score": 12.56,
+            "log_odds_delta": 2.306,
+            "route_count": 62,
+            "route_df": 12,
+            "corpus_df": 47
+          },
+          {
+            "term": "synthesis",
+            "z_score": 8.857,
+            "log_odds_delta": 1.7877,
+            "route_count": 40,
+            "route_df": 11,
+            "corpus_df": 50
+          },
+          {
+            "term": "search",
+            "z_score": 6.46,
+            "log_odds_delta": 2.2197,
+            "route_count": 17,
+            "route_df": 9,
+            "corpus_df": 16
+          },
+          {
+            "term": "screening",
+            "z_score": 5.947,
+            "log_odds_delta": 2.6319,
+            "route_count": 13,
+            "route_df": 7,
+            "corpus_df": 11
+          },
+          {
+            "term": "analytical",
+            "z_score": 5.474,
+            "log_odds_delta": 1.4213,
+            "route_count": 21,
+            "route_df": 9,
+            "corpus_df": 30
+          },
+          {
+            "term": "framework",
+            "z_score": 5.092,
+            "log_odds_delta": 1.6254,
+            "route_count": 15,
+            "route_df": 7,
+            "corpus_df": 19
+          },
+          {
+            "term": "publications",
+            "z_score": 4.992,
+            "log_odds_delta": 2.9457,
+            "route_count": 9,
+            "route_df": 6,
+            "corpus_df": 10
+          },
+          {
+            "term": "agenda",
+            "z_score": 4.941,
+            "log_odds_delta": 1.6359,
+            "route_count": 14,
+            "route_df": 7,
+            "corpus_df": 18
+          },
+          {
+            "term": "descriptive",
+            "z_score": 4.935,
+            "log_odds_delta": 1.5535,
+            "route_count": 15,
+            "route_df": 7,
+            "corpus_df": 29
+          },
+          {
+            "term": "mapping",
+            "z_score": 4.916,
+            "log_odds_delta": 2.5532,
+            "route_count": 9,
+            "route_df": 7,
+            "corpus_df": 11
+          },
+          {
+            "term": "categories",
+            "z_score": 4.724,
+            "log_odds_delta": 1.4003,
+            "route_count": 16,
+            "route_df": 8,
+            "corpus_df": 29
+          },
+          {
+            "term": "five",
+            "z_score": 4.562,
+            "log_odds_delta": 1.1634,
+            "route_count": 20,
+            "route_df": 9,
+            "corpus_df": 54
+          }
+        ]
+      },
+      "design": {
+        "route_tokens": 3205,
+        "top_terms": [
+          {
+            "term": "project",
+            "z_score": 6.304,
+            "log_odds_delta": 2.7503,
+            "route_count": 14,
+            "route_df": 7,
+            "corpus_df": 13
+          },
+          {
+            "term": "inquiry",
+            "z_score": 5.962,
+            "log_odds_delta": 1.6363,
+            "route_count": 20,
+            "route_df": 9,
+            "corpus_df": 30
+          },
+          {
+            "term": "material",
+            "z_score": 5.873,
+            "log_odds_delta": 1.3754,
+            "route_count": 25,
+            "route_df": 8,
+            "corpus_df": 38
+          },
+          {
+            "term": "first-person",
+            "z_score": 5.596,
+            "log_odds_delta": 2.7946,
+            "route_count": 11,
+            "route_df": 7,
+            "corpus_df": 12
+          },
+          {
+            "term": "rtd",
+            "z_score": 5.005,
+            "log_odds_delta": 2.5995,
+            "route_count": 9,
+            "route_df": 4,
+            "corpus_df": 7
+          },
+          {
+            "term": "narrative",
+            "z_score": 4.835,
+            "log_odds_delta": 1.6514,
+            "route_count": 13,
+            "route_df": 6,
+            "corpus_df": 21
+          },
+          {
+            "term": "incidents",
+            "z_score": 4.757,
+            "log_odds_delta": 3.1553,
+            "route_count": 8,
+            "route_df": 5,
+            "corpus_df": 8
+          },
+          {
+            "term": "perspective",
+            "z_score": 4.675,
+            "log_odds_delta": 1.7822,
+            "route_count": 11,
+            "route_df": 3,
+            "corpus_df": 16
+          },
+          {
+            "term": "maintenance",
+            "z_score": 4.574,
+            "log_odds_delta": 2.3348,
+            "route_count": 8,
+            "route_df": 2,
+            "corpus_df": 7
+          },
+          {
+            "term": "situated",
+            "z_score": 4.528,
+            "log_odds_delta": 1.2632,
+            "route_count": 17,
+            "route_df": 10,
+            "corpus_df": 41
+          },
+          {
+            "term": "entries",
+            "z_score": 4.468,
+            "log_odds_delta": 3.0266,
+            "route_count": 7,
+            "route_df": 2,
+            "corpus_df": 5
+          },
+          {
+            "term": "reflective",
+            "z_score": 4.428,
+            "log_odds_delta": 1.9252,
+            "route_count": 9,
+            "route_df": 4,
+            "corpus_df": 12
+          }
+        ]
+      },
+      "method": {
+        "route_tokens": 2504,
+        "top_terms": [
+          {
+            "term": "methodological",
+            "z_score": 7.859,
+            "log_odds_delta": 1.7521,
+            "route_count": 29,
+            "route_df": 8,
+            "corpus_df": 44
+          },
+          {
+            "term": "criteria",
+            "z_score": 7.076,
+            "log_odds_delta": 2.3303,
+            "route_count": 17,
+            "route_df": 3,
+            "corpus_df": 17
+          },
+          {
+            "term": "toolkit",
+            "z_score": 5.976,
+            "log_odds_delta": 3.4167,
+            "route_count": 11,
+            "route_df": 2,
+            "corpus_df": 4
+          },
+          {
+            "term": "experience",
+            "z_score": 4.653,
+            "log_odds_delta": 1.2518,
+            "route_count": 17,
+            "route_df": 4,
+            "corpus_df": 42
+          },
+          {
+            "term": "strategy",
+            "z_score": 4.437,
+            "log_odds_delta": 1.9637,
+            "route_count": 8,
+            "route_df": 2,
+            "corpus_df": 14
+          },
+          {
+            "term": "assessment",
+            "z_score": 4.409,
+            "log_odds_delta": 2.1909,
+            "route_count": 7,
+            "route_df": 3,
+            "corpus_df": 8
+          },
+          {
+            "term": "intermediate",
+            "z_score": 4.164,
+            "log_odds_delta": 2.2852,
+            "route_count": 6,
+            "route_df": 3,
+            "corpus_df": 9
+          },
+          {
+            "term": "guidelines",
+            "z_score": 4.076,
+            "log_odds_delta": 2.9314,
+            "route_count": 5,
+            "route_df": 3,
+            "corpus_df": 6
+          },
+          {
+            "term": "desirable",
+            "z_score": 3.903,
+            "log_odds_delta": 2.4349,
+            "route_count": 5,
+            "route_df": 3,
+            "corpus_df": 7
+          },
+          {
+            "term": "cases",
+            "z_score": 3.688,
+            "log_odds_delta": 1.0668,
+            "route_count": 14,
+            "route_df": 6,
+            "corpus_df": 37
+          },
+          {
+            "term": "applicability",
+            "z_score": 3.605,
+            "log_odds_delta": 2.7144,
+            "route_count": 4,
+            "route_df": 4,
+            "corpus_df": 6
+          },
+          {
+            "term": "knowledge",
+            "z_score": 3.592,
+            "log_odds_delta": 0.8229,
+            "route_count": 21,
+            "route_df": 8,
+            "corpus_df": 78
+          }
+        ]
+      },
+      "resource": {
+        "route_tokens": 1810,
+        "top_terms": [
+          {
+            "term": "resource",
+            "z_score": 12.41,
+            "log_odds_delta": 2.8951,
+            "route_count": 39,
+            "route_df": 6,
+            "corpus_df": 23
+          },
+          {
+            "term": "dataset",
+            "z_score": 10.457,
+            "log_odds_delta": 2.8381,
+            "route_count": 28,
+            "route_df": 5,
+            "corpus_df": 22
+          },
+          {
+            "term": "collection",
+            "z_score": 8.075,
+            "log_odds_delta": 2.2672,
+            "route_count": 20,
+            "route_df": 5,
+            "corpus_df": 27
+          },
+          {
+            "term": "datasets",
+            "z_score": 7.034,
+            "log_odds_delta": 2.7215,
+            "route_count": 13,
+            "route_df": 5,
+            "corpus_df": 10
+          },
+          {
+            "term": "annotation",
+            "z_score": 6.631,
+            "log_odds_delta": 2.3523,
+            "route_count": 13,
+            "route_df": 3,
+            "corpus_df": 10
+          },
+          {
+            "term": "screen",
+            "z_score": 6.578,
+            "log_odds_delta": 2.9159,
+            "route_count": 11,
+            "route_df": 3,
+            "corpus_df": 8
+          },
+          {
+            "term": "retrieval",
+            "z_score": 5.268,
+            "log_odds_delta": 2.1606,
+            "route_count": 9,
+            "route_df": 4,
+            "corpus_df": 16
+          },
+          {
+            "term": "app",
+            "z_score": 5.072,
+            "log_odds_delta": 2.589,
+            "route_count": 7,
+            "route_df": 2,
+            "corpus_df": 6
+          },
+          {
+            "term": "downstream",
+            "z_score": 4.979,
+            "log_odds_delta": 2.4744,
+            "route_count": 7,
+            "route_df": 3,
+            "corpus_df": 10
+          },
+          {
+            "term": "annotations",
+            "z_score": 4.894,
+            "log_odds_delta": 3.1129,
+            "route_count": 6,
+            "route_df": 5,
+            "corpus_df": 8
+          },
+          {
+            "term": "quality",
+            "z_score": 4.573,
+            "log_odds_delta": 1.6253,
+            "route_count": 10,
+            "route_df": 4,
+            "corpus_df": 29
+          },
+          {
+            "term": "rico",
+            "z_score": 4.484,
+            "log_odds_delta": 4.576,
+            "route_count": 7,
+            "route_df": 3,
+            "corpus_df": 4
+          }
+        ]
+      }
+    }
+  },
+  "route_similarity": {
+    "method": "Sublinear L2-normalized TF-IDF route centroids + Classical 2D MDS via Jacobi eigendecomposition",
+    "min_doc_freq": 2,
+    "vocab_size": 3722,
+    "routes": [
+      "artifact",
+      "qualitative",
+      "quantitative",
+      "conceptual",
+      "review",
+      "design",
+      "method",
+      "resource"
+    ],
+    "cosine_similarity_matrix": [
+      [
+        1.0,
+        0.4992,
+        0.5908,
+        0.4929,
+        0.4049,
+        0.4398,
+        0.5018,
+        0.4866
+      ],
+      [
+        0.4992,
+        1.0,
+        0.545,
+        0.5949,
+        0.5253,
+        0.5624,
+        0.5106,
+        0.3687
+      ],
+      [
+        0.5908,
+        0.545,
+        1.0,
+        0.4979,
+        0.4292,
+        0.4237,
+        0.4703,
+        0.4154
+      ],
+      [
+        0.4929,
+        0.5949,
+        0.4979,
+        1.0,
+        0.5319,
+        0.5535,
+        0.531,
+        0.3533
+      ],
+      [
+        0.4049,
+        0.5253,
+        0.4292,
+        0.5319,
+        1.0,
+        0.4307,
+        0.436,
+        0.3362
+      ],
+      [
+        0.4398,
+        0.5624,
+        0.4237,
+        0.5535,
+        0.4307,
+        1.0,
+        0.4865,
+        0.3125
+      ],
+      [
+        0.5018,
+        0.5106,
+        0.4703,
+        0.531,
+        0.436,
+        0.4865,
+        1.0,
+        0.3574
+      ],
+      [
+        0.4866,
+        0.3687,
+        0.4154,
+        0.3533,
+        0.3362,
+        0.3125,
+        0.3574,
+        1.0
+      ]
+    ],
+    "mds_coordinates": [
+      {
+        "route": "artifact",
+        "count": 30,
+        "x": -0.317,
+        "y": -0.261
+      },
+      {
+        "route": "qualitative",
+        "count": 25,
+        "x": 0.2196,
+        "y": -0.0166
+      },
+      {
+        "route": "quantitative",
+        "count": 18,
+        "x": -0.1901,
+        "y": -0.2648
+      },
+      {
+        "route": "conceptual",
+        "count": 17,
+        "x": 0.2693,
+        "y": 0.0279
+      },
+      {
+        "route": "review",
+        "count": 12,
+        "x": 0.2351,
+        "y": 0.5477
+      },
+      {
+        "route": "design",
+        "count": 11,
+        "x": 0.325,
+        "y": -0.1188
+      },
+      {
+        "route": "method",
+        "count": 9,
+        "x": 0.098,
+        "y": -0.2337
+      },
+      {
+        "route": "resource",
+        "count": 6,
+        "x": -0.6399,
+        "y": 0.3191
+      }
+    ],
+    "variance_explained_pct": {
+      "dim1": 22.46,
+      "dim2": 16.36,
+      "total_2d": 38.82
+    },
+    "kruskal_stress_1": 0.4922,
+    "nearest_neighbors": {
+      "artifact": [
+        {
+          "route": "quantitative",
+          "cosine": 0.5908
+        },
+        {
+          "route": "method",
+          "cosine": 0.5018
+        },
+        {
+          "route": "qualitative",
+          "cosine": 0.4992
+        }
+      ],
+      "qualitative": [
+        {
+          "route": "conceptual",
+          "cosine": 0.5949
+        },
+        {
+          "route": "design",
+          "cosine": 0.5624
+        },
+        {
+          "route": "quantitative",
+          "cosine": 0.545
+        }
+      ],
+      "quantitative": [
+        {
+          "route": "artifact",
+          "cosine": 0.5908
+        },
+        {
+          "route": "qualitative",
+          "cosine": 0.545
+        },
+        {
+          "route": "conceptual",
+          "cosine": 0.4979
+        }
+      ],
+      "conceptual": [
+        {
+          "route": "qualitative",
+          "cosine": 0.5949
+        },
+        {
+          "route": "design",
+          "cosine": 0.5535
+        },
+        {
+          "route": "review",
+          "cosine": 0.5319
+        }
+      ],
+      "review": [
+        {
+          "route": "conceptual",
+          "cosine": 0.5319
+        },
+        {
+          "route": "qualitative",
+          "cosine": 0.5253
+        },
+        {
+          "route": "method",
+          "cosine": 0.436
+        }
+      ],
+      "design": [
+        {
+          "route": "qualitative",
+          "cosine": 0.5624
+        },
+        {
+          "route": "conceptual",
+          "cosine": 0.5535
+        },
+        {
+          "route": "method",
+          "cosine": 0.4865
+        }
+      ],
+      "method": [
+        {
+          "route": "conceptual",
+          "cosine": 0.531
+        },
+        {
+          "route": "qualitative",
+          "cosine": 0.5106
+        },
+        {
+          "route": "artifact",
+          "cosine": 0.5018
+        }
+      ],
+      "resource": [
+        {
+          "route": "artifact",
+          "cosine": 0.4866
+        },
+        {
+          "route": "quantitative",
+          "cosine": 0.4154
+        },
+        {
+          "route": "qualitative",
+          "cosine": 0.3687
+        }
+      ]
+    }
+  },
+  "guardrail_motifs": {
+    "scope_note": "Counts document how many of the 128 analytical notes match each explicit regex in cleaned non-provenance body sections. Because notes reflect analyst coding priorities as well as source paper moves, these shares characterize the repository archive, not venue-wide frequencies.",
+    "total_notes": 128,
+    "mean_motifs_per_note": 3.24,
+    "motifs": [
+      {
+        "id": "claim_evidence_calibration",
+        "label": "Claim–evidence–warrant calibration",
+        "description": "Distinguishes what evidence actually warrants from broader causal, deployability, or adoption claims.",
+        "regex": "\\b(?:warrant(?:s|ed)?|epistemic|causal claim|overclaim|claim[- ]evidence|inference limit|bounded by|cannot conclude|does not establish|does not prove|supported claim)\\b",
+        "note_count": 119,
+        "pct_of_128_notes": 93.0,
+        "by_route": {
+          "artifact": {
+            "count": 27,
+            "pct_of_route": 90.0
+          },
+          "qualitative": {
+            "count": 24,
+            "pct_of_route": 96.0
+          },
+          "quantitative": {
+            "count": 15,
+            "pct_of_route": 83.3
+          },
+          "conceptual": {
+            "count": 17,
+            "pct_of_route": 100.0
+          },
+          "review": {
+            "count": 12,
+            "pct_of_route": 100.0
+          },
+          "design": {
+            "count": 10,
+            "pct_of_route": 90.9
+          },
+          "method": {
+            "count": 8,
+            "pct_of_route": 88.9
+          },
+          "resource": {
+            "count": 6,
+            "pct_of_route": 100.0
+          }
+        }
+      },
+      {
+        "id": "paragraph_micro_handoff",
+        "label": "Paragraph / sentence-level handoff",
+        "description": "Analyzes sentence-to-sentence cohesion, argument-last structure, or paragraph transitions explicitly.",
+        "regex": "\\b(?:handoff|sentence[- ]level|micro-analysis|argument[- ]last|topic[- ]last|paragraph flow|adjacent paragraph|given[-–]new|sentence sequence)\\b",
+        "note_count": 78,
+        "pct_of_128_notes": 60.9,
+        "by_route": {
+          "artifact": {
+            "count": 22,
+            "pct_of_route": 73.3
+          },
+          "qualitative": {
+            "count": 11,
+            "pct_of_route": 44.0
+          },
+          "quantitative": {
+            "count": 9,
+            "pct_of_route": 50.0
+          },
+          "conceptual": {
+            "count": 13,
+            "pct_of_route": 76.5
+          },
+          "review": {
+            "count": 9,
+            "pct_of_route": 75.0
+          },
+          "design": {
+            "count": 6,
+            "pct_of_route": 54.5
+          },
+          "method": {
+            "count": 4,
+            "pct_of_route": 44.4
+          },
+          "resource": {
+            "count": 4,
+            "pct_of_route": 66.7
+          }
+        }
+      },
+      {
+        "id": "dependency_first_order",
+        "label": "Reader-dependency ordering",
+        "description": "Explains section sequence via conceptual dependencies (what readers must know before the next move).",
+        "regex": "\\b(?:dependency|intelligib(?:le|ility)|before (?:introducing|presenting|turning|the)|reader needs|depends on|argument spine|conceptual order)\\b",
+        "note_count": 57,
+        "pct_of_128_notes": 44.5,
+        "by_route": {
+          "artifact": {
+            "count": 18,
+            "pct_of_route": 60.0
+          },
+          "qualitative": {
+            "count": 8,
+            "pct_of_route": 32.0
+          },
+          "quantitative": {
+            "count": 9,
+            "pct_of_route": 50.0
+          },
+          "conceptual": {
+            "count": 8,
+            "pct_of_route": 47.1
+          },
+          "review": {
+            "count": 2,
+            "pct_of_route": 16.7
+          },
+          "design": {
+            "count": 5,
+            "pct_of_route": 45.5
+          },
+          "method": {
+            "count": 3,
+            "pct_of_route": 33.3
+          },
+          "resource": {
+            "count": 4,
+            "pct_of_route": 66.7
+          }
+        }
+      },
+      {
+        "id": "positionality_power_ethics",
+        "label": "Positionality, power & ethics reflexivity",
+        "description": "Notes author positionality, institutional accountability, stakeholder asymmetry, or consent/labor politics.",
+        "regex": "\\b(?:positionalit\\w+|reflexiv\\w+|institutional|accountab\\w+|power asymmetr\\w+|marginaliz\\w+|consent|ethical\\w*|participant labor|harm)\\b",
+        "note_count": 49,
+        "pct_of_128_notes": 38.3,
+        "by_route": {
+          "artifact": {
+            "count": 1,
+            "pct_of_route": 3.3
+          },
+          "qualitative": {
+            "count": 18,
+            "pct_of_route": 72.0
+          },
+          "quantitative": {
+            "count": 3,
+            "pct_of_route": 16.7
+          },
+          "conceptual": {
+            "count": 9,
+            "pct_of_route": 52.9
+          },
+          "review": {
+            "count": 7,
+            "pct_of_route": 58.3
+          },
+          "design": {
+            "count": 6,
+            "pct_of_route": 54.5
+          },
+          "method": {
+            "count": 3,
+            "pct_of_route": 33.3
+          },
+          "resource": {
+            "count": 2,
+            "pct_of_route": 33.3
+          }
+        }
+      },
+      {
+        "id": "negative_tension_disclosure",
+        "label": "Negative case & tension disclosure",
+        "description": "Keeps failures, ambivalent outcomes, trade-offs, or counterexamples integrated inside substantive argument.",
+        "regex": "\\b(?:negative case|failure mode|ambivalen\\w+|trade-off|counterargument|counterexample|unresolved tension|boundary case|competing interpretation)\\b",
+        "note_count": 34,
+        "pct_of_128_notes": 26.6,
+        "by_route": {
+          "artifact": {
+            "count": 8,
+            "pct_of_route": 26.7
+          },
+          "qualitative": {
+            "count": 8,
+            "pct_of_route": 32.0
+          },
+          "quantitative": {
+            "count": 3,
+            "pct_of_route": 16.7
+          },
+          "conceptual": {
+            "count": 5,
+            "pct_of_route": 29.4
+          },
+          "review": {
+            "count": 0,
+            "pct_of_route": 0.0
+          },
+          "design": {
+            "count": 5,
+            "pct_of_route": 45.5
+          },
+          "method": {
+            "count": 2,
+            "pct_of_route": 22.2
+          },
+          "resource": {
+            "count": 3,
+            "pct_of_route": 50.0
+          }
+        }
+      },
+      {
+        "id": "anti_ceremony_formative",
+        "label": "Anti-ceremony (formative / usability)",
+        "description": "Counters rote Section expectations such as invented formative interviews or compulsory usability tests.",
+        "regex": "\\b(?:obligatory|do not invent|need not|without inventing|formative study is not|generic usability|rote usability|usability test is not|no mandatory|not required to)\\b",
+        "note_count": 27,
+        "pct_of_128_notes": 21.1,
+        "by_route": {
+          "artifact": {
+            "count": 5,
+            "pct_of_route": 16.7
+          },
+          "qualitative": {
+            "count": 6,
+            "pct_of_route": 24.0
+          },
+          "quantitative": {
+            "count": 1,
+            "pct_of_route": 5.6
+          },
+          "conceptual": {
+            "count": 3,
+            "pct_of_route": 17.6
+          },
+          "review": {
+            "count": 4,
+            "pct_of_route": 33.3
+          },
+          "design": {
+            "count": 3,
+            "pct_of_route": 27.3
+          },
+          "method": {
+            "count": 5,
+            "pct_of_route": 55.6
+          },
+          "resource": {
+            "count": 0,
+            "pct_of_route": 0.0
+          }
+        }
+      },
+      {
+        "id": "sample_version_boundary",
+        "label": "Source-version / sample scope bound",
+        "description": "Records preprint vs. proceedings equivalence uncertainty or purposive/convenience sample bounds.",
+        "regex": "\\b(?:author[- ]hosted|preprint|arXiv|version[- ]specific|byte identity|publisher version|small sample|convenience sample|non-representative|unverified award|single[- ]analyst)\\b",
+        "note_count": 26,
+        "pct_of_128_notes": 20.3,
+        "by_route": {
+          "artifact": {
+            "count": 2,
+            "pct_of_route": 6.7
+          },
+          "qualitative": {
+            "count": 14,
+            "pct_of_route": 56.0
+          },
+          "quantitative": {
+            "count": 2,
+            "pct_of_route": 11.1
+          },
+          "conceptual": {
+            "count": 2,
+            "pct_of_route": 11.8
+          },
+          "review": {
+            "count": 2,
+            "pct_of_route": 16.7
+          },
+          "design": {
+            "count": 3,
+            "pct_of_route": 27.3
+          },
+          "method": {
+            "count": 0,
+            "pct_of_route": 0.0
+          },
+          "resource": {
+            "count": 1,
+            "pct_of_route": 16.7
+          }
+        }
+      },
+      {
+        "id": "non_prescription_guard",
+        "label": "Non-prescription / anti-recipe guard",
+        "description": "Explicitly blocks treating one source paper as a universal venue formula or rigid word budget.",
+        "regex": "\\b(?:not a universal|not a general norm|not a fixed recipe|not an exhaustive|not a prescription|not a checklist|no universal|not a formula|no single template|not a venue rule|not a template|not normative|not prescriptive|not frequency|no length generalization|not validated|not a required|do not generalize|cannot generalize|do not copy)\\b",
+        "note_count": 25,
+        "pct_of_128_notes": 19.5,
+        "by_route": {
+          "artifact": {
+            "count": 2,
+            "pct_of_route": 6.7
+          },
+          "qualitative": {
+            "count": 6,
+            "pct_of_route": 24.0
+          },
+          "quantitative": {
+            "count": 2,
+            "pct_of_route": 11.1
+          },
+          "conceptual": {
+            "count": 6,
+            "pct_of_route": 35.3
+          },
+          "review": {
+            "count": 4,
+            "pct_of_route": 33.3
+          },
+          "design": {
+            "count": 2,
+            "pct_of_route": 18.2
+          },
+          "method": {
+            "count": 1,
+            "pct_of_route": 11.1
+          },
+          "resource": {
+            "count": 2,
+            "pct_of_route": 33.3
+          }
+        }
+      }
+    ]
+  },
+  "section_profiles_12": {
+    "scope_note": "12 version-bound extracted-body profiles across 4 distinct extraction protocols. Protocols differ on dehyphenation, citation brackets, and floating captions/tables; percentages describe internal balance within each single paper and must NOT be pooled into a universal budget.",
+    "role_names": [
+      "Opening / Framing",
+      "Literature / Background",
+      "Methods / Formative",
+      "Artifact / Concept Development",
+      "Findings / Evaluation",
+      "Discussion / Closing"
+    ],
+    "papers": [
+      {
+        "id": "P03-trust-think",
+        "short_label": "P03",
+        "venue": "CSCW 2021",
+        "primary_writing_route": "quantitative",
+        "protocol": "Protocol A",
+        "source_file": "counts.json",
+        "protocol_summary": "pdftotext default + frontmatter/citation removal (pilot)",
+        "extracted_body_tokens": 9307,
+        "section_count": 7,
+        "has_aggregated_sections": false,
+        "aggregation_note": null,
+        "role_shares_pct": {
+          "Opening / Framing": 12.43,
+          "Literature / Background": 10.37,
+          "Methods / Formative": 29.39,
+          "Artifact / Concept Development": 0.0,
+          "Findings / Evaluation": 34.36,
+          "Discussion / Closing": 13.45
+        },
+        "sections": [
+          {
+            "section": "Introduction",
+            "tokens": 1157,
+            "percent_of_extracted_body": 12.43,
+            "functional_role": "Opening / Framing"
+          },
+          {
+            "section": "Related work",
+            "tokens": 965,
+            "percent_of_extracted_body": 10.37,
+            "functional_role": "Literature / Background"
+          },
+          {
+            "section": "Experiment",
+            "tokens": 2735,
+            "percent_of_extracted_body": 29.39,
+            "functional_role": "Methods / Formative"
+          },
+          {
+            "section": "Results",
+            "tokens": 983,
+            "percent_of_extracted_body": 10.56,
+            "functional_role": "Findings / Evaluation"
+          },
+          {
+            "section": "Individual-differences analysis",
+            "tokens": 2215,
+            "percent_of_extracted_body": 23.8,
+            "functional_role": "Findings / Evaluation"
+          },
+          {
+            "section": "Discussion",
+            "tokens": 969,
+            "percent_of_extracted_body": 10.41,
+            "functional_role": "Discussion / Closing"
+          },
+          {
+            "section": "Conclusion",
+            "tokens": 283,
+            "percent_of_extracted_body": 3.04,
+            "functional_role": "Discussion / Closing"
+          }
+        ]
+      },
+      {
+        "id": "P07-reexamining",
+        "short_label": "P07",
+        "venue": "CHI 2020",
+        "primary_writing_route": "conceptual",
+        "protocol": "Protocol A",
+        "source_file": "counts.json",
+        "protocol_summary": "pdftotext default + frontmatter/citation removal (pilot)",
+        "extracted_body_tokens": 7009,
+        "section_count": 3,
+        "has_aggregated_sections": true,
+        "aggregation_note": "Remaining argument + Conclusion are merged in Protocol A extraction (`Remaining argument including conclusion`, 72.11%), mapped here to Artifact / Concept Development.",
+        "role_shares_pct": {
+          "Opening / Framing": 8.52,
+          "Literature / Background": 19.38,
+          "Methods / Formative": 0.0,
+          "Artifact / Concept Development": 72.11,
+          "Findings / Evaluation": 0.0,
+          "Discussion / Closing": 0.0
+        },
+        "sections": [
+          {
+            "section": "Introduction",
+            "tokens": 597,
+            "percent_of_extracted_body": 8.52,
+            "functional_role": "Opening / Framing"
+          },
+          {
+            "section": "Related work",
+            "tokens": 1358,
+            "percent_of_extracted_body": 19.38,
+            "functional_role": "Literature / Background"
+          },
+          {
+            "section": "Remaining argument including conclusion",
+            "tokens": 5054,
+            "percent_of_extracted_body": 72.11,
+            "functional_role": "Artifact / Concept Development"
+          }
+        ]
+      },
+      {
+        "id": "P98-accessible-collaboration",
+        "short_label": "P98",
+        "venue": "CSCW 2019",
+        "primary_writing_route": "qualitative",
+        "protocol": "Protocol B",
+        "source_file": "empirical-sections.json",
+        "protocol_summary": "pdftotext -bbox lexicographic coordinates",
+        "extracted_body_tokens": 11697,
+        "section_count": 6,
+        "has_aggregated_sections": false,
+        "aggregation_note": null,
+        "role_shares_pct": {
+          "Opening / Framing": 5.79,
+          "Literature / Background": 10.84,
+          "Methods / Formative": 5.75,
+          "Artifact / Concept Development": 0.0,
+          "Findings / Evaluation": 59.05,
+          "Discussion / Closing": 18.57
+        },
+        "sections": [
+          {
+            "section": "Introduction",
+            "tokens": 677,
+            "percent_of_extracted_body": 5.79,
+            "functional_role": "Opening / Framing"
+          },
+          {
+            "section": "Related work",
+            "tokens": 1268,
+            "percent_of_extracted_body": 10.84,
+            "functional_role": "Literature / Background"
+          },
+          {
+            "section": "Method",
+            "tokens": 673,
+            "percent_of_extracted_body": 5.75,
+            "functional_role": "Methods / Formative"
+          },
+          {
+            "section": "Findings",
+            "tokens": 6907,
+            "percent_of_extracted_body": 59.05,
+            "functional_role": "Findings / Evaluation"
+          },
+          {
+            "section": "Discussion",
+            "tokens": 2027,
+            "percent_of_extracted_body": 17.33,
+            "functional_role": "Discussion / Closing"
+          },
+          {
+            "section": "Conclusion",
+            "tokens": 145,
+            "percent_of_extracted_body": 1.24,
+            "functional_role": "Discussion / Closing"
+          }
+        ]
+      },
+      {
+        "id": "P102-dance-physicalisations",
+        "short_label": "P102",
+        "venue": "DIS 2024",
+        "primary_writing_route": "design",
+        "protocol": "Protocol B",
+        "source_file": "empirical-sections.json",
+        "protocol_summary": "pdftotext -bbox lexicographic coordinates",
+        "extracted_body_tokens": 11780,
+        "section_count": 9,
+        "has_aggregated_sections": false,
+        "aggregation_note": null,
+        "role_shares_pct": {
+          "Opening / Framing": 11.14,
+          "Literature / Background": 11.97,
+          "Methods / Formative": 12.98,
+          "Artifact / Concept Development": 25.08,
+          "Findings / Evaluation": 18.36,
+          "Discussion / Closing": 20.48
+        },
+        "sections": [
+          {
+            "section": "Introduction",
+            "tokens": 529,
+            "percent_of_extracted_body": 4.49,
+            "functional_role": "Opening / Framing"
+          },
+          {
+            "section": "The origin of the project",
+            "tokens": 783,
+            "percent_of_extracted_body": 6.65,
+            "functional_role": "Opening / Framing"
+          },
+          {
+            "section": "Related work",
+            "tokens": 1410,
+            "percent_of_extracted_body": 11.97,
+            "functional_role": "Literature / Background"
+          },
+          {
+            "section": "Methods",
+            "tokens": 820,
+            "percent_of_extracted_body": 6.96,
+            "functional_role": "Methods / Formative"
+          },
+          {
+            "section": "Learning the Duncan dance repertoire and collecting data",
+            "tokens": 709,
+            "percent_of_extracted_body": 6.02,
+            "functional_role": "Methods / Formative"
+          },
+          {
+            "section": "Designing the artefacts",
+            "tokens": 2954,
+            "percent_of_extracted_body": 25.08,
+            "functional_role": "Artifact / Concept Development"
+          },
+          {
+            "section": "Interacting with the data",
+            "tokens": 2163,
+            "percent_of_extracted_body": 18.36,
+            "functional_role": "Findings / Evaluation"
+          },
+          {
+            "section": "Discussion",
+            "tokens": 2203,
+            "percent_of_extracted_body": 18.7,
+            "functional_role": "Discussion / Closing"
+          },
+          {
+            "section": "Conclusion",
+            "tokens": 209,
+            "percent_of_extracted_body": 1.77,
+            "functional_role": "Discussion / Closing"
+          }
+        ]
+      },
+      {
+        "id": "P61-accessibility-review",
+        "short_label": "P61",
+        "venue": "CHI 2021",
+        "primary_writing_route": "review",
+        "protocol": "Protocol C",
+        "source_file": "additional-sections.json",
+        "protocol_summary": "pdftotext default + normalized page character spans",
+        "extracted_body_tokens": 11363,
+        "section_count": 6,
+        "has_aggregated_sections": false,
+        "aggregation_note": null,
+        "role_shares_pct": {
+          "Opening / Framing": 5.22,
+          "Literature / Background": 12.19,
+          "Methods / Formative": 21.01,
+          "Artifact / Concept Development": 0.0,
+          "Findings / Evaluation": 42.08,
+          "Discussion / Closing": 19.51
+        },
+        "sections": [
+          {
+            "section": "Introduction",
+            "tokens": 593,
+            "percent_of_extracted_body": 5.22,
+            "functional_role": "Opening / Framing"
+          },
+          {
+            "section": "Background and Related Work",
+            "tokens": 1385,
+            "percent_of_extracted_body": 12.19,
+            "functional_role": "Literature / Background"
+          },
+          {
+            "section": "Method",
+            "tokens": 2387,
+            "percent_of_extracted_body": 21.01,
+            "functional_role": "Methods / Formative"
+          },
+          {
+            "section": "Results",
+            "tokens": 4781,
+            "percent_of_extracted_body": 42.08,
+            "functional_role": "Findings / Evaluation"
+          },
+          {
+            "section": "Discussion",
+            "tokens": 2079,
+            "percent_of_extracted_body": 18.3,
+            "functional_role": "Discussion / Closing"
+          },
+          {
+            "section": "Conclusion",
+            "tokens": 138,
+            "percent_of_extracted_body": 1.21,
+            "functional_role": "Discussion / Closing"
+          }
+        ]
+      },
+      {
+        "id": "P64-typing",
+        "short_label": "P64",
+        "venue": "CHI 2018",
+        "primary_writing_route": "quantitative",
+        "protocol": "Protocol C",
+        "source_file": "additional-sections.json",
+        "protocol_summary": "pdftotext default + normalized page character spans",
+        "extracted_body_tokens": 8514,
+        "section_count": 5,
+        "has_aggregated_sections": true,
+        "aggregation_note": "Preprocessing/Analysis and Results/Clustering/Summary are paired at extraction boundaries (`additional-sections.json`).",
+        "role_shares_pct": {
+          "Opening / Framing": 7.87,
+          "Literature / Background": 10.69,
+          "Methods / Formative": 21.02,
+          "Artifact / Concept Development": 0.0,
+          "Findings / Evaluation": 60.07,
+          "Discussion / Closing": 0.35
+        },
+        "sections": [
+          {
+            "section": "Introduction",
+            "tokens": 670,
+            "percent_of_extracted_body": 7.87,
+            "functional_role": "Opening / Framing"
+          },
+          {
+            "section": "Background and Related Work",
+            "tokens": 910,
+            "percent_of_extracted_body": 10.69,
+            "functional_role": "Literature / Background"
+          },
+          {
+            "section": "Data Collection + Preprocessing and Data Analysis",
+            "tokens": 1790,
+            "percent_of_extracted_body": 21.02,
+            "functional_role": "Methods / Formative"
+          },
+          {
+            "section": "Results + Keystroke-Level Clustering + Summary",
+            "tokens": 5114,
+            "percent_of_extracted_body": 60.07,
+            "functional_role": "Findings / Evaluation"
+          },
+          {
+            "section": "The 136M Keystrokes Dataset",
+            "tokens": 30,
+            "percent_of_extracted_body": 0.35,
+            "functional_role": "Discussion / Closing"
+          }
+        ]
+      },
+      {
+        "id": "P80-inform",
+        "short_label": "P80",
+        "venue": "UIST 2013",
+        "primary_writing_route": "artifact",
+        "protocol": "Protocol C",
+        "source_file": "additional-sections.json",
+        "protocol_summary": "pdftotext default + normalized page character spans",
+        "extracted_body_tokens": 6938,
+        "section_count": 6,
+        "has_aggregated_sections": true,
+        "aggregation_note": "Introduction + Contributions + Related Work are aggregated (26.55%) because teaser/column layout interleaves them (`additional-sections.json`).",
+        "role_shares_pct": {
+          "Opening / Framing": 26.55,
+          "Literature / Background": 0.0,
+          "Methods / Formative": 0.0,
+          "Artifact / Concept Development": 61.03,
+          "Findings / Evaluation": 0.0,
+          "Discussion / Closing": 12.42
+        },
+        "sections": [
+          {
+            "section": "Introduction + Contributions + Related Work",
+            "tokens": 1842,
+            "percent_of_extracted_body": 26.55,
+            "functional_role": "Opening / Framing"
+          },
+          {
+            "section": "Dynamic Affordances and Constraints",
+            "tokens": 2513,
+            "percent_of_extracted_body": 36.22,
+            "functional_role": "Artifact / Concept Development"
+          },
+          {
+            "section": "Demonstration Applications",
+            "tokens": 764,
+            "percent_of_extracted_body": 11.01,
+            "functional_role": "Artifact / Concept Development"
+          },
+          {
+            "section": "Implementation",
+            "tokens": 957,
+            "percent_of_extracted_body": 13.79,
+            "functional_role": "Artifact / Concept Development"
+          },
+          {
+            "section": "Discussion and Future Work",
+            "tokens": 765,
+            "percent_of_extracted_body": 11.03,
+            "functional_role": "Discussion / Closing"
+          },
+          {
+            "section": "Conclusions",
+            "tokens": 97,
+            "percent_of_extracted_body": 1.4,
+            "functional_role": "Discussion / Closing"
+          }
+        ]
+      },
+      {
+        "id": "P09-historicism",
+        "short_label": "P09",
+        "venue": "CSCW 2021",
+        "primary_writing_route": "conceptual",
+        "protocol": "Protocol D",
+        "source_file": "single-column-sections.json",
+        "protocol_summary": "pdftotext default + disjoint normalized single-column page spans",
+        "extracted_body_tokens": 7438,
+        "section_count": 5,
+        "has_aggregated_sections": false,
+        "aggregation_note": null,
+        "role_shares_pct": {
+          "Opening / Framing": 12.96,
+          "Literature / Background": 25.71,
+          "Methods / Formative": 0.0,
+          "Artifact / Concept Development": 50.95,
+          "Findings / Evaluation": 0.0,
+          "Discussion / Closing": 10.38
+        },
+        "sections": [
+          {
+            "section": "1 Introduction",
+            "tokens": 964,
+            "percent_of_extracted_body": 12.96,
+            "functional_role": "Opening / Framing"
+          },
+          {
+            "section": "2 The Risks of Presentism",
+            "tokens": 573,
+            "percent_of_extracted_body": 7.7,
+            "functional_role": "Literature / Background"
+          },
+          {
+            "section": "3 Touchpoints for an Historicist Sensibility in CSCW",
+            "tokens": 1339,
+            "percent_of_extracted_body": 18.0,
+            "functional_role": "Literature / Background"
+          },
+          {
+            "section": "4 An Historicist Sensibility for CSCW",
+            "tokens": 3790,
+            "percent_of_extracted_body": 50.95,
+            "functional_role": "Artifact / Concept Development"
+          },
+          {
+            "section": "5 Conclusion",
+            "tokens": 772,
+            "percent_of_extracted_body": 10.38,
+            "functional_role": "Discussion / Closing"
+          }
+        ]
+      },
+      {
+        "id": "P118-plant-care",
+        "short_label": "P118",
+        "venue": "DIS 2025",
+        "primary_writing_route": "qualitative",
+        "protocol": "Protocol D",
+        "source_file": "single-column-sections.json",
+        "protocol_summary": "pdftotext default + disjoint normalized single-column page spans",
+        "extracted_body_tokens": 9802,
+        "section_count": 6,
+        "has_aggregated_sections": false,
+        "aggregation_note": null,
+        "role_shares_pct": {
+          "Opening / Framing": 7.26,
+          "Literature / Background": 8.61,
+          "Methods / Formative": 29.49,
+          "Artifact / Concept Development": 0.0,
+          "Findings / Evaluation": 37.57,
+          "Discussion / Closing": 17.06
+        },
+        "sections": [
+          {
+            "section": "1 Introduction",
+            "tokens": 712,
+            "percent_of_extracted_body": 7.26,
+            "functional_role": "Opening / Framing"
+          },
+          {
+            "section": "2 Background [3 BACKGROUND in PDF default reading order]",
+            "tokens": 844,
+            "percent_of_extracted_body": 8.61,
+            "functional_role": "Literature / Background"
+          },
+          {
+            "section": "3 Method",
+            "tokens": 2891,
+            "percent_of_extracted_body": 29.49,
+            "functional_role": "Methods / Formative"
+          },
+          {
+            "section": "4 Findings",
+            "tokens": 3683,
+            "percent_of_extracted_body": 37.57,
+            "functional_role": "Findings / Evaluation"
+          },
+          {
+            "section": "5 Discussion",
+            "tokens": 1560,
+            "percent_of_extracted_body": 15.92,
+            "functional_role": "Discussion / Closing"
+          },
+          {
+            "section": "6 Conclusion",
+            "tokens": 112,
+            "percent_of_extracted_body": 1.14,
+            "functional_role": "Discussion / Closing"
+          }
+        ]
+      },
+      {
+        "id": "P123-digital-legacy",
+        "short_label": "P123",
+        "venue": "CSCW 2023",
+        "primary_writing_route": "review",
+        "protocol": "Protocol D",
+        "source_file": "single-column-sections.json",
+        "protocol_summary": "pdftotext default + disjoint normalized single-column page spans",
+        "extracted_body_tokens": 13029,
+        "section_count": 6,
+        "has_aggregated_sections": false,
+        "aggregation_note": null,
+        "role_shares_pct": {
+          "Opening / Framing": 7.9,
+          "Literature / Background": 0.0,
+          "Methods / Formative": 19.07,
+          "Artifact / Concept Development": 0.0,
+          "Findings / Evaluation": 35.49,
+          "Discussion / Closing": 37.54
+        },
+        "sections": [
+          {
+            "section": "Introduction",
+            "tokens": 1029,
+            "percent_of_extracted_body": 7.9,
+            "functional_role": "Opening / Framing"
+          },
+          {
+            "section": "Methods",
+            "tokens": 2485,
+            "percent_of_extracted_body": 19.07,
+            "functional_role": "Methods / Formative"
+          },
+          {
+            "section": "Findings",
+            "tokens": 4624,
+            "percent_of_extracted_body": 35.49,
+            "functional_role": "Findings / Evaluation"
+          },
+          {
+            "section": "Discussion",
+            "tokens": 4510,
+            "percent_of_extracted_body": 34.62,
+            "functional_role": "Discussion / Closing"
+          },
+          {
+            "section": "Limitations",
+            "tokens": 187,
+            "percent_of_extracted_body": 1.44,
+            "functional_role": "Discussion / Closing"
+          },
+          {
+            "section": "Conclusion",
+            "tokens": 194,
+            "percent_of_extracted_body": 1.49,
+            "functional_role": "Discussion / Closing"
+          }
+        ]
+      },
+      {
+        "id": "P134-chart4blind",
+        "short_label": "P134",
+        "venue": "IUI 2024",
+        "primary_writing_route": "artifact",
+        "protocol": "Protocol D",
+        "source_file": "single-column-sections.json",
+        "protocol_summary": "pdftotext default + disjoint normalized single-column page spans",
+        "extracted_body_tokens": 7003,
+        "section_count": 8,
+        "has_aggregated_sections": false,
+        "aggregation_note": null,
+        "role_shares_pct": {
+          "Opening / Framing": 10.01,
+          "Literature / Background": 13.08,
+          "Methods / Formative": 18.31,
+          "Artifact / Concept Development": 25.55,
+          "Findings / Evaluation": 25.6,
+          "Discussion / Closing": 7.45
+        },
+        "sections": [
+          {
+            "section": "1 Introduction",
+            "tokens": 701,
+            "percent_of_extracted_body": 10.01,
+            "functional_role": "Opening / Framing"
+          },
+          {
+            "section": "2 Related Work",
+            "tokens": 916,
+            "percent_of_extracted_body": 13.08,
+            "functional_role": "Literature / Background"
+          },
+          {
+            "section": "3 Need-Finding Interviews",
+            "tokens": 1282,
+            "percent_of_extracted_body": 18.31,
+            "functional_role": "Methods / Formative"
+          },
+          {
+            "section": "4 The Chart4Blind System",
+            "tokens": 1789,
+            "percent_of_extracted_body": 25.55,
+            "functional_role": "Artifact / Concept Development"
+          },
+          {
+            "section": "5 Usability Study",
+            "tokens": 1398,
+            "percent_of_extracted_body": 19.96,
+            "functional_role": "Findings / Evaluation"
+          },
+          {
+            "section": "6 Exploratory Evaluation of Output Accessibility",
+            "tokens": 395,
+            "percent_of_extracted_body": 5.64,
+            "functional_role": "Findings / Evaluation"
+          },
+          {
+            "section": "7 Limitations and Future Work",
+            "tokens": 369,
+            "percent_of_extracted_body": 5.27,
+            "functional_role": "Discussion / Closing"
+          },
+          {
+            "section": "8 Conclusion",
+            "tokens": 153,
+            "percent_of_extracted_body": 2.18,
+            "functional_role": "Discussion / Closing"
+          }
+        ]
+      },
+      {
+        "id": "P135-invisible-labor",
+        "short_label": "P135",
+        "venue": "CSCW 2021",
+        "primary_writing_route": "quantitative",
+        "protocol": "Protocol D",
+        "source_file": "single-column-sections.json",
+        "protocol_summary": "pdftotext default + disjoint normalized single-column page spans",
+        "extracted_body_tokens": 12419,
+        "section_count": 6,
+        "has_aggregated_sections": false,
+        "aggregation_note": null,
+        "role_shares_pct": {
+          "Opening / Framing": 7.25,
+          "Literature / Background": 7.34,
+          "Methods / Formative": 24.81,
+          "Artifact / Concept Development": 0.0,
+          "Findings / Evaluation": 35.21,
+          "Discussion / Closing": 25.39
+        },
+        "sections": [
+          {
+            "section": "1 Introduction",
+            "tokens": 900,
+            "percent_of_extracted_body": 7.25,
+            "functional_role": "Opening / Framing"
+          },
+          {
+            "section": "2 Related Work",
+            "tokens": 912,
+            "percent_of_extracted_body": 7.34,
+            "functional_role": "Literature / Background"
+          },
+          {
+            "section": "3 Methods",
+            "tokens": 3081,
+            "percent_of_extracted_body": 24.81,
+            "functional_role": "Methods / Formative"
+          },
+          {
+            "section": "4 Results",
+            "tokens": 4373,
+            "percent_of_extracted_body": 35.21,
+            "functional_role": "Findings / Evaluation"
+          },
+          {
+            "section": "5 Discussion",
+            "tokens": 2977,
+            "percent_of_extracted_body": 23.97,
+            "functional_role": "Discussion / Closing"
+          },
+          {
+            "section": "6 Conclusion",
+            "tokens": 176,
+            "percent_of_extracted_body": 1.42,
+            "functional_role": "Discussion / Closing"
+          }
+        ]
+      }
+    ]
+  }
+}
