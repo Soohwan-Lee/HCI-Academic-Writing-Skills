@@ -19,6 +19,8 @@ every paragraph in a manuscript. See the [active plan](../../docs/STRUCTURE-ANAL
 | [S10 UICrit](S10-uicrit.md) | Resource with task utility | Construction → characterization → task branches | Collection, two analyses and utility subsection | Two paragraphs |
 | [S11 Genealogy](S11-genealogy.md) | Historical/sociotechnical interpretation | Eras → cross-era dimensions → implications/method | Complete nine-paragraph analytical dimension | Two paragraphs |
 | [S12 Social Transparency](S12-social-transparency.md) | Concept development through design exploration | Lineage → illustrative design → interpretations → conceptual account | Complete six-paragraph design exploration | Two paragraphs |
+| [S13 Mechanical Sympathy](S13-mechanical-sympathy.md) | Prose RtD articulating relational design qualities | Stance → literature → method/case → quality-by-quality extensions → horizontal grounding | Oscillations (§5.2) and horizontal grounding (§6) | Two paragraphs |
+| [S14 Morse Things](S14-morse-things.md) | Material speculation with priming deployment and workshop | Stance/background → counterfactual object → priming vs. workshop → dialectical findings → philosophical discussion | `Our Study` role split and `Discussion` | Two paragraphs |
 
 Coverage is currently narrow. These first twelve cases illustrate a contrast, not
 saturation, representativeness, or completed coverage of artifact and RtD families.
