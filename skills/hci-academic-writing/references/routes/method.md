@@ -54,7 +54,7 @@ validation/argument and supported benefit. A concise statement of scope is more
 useful than claiming the method is universally rigorous or easy. In the introduction,
 show what existing practice prevents readers from learning or doing, not simply
 that tools are inconvenient. Explain the consequence of the limitation and what
-your method changes.
+the proposed method changes.
 
 Related work should distinguish competing assumptions, intended outputs, evidence
 requirements and practical constraints. Compare like with like: a method aiming to

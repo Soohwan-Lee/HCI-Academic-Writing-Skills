@@ -12,7 +12,7 @@ def render():
     text = '# Evidence lookup by contribution\n\n'
     text += (f'{len(rows)} purposively selected full-text rhetorical analyses, not {len(rows)} quantitative style measurements. '
              'Choose one or two cases matching the knowledge claim and writing problem. '
-             'These links lead to public analytical notes; loading this index does not mean you have read those notes or the papers. '
+             'These links lead to public analytical notes; loading this index does not mean those notes or the papers have been read. '
              'The installed core skill works offline; linked evidence requires repository access or a network. '
              'Primary routes are navigation aids; the knowledge objects below preserve hybrids.\n\n'
              'Section/body estimates (12 papers, 4 protocols): P03, P07, P09, P61, P64, P80, P98, P102, P118, P123, P134, P135. '

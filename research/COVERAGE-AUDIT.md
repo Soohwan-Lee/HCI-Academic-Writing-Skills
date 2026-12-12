@@ -37,7 +37,7 @@ Accessibility, privacy/security, health/care, fabrication, physical interaction,
 
 Public availability and known author/lab networks shaped discovery. Systems and design lineages recur; affiliation strings are not normalized enough to assert independent-lab balance. Awards are verified only where the metadata supplies evidence; unknown award status is not evidence of absence. This corpus cannot estimate acceptance predictors, venue norms, field-wide frequencies or a universal writing style. More non-English, Global South, critical disability, longitudinal, replication and negative-result exemplars would strengthen later editions.
 
-Full-text rhetorical notes cover 128 papers. Numeric body/section extraction covers only seven; selected paragraph-length measurements cover 32 paragraphs in 14 papers. These denominators are different. Original analytical notes were produced with AI agents and reviewed during integration; there is no independent human coding agreement or author-usage validation.
+Full-text rhetorical notes cover 128 papers. Numeric body/section extraction covers twelve papers across four disclosed protocols; selected paragraph-length measurements cover 32 paragraphs in 14 papers. These denominators are different. Original analytical notes were produced with AI agents and reviewed during integration; there is no independent human coding agreement or author-usage validation.
 
 ## Use of analyzed papers in the skill
 

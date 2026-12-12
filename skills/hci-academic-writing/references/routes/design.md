@@ -45,7 +45,7 @@ can be an impoverished framing, an unexplored experiential possibility or a tens
 in existing practice, not only an absent feature.
 
 Related work positions the inquiry among design traditions, concepts, materials and
-prior artifacts. Explain what you inherit and what you reinterpret. Connect theory
+prior artifacts. Explain what the inquiry inherits and what it reinterprets. Connect theory
 to decisions or readings of the designs. If a concept emerges during reflection,
 report that role instead of pretending it dictated the whole process. [P15, Crip
 Reflections on Designing with Plants](https://doi.org/10.1145/3643834.3661509) is a

@@ -48,7 +48,7 @@ appear more decisive.
 Literature is often distributed through the argument. Distinguish sources used to
 state an opposing position, provide a conceptual resource, establish history,
 illustrate a case or support an empirical premise. Represent the strongest relevant
-version of the position being criticized. Explain what your selection includes and
+version of the position being criticized. Explain what the selection includes and
 excludes; purposive selection can be appropriate but should not masquerade as
 exhaustive coverage. Attribute inherited ideas and specify the transformation.
 

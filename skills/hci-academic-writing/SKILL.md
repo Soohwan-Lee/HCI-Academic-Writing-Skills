@@ -92,7 +92,7 @@ also read [Korean-to-English drafting](references/korean-drafting.md).
 ## Maintain the evidence contract
 
 For evidence-sensitive drafting, briefly identify supplied facts and missing facts
-in your working reasoning. Do not complete missing details with familiar defaults:
+in working reasoning. Do not complete missing details with familiar defaults:
 interviews need not be semi-structured, a literature review need not be systematic,
 and a sample of eight does not mean all eight showed the reported behavior.
 When a fact is unknown, omit it or place the **whole missing proposition** in a

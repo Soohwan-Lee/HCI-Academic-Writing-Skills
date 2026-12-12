@@ -43,7 +43,7 @@ paper need not invent an experimental RQ merely to match a template. Abstracts
 must reconcile the actual claim, approach, evidence and contribution. Before data
 exist, future/planned wording and draft result slots preserve that contract.
 Coding the introductions of 75 notes supports this reading: a gap preceded the paper's response
-in all {gb['papers_with_both']} that contained both, yet the 75 followed {d['distinct_sequences']} distinct orders, and systems papers
+in all 38 that contained both, yet the 75 followed 59 distinct orders, and systems papers
 rarely previewed a study while most empirical papers did ([§5d](ANALYSIS-REPORT.md#5d-introduction-move-order-across-75-analysis-notes)).
 
 ## Related work makes a distinction the paper needs
@@ -88,8 +88,8 @@ origin. The skill offers concrete local repairs rather than an authorship detect
 
 ## Length evidence has a smaller denominator
 
-Seven papers have version-bound extracted-body/section estimates; 32 selected
-paragraphs across 14 papers have reproducible length records. Captions, numerals,
+Twelve papers across four disclosed extraction protocols have version-bound extracted-body/section
+estimates; 32 selected paragraphs across 14 papers have reproducible length records. Captions, numerals,
 heading treatment and normalization vary by disclosed protocol. Ambiguous PDF
 sections are aggregated rather than assigned false precision. See
 [measurement methods and replay](measurements/README.md).
