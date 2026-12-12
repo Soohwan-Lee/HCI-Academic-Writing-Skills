@@ -358,7 +358,7 @@ validated experimental optimality. Contrast with `S06` (`P123`) and `S17` (`P122
 
 ### Comparative multi-concept synthesis and dilemma
 
-[P68 What Is Interaction?](https://doi.org/10.1145/3025453.3025765) (CHI 2017 Best Paper;
+[P68 What Is Interaction?](https://doi.org/10.1145/3025453.3025765) (CHI 2017;
 [S19 map](https://github.com/Soohwan-Lee/HCI-Academic-Writing-Skills/blob/main/research/structure-maps/S19-interaction.md))
 recovers seven latent theories of interaction using an upfront unified matrix (`Table 1`),
 shifts to pragmatic scholarly uses (`WHAT WORK DO THE CONCEPTS DO?`), introduces a neutral

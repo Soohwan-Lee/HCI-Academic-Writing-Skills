@@ -47,7 +47,7 @@
   <rect x="302" y="132" width="174" height="20" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="0.9"/>
   <text x="389.0" y="146.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.5" font-weight="700" fill="#92400e" text-anchor="middle">2 · DEPENDENCY GATE</text>
   <text x="302.0" y="170.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="12.5" font-weight="700" fill="#1c2128" text-anchor="start">Organizing Test: &quot;What must readers grasp BEFORE the next section holds?&quot;</text>
-  <text x="302.0" y="188.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="11" font-weight="400" fill="#4d5562" text-anchor="start">44.5% (57/128) of notes base section sequence on reader dependencies, not IMRaD habit</text>
+  <text x="302.0" y="188.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="11" font-weight="400" fill="#4d5562" text-anchor="start">Order sections by what later claims need first, not by IMRaD habit (see S01–S20)</text>
   <line x1="590.0" y1="198.0" x2="590.0" y2="212.0" stroke="#d97706" stroke-width="1.8"/>
   <polygon points="590.0,218.0 586.4,212.0 593.6,212.0" fill="#d97706"/>
   <rect x="286" y="218" width="608" height="462" rx="14" fill="#fcfbf7" stroke="#dfd9cd" stroke-width="1.2"/>
@@ -205,7 +205,7 @@
   <text x="942.0" y="467.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.3" font-weight="500" fill="#4d5562" text-anchor="start">If reordering two sections changes</text>
   <text x="942.0" y="483.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.3" font-weight="600" fill="#4d5562" text-anchor="start">nothing, consolidate or re-order</text>
   <rect x="932" y="508" width="214" height="72" rx="9" fill="#f0f9ff" stroke="#7dd3fc" stroke-width="1.1"/>
-  <text x="942.0" y="529.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="11.5" font-weight="700" fill="#1c2128" text-anchor="start">Claim–Evidence Ledger (93%)</text>
+  <text x="942.0" y="529.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="11.5" font-weight="700" fill="#1c2128" text-anchor="start">Claim–Evidence Ledger</text>
   <text x="942.0" y="549.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.3" font-weight="500" fill="#4d5562" text-anchor="start">Keep construct &amp; scope boundaries</text>
   <text x="942.0" y="565.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.3" font-weight="600" fill="#4d5562" text-anchor="start">consistent Abstract → Conclusion</text>
   <rect x="932" y="590" width="214" height="72" rx="9" fill="#fefce8" stroke="#fde047" stroke-width="1.1"/>

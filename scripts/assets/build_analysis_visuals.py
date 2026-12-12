@@ -665,7 +665,7 @@ def build_structuring_flow(lang: str) -> str:
 
         s2_tag = "2 · 의존성 질문 관문 (Dependency Gate)"
         s2_q = "핵심 질문: \"다음 장을 이해하기 위해 독자가 지금 반드시 먼저 알아야 할 것은 무엇인가?\""
-        s2_sub = "44.5%(57/128)의 노트가 섹션 순서를 관습이 아닌 개념적 선후 의존성으로 설명"
+        s2_sub = "IMRaD 관습이 아니라 뒤의 주장이 필요로 하는 선행 지식 순서로 배치 (S01–S20 참고)"
 
         s3_tag = "3 · 조건부 논증 척추 (S01–S20 대표 대조 6유형)"
         s3_sub = "노드 색상은 6대 기능 역할(서론 · 문헌 · 방법 · 아티팩트/개념 · 결과 · 논의)을 뜻하며 필요에 따라 조합·생략"
@@ -684,7 +684,7 @@ def build_structuring_flow(lang: str) -> str:
         gate_hdr = "필수 검증 관문 3단계"
         gates = [
             ("맞바꾸기 시험 (Swap Test)", "인접 섹션 순서를 바꿔도 논지가", "안 무너지면 통합·재배치"),
-            ("주장–근거 대조 (93.0%)", "초록·결론에서 측정 대상과", "한계 경계를 끝까지 유지"),
+            ("주장–근거 대조표", "초록·결론에서 측정 대상과", "한계 경계를 끝까지 유지"),
             ("latex_audit.py --todos", "참조 키·레이블·미해결 TODO를", "자동 점검 후 저자가 최종 확정"),
         ]
         footer = "범위 한정: S01–S20 심층 구조 지도에서 도출한 조건부 출발 도식이며, 고정 학회 양식이나 분량 비율을 강제하지 않습니다."
@@ -742,7 +742,7 @@ def build_structuring_flow(lang: str) -> str:
 
         s2_tag = "2 · DEPENDENCY GATE"
         s2_q = "Organizing Test: \"What must readers grasp BEFORE the next section holds?\""
-        s2_sub = "44.5% (57/128) of notes base section sequence on reader dependencies, not IMRaD habit"
+        s2_sub = "Order sections by what later claims need first, not by IMRaD habit (see S01–S20)"
 
         s3_tag = "3 · CONDITIONAL SPINE ARCHETYPES (CONTRASTED ACROSS S01–S20)"
         s3_sub = "Colors follow the 6 functional roles (Opening, Literature, Methods, Artifact/Concept, Findings, Discussion)"
@@ -761,7 +761,7 @@ def build_structuring_flow(lang: str) -> str:
         gate_hdr = "Three Verification Gates"
         gates = [
             ("Swap Test (architectures.md)", "If reordering two sections changes", "nothing, consolidate or re-order"),
-            ("Claim–Evidence Ledger (93%)", "Keep construct & scope boundaries", "consistent Abstract → Conclusion"),
+            ("Claim–Evidence Ledger", "Keep construct & scope boundaries", "consistent Abstract → Conclusion"),
             ("latex_audit.py --todos", "Verify cites, labels & HCI-TODOs", "with author review before submit"),
         ]
         footer = "Scope boundary: Schematic blueprint synthesized from S01–S20 and architectures.md; conditional starting spines, not fixed venue formulas or budgets."

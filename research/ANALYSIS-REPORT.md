@@ -57,8 +57,8 @@ non-sequential mixed-methods hybrids open for future expansion.
 To examine how rhetorical vocabularies overlap or diverge across routes without relying on
 subjective impression, [analyze_corpus_nlp.py](../scripts/analyze_corpus_nlp.py) strips paper
 titles, IDs, URLs/DOIs, provenance sections, and meta-writing boilerplate from all 128
-analytical notes, computes sublinear L2-normalized TF-IDF document vectors (`min_df = 2`,
-vocab = 2,670 filtered terms before `min_df >= 3` filter), averages route centroids, and
+analytical notes, computes sublinear L2-normalized TF-IDF document vectors (`min_df = 2`, vocabulary
+3,722 terms; the log-odds analysis in §3 uses a stricter `min_df = 3`, 2,670 terms), averages route centroids, and
 projects the resulting cosine distance matrix (`d^2 = 2(1 - cos)`) via exact Jacobi
 classical multidimensional scaling (MDS).
 
@@ -109,6 +109,13 @@ apart:
 - **Resource (`n=6`):** *resource* (`12.41`, 6/6), *dataset* (`10.46`), *collection* (`8.08`),
   *datasets* (`7.03`), *annotation* (`6.63`), *screen* (`6.58`).
 
+**Reading limits.** These are not pure rhetorical signatures. Several top terms restate the
+route label used to sort the notes (*review*, *resource*, *conceptual*, *methodological*), so
+part of the separation is circular; others are topics of a few papers rather than moves
+(*explanation* reflects several XAI papers; *toolkit*, *craft* and *strategy* occur in only
+2 notes of their route; *labor*, *sensing* and *care* are subject matter). Treat the lists
+as a check on what the notes emphasize, not as vocabulary to imitate.
+
 ---
 
 ## 4. Epistemic & Structural Guardrail Motifs Across 128 Notes
@@ -131,9 +138,12 @@ motifs per note):
 **Self-critical finding from motif analysis:** While claim–evidence calibration reaches
 `93.0%` across every route, **positionality, power & ethics reflexivity appears in `72.0%`
 of qualitative notes but only `3.3%` of artifact notes (1/30) and `16.7%` of quantitative
-notes (3/18)**. Both source papers and our own coding tend to compartmentalize ethics and
-stakeholder asymmetry inside social/qualitative routes rather than checking deployment
-harm inside systems or experimental manuscripts — an actionable reminder reinforced by
+notes (3/18)**. This measures the notes, not the source papers: the regex mixes reflexive
+vocabulary (*positionality*, *reflexivity*) with topic words common in CSCW subject matter
+(*institutional*, *harm*, *accountability*, *consent*), and `positionality|reflexiv*` alone
+matches 0/30 artifact and 0/18 quantitative notes versus 8/25 qualitative notes. Read it as
+a gap in how this archive's notes were coded — systems and experimental notes rarely record
+deployment harm or stakeholder asymmetry — and a reminder reinforced by
 [`sociotechnical.md`](../skills/hci-academic-writing/references/sociotechnical.md) and
 [`contribution-catalogue.md`](../skills/hci-academic-writing/references/contribution-catalogue.md).
 
@@ -149,9 +159,10 @@ extractions** strictly by their four disclosed extraction protocols (`A` pilot, 
 `C` dual-column spans, `D` single-column disjoint spans):
 
 - **Artifact/Design (`P80`, `P102`, `P134`) vs. Empirical (`P03`, `P98`, `P118`, `P135`):**
-  Empirical and systematic-review papers devote **41%–71%** of extracted body tokens to
-  combined *Methods + Findings* (`P03`: 63.8%, `P98`: 64.8%, `P118`: 67.1%, `P135`: 60.0%,
-  `P61`: 63.1%, `P123`: 54.6%). By contrast, `P134` splits mass between Formative (`18.3%`),
+  Empirical and systematic-review papers devote **54.6%–81.1%** of extracted body tokens to
+  combined *Methods + Findings* (`P03`: 63.8%, `P64`: 81.1%, `P98`: 64.8%, `P118`: 67.1%,
+  `P135`: 60.0%, `P61`: 63.1%, `P123`: 54.6%; `P64`'s figure is inflated by its aggregated
+  Analysis/Results span), versus 43.9% for the formative-first artifact `P134`. By contrast, `P134` splits mass between Formative (`18.3%`),
   System (`25.6%`), and Usability/Accessibility (`25.6%`), `P102` dedicates `25.1%` to
   designing artifacts and `20.5%` to Discussion/Closing, and `P80` puts `61.0%` into
   capabilities/applications/implementation with zero standalone Method section.
@@ -169,15 +180,18 @@ extractions** strictly by their four disclosed extraction protocols (`A` pilot, 
 
 ## 6. Direct Connection to the Drafting Skill & Reproducibility
 
-Every empirical finding above feeds concrete behavior in `skills/hci-academic-writing`:
+The analyses above are descriptive context for the skill; only items 1, 3 and 4 below
+correspond to edits made to the skill bundle in this revision, and none of the NLP outputs
+has been behavior-tested as a drafting aid:
 
 1. **Quick architecture selection without IMRaD lock-in:** [architectures.md](../skills/hci-academic-writing/references/architectures.md)
    exposes the **20-row Quick Architecture Selector** (`S01–S20`) alongside within-family
    contrasts so drafts pick dependencies matching their knowledge claim rather than imitating
    wrong-route structures.
 2. **Route-specific vocabulary and claim discipline:** [routes/](../skills/hci-academic-writing/references/routes/)
-   pair positive log-odds rhetorical commitments (e.g., mechanism/capability in `artifact`
-   vs. construct harmonization in `review`) with explicit claim-scope checks.
+   already pair route-specific commitments (e.g., mechanism/capability in `artifact` vs.
+   construct harmonization in `review`) with claim-scope checks; the log-odds terms are
+   broadly consistent with them but were not used to revise those files.
 3. **Balanced length awareness:** [word-budgets.md](../skills/hci-academic-writing/references/word-budgets.md)
    pairs the 12 PDF-verified allocations with explicit warnings against pooling across formats.
 4. **Optional pre-draft visual blueprint:** Under `Produce an actionable outline`,
@@ -208,14 +222,16 @@ practical visual workflow highlights four connected stages:
    separate the primary knowledge contribution from method, venue label, and manuscript
    format; mark gaps explicitly as `% HCI-TODO[evidence]`.
 2. **Dependency gate:** Ask what readers must grasp first before subsequent claims hold
-   (`dependency_first_order`: `44.5%` of corpus notes).
+   (the `dependency_first_order` keyword probe matches 44.5% of notes, but 21 of those 57
+   matches come only from generic phrases such as *before the*; it is not evidence of how
+   often source papers justify order by dependency).
 3. **Conditional spine selection (`S01–S20`):** Pick or blend a starting spine matching the
    claim (e.g., capability-first `S01`, formative-first `S03`, sequential elimination
    `S15`, prose/speculative RtD `S13/S14`, comparative conceptual `S19`, harmonized method
    review `S18/S20`).
 4. **Four-level planning & verification:** Co-design sections, subsection questions,
    paragraph claim–evidence units, and sentence handoffs—backed by the **Swap Test**,
-   **Claim–Evidence Ledger** (`93.0%`), and `latex_audit.py --todos`.
+   **Claim–Evidence Ledger**, and `latex_audit.py --todos`.
 
 ### Conceptual architecture for a future visual structuring tool (concept only)
 

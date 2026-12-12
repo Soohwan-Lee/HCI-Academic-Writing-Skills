@@ -1,6 +1,6 @@
 # S19 — Comparative multi-concept synthesis and constructive-power critique
 
-Source: [P68 Interaction](../analyses/P68-interaction.md), CHI 2017 Best Paper,
+Source: [P68 Interaction](../analyses/P68-interaction.md), CHI 2017 (award status unverified in `corpus.json`),
 DOI `10.1145/3025453.3025765` (13 pages, main text pp. 1–10, references pp. 11–13).
 Re-read full section hierarchy and inspected `pdftotext -raw` and `-layout` extractions
 of pp. 1–10 on 2026-12-12. Contrasts with [S12 Social Transparency](S12-social-transparency.md)

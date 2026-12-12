@@ -135,14 +135,14 @@ Claude review of this revision is claimed.
 | Host behavior | Ordinary-session discovery and scoped editing evidence for each supported host; installation tests alone are insufficient |
 
 README rewriting is complete for the current state; keep its evidence table synchronized
+as these gates advance. Paper acquisition is conditional on those gaps, not a quota.
 
 ## Checkpoint — 2026-12-12 (S13–S20, Protocol D measurements, and NLP report)
 
 - **Structure map coverage (`S01–S20`):** Expanded from 12 to **20 deep 4-level structure maps** spanning all 11 families in the coverage matrix (`S13 P43`, `S14 P44`, `S15 P55`, `S16 P16`, `S17 P122`, `S18 P62`, `S19 P68`, `S20 P12`), plus an actionable **Quick architecture selector** in [architectures.md](../skills/hci-academic-writing/references/architectures.md) and within-family synthesis in [SYNTHESIS.md](../research/SYNTHESIS.md). Open within-family gaps are now concentrated in single-map families (`S09` participatory infrastructure, `S10` resource construction) and non-sequential mixed-methods hybrids.
 - **Reproducible body/section expansion (7 → 12 papers):** [measure_single_column_sections.py](../scripts/measure_single_column_sections.py) adds verified disjoint character-offset counts for five single-column PDFs (`P09` 7,438; `P118` 9,802; `P123` 13,029; `P134` 7,003; `P135` 12,419). Protocols A–D remain non-pooled.
 - **Stdlib NLP & editorial visualization pipeline:** [analyze_corpus_nlp.py](../scripts/analyze_corpus_nlp.py) (`--check`) and [build_analysis_visuals.py](../scripts/assets/build_analysis_visuals.py) (`--check`) materialize reproducible route composition, Monroe log-odds terms, TF-IDF cosine + 2D MDS geometry, guardrail motif prevalence across the 128 notes, and 12-paper role allocations in [ANALYSIS-REPORT.md](../research/ANALYSIS-REPORT.md).
-- **Auditor & installer integrity:** `latex_audit.py` fixed BibTeX `%` field truncation, dotted `\input` locators, `\iff` false positives, whitespace label normalization, and expanded cite/ref variants (`tests/latex-audit`: 16 passing; `tests/install`: 10 passing; total 26 passing).
-as these gates advance. Paper acquisition is conditional on those gaps, not a quota.
+- **Auditor & installer integrity:** `latex_audit.py` fixed BibTeX `%` field truncation, dotted `\input` locators, `\iff` false positives, whitespace label normalization, and expanded cite/ref variants (`tests/latex-audit`: 16 passing; `tests/install`: 10 passing; total 26 passing at that checkpoint; see the 2026-12-12 independent review in [REVIEW-LOG.md](REVIEW-LOG.md) for two follow-up regression fixes, now 28).
 
 ## Gemini review integration — 2026-10-31
 
