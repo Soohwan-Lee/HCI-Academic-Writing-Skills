@@ -409,6 +409,27 @@ later claim depends on an earlier definition, case or comparison, preserve that
 order or provide the necessary preview. An early system overview and a later design
 rationale can both be legitimate even when research occurred in another order.
 
+### Optional schematic blueprint (visual spine before prose)
+
+When the author asks to map, compare, or visualize a manuscript's structure before
+drafting, render a compact dependency schematic alongside the outline rather than adding
+extra planning prose. A schematic should fit in one view (`flowchart LR` in Mermaid or
+plain arrow lines in working notes/chat) and show four things for each planned section:
+
+1. **Knowledge output:** what the reader learns here (never an empty `Methods` or
+   `Results` shell without a claim object).
+2. **Dependency edges (`A --> B`):** which definition, design constraint, or empirical
+   case `A` must establish before `B` becomes intelligible.
+3. **Functional role & open evidence boundaries:** label missing materials as open
+   `HCI-TODO[evidence]` dependencies on the node rather than smoothing them over with
+   assumed steps.
+4. **Alternative swap test:** flag any node whose incoming/outgoing edges stay identical
+   when reordered with its neighbor as a candidate for consolidation.
+
+Keep schematics inside chat responses or working notes (`ARCHITECTURE-PLAN.md` or
+Markdown scratch); never insert planning node graphs or labels into compiled `.tex`
+prose.
+
 Coverage note: these twenty source-specific contrasts (`S01–S20`) span all eleven
 structural families documented in the repository, adding within-family variation across
 prose RtD (`S13`, `S14`), sequential multi-study empirical chains (`S15`), documentary
