@@ -25,7 +25,8 @@ every paragraph in a manuscript. See the [active plan](../../docs/STRUCTURE-ANAL
 | [S16 Do Datasets Have Politics?](S16-dataset-politics.md) | Documentary sociotechnical analysis to value tensions | Positionality-first methods → 3-level documentary findings → 4 value trade-offs + counterexamples + recommendations | §3 Methods pipeline and §5.1 Efficiency over Care | Two paragraphs |
 | [S17 Cruising Queer HCI](S17-queer-review.md) | Politically situated critical literature review | Language policy → methods/positionality → timeline → RQ2 discourse → RQ1 genres → audience-split provocations/recs | §7 Provocations and §9 Future Work | Two paragraphs |
 | [S18 Fitts' Law in 3D XR](S18-fitts-review.md) | Construct-harmonizing methodological review | Equations/RW → PRISMA & harmonization rules → facet-organized distributions → comparability recs + checklist appendix | §4.3–§4.5 extraction/bias/synthesis and §6.3 recs | Two paragraphs |
+| [S19 What Is Interaction?](S19-interaction.md) | Comparative multi-concept synthesis & dilemma | Definitional gap → 7 concepts (+ Table 1) → analytical jobs → Bunge determination → blind spots → constructive power & dilemma → revisit | `WHAT WORK DO THE CONCEPTS DO?` and `UNDERSTANDING LIMITS OF CONSTRUCTIVE POWER` | Two paragraphs |
+| [S20 Toolkit Evaluation](S20-toolkit-evaluation.md) | Methodological taxonomy & claim-alignment review | Toolkit goals (G1–G5) → 68-paper prevalence tables → 4 identical-cadence strategies (Why/Tech/Challenges/Opps) → claim-alignment Discussion | `WHAT IS A TOOLKIT?` and `DISCUSSION` | Two paragraphs |
 
-Coverage is currently narrow. These first twelve cases illustrate a contrast, not
-saturation, representativeness, or completed coverage of artifact and RtD families.
+These twenty cases span all 11 structural families in [the structure analysis plan](../../docs/STRUCTURE-ANALYSIS-PLAN.md) and illustrate within-family and cross-family contrasts, not saturation, representativeness, or complete coverage.
 No numeric section or paragraph-length sample is enlarged by these maps.
