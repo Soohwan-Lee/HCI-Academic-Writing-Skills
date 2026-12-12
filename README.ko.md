@@ -12,7 +12,7 @@
 
 <p align="center">
   <a href="skills/hci-academic-writing/SKILL.md"><img src="https://img.shields.io/badge/Agent_Skill-HCI_Writing-173f3c?style=flat-square" alt="Agent skill for HCI writing"></a>
-  <a href="#어디까지-검증했나요"><img src="https://img.shields.io/badge/Local_tests-22_passing-65736d?style=flat-square" alt="설치·LaTeX 점검 로컬 테스트 22개 통과"></a>
+  <a href="#어디까지-검증했나요"><img src="https://img.shields.io/badge/Local_tests-26_passing-65736d?style=flat-square" alt="설치·LaTeX 점검 로컬 테스트 26개 통과"></a>
   <a href="docs/COMPATIBILITY.md"><img src="https://img.shields.io/badge/Python-3.9%2B-65736d?style=flat-square" alt="설치 스크립트는 Python 3.9 이상 필요"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-b75b3e?style=flat-square" alt="MIT license"></a>
 </p>
@@ -218,14 +218,19 @@ sections/evaluation.tex:17 [hci_todo] [evidence] state whether cross-day recogni
 
 ## 어떤 분석을 바탕으로 만들었나요?
 
-**논문 128편의 전문 분석 노트**가 있습니다. CHI 41편, CSCW 25편, UIST 18편, DIS 21편, IUI 21편, 그리고 COMPASS와 Findings of EMNLP 각 1편으로, 서로 다른 연구 방식을 대비할 수 있게 골랐습니다. 이 중 **12편의 심층 구조 지도**는 선택한 부분의 섹션 순서, 전체 문단 흐름, 문장 단위 연결을 추적합니다. 12편의 요약은 스킬 설치본에 함께 들어 있습니다.
+**논문 128편의 전문 분석 노트**가 있습니다. CHI 41편, CSCW 25편, UIST 18편, DIS 21편, IUI 21편, 그리고 COMPASS와 Findings of EMNLP 각 1편으로, 서로 다른 연구 방식을 대비할 수 있게 골랐습니다. 이 중 **20편의 심층 구조 지도**(`S01–S20`)는 11개 구조 패밀리 전체에 걸쳐 선택한 구간의 섹션 순서, 전체 문단 흐름, 문장 단위 연결을 추적합니다. 20편의 요약과 빠른 구조 선택표가 스킬 설치본에 함께 들어 있습니다.
+
+<p align="center">
+  <a href="research/ANALYSIS-REPORT.md"><img src="assets/corpus-landscape-ko.svg" width="1000" alt="HCI 논문 작성 지식 맵: 8개 기여 경로와 7개 학회에 걸친 128편 분석, 11개 구조 패밀리 전체를 다루는 20개 심층 구조 지도(S01–S20), 주요 인식론·구조 가드레일 모티프."></a>
+</p>
 
 | 근거 | 확인할 곳 |
 |---|---|
 | 논문 선정, 출처, 분석 노트 | [코퍼스](research/CORPUS.md) · [커버리지 점검](research/COVERAGE-AUDIT.md) |
-| 위계, 문단 역할, 문장 흐름 | [구조 지도](research/structure-maps/README.md) |
+| 위계, 문단 역할, 문장 흐름 | [구조 지도 (`S01–S20`)](research/structure-maps/README.md) |
 | 논문 간 해석 | [종합](research/SYNTHESIS.md) · [코퍼스 색인](skills/hci-academic-writing/references/corpus-index.md) |
-| 분량 관찰 | [측정](research/measurements/README.md): 본문·섹션 예시 7편, 14편의 문단 32개 |
+| NLP · 시각화 코퍼스 분석 | [분석 보고서](research/ANALYSIS-REPORT.md) · [nlp-analysis.json](research/measurements/nlp-analysis.json) |
+| 분량 관찰 | [측정](research/measurements/README.md): 본문·섹션 예시 12편(4개 프로토콜), 14편의 문단 32개 |
 | 결정과 리뷰 기록 | [현재 계획](docs/STRUCTURE-ANALYSIS-PLAN.md) · [리뷰 로그](docs/REVIEW-LOG.md) |
 
 교육용으로 의도적으로 고른 사례 모음이며, AI의 도움을 받아 분석하고 통합 과정에서 검토했습니다. 대표 표본이 아니며, 문단 길이나 섹션 비율을 규범으로 제시하지 않습니다.
@@ -234,7 +239,7 @@ sections/evaluation.tex:17 [hci_todo] [evidence] state whether cross-day recogni
 
 | 구분 | 현재 근거 |
 |---|---|
-| **설치 스크립트와 LaTeX 점검 도구** | 자동 테스트 22개: 호스트별 설치 경로, 안전한 재설치, include·인용·레이블 점검, `HCI-TODO` 보고 |
+| **설치 스크립트와 LaTeX 점검 도구** | 자동 테스트 26개: 호스트별 설치 경로, 안전한 재설치, include·인용·레이블 점검, `HCI-TODO` 보고 |
 | **자동 발견 (Claude Code)** | 프로젝트 설정을 켜고 요청마다 1회씩 점검: 스킬 이름 없는 영어·한국어 HCI 요청에서 선택됨. 관련 없는 요청과 HCI가 아닌 논문 요청에서는 선택되지 않음 |
 | **스킬 있음 vs 없음 (Claude Code)** | 회귀 점검용으로 재사용한 초안 작성 과제 2개(홀드아웃 아님)에서 두 블라인드 모델 채점자 모두 수정한 스킬을 택했습니다. 결과물 하나당 근거 없는 세부사항이 스킬 있음 0–1개, 없음 3–7개였습니다. 범위가 정해진 문장 편집은 비슷했습니다. 과제당 1회 실행([보고서](tests/behavior/AB-REPORT.md)) |
 | **Codex·Antigravity 실제 편집** | 아직 검증하지 않음. 두 도구는 블라인드 채점자로만 사용 |
@@ -282,10 +287,10 @@ CHI, CSCW, UIST, DIS, IUI 논문에서 나온 지침과 사례로, 시스템, �
 
 ## 앞으로의 계획
 
-1. 같은 기여 유형 안에서 서로 다른 구조를 더 비교합니다. 특히 RtD, 실증 연구, 리뷰.
+1. 단일 맵만 있는 패밀리(참여 인프라 `S09`, 데이터셋 자원 `S10`)와 비순차 혼합연구 하이브리드 대조를 보강합니다.
 2. 더 많은 과제와 사람 채점자로 스킬 있음/없음 비교를 반복합니다.
 3. Codex와 Antigravity에서 실제 편집을 검증합니다.
-4. 비교 가능한 분량 측정을 늘린 뒤 정량적 지침을 보강합니다.
+4. 현재 비통합 본문·섹션 예시 12편을 넘어 형식 간 비교 가능 측정을 보강한 뒤 정량 지침을 강화합니다.
 
 진행 기준은 [현재 계획](docs/STRUCTURE-ANALYSIS-PLAN.md)에 기록합니다.
 
@@ -302,4 +307,6 @@ CHI, CSCW, UIST, DIS, IUI 논문에서 나온 지침과 사례로, 시스템, �
 python3 -m unittest discover -s tests/install -v
 python3 -m unittest discover -s tests/latex-audit -v
 python3 scripts/build_corpus_index.py --check
+python3 scripts/analyze_corpus_nlp.py --check research/measurements/nlp-analysis.json
+python3 scripts/assets/build_analysis_visuals.py --check
 ```

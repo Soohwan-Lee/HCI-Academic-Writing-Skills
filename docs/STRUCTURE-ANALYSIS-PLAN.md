@@ -1,6 +1,6 @@
 # Contribution-dependent manuscript architecture
 
-Status: active, 2026-10-31. The user superseded the 208-paper count target. This work is
+Status: active, 2026-12-12. The user superseded the 208-paper count target. This work is
 completed through adequate structural coverage and usable guidance, not more titles. User examples of UIST systems and DIS RtD
 illustrate the required depth, not the limits of coverage.
 
@@ -19,7 +19,8 @@ outputs distinct:
 
 A paper-level note with two micro-analyses is not a full hierarchical map. The
 existing 128 notes are a source base, not 128 completed four-level maps. Existing
-numeric measurement remains seven body/section papers and 32 paragraphs in 14
+numeric measurement stands at twelve body/section papers across four disclosed
+protocols and 32 paragraphs in 14
 papers; do not imply those samples grew when adding rhetorical maps.
 
 ## Coverage matrix
@@ -128,12 +129,19 @@ Claude review of this revision is claimed.
 
 | Remaining priority | Completion evidence needed |
 |---|---|
-| Within-family structural alternatives | Source-located contrasts that change outline or paragraph decisions, prioritizing RtD, empirical and review forms |
+| Within-family structural alternatives | `S13–S20` added within-family contrasts across RtD, empirical, documentary/sociotechnical, review, conceptual, and method families; single-map `S09`/`S10` and non-sequential hybrids remain open |
 | Architectural writing behavior | Actual multi-file ACM outline, section-drafting and paragraph-restructuring tasks, with semantic review and recorded repairs |
-| Quantitative guidance | Reproducible additional section/paragraph measurements with comparable denominators and qualified interpretation |
+| Quantitative guidance | Expanded from 7 to 12 reproducible body/section papers (added Protocol D single-column `P09, P118, P123, P134, P135`) plus stdlib NLP analysis ([ANALYSIS-REPORT.md](../research/ANALYSIS-REPORT.md)); cross-format pooling remains intentionally prohibited |
 | Host behavior | Ordinary-session discovery and scoped editing evidence for each supported host; installation tests alone are insufficient |
 
 README rewriting is complete for the current state; keep its evidence table synchronized
+
+## Checkpoint — 2026-12-12 (S13–S20, Protocol D measurements, and NLP report)
+
+- **Structure map coverage (`S01–S20`):** Expanded from 12 to **20 deep 4-level structure maps** spanning all 11 families in the coverage matrix (`S13 P43`, `S14 P44`, `S15 P55`, `S16 P16`, `S17 P122`, `S18 P62`, `S19 P68`, `S20 P12`), plus an actionable **Quick architecture selector** in [architectures.md](../skills/hci-academic-writing/references/architectures.md) and within-family synthesis in [SYNTHESIS.md](../research/SYNTHESIS.md). Open within-family gaps are now concentrated in single-map families (`S09` participatory infrastructure, `S10` resource construction) and non-sequential mixed-methods hybrids.
+- **Reproducible body/section expansion (7 → 12 papers):** [measure_single_column_sections.py](../scripts/measure_single_column_sections.py) adds verified disjoint character-offset counts for five single-column PDFs (`P09` 7,438; `P118` 9,802; `P123` 13,029; `P134` 7,003; `P135` 12,419). Protocols A–D remain non-pooled.
+- **Stdlib NLP & editorial visualization pipeline:** [analyze_corpus_nlp.py](../scripts/analyze_corpus_nlp.py) (`--check`) and [build_analysis_visuals.py](../scripts/assets/build_analysis_visuals.py) (`--check`) materialize reproducible route composition, Monroe log-odds terms, TF-IDF cosine + 2D MDS geometry, guardrail motif prevalence across the 128 notes, and 12-paper role allocations in [ANALYSIS-REPORT.md](../research/ANALYSIS-REPORT.md).
+- **Auditor & installer integrity:** `latex_audit.py` fixed BibTeX `%` field truncation, dotted `\input` locators, `\iff` false positives, whitespace label normalization, and expanded cite/ref variants (`tests/latex-audit`: 16 passing; `tests/install`: 10 passing; total 26 passing).
 as these gates advance. Paper acquisition is conditional on those gaps, not a quota.
 
 ## Gemini review integration — 2026-10-31

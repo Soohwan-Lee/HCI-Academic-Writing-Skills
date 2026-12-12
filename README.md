@@ -12,7 +12,7 @@
 
 <p align="center">
   <a href="skills/hci-academic-writing/SKILL.md"><img src="https://img.shields.io/badge/Agent_Skill-HCI_Writing-173f3c?style=flat-square" alt="Agent skill for HCI writing"></a>
-  <a href="#what-has-been-tested"><img src="https://img.shields.io/badge/Local_tests-22_passing-65736d?style=flat-square" alt="22 local installer and audit tests pass"></a>
+  <a href="#what-has-been-tested"><img src="https://img.shields.io/badge/Local_tests-26_passing-65736d?style=flat-square" alt="26 local installer and audit tests pass"></a>
   <a href="docs/COMPATIBILITY.md"><img src="https://img.shields.io/badge/Python-3.9%2B-65736d?style=flat-square" alt="Installer requires Python 3.9 or later"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-b75b3e?style=flat-square" alt="MIT license"></a>
 </p>
@@ -218,14 +218,19 @@ These are choices, not venue templates. The [architecture guide](skills/hci-acad
 
 ## What the guidance is based on
 
-The repository contains **128 full-text analytical notes**: CHI 41, CSCW 25, UIST 18, DIS 21 and IUI 21, plus one COMPASS and one Findings of EMNLP paper, chosen to contrast forms of inquiry. **12 deeper structure maps** trace section order, complete paragraph sequences and sentence-level flow in selected passages. Summaries of all twelve ship with the skill.
+The repository contains **128 full-text analytical notes**: CHI 41, CSCW 25, UIST 18, DIS 21 and IUI 21, plus one COMPASS and one Findings of EMNLP paper, chosen to contrast forms of inquiry. **20 deeper structure maps** (`S01–S20`) trace section order, complete paragraph sequences and sentence-level flow across all 11 structural families; summaries of all twenty plus the quick architecture selector ship with the skill.
+
+<p align="center">
+  <a href="research/ANALYSIS-REPORT.md"><img src="assets/corpus-landscape-en.svg" width="1000" alt="Corpus knowledge map: 128 analyzed papers across 8 writing routes and 7 venues, 20 deep structure maps spanning all 11 structural families, and top guardrail motifs."></a>
+</p>
 
 | Evidence | Where to inspect it |
 |---|---|
 | Paper selection, sources and notes | [Corpus](research/CORPUS.md) · [coverage audit](research/COVERAGE-AUDIT.md) |
-| Hierarchy, paragraph roles and sentence flow | [Structure maps](research/structure-maps/README.md) |
+| Hierarchy, paragraph roles and sentence flow | [Structure maps (`S01–S20`)](research/structure-maps/README.md) |
 | Cross-paper interpretation | [Synthesis](research/SYNTHESIS.md) · [corpus index](skills/hci-academic-writing/references/corpus-index.md) |
-| Length observations | [Measurements](research/measurements/README.md): 7 body/section examples, 32 paragraphs in 14 papers |
+| NLP & visual corpus analysis | [Analysis report](research/ANALYSIS-REPORT.md) · [nlp-analysis.json](research/measurements/nlp-analysis.json) |
+| Length observations | [Measurements](research/measurements/README.md): 12 body/section examples across 4 protocols, 32 paragraphs in 14 papers |
 | Decisions and reviews | [Active plan](docs/STRUCTURE-ANALYSIS-PLAN.md) · [review log](docs/REVIEW-LOG.md) |
 
 This is a purposive teaching collection analyzed with AI assistance and reviewed during integration. It is not a representative sample, and it does not establish paragraph lengths or section ratios as norms.
@@ -234,7 +239,7 @@ This is a purposive teaching collection analyzed with AI assistance and reviewed
 
 | Layer | Current evidence |
 |---|---|
-| **Installer and LaTeX checker** | 22 automated tests: host-specific layouts, safe reinstall, include/citation/label checks, `HCI-TODO` reporting |
+| **Installer and LaTeX checker** | 26 automated tests: host-specific layouts, safe reinstall, include/citation/label checks, `HCI-TODO` reporting |
 | **Automatic discovery (Claude Code)** | In one check per prompt with project settings enabled: selected for unnamed English and Korean HCI requests; not selected for an unrelated or a non-HCI paper request |
 | **With vs. without the skill (Claude Code)** | On two drafting probes reused as regression checks (not held-out), both blinded model raters preferred the revised skill; unsupported details per output were 0–1 with the skill vs. 3–7 without. Scoped wording edits were comparable. One run per case ([report](tests/behavior/AB-REPORT.md)) |
 | **Codex / Antigravity live editing** | Not yet tested; both were used as blinded raters only |
@@ -282,10 +287,10 @@ You can write requests and notes in Korean. The agent drafts the manuscript text
 
 ## Roadmap
 
-1. Compare more alternative structures within the same contribution type, especially RtD, empirical and review papers.
+1. Expand remaining single-map families (participatory infrastructure `S09`, resource construction `S10`) and non-sequential mixed-methods hybrids.
 2. Repeat the with/without comparison with more cases and a human rater.
 3. Test live editing in Codex and Antigravity.
-4. Expand comparable length measurements before giving stronger quantitative guidance.
+4. Harmonize across formats and expand beyond the 12 non-pooled body/section examples before giving stronger quantitative guidance.
 
 The [active plan](docs/STRUCTURE-ANALYSIS-PLAN.md) tracks these gates.
 
@@ -302,4 +307,6 @@ Run these from the cloned HCI-Academic-Writing-Skills folder:
 python3 -m unittest discover -s tests/install -v
 python3 -m unittest discover -s tests/latex-audit -v
 python3 scripts/build_corpus_index.py --check
+python3 scripts/analyze_corpus_nlp.py --check research/measurements/nlp-analysis.json
+python3 scripts/assets/build_analysis_visuals.py --check
 ```
