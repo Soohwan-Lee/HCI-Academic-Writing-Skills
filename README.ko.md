@@ -12,7 +12,7 @@
 
 <p align="center">
   <a href="skills/hci-academic-writing/SKILL.md"><img src="https://img.shields.io/badge/Agent_Skill-HCI_Writing-173f3c?style=flat-square" alt="Agent skill for HCI writing"></a>
-  <a href="#어디까지-검증했나요"><img src="https://img.shields.io/badge/Local_tests-36_passing-65736d?style=flat-square" alt="설치·LaTeX 점검·구조 비교 로컬 테스트 36개 통과"></a>
+  <a href="#어디까지-검증했나요"><img src="https://img.shields.io/badge/Local_tests-39_passing-65736d?style=flat-square" alt="설치·LaTeX 점검·구조 비교 로컬 테스트 39개 통과"></a>
   <a href="docs/COMPATIBILITY.md"><img src="https://img.shields.io/badge/Python-3.9%2B-65736d?style=flat-square" alt="설치 스크립트는 Python 3.9 이상 필요"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-b75b3e?style=flat-square" alt="MIT license"></a>
 </p>
@@ -218,7 +218,7 @@ sections/evaluation.tex:17 [hci_todo] [evidence] state whether cross-day recogni
 python3 scripts/compare_outline.py path/to/main.tex
 ```
 
-각 `\section` 제목의 역할을 추정하고, 가장 가까운 지도와 그 논증 흐름, 그리고 순서가 어디서 다른지 보여 줍니다(`--roles`로 추정 역할을 직접 지정할 수 있습니다). 차이는 오류가 아니라, 해당 지도와 대조해 확인할 질문으로 보십시오.
+각 `\section` 제목의 역할을 추정하고, 가장 가까운 지도와 그 논증 흐름, 그리고 순서가 어디서 다른지 보여 줍니다(`--roles`로 추정 역할을 직접 지정할 수 있습니다). 차이는 오류가 아니라, 해당 지도와 대조해 확인할 질문으로 보십시오. corpus 논문의 공개 arXiv 원본 17편과 처음 보는 최근 `cs.HC` 원고 38편에 적용했을 때, 역할을 추정하지 못한 섹션 제목은 각각 2.5%와 8.6%였습니다. 원본이 있는 구조 지도 논문 5편에서는 추정 역할이 기존 코딩과 일치했습니다. 다만 도입–문헌–방법–결과–논의–결론처럼 평범한 구조의 원고는 여러 지도와 동률이 됩니다([검증 기록](docs/OUTLINE-TOOL-VALIDATION.md)).
 
 <details>
 <summary><strong>4단계 구조화 청사진</strong></summary>
@@ -280,7 +280,7 @@ python3 scripts/compare_outline.py path/to/main.tex
 
 | 구분 | 현재 근거 |
 |---|---|
-| **설치 스크립트, LaTeX 점검, 원고 구조 비교 도구** | 자동 테스트 36개: 호스트별 설치 경로, 안전한 재설치, include·인용·레이블 점검, `HCI-TODO` 보고, 섹션 역할 추정과 구조 지도 비교 |
+| **설치 스크립트, LaTeX 점검, 원고 구조 비교 도구** | 자동 테스트 39개: 호스트별 설치 경로, 안전한 재설치, include·인용·레이블 점검, `HCI-TODO` 보고, 섹션 역할 추정과 구조 지도 비교 |
 | **자동 발견 (Claude Code)** | 프로젝트 설정을 켜고 요청마다 1회씩 점검: 스킬 이름 없는 영어·한국어 HCI 요청에서 선택됨. 관련 없는 요청과 HCI가 아닌 논문 요청에서는 선택되지 않음 |
 | **스킬 있음 vs 없음 (Claude Code)** | 회귀 점검용으로 재사용한 초안 작성 과제 2개(홀드아웃 아님)에서 두 블라인드 모델 채점자 모두 수정한 스킬을 택했습니다. 결과물 하나당 근거 없는 세부사항이 스킬 있음 0–1개, 없음 3–7개였습니다. 범위가 정해진 문장 편집은 비슷했습니다. 과제당 1회 실행([보고서](tests/behavior/AB-REPORT.md)) |
 | **Codex·Antigravity 실제 편집** | 아직 검증하지 않음. 두 도구는 블라인드 채점자로만 사용 |
