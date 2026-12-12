@@ -12,7 +12,7 @@
 
 <p align="center">
   <a href="skills/hci-academic-writing/SKILL.md"><img src="https://img.shields.io/badge/Agent_Skill-HCI_Writing-173f3c?style=flat-square" alt="Agent skill for HCI writing"></a>
-  <a href="#what-has-been-tested"><img src="https://img.shields.io/badge/Local_tests-26_passing-65736d?style=flat-square" alt="26 local installer and audit tests pass"></a>
+  <a href="#what-has-been-tested"><img src="https://img.shields.io/badge/Local_tests-28_passing-65736d?style=flat-square" alt="28 local installer and audit tests pass"></a>
   <a href="docs/COMPATIBILITY.md"><img src="https://img.shields.io/badge/Python-3.9%2B-65736d?style=flat-square" alt="Installer requires Python 3.9 or later"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-b75b3e?style=flat-square" alt="MIT license"></a>
 </p>
@@ -235,7 +235,7 @@ The repository contains **128 full-text analytical notes**: CHI 41, CSCW 25, UIS
 | Paper selection, sources and notes | [Corpus](research/CORPUS.md) · [coverage audit](research/COVERAGE-AUDIT.md) |
 | Hierarchy, paragraph roles and sentence flow | [Structure maps (`S01–S20`)](research/structure-maps/README.md) |
 | Cross-paper interpretation | [Synthesis](research/SYNTHESIS.md) · [corpus index](skills/hci-academic-writing/references/corpus-index.md) |
-| NLP & visual corpus analysis | [Analysis report](research/ANALYSIS-REPORT.md) · [nlp-analysis.json](research/measurements/nlp-analysis.json) |
+| NLP & visual corpus analysis | [Analysis report](research/ANALYSIS-REPORT.md) · [nlp-analysis.json](research/measurements/nlp-analysis.json): describes what the analysis notes emphasize, not norms of the source papers |
 | Length observations | [Measurements](research/measurements/README.md): 12 body/section examples across 4 protocols, 32 paragraphs in 14 papers |
 | Decisions and reviews | [Active plan](docs/STRUCTURE-ANALYSIS-PLAN.md) · [review log](docs/REVIEW-LOG.md) |
 
@@ -245,7 +245,7 @@ This is a purposive teaching collection analyzed with AI assistance and reviewed
 
 | Layer | Current evidence |
 |---|---|
-| **Installer and LaTeX checker** | 26 automated tests: host-specific layouts, safe reinstall, include/citation/label checks, `HCI-TODO` reporting |
+| **Installer and LaTeX checker** | 28 automated tests: host-specific layouts, safe reinstall, include/citation/label checks, `HCI-TODO` reporting |
 | **Automatic discovery (Claude Code)** | In one check per prompt with project settings enabled: selected for unnamed English and Korean HCI requests; not selected for an unrelated or a non-HCI paper request |
 | **With vs. without the skill (Claude Code)** | On two drafting probes reused as regression checks (not held-out), both blinded model raters preferred the revised skill; unsupported details per output were 0–1 with the skill vs. 3–7 without. Scoped wording edits were comparable. One run per case ([report](tests/behavior/AB-REPORT.md)) |
 | **Codex / Antigravity live editing** | Not yet tested; both were used as blinded raters only |

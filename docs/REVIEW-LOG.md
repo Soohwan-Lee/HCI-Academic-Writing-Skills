@@ -672,3 +672,31 @@ probes. Codex/Antigravity live editing remains untested.
 - **Single-column body/section expansion (7 → 12 papers):** Added [measure_single_column_sections.py](../scripts/measure_single_column_sections.py) and verified disjoint normalized page spans (`P09` 7,438; `P118` 9,802; `P123` 13,029; `P134` 7,003; `P135` 12,419 tokens) against `research/corpus.json` SHA-256 digests (`--check`: 5 pass), updating `word-budgets.md`, `measurements/README.md`, and `build_corpus_index.py`/`corpus-index.md`.
 - **Reproducible stdlib NLP & bilingual/analytical SVGs:** Built [analyze_corpus_nlp.py](../scripts/analyze_corpus_nlp.py) (`nlp-analysis.json`) and [build_analysis_visuals.py](../scripts/assets/build_analysis_visuals.py) (`corpus-landscape-en.svg`, `corpus-landscape-ko.svg`, `rhetorical-map.svg`, `route-distinctive-terms.svg`, `section-profiles.svg`). All five SVGs were rendered to `.local/visual-preview/*.png` with headless Google Chrome, visually inspected, adjusted to remove text/pill collisions and heatmap border overflow, re-rendered, and re-verified (`--check`: 5 SVGs pass). Authored [ANALYSIS-REPORT.md](../research/ANALYSIS-REPORT.md) and updated bilingual READMEs, explicitly keeping purposive-sample notes distinct from SIGCHI population norms and never pooling across Protocols A–D.
 - **Visual paper-structuring schematic & optional skill blueprint:** Extended [build_analysis_visuals.py](../scripts/assets/build_analysis_visuals.py) with bilingual 4-stage structuring diagrams (`paper-structuring-flow-en.svg`, `paper-structuring-flow-ko.svg`, `--check`: 7 SVGs pass, Chrome-inspected), added `Optional schematic blueprint (visual spine before prose)` under outline planning in [architectures.md](../skills/hci-academic-writing/references/architectures.md), documented a conceptual visual-tool architecture (without adding runtime UI bloat) in [ANALYSIS-REPORT.md §7](../research/ANALYSIS-REPORT.md#7-visual-paper-structuring-blueprint--conceptual-system-design), and embedded the schematic diagrams in `README.md` and `README.ko.md`.
+
+## Independent review of `3d755be..b287625` — 2026-12-12
+
+Re-ran all local checks (install 10, LaTeX audit 16, corpus index, NLP and SVG `--check`) and, with
+local PDFs, `measure_single_column_sections.py --check` and `verify_measurements.py` (26/26); all
+reproduced byte-identically. Section-start/end boundaries of the five Protocol D papers were
+inspected and match real headings. Fixes from the review:
+
+- `latex_audit.py`: two regressions against the pre-range version. `\input{foo}` now prefers
+  `foo.tex` over a bare `foo` (TeX/kpathsea order), and a whole-line `%` comment between BibTeX
+  fields no longer swallows later entries. Two regression tests added (28 local tests).
+- `analyze_corpus_nlp.py` / `measure_single_column_sections.py`: `--out` outside the repository no
+  longer raises after writing.
+- `ANALYSIS-REPORT.md`: corrected the TF-IDF vocabulary description (3,722 terms at `min_df = 2`;
+  2,670 is the log-odds vocabulary), replaced the unsupported "41%–71%" Methods+Findings range with
+  the computed 54.6%–81.1% (adding the omitted P64), and narrowed claims: log-odds terms partly
+  restate route labels and paper topics; the ethics motif measures notes, not source papers
+  (`positionality|reflexiv*` alone: artifact 0/30, quantitative 0/18); 21 of 57 dependency-motif
+  matches come only from generic phrases such as "before the"; routes/ files were not revised from
+  the NLP output.
+- `paper-structuring-flow-{en,ko}.svg`: removed regex-match percentages presented as evidence for
+  the dependency gate and claim–evidence ledger.
+- `architectures.md` and `S19`: removed "CHI 2017 Best Paper" for P68, which `corpus.json` records
+  as unverified.
+- `STRUCTURE-ANALYSIS-PLAN.md`: restored a sentence split by the inserted checkpoint section.
+
+Open (not changed): the new selector and eight architecture contrasts have no behavior test;
+motif regexes and the log-odds stoplist still need a label/topic ablation before further use.
