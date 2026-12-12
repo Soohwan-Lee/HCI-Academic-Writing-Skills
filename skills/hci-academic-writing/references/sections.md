@@ -104,7 +104,7 @@ A productive local pattern is **synthesis claim → contrasting evidence → lim
 or tension → positioning consequence**. Not every paragraph needs a gap-ending
 sentence: some define the concepts that make the later gap understandable. Avoid
 repeated “however, little work...” endings when the actual distinctions differ.
-Say whether a prior method is unsuitable for your purpose, rather than globally
+Say whether a prior method is unsuitable for the paper's purpose, rather than globally
 ineffective, when the evidence only supports the narrower claim.
 
 [P53, Recollecting Craft](https://doi.org/10.1145/3610041) organizes scholarship in
