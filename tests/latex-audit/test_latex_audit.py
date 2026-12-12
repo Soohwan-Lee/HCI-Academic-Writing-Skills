@@ -160,6 +160,24 @@ class AuditTests(unittest.TestCase):
         self.assertEqual(len(result['files']), 2)
         self.assertEqual(result['bibliographies'], ['refs.2026.bib'])
 
+    def test_input_prefers_tex_suffix_like_tex(self):
+        result = self.temporary(
+            r'\input{foo}\ref{x}',
+            {'foo': 'no label here', 'foo.tex': r'\label{x}'},
+        )
+        self.assertEqual(result['issues'], [])
+        self.assertIn('foo.tex', result['files'])
+
+    def test_bib_commented_field_line_with_unbalanced_brace(self):
+        bib = (
+            '@article{k1,\n'
+            '  % title={old {draft,\n'
+            '  title={New}, note={50% done}}\n'
+            '@article{k2, title={x}}\n'
+        )
+        result = self.temporary(r'\bibliography{r}\cite{k1,k2}', {'r.bib': bib})
+        self.assertEqual(result['issues'], [])
+
     def test_math_iff_not_treated_as_conditional(self):
         result = self.temporary(r'$A \iff B$ \ref{missing}')
         self.assertEqual(result['errors'], 1)

@@ -94,11 +94,20 @@ def _scan_bib_entry(text, opening, opener):
     """Scan a BibTeX entry body without stripping literal % inside field values."""
     pos = opening + 1
     brace_depth = 1 if opener == '{' else 0
+    top_level = brace_depth
     while pos < len(text):
         c = text[pos]
         if c == '\\':
             pos += 2
             continue
+        if c == '%' and brace_depth == top_level:
+            line_start = text.rfind('\n', 0, pos) + 1
+            if not text[line_start:pos].strip():
+                # A whole-line comment between fields (e.g. a commented-out
+                # field); literal % inside values is preserved.
+                end = text.find('\n', pos)
+                pos = len(text) if end < 0 else end + 1
+                continue
         if c == '{':
             brace_depth += 1
         elif c == '}':
@@ -171,24 +180,22 @@ def audit(root, project_dir=None):
 
     def locate(value, suffix, path, text, offset):
         candidate = Path(value.strip())
-        # TeX resolves relative paths from the compile working directory.
+        # TeX resolves relative paths from the compile working directory and,
+        # like kpathsea, tries NAME + suffix before the bare NAME (so
+        # \input{01.intro} reads 01.intro.tex, and \input{foo} prefers foo.tex).
         exact = (project / candidate).resolve()
-        if not exact.is_relative_to(project):
+        options = [exact]
+        if candidate.suffix != suffix:
+            options.insert(0, (project / Path(str(candidate) + suffix)).resolve())
+        if not all(option.is_relative_to(project) for option in options):
             issue('warning', 'outside_project', path, text, offset,
                   'Skipped path outside project: ' + value)
             uncertain['execution'] = True
             return None
-        if exact.is_file():
-            return exact
-        if candidate.suffix != suffix:
-            with_ext = (project / Path(str(candidate) + suffix)).resolve()
-            if not with_ext.is_relative_to(project):
-                issue('warning', 'outside_project', path, text, offset,
-                      'Skipped path outside project: ' + value)
-                uncertain['execution'] = True
-                return None
-            return with_ext
-        return exact
+        for option in options:
+            if option.is_file():
+                return option
+        return options[0]
 
     def read(path, kind, source=None, text='', offset=0):
         if not path.is_file():
