@@ -72,8 +72,8 @@ opens a conceptual disagreement about how knowledge is valued. Neither requires
 inventing an unstudied population to make a gap.
 
 **What the corpus shows about introduction order.** Among the analyzed introductions
-whose move order was recorded, the problem or gap preceded the paper's own response in every
-case that contained both, and a contribution statement, when present, almost always closed
+whose move order was recorded, the problem or gap preceded the paper's own response in nearly
+every case that contained both, and a contribution statement, when present, almost always closed
 the introduction. Beyond those two regularities the orders varied widely. What changed with
 the kind of contribution was the preview: empirical papers usually previewed method or
 findings, system papers named the system and its capabilities but rarely previewed the study,

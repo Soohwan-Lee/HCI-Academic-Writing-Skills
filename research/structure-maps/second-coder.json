@@ -1,0 +1,2702 @@
+{
+  "status": "Independent blind AI second-coder annotations (Gemini 4 Carbon High) read strictly from raw S01-S20 structure maps (with generated Flow-at-a-glance blocks stripped) and raw P01-P135 analysis notes, without accessing spines.json, flows.json, or intro-moves.json. Measures AI-to-AI inter-coder agreement against the primary AI coder (Claude Opus 5.5); this is NOT human inter-rater validation.",
+  "coded_on": "2026-12-12",
+  "primary_coder": "Claude Opus 5.5 (spines.json, flows.json, intro-moves.json)",
+  "second_coder": "Gemini 4 Carbon High (blind subagent pass over stripped raw maps and notes)",
+  "spines": [
+    {
+      "id": "S01",
+      "sections": [
+        [
+          "Introduction",
+          "O"
+        ],
+        [
+          "Background/related work",
+          "L"
+        ],
+        [
+          "Overview",
+          "A"
+        ],
+        [
+          "Ideation",
+          "A"
+        ],
+        [
+          "Implementation",
+          "A"
+        ],
+        [
+          "Evaluation",
+          "F"
+        ],
+        [
+          "Diary",
+          "F"
+        ],
+        [
+          "Discussion",
+          "D"
+        ],
+        [
+          "Conclusion",
+          "C"
+        ]
+      ],
+      "rationale": "Omitted nested rows 6.5 Measured findings and 6.6 Observations under 6 Evaluation (Rule 1). Coded 4 Ideation as A rather than M because it follows 3 Overview (Rule 3 restricts M to formative inquiry preceding an artifact) and combines conceptual mode rationale (§§4.1-4.2) with participatory embodiment refinement (§§4.3-4.4) to explain the artifact's design; borderline with M noted. Coded 6 Evaluation and 7 Diary as F (Rule 2 and situated-use empirical evidence)."
+    },
+    {
+      "id": "S02",
+      "sections": [
+        [
+          "Abstract and Introduction",
+          "O"
+        ],
+        [
+          "Finished installation and visual/contextual presentation",
+          "A"
+        ],
+        [
+          "Situated collaboration with exploration diagram",
+          "M"
+        ],
+        [
+          "Why bookkeeping? → artifact-as-ledger lens → six-case introduction",
+          "A"
+        ],
+        [
+          "Six case pages",
+          "F"
+        ],
+        [
+          "Discussion opening → cross-cutting themes",
+          "D"
+        ],
+        [
+          "Creating/sharing ledgers → Conclusion",
+          "D"
+        ]
+      ],
+      "rationale": "Omitted the 'p.11, within themes' row because run-in labels within themes are explicitly noted as non-subsections (Rule 1). Coded p.4 ('the conceptual page') as A because it defines and develops the core design-bookkeeping / artifact-as-ledger lens (borderline with L conceptual positioning and M first-person retrospective positioning). Coded pp.5-10 Six case pages as F because they provide the six empirical/reflective analytical case claims and visual evidence synthesized in Discussion (borderline with A design cases). Coded p.12 ('Creating/sharing ledgers → Conclusion') as D because its primary functional job ('How might this practice circulate or be cultivated?') is four paragraphs of prospective cultivation/sharing proposals prior to a brief closing (borderline with C or splitting Conclusion)."
+    },
+    {
+      "id": "S03",
+      "sections": [
+        [
+          "Introduction",
+          "O"
+        ],
+        [
+          "Related work",
+          "L"
+        ],
+        [
+          "Need-finding",
+          "M"
+        ],
+        [
+          "System",
+          "A"
+        ],
+        [
+          "Usability study",
+          "F"
+        ],
+        [
+          "Output-accessibility exploration",
+          "F"
+        ],
+        [
+          "Limitations/future work",
+          "D"
+        ],
+        [
+          "Conclusion",
+          "C"
+        ]
+      ],
+      "rationale": "Omitted nested rows 3.3 Findings, 3.4 Principles, and 5.4 Results/discussion (Rule 1). Coded 3 Need-finding as M per Rule 3 (formative inquiry preceding and shaping the artifact, retaining nested 3.3-3.4 inside the top-level section). Coded 5 Usability study and 6 Output-accessibility exploration as F per Rule 2 (each reports its own setup/procedure and results), and 7 Limitations/future work as D per Rule 5."
+    },
+    {
+      "id": "S04",
+      "sections": [
+        [
+          "Introduction",
+          "O"
+        ],
+        [
+          "Related work",
+          "L"
+        ],
+        [
+          "Study design",
+          "M"
+        ],
+        [
+          "Results",
+          "F"
+        ],
+        [
+          "Discussion",
+          "D"
+        ],
+        [
+          "Conclusion",
+          "C"
+        ]
+      ],
+      "rationale": "Standard 6-section experimental IMRaD spine. LLM advocate treatments sit inside Study design (M) as manipulated experimental conditions rather than a standalone system section (A)."
+    },
+    {
+      "id": "S05",
+      "sections": [
+        [
+          "Introduction",
+          "O"
+        ],
+        [
+          "Related work",
+          "L"
+        ],
+        [
+          "Methods",
+          "M"
+        ],
+        [
+          "Findings",
+          "F"
+        ],
+        [
+          "Discussion",
+          "D"
+        ],
+        [
+          "Conclusion",
+          "C"
+        ]
+      ],
+      "rationale": "Omitted nested rows Surveillance/safety and Atomization/isolation, which expand themes inside Findings (Rule 1). Straightforward O-L-M-F-D-C qualitative sociotechnical spine where conceptual extension occurs inside Discussion (D)."
+    },
+    {
+      "id": "S06",
+      "sections": [
+        [
+          "Introduction",
+          "O"
+        ],
+        [
+          "Methods",
+          "M"
+        ],
+        [
+          "Findings",
+          "F"
+        ],
+        [
+          "Discussion",
+          "D"
+        ],
+        [
+          "Limitations",
+          "D"
+        ],
+        [
+          "Conclusion",
+          "C"
+        ]
+      ],
+      "rationale": "No standalone Related Work (L) section exists in the source. Coded Discussion as D even though its opening subsections construct the three-stage relational lifecycle model, because the top-level section integrates model synthesis with multi-user/generational challenges and disciplinary implications (borderline with A noted). Coded standalone Limitations as D per Rule 5."
+    },
+    {
+      "id": "S07",
+      "sections": [
+        [
+          "Introduction",
+          "O"
+        ],
+        [
+          "Related work",
+          "L"
+        ],
+        [
+          "Criteria",
+          "A"
+        ],
+        [
+          "Method",
+          "M"
+        ],
+        [
+          "Results",
+          "F"
+        ],
+        [
+          "Screening tool",
+          "A"
+        ],
+        [
+          "Discussion",
+          "D"
+        ],
+        [
+          "Conclusion",
+          "C"
+        ]
+      ],
+      "rationale": "Coded Criteria (§3) as A ('criteria' in codebook role A). Coded Method (§4) as M and Results (§5) as F for the manual audit. Coded Screening tool (§6) as A because it introduces and implements a secondary feasibility artifact (design considerations, implementation, and preliminary component evaluation nested under the artifact section rather than a standalone study section; borderline with F noted)."
+    },
+    {
+      "id": "S08",
+      "sections": [
+        [
+          "Opening about HCI's expansion",
+          "O"
+        ],
+        [
+          "Articulating absence",
+          "A"
+        ],
+        [
+          "Discussion",
+          "D"
+        ],
+        [
+          "Practice arguments",
+          "D"
+        ]
+      ],
+      "rationale": "Omitted item 5 (Acknowledgments and references). Coded Articulating absence as A per Rule 4 (argument section of a critical paper). Coded Discussion as D, and Practice arguments as D because it translates the critique into five actionable disciplinary recommendations/implications without a separate closing recap (borderline with A under Rule 4 and C as closing section noted)."
+    },
+    {
+      "id": "S09",
+      "sections": [
+        [
+          "Introduction",
+          "O"
+        ],
+        [
+          "Method and Our Stance",
+          "M"
+        ],
+        [
+          "AMT background",
+          "L"
+        ],
+        [
+          "Motivation",
+          "L"
+        ],
+        [
+          "System",
+          "A"
+        ],
+        [
+          "Discussion",
+          "D"
+        ],
+        [
+          "Ambivalence of activist success",
+          "D"
+        ],
+        [
+          "Unheaded recap",
+          "C"
+        ]
+      ],
+      "rationale": "Coded Method and Our Stance as M ('stance/positionality' in role M). Coded AMT background as L and Motivation (worker rights, fairness, mutual aid/accountability) as L conceptual/normative positioning preceding the system (borderline with A design commitments, O problem framing, or M formative worker concerns). Coded Ambivalence of activist success as D (critical reflection on limits and costs of intervention) and Unheaded recap as C ('closing recap' in role C)."
+    },
+    {
+      "id": "S10",
+      "sections": [
+        [
+          "Introduction",
+          "O"
+        ],
+        [
+          "Related work",
+          "L"
+        ],
+        [
+          "Data collection",
+          "A"
+        ],
+        [
+          "Dataset analysis",
+          "F"
+        ],
+        [
+          "Application",
+          "F"
+        ],
+        [
+          "Discussion",
+          "D"
+        ],
+        [
+          "Limitations",
+          "D"
+        ],
+        [
+          "Conclusion",
+          "C"
+        ]
+      ],
+      "rationale": "Omitted nested rows §5.1, §5.2, and §5.3 under §5 Application (Rule 1), and separated combined row 'Limitations, §7; Conclusion, §8' into §7 Limitations (D per Rule 5) and §8 Conclusion (C). Coded §3 Data collection as A ('dataset construction' in role A). Coded §4 Dataset analysis and §5 Application as F because §4 reports empirical characterization findings of the delivered dataset and §5 reports task experiments and expert-rated validation results (Rule 2; §5 borderline with A prompting pipeline noted)."
+    },
+    {
+      "id": "S11",
+      "sections": [
+        [
+          "Introduction",
+          "O"
+        ],
+        [
+          "Related work",
+          "L"
+        ],
+        [
+          "Methodology",
+          "M"
+        ],
+        [
+          "Four eras",
+          "F"
+        ],
+        [
+          "Three cross-era dimensions",
+          "F"
+        ],
+        [
+          "Discussion",
+          "D"
+        ],
+        [
+          "Conclusion",
+          "C"
+        ]
+      ],
+      "rationale": "Coded both Four eras and Three cross-era dimensions as F, directly matching 'analytical periods or categories' in codebook role F (Three cross-era dimensions also weaves normative/conceptual critique, noted as secondary A character, before §6 Discussion)."
+    },
+    {
+      "id": "S12",
+      "sections": [
+        [
+          "Introduction",
+          "O"
+        ],
+        [
+          "Related work",
+          "L"
+        ],
+        [
+          "Scenario-based design exploration",
+          "A"
+        ],
+        [
+          "Study methods",
+          "M"
+        ],
+        [
+          "Findings",
+          "F"
+        ],
+        [
+          "Discussion",
+          "D"
+        ],
+        [
+          "Limitations",
+          "D"
+        ],
+        [
+          "Conclusion",
+          "C"
+        ]
+      ],
+      "rationale": "Separated combined final row 'Limitations, §7; Conclusion, §8' into two top-level sections: Limitations (D per Rule 5) and Conclusion (C). Coded §3 Scenario-based design exploration as A because it develops the initial concept scope, convergent four-part design vocabulary, and illustrative scenario artifact used as elicitation material in §4 Study methods (M) (borderline with M formative workshops noted)."
+    },
+    {
+      "id": "S13",
+      "sections": [
+        [
+          "Introduction",
+          "O"
+        ],
+        [
+          "Related Work",
+          "L"
+        ],
+        [
+          "Method",
+          "M"
+        ],
+        [
+          "Design Case: How to Train Your Drone",
+          "A"
+        ],
+        [
+          "Articulating the Qualities of Mechanical Sympathy",
+          "F"
+        ],
+        [
+          "Grounding Horizontally",
+          "D"
+        ],
+        [
+          "Summary and Conclusion",
+          "C"
+        ]
+      ],
+      "rationale": "Coded §4 Design Case as A ('design case' in role A). Coded §5 Articulating the Qualities of Mechanical Sympathy as F because it organizes the one-month deployment's empirical participant narratives (Tom's, Justin's, Nora's stories) into three analytical categories/qualities paired with theoretical extensions (strong borderline with A concept development noted). Coded §6 Grounding Horizontally as D because it generalizes the articulated qualities across external HCI systems and bounds ethical/HRI future work after the design case."
+    },
+    {
+      "id": "S14",
+      "sections": [
+        [
+          "Introduction",
+          "O"
+        ],
+        [
+          "Background",
+          "L"
+        ],
+        [
+          "The Morse Things",
+          "A"
+        ],
+        [
+          "Our Study",
+          "M"
+        ],
+        [
+          "Data Analysis",
+          "M"
+        ],
+        [
+          "Findings",
+          "F"
+        ],
+        [
+          "Discussion",
+          "D"
+        ],
+        [
+          "Call for Future Research",
+          "D"
+        ],
+        [
+          "Conclusion",
+          "C"
+        ]
+      ],
+      "rationale": "Coded The Morse Things as A (counterfactual artifact), Our Study and Data Analysis each as M (separate unnumbered top-level method sections for deployment/workshop procedure and grounded-theory coding, with findings reported in Findings = F), and Call for Future Research as D ('future work' in role D)."
+    },
+    {
+      "id": "S15",
+      "sections": [
+        [
+          "Introduction",
+          "O"
+        ],
+        [
+          "Understanding Touch",
+          "O"
+        ],
+        [
+          "Related Work",
+          "L"
+        ],
+        [
+          "Step 1: User Interviews",
+          "F"
+        ],
+        [
+          "Step 2: Picking Candidate Models",
+          "A"
+        ],
+        [
+          "Step 3: Eliminating Models",
+          "F"
+        ],
+        [
+          "Step 4: Evaluating the Models",
+          "F"
+        ],
+        [
+          "Implications for Engineering",
+          "D"
+        ],
+        [
+          "Conclusions",
+          "C"
+        ]
+      ],
+      "rationale": "Coded Understanding Touch (pp. 2-3) as O because it provides an early preview of findings, 4-step pipeline overview, and contribution statement prior to Related Work ('contribution statement, early preview' in role O; borderline with A conceptual-model framing noted). Per Rule 2, coded Steps 1, 3, and 4 as F because each reports its own study procedure and empirical results. Coded Step 2: Picking Candidate Models as A because it constructs/operationalizes the 7x7 model set without an empirical study ('model candidates' in role A)."
+    },
+    {
+      "id": "S16",
+      "sections": [
+        [
+          "Introduction",
+          "O"
+        ],
+        [
+          "Related Work",
+          "L"
+        ],
+        [
+          "Methods",
+          "M"
+        ],
+        [
+          "Findings",
+          "F"
+        ],
+        [
+          "Discussion",
+          "D"
+        ],
+        [
+          "Conclusion",
+          "C"
+        ]
+      ],
+      "rationale": "Unambiguous 6-section O-L-M-F-D-C documentary analysis spine; 3.1 Researcher Positionality is nested within 3 Methods (M), and normative value tensions plus recommendations sit inside 5 Discussion (D)."
+    },
+    {
+      "id": "S17",
+      "sections": [
+        [
+          "Introduction",
+          "O"
+        ],
+        [
+          "Background & A Note on Language",
+          "L"
+        ],
+        [
+          "Methods",
+          "M"
+        ],
+        [
+          "Growth in LGBTQ+ Representation",
+          "F"
+        ],
+        [
+          "How HCI Discusses LGBTQ+ People (RQ2)",
+          "F"
+        ],
+        [
+          "Genres of Queer-Focused HCI Research (RQ1)",
+          "F"
+        ],
+        [
+          "Provocations for Queer HCI",
+          "D"
+        ],
+        [
+          "Recommendations for Broader HCI",
+          "D"
+        ],
+        [
+          "Future Work",
+          "D"
+        ],
+        [
+          "Conclusion",
+          "C"
+        ]
+      ],
+      "rationale": "Omitted Appendix A (Codebook). Coded §2 Background & A Note on Language as L (background / conceptual terminology positioning). Coded §§4-6 as F (corpus timeline and analytical categories answering RQ2 and RQ1). Coded §§7, 8, and 9 all as D ('provocations', 'recommendations', and 'future work'/limitations in role D)."
+    },
+    {
+      "id": "S18",
+      "sections": [
+        [
+          "Introduction",
+          "O"
+        ],
+        [
+          "Related Work",
+          "L"
+        ],
+        [
+          "Motivation and Objectives",
+          "O"
+        ],
+        [
+          "Methodology",
+          "M"
+        ],
+        [
+          "Results",
+          "F"
+        ],
+        [
+          "Discussion",
+          "D"
+        ],
+        [
+          "Conclusions",
+          "C"
+        ]
+      ],
+      "rationale": "Omitted Appendices A & B. Coded §3 Motivation and Objectives as O ('or objectives' in role O), noting its placement after §2 Related Work (L) because the five review tasks depend on §2's Fitts equations."
+    },
+    {
+      "id": "S19",
+      "sections": [
+        [
+          "INTRODUCTION",
+          "O"
+        ],
+        [
+          "MISSING IN ACTION: DEFINITIONS OF INTERACTION",
+          "L"
+        ],
+        [
+          "CONCEPTS OF INTERACTION IN HCI'S THEORIES",
+          "A"
+        ],
+        [
+          "WHAT WORK DO THE CONCEPTS DO?",
+          "A"
+        ],
+        [
+          "CONSTRUING THE HUMAN-COMPUTER RELATIONSHIP",
+          "A"
+        ],
+        [
+          "THREE BLIND SPOTS IN CONCEPTS OF INTERACTION",
+          "A"
+        ],
+        [
+          "UNDERSTANDING LIMITS OF CONSTRUCTIVE POWER",
+          "A"
+        ],
+        [
+          "INTERACTION, REVISITED",
+          "C"
+        ]
+      ],
+      "rationale": "Coded MISSING IN ACTION as L (prior folk/scholarly definitions establishing the gap). Applied Rule 4 strictly to code all five core conceptual argument sections (CONCEPTS OF INTERACTION through UNDERSTANDING LIMITS OF CONSTRUCTIVE POWER) as A, since each builds the comparative taxonomy, pragmatic functions, Bunge metalanguage, shared blind-spot critique, and formalized constructive-power construct/dilemma (THREE BLIND SPOTS and UNDERSTANDING LIMITS have secondary critical/implication resonance with D). Coded INTERACTION, REVISITED as C (closing synthesis revisiting the opening question)."
+    },
+    {
+      "id": "S20",
+      "sections": [
+        [
+          "INTRODUCTION",
+          "O"
+        ],
+        [
+          "WHAT IS A TOOLKIT?",
+          "L"
+        ],
+        [
+          "METHODOLOGY",
+          "M"
+        ],
+        [
+          "TYPE 1: DEMONSTRATION",
+          "F"
+        ],
+        [
+          "TYPE 2: USAGE",
+          "F"
+        ],
+        [
+          "TYPE 3: TECHNICAL PERFORMANCE",
+          "F"
+        ],
+        [
+          "TYPE 4: HEURISTICS",
+          "F"
+        ],
+        [
+          "DISCUSSION",
+          "D"
+        ],
+        [
+          "CONCLUSIONS",
+          "C"
+        ]
+      ],
+      "rationale": "Coded WHAT IS A TOOLKIT? as L because it positions toolkits in prior constructive-research and toolkit meta-literature (Greenberg, Wobbrock & Kientz, Olsen) to establish G1-G5 goals and the claim-alignment premise (borderline with A conceptual taxonomy noted). Coded METHODOLOGY as M (retaining its upfront Table 2 prevalence summary inside M per Rule 1) and TYPE 1-4 as F per Rule 2 ('S20 types' explicitly cited)."
+    }
+  ],
+  "flows_end_to_end": [
+    {
+      "id": "S01",
+      "nodes": [
+        [
+          "Nonvisual navigation cost & early capability preview",
+          "O"
+        ],
+        [
+          "Finished two-mode interaction overview",
+          "A"
+        ],
+        [
+          "Literature-informed rationale, participatory refinement & implementation",
+          "A"
+        ],
+        [
+          "Dual-capability controlled lab evaluation",
+          "F"
+        ],
+        [
+          "Situated insider longitudinal diary",
+          "F"
+        ],
+        [
+          "Prospective contexts & scope boundaries",
+          "D"
+        ]
+      ]
+    },
+    {
+      "id": "S02",
+      "nodes": [
+        [
+          "Supporting-work problem in material-led design",
+          "O"
+        ],
+        [
+          "Finished installation & material complexity",
+          "A"
+        ],
+        [
+          "Situated collaboration & inquiry trajectory",
+          "M"
+        ],
+        [
+          "Design-bookkeeping & artifact-as-ledger conceptual lens",
+          "A"
+        ],
+        [
+          "Six visual cases pairing emergence & interpretation",
+          "F"
+        ],
+        [
+          "Cross-cutting genre themes & ledger-circulation proposals",
+          "D"
+        ]
+      ]
+    },
+    {
+      "id": "S03",
+      "nodes": [
+        [
+          "Chart-conversion problem & dual-evaluation scope",
+          "O"
+        ],
+        [
+          "Formative need-finding & five design principles",
+          "M"
+        ],
+        [
+          "Semi-automatic extraction, rendering & authoring system",
+          "A"
+        ],
+        [
+          "Sighted novice authoring usability evaluation",
+          "F"
+        ],
+        [
+          "Blind recipient output-accessibility exploration",
+          "F"
+        ],
+        [
+          "Operating limitations & prospective extensions",
+          "D"
+        ]
+      ]
+    },
+    {
+      "id": "S04",
+      "nodes": [
+        [
+          "Group AI-reliance problem & dissent trade-offs",
+          "O"
+        ],
+        [
+          "Group deliberation & AI-assisted decision background",
+          "L"
+        ],
+        [
+          "Factorial LLM devil's-advocate study design",
+          "M"
+        ],
+        [
+          "Multi-level accuracy, reliance, perception & deliberation results",
+          "F"
+        ],
+        [
+          "Explanatory puzzles, design-goal tensions & limitations",
+          "D"
+        ]
+      ]
+    },
+    {
+      "id": "S05",
+      "nodes": [
+        [
+          "Care-work inequality framing & porosity lens",
+          "O"
+        ],
+        [
+          "Care labor history, gig moderation & childcare design literature",
+          "L"
+        ],
+        [
+          "Qualitative caregiver interviews & emergent Care.com focus",
+          "M"
+        ],
+        [
+          "Findings across personhood/ranking, surveillance/safety & isolation",
+          "F"
+        ],
+        [
+          "Extended porosity theory & qualified worker-centered directions",
+          "D"
+        ]
+      ]
+    },
+    {
+      "id": "S06",
+      "nodes": [
+        [
+          "Fragmented digital-legacy scholarship & synthesis need",
+          "O"
+        ],
+        [
+          "Corpus selection & two-round qualitative synthesis method",
+          "M"
+        ],
+        [
+          "Descriptive themes on definitions, identity & practices",
+          "F"
+        ],
+        [
+          "Three-stage relational lifecycle model across multi-user & generational shifts",
+          "D"
+        ],
+        [
+          "Social-computing research challenges & scope limitations",
+          "D"
+        ]
+      ]
+    },
+    {
+      "id": "S07",
+      "nodes": [
+        [
+          "Ethics, openness & transparency assessment gap",
+          "O"
+        ],
+        [
+          "Operationalized assessment criteria & rationales",
+          "A"
+        ],
+        [
+          "Two-snapshot published-paper audit method",
+          "M"
+        ],
+        [
+          "Empirical reporting-practice findings & temporal shifts",
+          "F"
+        ],
+        [
+          "Sentence-level automated screening prototype branch",
+          "A"
+        ],
+        [
+          "Practice implications, survey comparison & limitations",
+          "D"
+        ]
+      ]
+    },
+    {
+      "id": "S08",
+      "nodes": [
+        [
+          "Field tendency toward technological intervention & sustainability focus",
+          "O"
+        ],
+        [
+          "Three escalating evaluative questions on non-design & problem framing",
+          "A"
+        ],
+        [
+          "Reframing beyond problem–solution spaces to intervention-in-situation",
+          "D"
+        ],
+        [
+          "Five disciplinary practice recommendations for valuing non-design",
+          "D"
+        ]
+      ]
+    },
+    {
+      "id": "S09",
+      "nodes": [
+        [
+          "Invisible crowdwork framing & activist infrastructure scope",
+          "O"
+        ],
+        [
+          "Activist stance & longitudinal maintenance involvement",
+          "M"
+        ],
+        [
+          "AMT labor background & worker-rights/mutual-aid positioning",
+          "L"
+        ],
+        [
+          "Socio-organizational system design: ratings, bootstrapping & moderation",
+          "A"
+        ],
+        [
+          "Reinterpreting system work as maintenance, tactical quantification & publics",
+          "D"
+        ],
+        [
+          "Ambivalence and structural costs of activist success",
+          "D"
+        ]
+      ]
+    },
+    {
+      "id": "S10",
+      "nodes": [
+        [
+          "UI critique data gap & reusable resource scope",
+          "O"
+        ],
+        [
+          "Screen-critique dataset construction & record schema",
+          "A"
+        ],
+        [
+          "Dataset characterization across topics, tasks, spatial scale & ratings",
+          "F"
+        ],
+        [
+          "Downstream prompting experiments & expert validation",
+          "F"
+        ],
+        [
+          "Demonstrated utility vs. prospective applications, scalability & limits",
+          "D"
+        ]
+      ]
+    },
+    {
+      "id": "S11",
+      "nodes": [
+        [
+          "Digital sexual violence framing & genealogical inquiry",
+          "O"
+        ],
+        [
+          "TFV, image-based abuse & situated cultural-history background",
+          "L"
+        ],
+        [
+          "Archival collection, interpretive analysis & researcher positionality",
+          "M"
+        ],
+        [
+          "Chronological analysis across four sociotechnical eras",
+          "F"
+        ],
+        [
+          "Cross-era analytical dimensions: obscenity, imperceptibility & industry",
+          "F"
+        ],
+        [
+          "Research/design implications & reflection on genealogical method",
+          "D"
+        ]
+      ]
+    },
+    {
+      "id": "S12",
+      "nodes": [
+        [
+          "Socio-organizational gap in algorithm-centered XAI",
+          "O"
+        ],
+        [
+          "XAI & CSCW social-transparency lineage",
+          "L"
+        ],
+        [
+          "Scenario-based design exploration & four-part design vocabulary",
+          "A"
+        ],
+        [
+          "Stakeholder scenario-elicitation interview method",
+          "M"
+        ],
+        [
+          "Findings on contextual levels, design elements, transfer & challenges",
+          "F"
+        ],
+        [
+          "Holistic socio-technical XAI framework & scope boundaries",
+          "D"
+        ]
+      ]
+    },
+    {
+      "id": "S13",
+      "nodes": [
+        [
+          "Domestic machine-control gap & mechanical sympathy stance",
+          "O"
+        ],
+        [
+          "Soma-design lineage, popular-culture provenance & drone interaction space",
+          "L"
+        ],
+        [
+          "RtD co-creation methodology with vertical & horizontal grounding",
+          "M"
+        ],
+        [
+          "Shared-house drone design case & narrative deployment framing",
+          "A"
+        ],
+        [
+          "Quality-by-quality articulation via co-creator stories & soma extensions",
+          "F"
+        ],
+        [
+          "Horizontal grounding across external HCI systems & bounded ethical outlook",
+          "D"
+        ]
+      ]
+    },
+    {
+      "id": "S14",
+      "nodes": [
+        [
+          "Human-centered IoT concession & thing-centered counterfactual question",
+          "O"
+        ],
+        [
+          "IoT critique, postphenomenology & object-oriented philosophy background",
+          "L"
+        ],
+        [
+          "Counterfactual Morse Things artifact design",
+          "A"
+        ],
+        [
+          "Six-week priming deployment, expert co-speculation workshop & coding",
+          "M"
+        ],
+        [
+          "Dialectical findings from humanness to thing-centeredness & gap tensions",
+          "F"
+        ],
+        [
+          "Philosophical withdrawal, non-utilitarian attachment & thing-centered IoT agenda",
+          "D"
+        ]
+      ]
+    },
+    {
+      "id": "S15",
+      "nodes": [
+        [
+          "Touch-offset puzzle, projected-center preview & 4-step funnel",
+          "O"
+        ],
+        [
+          "Bounded user interviews surfacing top-down visual cues",
+          "F"
+        ],
+        [
+          "Operationalizing 7x7 top-down visual candidate half-models",
+          "A"
+        ],
+        [
+          "Sequential elimination experiments across finger posture & head parallax",
+          "F"
+        ],
+        [
+          "Independent high-repetition verification & merged 2D model test",
+          "F"
+        ],
+        [
+          "Engineering translation to button-size spread & simpler camera input",
+          "D"
+        ]
+      ]
+    },
+    {
+      "id": "S16",
+      "nodes": [
+        [
+          "Vision-dataset reliance & missing historical value inquiry",
+          "O"
+        ],
+        [
+          "Value-sensitive design theory & ML dataset-documentation critiques",
+          "L"
+        ],
+        [
+          "Reflexive positionality, 113-dataset sampling funnel & dual coding",
+          "M"
+        ],
+        [
+          "Descriptive findings across authorship practices, data properties & human actors",
+          "F"
+        ],
+        [
+          "Four competing value tensions with counterexamples & recommendations",
+          "D"
+        ]
+      ]
+    },
+    {
+      "id": "S17",
+      "nodes": [
+        [
+          "Queer HCI synthesis gap & three RQs",
+          "O"
+        ],
+        [
+          "Terminology policy & historical naming situatedness",
+          "L"
+        ],
+        [
+          "1,021-paper PRISMA screening, involvement coding & team standpoint",
+          "M"
+        ],
+        [
+          "1997–2022 representation timeline & peripheral/demographic discourse (RQ2)",
+          "F"
+        ],
+        [
+          "Five focal Queer HCI genres & focus-vs.-application tensions (RQ1)",
+          "F"
+        ],
+        [
+          "Audience-split provocations/recommendations, subgroup gaps & method limits",
+          "D"
+        ]
+      ]
+    },
+    {
+      "id": "S18",
+      "nodes": [
+        [
+          "3D XR Fitts' Law inconsistency problem",
+          "O"
+        ],
+        [
+          "Fitts mathematical definitions, ISO 9241 baseline & prior survey gaps",
+          "L"
+        ],
+        [
+          "Field growth curves & five review objectives",
+          "O"
+        ],
+        [
+          "PRISMA screening & construct-harmonization rules across 122 studies",
+          "M"
+        ],
+        [
+          "Facet-by-facet empirical distributions across tasks, measures & samples",
+          "F"
+        ],
+        [
+          "Comparability diagnosis, reporting recommendations & open 3D problems",
+          "D"
+        ]
+      ]
+    },
+    {
+      "id": "S19",
+      "nodes": [
+        [
+          "Definitional ambiguity of 'interaction' in HCI",
+          "O"
+        ],
+        [
+          "Under-specification in folk notions & ongoing definitional debates",
+          "L"
+        ],
+        [
+          "Comparative synthesis of seven canonical interaction concepts",
+          "A"
+        ],
+        [
+          "Four pragmatic scholarly functions & Bunge's determination metalanguage",
+          "A"
+        ],
+        [
+          "Three shared blind spots & constructive-power dilemma",
+          "A"
+        ],
+        [
+          "Closing call for propositions linking determination & boundaries",
+          "C"
+        ]
+      ]
+    },
+    {
+      "id": "S20",
+      "nodes": [
+        [
+          "Toolkit review bottleneck & 68-paper survey scope",
+          "O"
+        ],
+        [
+          "Constructive-research framing, five toolkit goals & claim-fit premise",
+          "L"
+        ],
+        [
+          "68-paper corpus sampling & upfront prevalence taxonomy",
+          "M"
+        ],
+        [
+          "Parallel four-beat analysis across demonstration, usage, performance & heuristics",
+          "F"
+        ],
+        [
+          "Counterfactual removal test, usability-trap critique & infrastructure value",
+          "D"
+        ]
+      ]
+    }
+  ],
+  "flows_fixed_nodes": [
+    {
+      "id": "S01",
+      "nodes": [
+        [
+          "Modes overview",
+          "A"
+        ],
+        [
+          "Workshop rationale",
+          "M"
+        ],
+        [
+          "Implementation",
+          "A"
+        ],
+        [
+          "Capability evals",
+          "F"
+        ],
+        [
+          "Diary & discussion",
+          "D"
+        ]
+      ]
+    },
+    {
+      "id": "S03",
+      "nodes": [
+        [
+          "Need-finding interviews",
+          "M"
+        ],
+        [
+          "Design principles",
+          "A"
+        ],
+        [
+          "System walkthrough",
+          "A"
+        ],
+        [
+          "Creator + recipient evals",
+          "F"
+        ],
+        [
+          "Limitations",
+          "D"
+        ]
+      ]
+    },
+    {
+      "id": "S04",
+      "nodes": [
+        [
+          "RQs & conditions",
+          "M"
+        ],
+        [
+          "Treatment results",
+          "F"
+        ],
+        [
+          "Process results",
+          "F"
+        ],
+        [
+          "Outcome puzzle",
+          "D"
+        ]
+      ]
+    },
+    {
+      "id": "S15",
+      "nodes": [
+        [
+          "Model preview",
+          "O"
+        ],
+        [
+          "Step 1 interviews",
+          "F"
+        ],
+        [
+          "Candidate models",
+          "A"
+        ],
+        [
+          "Step 3 elimination",
+          "F"
+        ],
+        [
+          "Fresh validation",
+          "F"
+        ],
+        [
+          "Engineering implications",
+          "D"
+        ]
+      ]
+    },
+    {
+      "id": "S05",
+      "nodes": [
+        [
+          "Interview methods",
+          "M"
+        ],
+        [
+          "Findings by relationship",
+          "F"
+        ],
+        [
+          "Surveillance & isolation",
+          "F"
+        ],
+        [
+          "Relational lens",
+          "D"
+        ],
+        [
+          "Design responsibility",
+          "D"
+        ]
+      ]
+    },
+    {
+      "id": "S16",
+      "nodes": [
+        [
+          "Positionality & sampling",
+          "M"
+        ],
+        [
+          "Document anatomy",
+          "F"
+        ],
+        [
+          "Cross-corpus themes",
+          "F"
+        ],
+        [
+          "Value tensions",
+          "D"
+        ],
+        [
+          "Recommendations",
+          "D"
+        ]
+      ]
+    },
+    {
+      "id": "S02",
+      "nodes": [
+        [
+          "Installation context",
+          "A"
+        ],
+        [
+          "Situated collaboration",
+          "M"
+        ],
+        [
+          "Ledger lens",
+          "L"
+        ],
+        [
+          "Six visual cases",
+          "F"
+        ],
+        [
+          "Cross-case themes",
+          "D"
+        ]
+      ]
+    },
+    {
+      "id": "S13",
+      "nodes": [
+        [
+          "Stance & literature",
+          "L"
+        ],
+        [
+          "First-person method",
+          "M"
+        ],
+        [
+          "Design case",
+          "A"
+        ],
+        [
+          "Qualities + extensions",
+          "F"
+        ],
+        [
+          "Horizontal grounding",
+          "D"
+        ]
+      ]
+    },
+    {
+      "id": "S14",
+      "nodes": [
+        [
+          "Counterfactual framing",
+          "O"
+        ],
+        [
+          "Morse Things artifact",
+          "A"
+        ],
+        [
+          "Home priming",
+          "M"
+        ],
+        [
+          "Group workshop",
+          "M"
+        ],
+        [
+          "Dialectical themes",
+          "F"
+        ],
+        [
+          "Philosophical discussion",
+          "D"
+        ]
+      ]
+    },
+    {
+      "id": "S09",
+      "nodes": [
+        [
+          "Method & stance",
+          "M"
+        ],
+        [
+          "Labor background",
+          "L"
+        ],
+        [
+          "Socio-technical system",
+          "A"
+        ],
+        [
+          "Maintenance & repair",
+          "D"
+        ],
+        [
+          "Ambivalent success",
+          "D"
+        ]
+      ]
+    },
+    {
+      "id": "S12",
+      "nodes": [
+        [
+          "Concept lineage",
+          "L"
+        ],
+        [
+          "Scenario design",
+          "A"
+        ],
+        [
+          "Interview study",
+          "M"
+        ],
+        [
+          "Interpreted contexts",
+          "F"
+        ],
+        [
+          "Conceptual account",
+          "D"
+        ]
+      ]
+    },
+    {
+      "id": "S19",
+      "nodes": [
+        [
+          "Definitional gap",
+          "O"
+        ],
+        [
+          "Seven-concept matrix",
+          "A"
+        ],
+        [
+          "What concepts do",
+          "A"
+        ],
+        [
+          "Neutral meta-lens",
+          "A"
+        ],
+        [
+          "Blind spots",
+          "A"
+        ],
+        [
+          "Constructive power",
+          "A"
+        ]
+      ]
+    },
+    {
+      "id": "S08",
+      "nodes": [
+        [
+          "Field tendency",
+          "O"
+        ],
+        [
+          "Low/no-tech question",
+          "A"
+        ],
+        [
+          "Harm over benefit",
+          "A"
+        ],
+        [
+          "Problem transformation",
+          "A"
+        ],
+        [
+          "Reframed stance",
+          "D"
+        ],
+        [
+          "Practice arguments",
+          "D"
+        ]
+      ]
+    },
+    {
+      "id": "S11",
+      "nodes": [
+        [
+          "Archive & positionality",
+          "M"
+        ],
+        [
+          "Four eras",
+          "F"
+        ],
+        [
+          "Cross-era dimensions",
+          "F"
+        ],
+        [
+          "Implications",
+          "D"
+        ],
+        [
+          "Method reflection",
+          "D"
+        ]
+      ]
+    },
+    {
+      "id": "S07",
+      "nodes": [
+        [
+          "Reporting gap",
+          "O"
+        ],
+        [
+          "Criteria design",
+          "A"
+        ],
+        [
+          "Audit method",
+          "M"
+        ],
+        [
+          "Audit results",
+          "F"
+        ],
+        [
+          "Screening tool",
+          "A"
+        ],
+        [
+          "Discussion",
+          "D"
+        ]
+      ]
+    },
+    {
+      "id": "S20",
+      "nodes": [
+        [
+          "Toolkit goals G1-G5",
+          "L"
+        ],
+        [
+          "68-paper sample",
+          "M"
+        ],
+        [
+          "Prevalence tables",
+          "F"
+        ],
+        [
+          "4 strategies x 4 beats",
+          "F"
+        ],
+        [
+          "Removal test",
+          "D"
+        ]
+      ]
+    },
+    {
+      "id": "S10",
+      "nodes": [
+        [
+          "Collection & schema",
+          "A"
+        ],
+        [
+          "Characterization",
+          "F"
+        ],
+        [
+          "Region task",
+          "F"
+        ],
+        [
+          "Whole-screen task",
+          "F"
+        ],
+        [
+          "Limits & reuse",
+          "D"
+        ]
+      ]
+    },
+    {
+      "id": "S06",
+      "nodes": [
+        [
+          "Review method",
+          "M"
+        ],
+        [
+          "Thematic findings",
+          "F"
+        ],
+        [
+          "Lifecycle model",
+          "D"
+        ],
+        [
+          "Multi-actor & time",
+          "D"
+        ],
+        [
+          "Research agenda",
+          "D"
+        ]
+      ]
+    },
+    {
+      "id": "S17",
+      "nodes": [
+        [
+          "Language policy",
+          "L"
+        ],
+        [
+          "Corpus & positionality",
+          "M"
+        ],
+        [
+          "Timeline",
+          "F"
+        ],
+        [
+          "Peripheral discourse",
+          "F"
+        ],
+        [
+          "Focal genres",
+          "F"
+        ],
+        [
+          "Provocations & recs",
+          "D"
+        ]
+      ]
+    },
+    {
+      "id": "S18",
+      "nodes": [
+        [
+          "Formal equations",
+          "L"
+        ],
+        [
+          "PRISMA & merge rules",
+          "M"
+        ],
+        [
+          "Risk of bias",
+          "M"
+        ],
+        [
+          "Facet distributions",
+          "F"
+        ],
+        [
+          "Comparability recs",
+          "D"
+        ],
+        [
+          "Checklist",
+          "D"
+        ]
+      ]
+    }
+  ],
+  "intro_moves": [
+    {
+      "id": "P01",
+      "eligible_ge3_ordered": true,
+      "moves": "HGRMFC",
+      "source": "note",
+      "rationale": "Included because the note sequences capability vision (H), architectural complexity requirements (G), the proposed generative agents and sandbox walkthrough (R), evaluation design (M), observed failures (F), and a contribution list (C)."
+    },
+    {
+      "id": "P02",
+      "eligible_ge3_ordered": true,
+      "moves": "HGRCRPO",
+      "source": "note",
+      "rationale": "Included because the note orders everyday writing difficulties (H), embedded-assistance opportunity/gap (G), early naming of Soylent and three services (R), primary contribution (C), isolated technical pattern (R), comparison to trace-based crowd systems (P), and a roadmap (O)."
+    },
+    {
+      "id": "P03",
+      "eligible_ge3_ordered": true,
+      "moves": "HGGRGRMFC",
+      "source": "note",
+      "rationale": "Included because the note traces AI applications (H), aspiration-outcome mismatch (G), failure of explanations on overreliance (G), dual-process theoretical lens (R), contested analytical-engagement assumption (G), cognitive-forcing interventions (R), experiment preview (M), findings/differences preview (F), and two contributions (C)."
+    },
+    {
+      "id": "P04",
+      "eligible_ge3_ordered": true,
+      "moves": "HGRMFC",
+      "source": "note",
+      "rationale": "Included because the note progresses from expected human-AI complementarity (H) and disappointing team performance (G) to two proposed methodological explanations/hypotheses (R), study preview (M), findings and think-aloud concern preview (F), and evaluation implications (C)."
+    },
+    {
+      "id": "P05",
+      "eligible_ge3_ordered": true,
+      "moves": "HSHGRC",
+      "source": "note",
+      "rationale": "Included because the note reports technological change/uncertainty (H), early epistemological commitments (S), educational context (H), limited sustained technology engagement (G), the constructionist curriculum response (R), and previewed contributions (C)."
+    },
+    {
+      "id": "P06",
+      "eligible_ge3_ordered": true,
+      "moves": "HGPRC",
+      "source": "note",
+      "rationale": "Included because the note moves from rising explainability interest (H) and an explanation-purpose mismatch (G) to existing human-centered work (P), the proposed practitioner perspective and question-probe approach (R), and three concluding contributions (C)."
+    },
+    {
+      "id": "P07",
+      "eligible_ge3_ordered": true,
+      "moves": "HGGQFC",
+      "source": "note",
+      "rationale": "Included because the note sequences AI opportunities (H), designer difficulty (G), challenging familiar explanations against other technologies (G), stating the goal (Q), previewing the four-part argument (F), and stating contributions (C)."
+    },
+    {
+      "id": "P08",
+      "eligible_ge3_ordered": true,
+      "moves": "HGGPGRC",
+      "source": "note",
+      "rationale": "Included because the note moves from AI interface capabilities (H) to risks (G), friction with traditional usability principles (G), two decades of prior guidance (P) contrasted with ongoing design failures (G), the guideline synthesis (R), and two contribution bullets with intended use (C)."
+    },
+    {
+      "id": "P09",
+      "eligible_ge3_ordered": true,
+      "moves": "RHPGPRFOS",
+      "source": "note",
+      "rationale": "Included because the note opens directly with the authors' historicist thesis and definition (R), establishes contemporary stakes (H), notes prior historical work (P) alongside a missing sustained conversation on presentism (G), locates neighboring traditions (P) and CSCW's formulation (R), and closes with themes (F), a roadmap (O), and provisionality (S)."
+    },
+    {
+      "id": "P11",
+      "eligible_ge3_ordered": true,
+      "moves": "HGPGQMC",
+      "source": "note",
+      "rationale": "Included because the note narrows everyday recommendation to group scenes (H), explains group design demands/problems (G), credits earlier surveys (P), identifies the missing human-centered synthesis (G), lists six RQs (Q), previews corpus selection (M), and states the typology and agenda (C)."
+    },
+    {
+      "id": "P12",
+      "eligible_ge3_ordered": true,
+      "moves": "HGGPMCSC",
+      "source": "note+S20",
+      "rationale": "Included via the note and S20, moving from defining toolkit research territory (H), publication/evaluation difficulty (G), and missing synthesis (G) to available toolkit literature (P), the 68-paper survey (M), four-strategy synthesis contribution (C), sample/posture bounds (S), and practical reader utility (C)."
+    },
+    {
+      "id": "P13",
+      "eligible_ge3_ordered": true,
+      "moves": "HGQGCSO",
+      "source": "note",
+      "rationale": "Included because the note sequences disciplinary integration context (H), lack of an agreed model (G), inquiry aims (Q), diagnosed lost opportunity (G), two qualified contributions (C), definitions of contested terms (S), and a roadmap (O)."
+    },
+    {
+      "id": "P14",
+      "eligible_ge3_ordered": true,
+      "moves": "HGRMPR",
+      "source": "note",
+      "rationale": "Included because the four-paragraph sequence covers data-driven design promise (H) and dataset prerequisite (G), presenting Rico and target applications (R), summarizing the hybrid mining pipeline (M) and relation to predecessor ERICA (P), and detailing dataset contents and embeddings (R)."
+    },
+    {
+      "id": "P15",
+      "eligible_ge3_ordered": true,
+      "moves": "RPRRMSQFC",
+      "source": "note",
+      "rationale": "Included because the note opens with the project and analytic lens (R), situates more-than-human work (P) and the added crip perspective (R), describes the installation exhibits (R), and specifies the two-year autoethnography (M), first author's role (S), an RQ (Q), findings focus (F), and discussion implications (C)."
+    },
+    {
+      "id": "P16",
+      "eligible_ge3_ordered": true,
+      "moves": "HHPGQMF",
+      "source": "note",
+      "rationale": "Included because the note orders societal stakes (H), how datasets structure technical research (H), comparing documentation frameworks and prior critiques (P), why undocumented values matter (G), three explicit RQs (Q), corpus and paired analyses (M), and findings/tensions previews (F)."
+    },
+    {
+      "id": "P17",
+      "eligible_ge3_ordered": true,
+      "moves": "HGGGQRMRC",
+      "source": "note",
+      "rationale": "Included because the note traces conventional prototyping (H), dynamic AI complications (G), missing tool support (G), practical friction (G), a motivating design question (Q), the proposed workflow (R), guideline analysis deriving needs (M), a system walkthrough (R), and contributions (C)."
+    },
+    {
+      "id": "P18",
+      "eligible_ge3_ordered": true,
+      "moves": "HGPRFRC",
+      "source": "note",
+      "rationale": "Included because the note moves from everyday environmental assumptions (H) and accessibility consequences (G) to available technology (P), the VizWiz user workflow (R), latency/cost evidence (F), human-powered learning rationale (R), and a four-part contribution list (C)."
+    },
+    {
+      "id": "P19",
+      "eligible_ge3_ordered": true,
+      "moves": "HGRCO",
+      "source": "note",
+      "rationale": "Included because the note begins with 3D-printing developments and a future optical workflow (H), explains conventional fabrication barriers (G), introduces printable optical properties and four technique families (R), and ends on p. 2 with a contribution list (C) and roadmap (O)."
+    },
+    {
+      "id": "P20",
+      "eligible_ge3_ordered": true,
+      "moves": "HGHGRC",
+      "source": "note",
+      "rationale": "Included because the note orders mobile computing's value (H), small-screen constraints (G), appropriable everyday surface area (H), wearable sensing challenges (G), the OmniTouch system (R), and the finger-tracking contribution (C)."
+    },
+    {
+      "id": "P21",
+      "eligible_ge3_ordered": true,
+      "moves": "PRHRCO",
+      "source": "note",
+      "rationale": "Included because the note surveys three neighboring interaction traditions (P), introduces the LightSpace synthesis (R), notes enabling camera/projector technology (H), states mesh-reasoning preference and three design themes (R), lists three technical contributions (C), and gives a roadmap (O)."
+    },
+    {
+      "id": "P22",
+      "eligible_ge3_ordered": true,
+      "moves": "HPGR",
+      "source": "note",
+      "rationale": "Included because the note motivates low-fidelity physical previews via UI prototyping analogy (H), contrasts a prior low-fidelity method (P) limited by manual assembly (G), and introduces WirePrint's automated spatial preview printing (R)."
+    },
+    {
+      "id": "P23",
+      "eligible_ge3_ordered": true,
+      "moves": "HGRSFC",
+      "source": "note",
+      "rationale": "Included because the note moves from physical interaction's value (H) and assembly burdens (G) to proposing Sauron and its visibility mechanism (R), explicitly listing assumptions and limitations (S), previewing evidence (F), and listing contributions (C)."
+    },
+    {
+      "id": "P24",
+      "eligible_ge3_ordered": true,
+      "moves": "HGPRS",
+      "source": "note",
+      "rationale": "Included because the note progresses from a ubiquitous-use scenario and device/user variability (H) to the unscalability of manual design (G), comparison of preceding approaches (P), proposing constrained optimization (R), and qualifying optimality relative to cost models (S)."
+    },
+    {
+      "id": "P25",
+      "eligible_ge3_ordered": true,
+      "moves": "HGRCO",
+      "source": "note",
+      "rationale": "Included because the note narrates current UI testing workflow (H), bottlenecks and expertise division (G), UI X-Ray's coordinated workflow (R), six contribution claims (C), and a roadmap (O)."
+    },
+    {
+      "id": "P26",
+      "eligible_ge3_ordered": true,
+      "moves": "HGR",
+      "source": "note",
+      "rationale": "Included because the Introduction section moves from mobile search context and gesture affordances (H) to a document-review scenario exposing binary swipe ambiguity (G) and the proposed reason-bins technique (R), prior to Section 2's separate use cases."
+    },
+    {
+      "id": "P27",
+      "eligible_ge3_ordered": true,
+      "moves": "PGQRO",
+      "source": "note",
+      "rationale": "Included because the note contrasts existing content/usage/link web mining (P) with discarded visual presentation data (G), poses a motivating design-mining question (Q), introduces Webzeitgeist's principles, access patterns, and pipeline (R), and closes with a roadmap (O)."
+    },
+    {
+      "id": "P28",
+      "eligible_ge3_ordered": true,
+      "moves": "HGRGRC",
+      "source": "note",
+      "rationale": "Included because the note chains visual UI modeling stakes (H), label-collection constraints (G), harvesting web semantic examples (R), web annotation noise (G), automated collection and validation of WebUI (R), and contributions (C)."
+    },
+    {
+      "id": "P29",
+      "eligible_ge3_ordered": true,
+      "moves": "PGROC",
+      "source": "note",
+      "rationale": "Included because the note credits UI toolkits for consistency and speed (P), details reimplementation burdens for advanced behaviors (G), introduces Prefab's pixel-based reverse engineering with domain insights and examples (R), and closes with a roadmap (O) and four contributions (C)."
+    },
+    {
+      "id": "P30",
+      "eligible_ge3_ordered": true,
+      "moves": "HGFC",
+      "source": "note",
+      "rationale": "Included because the note narrows from IPV to IPS and online disclosure (H), specifies what the authors' prior study left unanswered (G), previews narrative findings and the stage model (F), and lists contributions and implications (C)."
+    },
+    {
+      "id": "P31",
+      "eligible_ge3_ordered": true,
+      "moves": "RGPS",
+      "source": "note",
+      "rationale": "Included because the note reports stating the self-making thesis early (R), developing material assistive-access constraints (G), engaging disability scholarship's critique of cyborgs (P), and qualifying the impaired-cyborg lens before application (S)."
+    },
+    {
+      "id": "P32",
+      "eligible_ge3_ordered": true,
+      "moves": "GRMC",
+      "source": "note",
+      "rationale": "Included because the note sequences challenging an individual-centered assumption in prior work (G), developing the untracked negative-spaces lens (R), motivating the urban-India cardiac study and setting (M), and stating two contributions (C)."
+    },
+    {
+      "id": "P33",
+      "eligible_ge3_ordered": true,
+      "moves": "HGQMSSC",
+      "source": "note",
+      "rationale": "Included because the note moves from labor's importance in HCI (H) and mediated labor exploitation (G) to two motivating questions (Q), indie-game case selection (M), scope limits (S), explicit critical stance (S), and contributions (C)."
+    },
+    {
+      "id": "P34",
+      "eligible_ge3_ordered": true,
+      "moves": "HGMRG",
+      "source": "note",
+      "rationale": "Included because the note opens with a timestamped vandalism vignette (H), contrasts it against human-only vigilance explanations (G), explains tracing a single user's blocking (M), and states the distributed-cognition thesis (R) alongside the insufficiency of purely social accounts (G)."
+    },
+    {
+      "id": "P35",
+      "eligible_ge3_ordered": true,
+      "moves": "HGPQSQMSF",
+      "source": "note",
+      "rationale": "Included because the note orders an epigraph and racism stakes (H), HCI's limited attention (G), adjacent support literature (P), exploratory questions (Q), bounding within CARE (S), two formal RQs (Q), narrative interview method (M), violence/systemic scope limits (S), and findings preview (F)."
+    },
+    {
+      "id": "P36",
+      "eligible_ge3_ordered": true,
+      "moves": "HGGQRSMQFO",
+      "source": "note",
+      "rationale": "Included because the note moves from data-centric promises (H) and known barriers (G) to the counterpoint that integration still occurs (G), reframing the aim toward process (Q), defining articulation work (R) and its application scope (S), describing the oceanography site (M), stating one RQ (Q), previewing findings (F), and giving a roadmap (O)."
+    },
+    {
+      "id": "P37",
+      "eligible_ge3_ordered": true,
+      "moves": "GPGMF",
+      "source": "note",
+      "rationale": "Included because the note opens with ICT4D sustainability difficulties (G), reviews telecenter failures and conventional barrier explanations (P), contrasts thriving informal entertainment sharing to unsettle those explanations (G), describes the fieldwork study (M), and previews three interpretive arguments (F)."
+    },
+    {
+      "id": "P38",
+      "eligible_ge3_ordered": true,
+      "moves": "HGPGMC",
+      "source": "note",
+      "rationale": "Included because the note sequences maker democratization promises (H), exclusion critiques (G), acknowledgment of existing accessible-making work (P), unresolved assumptions around tools/institutions/politics (G), weaving case rationale and eight-month inquiry (M), and three contributions (C)."
+    },
+    {
+      "id": "P39",
+      "eligible_ge3_ordered": true,
+      "moves": "HGRMPQC",
+      "source": "note",
+      "rationale": "Included because the note moves from growing HCI interest in active materials (H) and limits of passive production models (G) to asserting materials have pre-design histories (R), introducing timber framing and fieldwork (M), locating prior work on decline/time (P), asking three questions (Q), and stating two contributions (C)."
+    },
+    {
+      "id": "P40",
+      "eligible_ge3_ordered": true,
+      "moves": "HGHGMC",
+      "source": "note",
+      "rationale": "Included because the note develops maker ideology (H), confronts unequal access (G), narrows to disability and DIY assistive technology (H), identifies the consumer-versus-empowerment mismatch (G), outlines the two-phase qualitative study (M), and states the contribution (C)."
+    },
+    {
+      "id": "P41",
+      "eligible_ge3_ordered": true,
+      "moves": "HGQSPSFSGM",
+      "source": "note",
+      "rationale": "Included because the note orders design's centrality (H), disciplinary fragmentation (G), the RQ (Q), ACM program scope (S), community efforts (P), author teaching positionality (S), variability preview (F), stance/definitions on iterative versus creative design (S), missing pedagogical guidance (G), and study outline (M)."
+    },
+    {
+      "id": "P42",
+      "eligible_ge3_ordered": true,
+      "moves": "HGRGSQ",
+      "source": "note",
+      "rationale": "Included because the note moves from growing digital archives (H) and unanswered inheritance questions (G) to introducing Photobox (R), framing unexpected build challenges as the gap/opportunity (G), separating impending deployment as out of scope (S), and stating construction insights as the paper's purpose (Q)."
+    },
+    {
+      "id": "P43",
+      "eligible_ge3_ordered": true,
+      "moves": "HPGSRCF",
+      "source": "note",
+      "rationale": "Included because the note situates historical control/standardization contexts (H), credits participatory/ethnographic work (P), identifies the somaesthetic relational gap (G), states somaesthetic stance and scope (S), defines mechanical sympathy (R), specifies conceptual outputs (C), and previews the argument (F)."
+    },
+    {
+      "id": "P44",
+      "eligible_ge3_ordered": true,
+      "moves": "RHPGQRC",
+      "source": "note+S14",
+      "rationale": "Included via the note and S14, opening directly with the counterfactual Morse Things project (R), expanding to IoT history (H), conceding human-centered IoT value (P), exposing what HCD hides (G), posing the thing-centered question (Q), sketching postphenomenology/OOP (R), and stating contributions (C)."
+    },
+    {
+      "id": "P45",
+      "eligible_ge3_ordered": true,
+      "moves": "HROS",
+      "source": "note",
+      "rationale": "Included because the note begins with everyday table familiarity and idioms (H), connects covert under-table meanings to the Undertable remake and prototype series (R), promises a research journey (O), and states the epistemological commitment to alternating conventional and first-person accounts (S)."
+    },
+    {
+      "id": "P46",
+      "eligible_ge3_ordered": true,
+      "moves": "GRM",
+      "source": "note",
+      "rationale": "Included because the note questions utility-focused HCI accounts (G), positions postphenomenology and its mutual relation with RtD as the conceptual alternative (R), and motivates the annotated-portfolio method via two prior projects (M)."
+    },
+    {
+      "id": "P47",
+      "eligible_ge3_ordered": true,
+      "moves": "HGHMC",
+      "source": "note",
+      "rationale": "Included because the note opens with stakes around methods shaping who counts as a designer (H), highlights excluded gendered tech/craft histories (G), narrows to Apollo core-memory weaving (H), explains the two-phase quilt and workshop inquiry (M), and differentiates three contributions (C)."
+    },
+    {
+      "id": "P48",
+      "eligible_ge3_ordered": true,
+      "moves": "HPGSRO",
+      "source": "note",
+      "rationale": "Included because the note starts with disciplinary genres shaping research (H), invokes historical scholarship on scientific writing (P), critiques peer-review demands that misconstrue ethnography (G), disambiguates the essay's scope (S), states two principal arguments (R), and gives a four-part roadmap (O)."
+    },
+    {
+      "id": "P49",
+      "eligible_ge3_ordered": true,
+      "moves": "HPGHSRC",
+      "source": "note",
+      "rationale": "Included because the note opens with feminism's prominence (H) and existing positive effects (P), notes HCI's limited explicit engagement (G), adds pervasive-interaction stakes (H), narrows scope to interaction design (S), introduces the Feminist HCI agenda (R), and lists forecasted contributions (C)."
+    },
+    {
+      "id": "P50",
+      "eligible_ge3_ordered": true,
+      "moves": "HPGFO",
+      "source": "note",
+      "rationale": "Included because the note defines RtD practice and outputs (H), quotes and concedes consolidation calls (P), identifies risks of self-policing and imported scientific standards (G), and previews the essay's claims (F) and section-by-section argumentative operations (O)."
+    },
+    {
+      "id": "P51",
+      "eligible_ge3_ordered": true,
+      "moves": "GHPQM",
+      "source": "note",
+      "rationale": "Included because the note illustrates narrow futuring problems via scenario construction (G), links them to systemic stakes and exclusions (H), recognizes emerging speculative alternatives (P), states two RQs (Q), and previews screening and qualitative full-text analysis (M)."
+    },
+    {
+      "id": "P52",
+      "eligible_ge3_ordered": true,
+      "moves": "HMQSO",
+      "source": "note",
+      "rationale": "Included because the note opens with democratic concerns and institutional innovations (H), introduces the SIGCHI literature review (M), adds interdisciplinarity as a second aim (Q), bounds the definition of politics via footnote (S), and provides a roadmap forecasting both discussions (O)."
+    },
+    {
+      "id": "P53",
+      "eligible_ge3_ordered": true,
+      "moves": "PGGRC",
+      "source": "note",
+      "rationale": "Included because the note credits existing craft-computation work (P), contests static views of craft and computation (G), names two reductive/freezing risks (G), and positions historical inquiry (R) as yielding three lessons/contributions on relations, techniques, and pedagogy (C)."
+    },
+    {
+      "id": "P54",
+      "eligible_ge3_ordered": false,
+      "moves": "PG",
+      "source": "note",
+      "rationale": "Excluded because the one-paragraph Introduction section only moves from prior investigation (P) to conflicting findings (G), while competing accounts and outcome broadening appear in the separate 'Interruptions and Context' section."
+    },
+    {
+      "id": "P55",
+      "eligible_ge3_ordered": true,
+      "moves": "PGQR",
+      "source": "note+S15",
+      "rationale": "Included via the note and S15, moving from the conventional contact-area baseline (P) and unexplained systematic offsets (G) to the targeting question (Q) and previewing the visual-perception account (R)."
+    },
+    {
+      "id": "P56",
+      "eligible_ge3_ordered": true,
+      "moves": "HGRO",
+      "source": "note",
+      "rationale": "Included because the note motivates target pointing (H), identifies degradation of prior techniques in dense layouts (G), introduces the adaptive Bubble Cursor (R), and provides a roadmap (O)."
+    },
+    {
+      "id": "P57",
+      "eligible_ge3_ordered": true,
+      "moves": "HGGQMC",
+      "source": "note",
+      "rationale": "Included because the note frames surface-gesture freedom (H) as a design problem (G), identifies limits of recognition-driven choices (G), asks concrete questions (Q), previews elicitation and mixed observations (M), and names contributions (C)."
+    },
+    {
+      "id": "P58",
+      "eligible_ge3_ordered": false,
+      "moves": "GR",
+      "source": "note",
+      "rationale": "Excluded because abstract moves cannot be coded and the note's own Introduction description only states a problem-to-method progression (G, R) with an unsequenced comparison table, giving fewer than three ordered moves."
+    },
+    {
+      "id": "P60",
+      "eligible_ge3_ordered": true,
+      "moves": "HGPS",
+      "source": "note",
+      "rationale": "Included because the note sequences algorithmic societal stakes and need for human judgment (H), model opacity (G), prior explanation research (P), and the study's nuanced scope (S)."
+    },
+    {
+      "id": "P61",
+      "eligible_ge3_ordered": true,
+      "moves": "HPQFC",
+      "source": "note",
+      "rationale": "Included because the note contextualizes accessibility research and why stocktaking matters (H), credits narrower prior surveys (P), poses questions (Q), previews evidence (F), and lists four outputs (C)."
+    },
+    {
+      "id": "P62",
+      "eligible_ge3_ordered": true,
+      "moves": "HGQ",
+      "source": "note+S18",
+      "rationale": "Included via the note and S18's Introduction row, which orders wide 3D XR Fitts' law adoption (H), cross-study comparison difficulty and ISO inconsistency (G), and the aim of a cohesive synthesis and actionable framework (Q)."
+    },
+    {
+      "id": "P63",
+      "eligible_ge3_ordered": true,
+      "moves": "HGPGMF",
+      "source": "note",
+      "rationale": "Included because the note establishes phishing stakes (H), separates technical detection from effective user response (G), contrasts prior passive-indicator studies (P) with missing evidence on newer warnings (G), and previews the study (M) and findings (F)."
+    },
+    {
+      "id": "P64",
+      "eligible_ge3_ordered": true,
+      "moves": "HPGMC",
+      "source": "note",
+      "rationale": "Included because the note contrasts historical typewriting with modern heterogeneous typing (H), credits small modern studies (P), identifies what large-scale data can address (G), previews analyses (M), and enumerates outputs (C)."
+    },
+    {
+      "id": "P65",
+      "eligible_ge3_ordered": true,
+      "moves": "HPGPRCS",
+      "source": "note",
+      "rationale": "Included because the note opens with everyday creative practice (H), surveys proliferating CST prototypes (P), identifies the research-practice/comparability gap (G), credits prototype value (P), argues for stocktaking (R), and closes with contribution (C) and scope (S)."
+    },
+    {
+      "id": "P66",
+      "eligible_ge3_ordered": true,
+      "moves": "HPPGFC",
+      "source": "note",
+      "rationale": "Included because the note starts with familiar infrastructures (H), introduces Star and Ruhleder's relational framework (P), reviews subfield examples and prior domain reviews (P), establishes the missing SIGCHI synthesis (G), previews findings (F), and distinguishes three contributions (C)."
+    },
+    {
+      "id": "P67",
+      "eligible_ge3_ordered": true,
+      "moves": "GSQC",
+      "source": "note",
+      "rationale": "Included because the note traces four ordered introduction moves: framing disciplinary silos as an extractive-engagement problem (G), defining an umbrella term (S), stating an overarching question and three RQs (Q), and distinguishing three contributions (C)."
+    },
+    {
+      "id": "P68",
+      "eligible_ge3_ordered": true,
+      "moves": "HGRC",
+      "source": "note+S19",
+      "rationale": "Included because the note and S19 give four ordered introduction moves: establishing interaction's ubiquity (H), contrasting it with absent or contested definitions (G), pivoting toward excavating embedded theoretical concepts for usefulness (R), and explaining three benefits (C)."
+    },
+    {
+      "id": "P69",
+      "eligible_ge3_ordered": true,
+      "moves": "HGHRQ",
+      "source": "note",
+      "rationale": "Included because the note describes five ordered introduction moves: opening with personal difficulty explaining HCI (H), developing disciplinary fragmentation as the problem (G), justifying stakes for a technical venue (H), introducing the problem-solving account (R), and stating four guiding questions (Q)."
+    },
+    {
+      "id": "P70",
+      "eligible_ge3_ordered": true,
+      "moves": "SHGSRQO",
+      "source": "note",
+      "rationale": "Included because the note outlines an ordered introduction sequence: broadly defining interpretation (S), grounding its relevance via mental models and affective computing (H), reconstructing the single-interpretation assumption (G), conceding where preferred interpretations remain useful (S), arguing for open-interpretation reconsideration (R), and closing with a task-stating roadmap (QO)."
+    },
+    {
+      "id": "P71",
+      "eligible_ge3_ordered": true,
+      "moves": "GRSQMCO",
+      "source": "note",
+      "rationale": "Included because the note reports an ordered progression from the HCI pedagogy mismatch (G) to soma design as a response (R), situating the scope in one technical university's pedagogy (S), stating the curriculum RQ (Q), and ending with a roadmap covering the course/case analysis and outputs (MCO)."
+    },
+    {
+      "id": "P72",
+      "eligible_ge3_ordered": true,
+      "moves": "HPHPR",
+      "source": "note",
+      "rationale": "Included because the note gives five ordered introduction steps: opening with designerly knowledge debates (H), differentiating intermediate knowledge forms (P), motivating the situated ME domain (H), crediting prior ME technologies (P), and introducing its practice-led iterative portfolio approach (R)."
+    },
+    {
+      "id": "P73",
+      "eligible_ge3_ordered": true,
+      "moves": "GSPRS",
+      "source": "note",
+      "rationale": "Included because the note traces five ordered moves across the introduction: describing a practical design challenge (G), defining prototypes (S), crediting prototyping scholarship (P), proposing experience prototyping (R), and defining active experiential participation to bound focus (S)."
+    },
+    {
+      "id": "P74",
+      "eligible_ge3_ordered": true,
+      "moves": "HGQSS",
+      "source": "note",
+      "rationale": "Included because the note details five ordered introduction moves: grounding crowd-work scale in existing platforms (H), raising exploitation and deskilling risks (G), posing an evaluative future-workplace question (Q), explaining the collective authorial standpoint (S), and delimiting scope to paid online work (S)."
+    },
+    {
+      "id": "P75",
+      "eligible_ge3_ordered": true,
+      "moves": "PSSRQO",
+      "source": "note",
+      "rationale": "Included because the note describes an ordered sequence starting from collaborative-writing literature (P), defining awareness and distinguishing activity content from character (SS), introducing active versus passive shared-feedback provision (R), extending the question beyond synchronous use (Q), and previewing the paper's sequence (O)."
+    },
+    {
+      "id": "P76",
+      "eligible_ge3_ordered": true,
+      "moves": "HGPRSC",
+      "source": "note",
+      "rationale": "Included because the note reports six ordered introduction moves: opening with a philosophical epigraph (H), identifying definitional fuzziness and fragmentation (G), crediting existing reflection design work (P), previewing theoretical synthesis (R), cautioning against creating a silo (S), and stating two contributions (C)."
+    },
+    {
+      "id": "P77",
+      "eligible_ge3_ordered": true,
+      "moves": "GQRSCO",
+      "source": "note",
+      "rationale": "Included because the note traces six ordered introduction moves: expanding the future-prediction problem (G) into a design question (Q), explaining simulated social context in user enactments (R), qualifying benefits with iteration costs (S), listing two contributions (C), and giving a roadmap (O)."
+    },
+    {
+      "id": "P78",
+      "eligible_ge3_ordered": true,
+      "moves": "SSSCCH",
+      "source": "note",
+      "rationale": "Included because the note gives an ordered sequence of justifying the posthuman term choice (S), stating an onto-epistemological commitment (S), bounding scope and outputs (SC), stating two contributions (C), and recurring to sustainability and power stakes at the end (H)."
+    },
+    {
+      "id": "P79",
+      "eligible_ge3_ordered": true,
+      "moves": "HGGRR",
+      "source": "note",
+      "rationale": "Included because the note reports ordered introduction moves from widespread touch adoption (H) to impoverished coordinate-only input contrasted with rich finger capabilities (GG), followed by introducing uninstrumented acoustic recognition and an alternate-click example (RR)."
+    },
+    {
+      "id": "P80",
+      "eligible_ge3_ordered": true,
+      "moves": "HGRRROC",
+      "source": "note",
+      "rationale": "Included because the note traces ordered moves from everyday physical affordances (H) to the GUI-versus-static-tangible gap (G), dynamic affordances/constraints extended to object manipulation and the inFORM platform (RRR), a roadmap (O), and the four-item contribution list (C)."
+    },
+    {
+      "id": "P81",
+      "eligible_ge3_ordered": true,
+      "moves": "GPRROC",
+      "source": "note",
+      "rationale": "Included because the note describes six ordered introduction moves: framing rigid construction as a limit (G), crediting prior soft interfaces (P), proposing a soft-robotics-inspired material approach and three principles (RR), giving a roadmap (O), and listing four contributions (C)."
+    },
+    {
+      "id": "P82",
+      "eligible_ge3_ordered": true,
+      "moves": "HGRRC",
+      "source": "note",
+      "rationale": "Included because the note outlines five ordered introduction steps: invoking programmable-matter visions (H), identifying limits of actuated tangibles and shape displays (G), introducing the Zooids robot and its input/output capabilities (RR), and listing contributions and benefits (C)."
+    },
+    {
+      "id": "P83",
+      "eligible_ge3_ordered": true,
+      "moves": "HHRMC",
+      "source": "note",
+      "rationale": "Included because the note reports five ordered introduction steps: expanding UI design activities and what static/dynamic data support (HH), assigning human and machine interaction-mining roles (R), reporting collected resource scale (M), and previewing downstream applications (C)."
+    },
+    {
+      "id": "P84",
+      "eligible_ge3_ordered": true,
+      "moves": "HGHHPQMF",
+      "source": "note",
+      "rationale": "Included because the note maps an ordered occasion-puzzle-stakes-analogy-investigation sequence: field occasion and unsettled 'intelligent' puzzle (HG), research-decision and interdisciplinary stakes (HH), analogy to prior CHI coherence work (P), narrowing the question to IUI (Q), and previewing method and findings (MF)."
+    },
+    {
+      "id": "P85",
+      "eligible_ge3_ordered": true,
+      "moves": "GRRM",
+      "source": "note",
+      "rationale": "Included because the note describes four ordered introduction steps: grounding the personalization problem in Alice's label-feedback limitation (G), framing explanatory debugging and mental-model hypotheses (R), walking through the proposed mechanism on Alice's case (R), and summarizing the evaluation (M)."
+    },
+    {
+      "id": "P86",
+      "eligible_ge3_ordered": true,
+      "moves": "HSGSMRFO",
+      "source": "note",
+      "rationale": "Included because the note details eight ordered introduction steps: expanding application use cases (H), declaring pixel-only scope (S), exposing the within-app identity versus visual-resemblance problem (G), defining the two tasks (S), and previewing dataset (M), models (R), findings (F), and roadmap (O)."
+    },
+    {
+      "id": "P87",
+      "eligible_ge3_ordered": true,
+      "moves": "GGRRFC",
+      "source": "note",
+      "rationale": "Included because the note reports six ordered introduction moves: establishing the manual-versus-abstract AUI authoring tradeoff and domain-toolkit constraint (GG), introducing the keyframe workflow and computational interpolation approach (RR), summarizing evidence (F), and listing three contributions (C)."
+    },
+    {
+      "id": "P88",
+      "eligible_ge3_ordered": true,
+      "moves": "PPPGCO",
+      "source": "note",
+      "rationale": "Included because the note traces an ordered comparison of vision/wearable modalities, radar alternatives, and Project Soli (PPP), narrows to the unresolved high-dimensional commodity-radar problem (G), and closes with a contribution-bearing section-order roadmap (CO)."
+    },
+    {
+      "id": "P89",
+      "eligible_ge3_ordered": true,
+      "moves": "HPRGRM",
+      "source": "note",
+      "rationale": "Included because the note gives six ordered introduction steps: developing memory and vocabulary stakes (H), illustrating the prior keyword mnemonic (P), hypothesizing externalized-image benefits (R), identifying prior imagery unavailability as the gap (G), and linking text-to-image generator capability (R) to the three-study sequence (M)."
+    },
+    {
+      "id": "P90",
+      "eligible_ge3_ordered": true,
+      "moves": "HHSGQMMF",
+      "source": "note",
+      "rationale": "Included because the note traces ordered moves from human and nonexpert machine teaching (HH) through example-based definitions of ambiguity and novelty (S), the offline-benchmark versus interactive-meaning gap (G), three RQs (Q), benchmark and user-experiment previews (MM), and findings (F)."
+    },
+    {
+      "id": "P91",
+      "eligible_ge3_ordered": true,
+      "moves": "HGGRFC",
+      "source": "note",
+      "rationale": "Included because the note lists six ordered introduction moves: domain scoring workflow and stakes (H), the model-interpretability gap and synthesized challenges (GG), the iScore system workflow (R), deployment evidence (F), and four contributions (C)."
+    },
+    {
+      "id": "P92",
+      "eligible_ge3_ordered": true,
+      "moves": "HGGRRMC",
+      "source": "note",
+      "rationale": "Included because the note outlines seven ordered introduction steps: comics' popularity (H), accessibility exclusion and annotation cost plus single-image captioning failure on sequences (GG), the video-captioning analogy and model adaptation (RR), ablation and dual-population evaluations (M), and contributions (C)."
+    },
+    {
+      "id": "P93",
+      "eligible_ge3_ordered": true,
+      "moves": "HGPGMFC",
+      "source": "note",
+      "rationale": "Included because the note traces seven ordered introduction moves: educational teamwork stakes (H), manual formation difficulty (G), prior algorithmic formation promise (P), the stakeholder-perception knowledge gap (G), and previews of the field study (M), results (F), and two contributions (C)."
+    },
+    {
+      "id": "P94",
+      "eligible_ge3_ordered": true,
+      "moves": "HGCGMF",
+      "source": "note",
+      "rationale": "Included because the note explicitly highlights an ordered non-standard sequence: breach stakes (H), an unresolved extension of prior password findings (G), an early contribution statement (C), detailed critique of the earlier study's blind spot (G), and method and results previews (MF)."
+    },
+    {
+      "id": "P95",
+      "eligible_ge3_ordered": true,
+      "moves": "HGGGMF",
+      "source": "note",
+      "rationale": "Included because the note describes ordered moves from everyday information episodes (H) through mobile interaction constraints, critique of desktop transplantation, and search-log blind spots (GGG) to previews of the diary study (M) and findings (F)."
+    },
+    {
+      "id": "P96",
+      "eligible_ge3_ordered": true,
+      "moves": "HGHQS",
+      "source": "note",
+      "rationale": "Included because the note reports five ordered introduction moves: activity-sensing progress (H), the need to move beyond controlled lab settings (G), physical-activity domain stakes and diversity (H), stating the everyday-experience goal (Q), and explicitly deferring behavior-change claims to future work (S)."
+    },
+    {
+      "id": "P97",
+      "eligible_ge3_ordered": true,
+      "moves": "PGFC",
+      "source": "note",
+      "rationale": "Included because the note gives four ordered introduction moves: contrasting single-platform health-support knowledge (P) with unanswered cross-platform and offline audience-choice questions (G), previewing expected and network-building findings (F), and naming three contributions (C)."
+    },
+    {
+      "id": "P98",
+      "eligible_ge3_ordered": true,
+      "moves": "HGRMFC",
+      "source": "note",
+      "rationale": "Included because the note traces six ordered introduction steps: employment and educational stakes of collaborative writing (H), limited tool-focused accessibility evidence (G), reframing accessibility as negotiated collaborative practice (R), previewing the interview study (M) and four processes (F), and stating three contributions (C)."
+    },
+    {
+      "id": "P99",
+      "eligible_ge3_ordered": true,
+      "moves": "HGGMRC",
+      "source": "note",
+      "rationale": "Included because the note describes six ordered introduction moves: social-media public-sphere promise (H), concrete anti-minority violence and limits of substituting non-faith minority categories (GG), the interview study (M), politics of fear as the organizing lens (R), and two contribution bullets (C)."
+    },
+    {
+      "id": "P100",
+      "eligible_ge3_ordered": true,
+      "moves": "HHPGMC",
+      "source": "note",
+      "rationale": "Included because the note reports six ordered introduction moves: global misinformation stakes and concrete Bangladesh incidents (HH), comparison with neighboring-country cases and local capacity mismatches (PG), mixed-method study preview (M), and three contribution bullets (C)."
+    },
+    {
+      "id": "P101",
+      "eligible_ge3_ordered": true,
+      "moves": "GGGRO",
+      "source": "note",
+      "rationale": "Included because the note describes the combined introduction braiding three collaboration and measurement problems (GGG) before presenting the Meeting Mediator approach (R) and section roadmap (O)."
+    },
+    {
+      "id": "P102",
+      "eligible_ge3_ordered": true,
+      "moves": "HRMC",
+      "source": "note",
+      "rationale": "Included because the note gives four ordered introduction moves: opening with personal-data and physicalisation encounters (H), narrowing to the embodied dance-learning project (R), narrating its collection-making-reflection method trajectory (M), and listing three contributions (C)."
+    },
+    {
+      "id": "P103",
+      "eligible_ge3_ordered": true,
+      "moves": "HGPGRRMFC",
+      "source": "note+S04",
+      "rationale": "Included because the note and S04 trace nine ordered introduction moves: group-AI decision stakes (H), AI overreliance (G), prior human devil's advocacy and its social costs (PG), the proposed LLM role and two design dimensions (RR), experiment preview (M), conditional results (F), and significance/contributions (C)."
+    },
+    {
+      "id": "P104",
+      "eligible_ge3_ordered": true,
+      "moves": "GPGGGSRQMFC",
+      "source": "note",
+      "rationale": "Included because the note lists an ordered progression through absentminded phone use (G), prior regulation tools (P), conflicting findings, device-centered limits, and the physical-world gap (GGG), a working mindfulness definition (S), MindPhone (R), two RQs (Q), field study (M), results (F), and contributions (C)."
+    },
+    {
+      "id": "P105",
+      "eligible_ge3_ordered": true,
+      "moves": "GPGQMFC",
+      "source": "note",
+      "rationale": "Included because the note reports seven ordered introduction moves: contradictory XAI findings (G), prior confidence and correctness factors (P), underexamined reasoning/presentation styles (G), the interaction question (Q), study design (M), conditional results (F), and two contributions (C)."
+    },
+    {
+      "id": "P106",
+      "eligible_ge3_ordered": true,
+      "moves": "HHGRMQC",
+      "source": "note",
+      "rationale": "Included because the note traces seven ordered introduction steps: adolescent girls' contextual stress pressures and self-disclosure importance (HH), limits of verbal/textual expression (G), an embodied approach (R), two workshop stages (M), RQs (Q), and contributions (C)."
+    },
+    {
+      "id": "P107",
+      "eligible_ge3_ordered": true,
+      "moves": "HHGPRMFCC",
+      "source": "note",
+      "rationale": "Included because the note details ordered moves across three paragraphs and a list: screen functionality and interaction/accessibility stakes (HH), missing summaries and manual burden (G), contrast with UI embeddings and widget captions (P), the summarization approach (R), dataset and evaluation preview (M), results (F), applications, and contributions (CC)."
+    },
+    {
+      "id": "P108",
+      "eligible_ge3_ordered": true,
+      "moves": "HGSGR",
+      "source": "note",
+      "rationale": "Included because the note describes five ordered introduction moves: haptic application relevance (H), underrepresented vibration-language links (G), three experiential description dimensions (S), laboratory collection difficulty (G), and motivating cross-modal retrieval under data scarcity (R)."
+    },
+    {
+      "id": "P109",
+      "eligible_ge3_ordered": false,
+      "moves": "",
+      "source": "none",
+      "rationale": "Excluded because this non-linear DIS pictorial has no conventional Introduction section, moving directly from the abstract to a 'How to Read' multi-pathway navigation map across nine modular parts."
+    },
+    {
+      "id": "P110",
+      "eligible_ge3_ordered": true,
+      "moves": "HHGQMFC",
+      "source": "note",
+      "rationale": "Included because the note outlines seven ordered opening moves: everyday well-being under uncertainty and the culturally situated godsaeng phenomenon (HH), personal informatics' behavioral gap on meaning and social relations (G), three RQs (Q), the probe/interview access strategy (M), findings (F), and two contributions (C)."
+    },
+    {
+      "id": "P111",
+      "eligible_ge3_ordered": true,
+      "moves": "HGRQS",
+      "source": "note+S08",
+      "rationale": "Included because the note and S08 report five ordered moves in the opening section: HCI's expanding domains (H), insufficient attention to inappropriate technological interventions (G), taking a non-design critical thesis position (R), previewing three evaluative questions (Q), and scoping sustainability as the central illustration (S)."
+    },
+    {
+      "id": "P112",
+      "eligible_ge3_ordered": true,
+      "moves": "HGGRFSC",
+      "source": "note",
+      "rationale": "Included because the note traces seven ordered introduction moves: human-computation 'frontier' framing (H), looking behind API abstraction to hidden labor and worker hazards (GG), introducing Turkopticon (R), reporting adoption figures (F), claiming an activist vantage point (S), and enumerating contributions (C)."
+    },
+    {
+      "id": "P113",
+      "eligible_ge3_ordered": true,
+      "moves": "HPPGGSQRMS",
+      "source": "note",
+      "rationale": "Included because the note gives an ordered sequence from public/institutional making hype (H) and contrasting HCI enthusiasm and skepticism strands (PP) to a compressed dilemma and methodological blind spot (GG), softening the binary assumption (S), asking a blending question (Q), proposing the double move (R), pointing to ethnography (M), and disclaiming move chronology (S)."
+    },
+    {
+      "id": "P115",
+      "eligible_ge3_ordered": true,
+      "moves": "HHGQRFFCS",
+      "source": "note",
+      "rationale": "Included because the note traces an ordered opening from a protest scene and reverse-chronological DSV scandals (HH) to the persistence-despite-reform puzzle (G), paired RQs (Q), genealogy as the analytic approach (R), previews of four eras and three dimensions (FF), contributions (C), and pre-empting a linear reading (S)."
+    },
+    {
+      "id": "P116",
+      "eligible_ge3_ordered": true,
+      "moves": "HGPRGMGC",
+      "source": "note",
+      "rationale": "Included because the note maps four ordered introduction paragraphs: operator XAI stakes (H), double critique of local-only studies and one-shot ratings (G) addressed by importing cognitive overconfidence work (P), the IOED thesis, empirical gap, and two-study outline (RGM), and the lay-audience gap plus contributions (GC)."
+    },
+    {
+      "id": "P117",
+      "eligible_ge3_ordered": true,
+      "moves": "HPQPGCMFC",
+      "source": "note",
+      "rationale": "Included because the note traces nine ordered introduction moves: proliferating decision aids and XAI methods (H), contrasting technical and social-science rationales (P), three stacked questions (Q), prior calls for human evaluation (P), the unarticulated-principles gap (G), main contribution (C), experimental procedure (M), findings (F), and implications (C)."
+    },
+    {
+      "id": "P118",
+      "eligible_ge3_ordered": true,
+      "moves": "HPGMFC",
+      "source": "note",
+      "rationale": "Included because the note maps a six-paragraph introduction in exact order: HPI's trajectory toward plants as living beings (H), competing literature assumptions of spontaneous care versus plant blindness (P), the domestic-culture gap (G), the terrarium-probe study (M), findings preview (F), and lettered contributions (C)."
+    },
+    {
+      "id": "P119",
+      "eligible_ge3_ordered": true,
+      "moves": "HGGSGQSC",
+      "source": "note",
+      "rationale": "Included because the note reports eight ordered introduction steps: why explanations matter (H), disappointing XAI results converted via CTP into an algorithm-centered assumption problem (GG), a broad why-question definition of explanation (S), a gap-dramatizing pricing vignette (G), study aims (Q), a scope disclaimer (S), and four contributions (C)."
+    },
+    {
+      "id": "P120",
+      "eligible_ge3_ordered": true,
+      "moves": "HGPGRFC",
+      "source": "note",
+      "rationale": "Included because the note gives seven ordered introduction steps: hearable adoption growth (H), voice and touch input burdens (G), prior mid-air gesture input as candidate direction (P), added-sensor cost/compatibility gap (G), introducing EarHover (R), and separate results (F) and contributions lists (C)."
+    },
+    {
+      "id": "P121",
+      "eligible_ge3_ordered": true,
+      "moves": "HSGGC",
+      "source": "note+S07",
+      "rationale": "Included because the note and S07 describe five ordered introduction moves: establishing empirical HCI research stakes across three values (H), defining ethics, openness, and transparency (S), surfacing tensions among them (G), identifying the fragmented/self-report evidence gap (G), and promising criteria, two-year audit snapshots, and a screening tool as outputs (C)."
+    },
+    {
+      "id": "P122",
+      "eligible_ge3_ordered": true,
+      "moves": "HGPSQMFCO",
+      "source": "note+S17",
+      "rationale": "Included because the note and S17 trace nine ordered introduction moves: growing attention juxtaposed with ongoing marginalization/missing synthesis (HG), distinguishing Queer HCI strands (P), scoping to representations of LGBTQ+ people (S), three dependent RQs (Q), corpus and GTLR method preview (M), findings preview (F), four contributions (C), and roadmap (O)."
+    },
+    {
+      "id": "P123",
+      "eligible_ge3_ordered": true,
+      "moves": "HHGPRFC",
+      "source": "note+S06",
+      "rationale": "Included because the note and S06 outline ordered moves from end-of-life human stakes and social/temporal complexity (HH) to fragmented scholarship (G), accumulated prior work warranting a literature synthesis (PR), and previews of four themes/the relational lifecycle model (F) and CSCW contribution (C)."
+    },
+    {
+      "id": "P125",
+      "eligible_ge3_ordered": true,
+      "moves": "GRPGRMCO",
+      "source": "note+S01",
+      "rationale": "Included because the note and S01 trace eight ordered introduction moves: diagnosing hierarchical navigation cost (G), introducing Wheeler early (R), crediting rotary predecessors (P) while isolating cross-subtree traversal limits (G), adding 2D spatial pointing (R), previewing evaluation (M), and listing contributions with section references (CO)."
+    },
+    {
+      "id": "P126",
+      "eligible_ge3_ordered": true,
+      "moves": "HHGQMFC",
+      "source": "note",
+      "rationale": "Included because the note explicitly maps the introductory arrow chain: public moderation concerns and rapid research growth (HH), need for cross-perspective synthesis (G), three motivated RQs (Q), systematic review method and findings preview (MF), and contributions (C)."
+    },
+    {
+      "id": "P128",
+      "eligible_ge3_ordered": true,
+      "moves": "PGGMFC",
+      "source": "note",
+      "rationale": "Included because the note maps three ordered introduction paragraphs: grouping material-oriented design traditions and their shared documentation challenges (PG), narrowing the challenge to concrete e-textile weaving collaboration (G), and previewing retrospective method (M), six cases and active document arguments (F), and community contribution (C)."
+    },
+    {
+      "id": "P129",
+      "eligible_ge3_ordered": true,
+      "moves": "HRGSRFCC",
+      "source": "note+S05",
+      "rationale": "Included because the note and S05 map six ordered introduction paragraphs: historical care-work inequality and the porous-boundaries lens (HR), ride-hailing/delivery bias in platform research (G), scoped study response and central thesis (SR), three previewed findings arguments (F), conceptual contribution (C), and worker-centered platform contribution (C)."
+    },
+    {
+      "id": "P132",
+      "eligible_ge3_ordered": true,
+      "moves": "HGRSMFCC",
+      "source": "note",
+      "rationale": "Included because the note maps five prose paragraphs and a contribution list in order: UI critique stakes (H), data scarcity versus model limits (G), introducing UICrit and its scope (RS), previewing two task evaluations and utility gains (MF), identifying prospective applications (C), and listing delivered contributions (C)."
+    },
+    {
+      "id": "P133",
+      "eligible_ge3_ordered": true,
+      "moves": "GHPRMC",
+      "source": "note",
+      "rationale": "Included because the note traces six ordered introduction moves: limits of existing live animation tools (G), expressive value of non-speech sound (H), contrasting manual keyframing and programming workflows (P), explaining SoundToons' discrete and continuous exemplar interaction (R), previewing examples and design sessions (M), and listing contributions (C)."
+    },
+    {
+      "id": "P134",
+      "eligible_ge3_ordered": true,
+      "moves": "GGRSMC",
+      "source": "note+S03",
+      "rationale": "Included because the note and S03 map three prose paragraphs plus contributions: chart accessibility and manual conversion burden (G), limitations of existing conversion tools (G), introducing Chart4Blind and its single-coordinate line-chart scope (RS), previewing novice authoring and blind recipient studies (M), and listing contributions (C)."
+    },
+    {
+      "id": "P135",
+      "eligible_ge3_ordered": true,
+      "moves": "HGSGSQHRMFC",
+      "source": "note",
+      "rationale": "Included because the note maps six ordered introduction paragraphs: dual-stakeholder platform benefits (H), transferred worker costs and invisible-labor definition (GS), concrete unpaid tasks and fairness commitment (GS), central measurement question and contemporary stakes (QH), measurement extension, field study, and headline estimates (RMF), and activity findings with implications (FC)."
+    }
+  ]
+}
