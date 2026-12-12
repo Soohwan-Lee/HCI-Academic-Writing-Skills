@@ -23,6 +23,8 @@ every paragraph in a manuscript. See the [active plan](../../docs/STRUCTURE-ANAL
 | [S14 Morse Things](S14-morse-things.md) | Material speculation with priming deployment and workshop | Stance/background → counterfactual object → priming vs. workshop → dialectical findings → philosophical discussion | `Our Study` role split and `Discussion` | Two paragraphs |
 | [S15 Understanding Touch](S15-understanding-touch.md) | Multi-study sequential elimination funnel | Problem/model preview → 4 sequential steps (interviews → models → elimination → fresh evaluation) → engineering translation | Step 1 interviews and Step 4 fresh evaluation | Two paragraphs |
 | [S16 Do Datasets Have Politics?](S16-dataset-politics.md) | Documentary sociotechnical analysis to value tensions | Positionality-first methods → 3-level documentary findings → 4 value trade-offs + counterexamples + recommendations | §3 Methods pipeline and §5.1 Efficiency over Care | Two paragraphs |
+| [S17 Cruising Queer HCI](S17-queer-review.md) | Politically situated critical literature review | Language policy → methods/positionality → timeline → RQ2 discourse → RQ1 genres → audience-split provocations/recs | §7 Provocations and §9 Future Work | Two paragraphs |
+| [S18 Fitts' Law in 3D XR](S18-fitts-review.md) | Construct-harmonizing methodological review | Equations/RW → PRISMA & harmonization rules → facet-organized distributions → comparability recs + checklist appendix | §4.3–§4.5 extraction/bias/synthesis and §6.3 recs | Two paragraphs |
 
 Coverage is currently narrow. These first twelve cases illustrate a contrast, not
 saturation, representativeness, or completed coverage of artifact and RtD families.
