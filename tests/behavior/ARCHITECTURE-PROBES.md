@@ -1,9 +1,11 @@
 # Architectural drafting probes — specifications, not results
 
-Status: planned, 2026-10-31. Root revised proposals from the one-off Gemini review.
-All material below is fictional test input, including quotations and numeric values.
-Do not cite it as research evidence or place it in a real manuscript. These probes
-have not been run and add nothing to the two existing live-edit results.
+Status: specification, 2026-10-31; subsequently executed once per condition in paired
+Claude Code pilot runs recorded in [AB-REPORT.md](AB-REPORT.md). All material below
+is fictional test input, including quotations and numeric values. Do not cite it as
+research evidence or place it in a real manuscript. This specification defines the
+probe tasks and review criteria; Codex/Antigravity live runs and human rater studies
+remain open.
 
 Use an isolated multi-file ACM fixture with a root, bibliography, figures/macros,
 separate findings/discussion or overview/implementation/evaluation files, and an

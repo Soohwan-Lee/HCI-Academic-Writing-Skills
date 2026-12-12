@@ -194,7 +194,7 @@ participation alone also does not establish community control.
 
 ### Resource construction and differentiated utility
 
-P132 UICrit (UIST 2024; source record in the corpus) separates collection, dataset
+[P132 UICrit](https://doi.org/10.1145/3654777.3676381) (UIST 2024; author PDF) separates collection, dataset
 characterization and applications with nested task-specific methods/results.
 
 A construction closing paragraph can deliver effort → resulting records → schema
@@ -206,7 +206,7 @@ claim. For benchmarks or repositories, adapt the utility branch to their actual 
 
 ### Historical sequence followed by cross-period interpretation
 
-P115's sociotechnical genealogy (CSCW 2026; source record in the corpus) separates
+[P115](https://doi.org/10.1145/3788066)'s sociotechnical genealogy (CSCW 2026; arXiv v1) separates
 four eras from three cross-era analytical dimensions. Historical sections establish
 changes that later interpretive subsections can connect.
 

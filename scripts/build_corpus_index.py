@@ -10,7 +10,7 @@ def render():
     rows = json.loads((ROOT / 'research/corpus.json').read_text())
     assert len({r['id'] for r in rows}) == len(rows)
     text = '# Evidence lookup by contribution\n\n'
-    text += (f'{len(rows)} purposively selected full-text rhetorical analyses, not 107 quantitative style measurements. '
+    text += (f'{len(rows)} purposively selected full-text rhetorical analyses, not {len(rows)} quantitative style measurements. '
              'Choose one or two cases matching the knowledge claim and writing problem. '
              'These links lead to public analytical notes; loading this index does not mean you have read those notes or the papers. '
              'The installed core skill works offline; linked evidence requires repository access or a network. '

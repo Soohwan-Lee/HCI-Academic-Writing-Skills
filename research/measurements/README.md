@@ -95,7 +95,7 @@ published measurements.
 The complete body/section subset is now **seven papers**: the two pilot examples
 above plus the five below. The 32-paragraph/14-paper subset is unchanged. These
 are extraction estimates, not prose-only manuscript counts or comparable venue
-statistics. No distribution over all 107 analyses has been measured.
+statistics. No distribution over all 128 analyses has been measured.
 
 | Paper | Extracted body tokens | Main-section count | Extraction |
 |---|---:|---:|---|

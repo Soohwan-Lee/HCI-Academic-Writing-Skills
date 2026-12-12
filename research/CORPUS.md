@@ -139,7 +139,7 @@ Counts refer to reviewed analytical notes, not downloads or assigned candidates.
 | [P135](analyses/P135-invisible-labor.md) | CSCW 2021 | Quantifying the Invisible Labor in Crowd Work — quantitative characterization and measurement | Impact Recognition |
 
 ## Coverage and exclusions
-CHI 38, COMPASS 1, CSCW 22, DIS 18, Findings of EMNLP 1, IUI 17, UIST 15.
+CHI 41, COMPASS 1, CSCW 25, DIS 21, Findings of EMNLP 1, IUI 21, UIST 18.
 Coverage remains uneven; see [the audit](COVERAGE-AUDIT.md). Do not infer typical
 venue styles or statistical norms. “Unverified” does not mean non-awarded.
 

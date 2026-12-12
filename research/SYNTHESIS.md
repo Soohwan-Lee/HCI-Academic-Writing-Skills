@@ -1,6 +1,6 @@
 # From paper observations to writing decisions
 
-This original synthesis draws on **112 purposive full-text analytical notes**.
+This original synthesis draws on **128 purposive full-text analytical notes**.
 It is a teaching corpus, not a systematic review, a study of acceptance predictors,
 or a claim that famous labs share an optimal style. [Coverage](COVERAGE-AUDIT.md)
 and [source records](CORPUS.md) make selection and version limitations explicit.
@@ -174,3 +174,10 @@ These are source-located examples, not population frequencies or universal recip
 P128's visual argument also shows why numeric prose budgets cannot describe every
 manuscript form. Source versions and inaccessible supplements are recorded in the
 individual notes. No numeric section/paragraph sample was expanded in E04.
+
+## E05a — quantifying hidden work
+P135 characterizes unpaid crowd work by pairing an inherited qualitative concept
+with a browser-extension measurement study. Method and exclusion rules earn space
+alongside headline estimates so accounting denominators, operational proxies,
+associations and critical-theory discussion remain distinguishable. No numeric
+section or paragraph-length sample was added in this batch.
