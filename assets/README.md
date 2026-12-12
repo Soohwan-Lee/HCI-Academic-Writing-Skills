@@ -51,7 +51,7 @@ python3 scripts/assets/build_workflow_diagram.py
 
 ## Corpus and NLP analysis figures
 
-Twelve archival-palette analytical SVGs live alongside the overview diagrams:
+Fourteen archival-palette analytical SVGs live alongside the overview diagrams:
 
 | Asset | Scope & source | Replay check |
 |---|---|---|
@@ -64,9 +64,11 @@ Twelve archival-palette analytical SVGs live alongside the overview diagrams:
 | `structure-spines.svg` | Top-level sections of `S01–S20` coded by functional role, distance to a plain O-L-M-F-D-C spine, nearest maps and a family permutation test (`research/measurements/structure-spines.json`) | `python3 scripts/analyze_structure_spines.py --check research/measurements/structure-spines.json` |
 | `evidence-usage.svg` | Share of the 128 analysis notes cited by the skill files per route, most-cited papers and never-cited notes (`research/measurements/evidence-usage.json`) | `python3 scripts/analyze_evidence_usage.py --check research/measurements/evidence-usage.json` |
 | `contribution-flows-en.svg`, `contribution-flows-ko.svg` | Argument path of each `S01–S20` map condensed into 4–6 role-coloured steps, grouped by structural family (`research/structure-maps/flows.json`, built by `scripts/assets/build_flow_atlas.py`, which also writes each map's Mermaid block) | `python3 scripts/assets/build_flow_atlas.py --check` |
+| `intro-anatomy-en.svg`, `intro-anatomy-ko.svg` | Introduction move order in 75 analysis notes: move transitions placed by mean position, move prevalence by contribution group with permutation flags, and five coded introductions (`research/measurements/intro-moves.json`) | `python3 scripts/assets/build_intro_anatomy.py --check` |
 
-All twelve figures are deterministic code-authored outputs built by
-`scripts/assets/build_analysis_visuals.py` and `scripts/assets/build_flow_atlas.py` (reading [nlp-analysis.json](../research/measurements/nlp-analysis.json)
+All fourteen figures are deterministic code-authored outputs built by
+`scripts/assets/build_analysis_visuals.py`, `scripts/assets/build_flow_atlas.py` and
+`scripts/assets/build_intro_anatomy.py` (reading [nlp-analysis.json](../research/measurements/nlp-analysis.json)
 for data panels), retain explicit sample/archive disclaimers, avoid pooling distinct
 extraction protocols, and were inspected via rendered PNG previews in headless Chrome at
 native viewBox dimensions on 2026-12-12.

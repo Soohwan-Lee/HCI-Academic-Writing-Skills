@@ -1,0 +1,872 @@
+{
+  "input": {
+    "coding": "research/structure-maps/intro-moves.json",
+    "routes": "research/corpus.json primary_writing_route",
+    "note": "Single-analyst AI coding of note descriptions; not independently validated."
+  },
+  "papers_coded": 75,
+  "by_group_n": {
+    "systems_resources": 20,
+    "empirical": 29,
+    "design_conceptual": 11,
+    "review_method": 15
+  },
+  "by_route_n": {
+    "artifact": 16,
+    "conceptual": 6,
+    "design": 5,
+    "method": 6,
+    "qualitative": 16,
+    "quantitative": 13,
+    "resource": 4,
+    "review": 9
+  },
+  "prevalence": {
+    "all": {
+      "H": 0.7467,
+      "P": 0.48,
+      "G": 0.88,
+      "Q": 0.2667,
+      "R": 0.56,
+      "S": 0.1733,
+      "M": 0.28,
+      "F": 0.2667,
+      "C": 0.5067,
+      "O": 0.0533
+    },
+    "systems_resources": {
+      "H": 0.75,
+      "P": 0.45,
+      "G": 0.95,
+      "Q": 0.0,
+      "R": 0.85,
+      "S": 0.05,
+      "M": 0.0,
+      "F": 0.25,
+      "C": 0.55,
+      "O": 0.1
+    },
+    "empirical": {
+      "H": 0.7586,
+      "P": 0.5517,
+      "G": 0.931,
+      "Q": 0.3793,
+      "R": 0.3793,
+      "S": 0.1724,
+      "M": 0.5517,
+      "F": 0.4138,
+      "C": 0.5517,
+      "O": 0.0
+    },
+    "design_conceptual": {
+      "H": 0.7273,
+      "P": 0.3636,
+      "G": 0.7273,
+      "Q": 0.2727,
+      "R": 0.8182,
+      "S": 0.0909,
+      "M": 0.1818,
+      "F": 0.0,
+      "C": 0.3636,
+      "O": 0.0909
+    },
+    "review_method": {
+      "H": 0.7333,
+      "P": 0.4667,
+      "G": 0.8,
+      "Q": 0.4,
+      "R": 0.3333,
+      "S": 0.4,
+      "M": 0.2,
+      "F": 0.2,
+      "C": 0.4667,
+      "O": 0.0667
+    }
+  },
+  "opening_move": {
+    "H": 55,
+    "P": 2,
+    "G": 14,
+    "R": 1,
+    "S": 3
+  },
+  "closing_move": {
+    "H": 1,
+    "P": 3,
+    "G": 3,
+    "Q": 6,
+    "R": 18,
+    "S": 2,
+    "F": 6,
+    "C": 33,
+    "O": 3
+  },
+  "opens_with_territory_then_gap": {
+    "n": 41,
+    "share": 0.5467
+  },
+  "gap_before_response": {
+    "papers_with_both": 38,
+    "gap_first": 38,
+    "share": 1.0
+  },
+  "contribution_closes": {
+    "papers_with_contribution": 38,
+    "closing": 35,
+    "share": 0.9211
+  },
+  "method_or_findings_preview_by_group": {
+    "systems_resources": 0.25,
+    "empirical": 0.6897,
+    "design_conceptual": 0.1818,
+    "review_method": 0.3333
+  },
+  "mean_relative_position": {
+    "H": 0.0179,
+    "P": 0.466,
+    "G": 0.3263,
+    "Q": 0.6863,
+    "R": 0.676,
+    "S": 0.4635,
+    "M": 0.6627,
+    "F": 0.8521,
+    "C": 0.9461,
+    "O": 0.95
+  },
+  "transitions": {
+    "HG": 41,
+    "GR": 30,
+    "GP": 18,
+    "FC": 14,
+    "PG": 11,
+    "HP": 10,
+    "PR": 10,
+    "MF": 9,
+    "GM": 8,
+    "MC": 8,
+    "GQ": 7,
+    "PQ": 7,
+    "RC": 7,
+    "QM": 6,
+    "RM": 5,
+    "RP": 5,
+    "RF": 4,
+    "GF": 3,
+    "QF": 3,
+    "RG": 3,
+    "RS": 3,
+    "SC": 3,
+    "SG": 3,
+    "CO": 2,
+    "GC": 2,
+    "GS": 2,
+    "HR": 2,
+    "MQ": 2,
+    "PC": 2,
+    "PS": 2,
+    "QR": 2,
+    "RQ": 2,
+    "SQ": 2,
+    "CG": 1,
+    "CH": 1,
+    "CR": 1,
+    "HM": 1,
+    "HS": 1,
+    "MR": 1,
+    "MS": 1,
+    "OC": 1,
+    "PM": 1,
+    "QC": 1,
+    "QO": 1,
+    "QS": 1,
+    "RO": 1,
+    "SF": 1,
+    "SP": 1,
+    "SR": 1
+  },
+  "top_sequences": [
+    {
+      "sequence": "HGR",
+      "papers": 8
+    },
+    {
+      "sequence": "HGPR",
+      "papers": 3
+    },
+    {
+      "sequence": "HGRFC",
+      "papers": 3
+    },
+    {
+      "sequence": "GPR",
+      "papers": 2
+    },
+    {
+      "sequence": "HGMC",
+      "papers": 2
+    },
+    {
+      "sequence": "HGRC",
+      "papers": 2
+    },
+    {
+      "sequence": "HPG",
+      "papers": 2
+    },
+    {
+      "sequence": "HRMC",
+      "papers": 2
+    }
+  ],
+  "distinct_sequences": 59,
+  "group_permutation": {
+    "statistic": "max minus min prevalence across the four route groups",
+    "permutations": 9999,
+    "seed": 20261212,
+    "moves": {
+      "H": {
+        "spread": 0.0313,
+        "p": 1.0
+      },
+      "P": {
+        "spread": 0.1881,
+        "p": 0.6965
+      },
+      "G": {
+        "spread": 0.2227,
+        "p": 0.1868
+      },
+      "Q": {
+        "spread": 0.4,
+        "p": 0.0532
+      },
+      "R": {
+        "spread": 0.5167,
+        "p": 0.0184
+      },
+      "S": {
+        "spread": 0.35,
+        "p": 0.0439
+      },
+      "M": {
+        "spread": 0.5517,
+        "p": 0.0023
+      },
+      "F": {
+        "spread": 0.4138,
+        "p": 0.0338
+      },
+      "C": {
+        "spread": 0.1881,
+        "p": 0.6977
+      },
+      "O": {
+        "spread": 0.1,
+        "p": 0.6927
+      }
+    },
+    "caution": "Ten unadjusted tests on small groups; read p-values as screening, not confirmation."
+  },
+  "papers": [
+    {
+      "id": "P02-soylent",
+      "route": "artifact",
+      "group": "systems_resources",
+      "raw": "GRCRP",
+      "collapsed": "GRCRP",
+      "source": "note"
+    },
+    {
+      "id": "P03-trust-think",
+      "route": "quantitative",
+      "group": "empirical",
+      "raw": "HGR",
+      "collapsed": "HGR",
+      "source": "note"
+    },
+    {
+      "id": "P04-proxy",
+      "route": "quantitative",
+      "group": "empirical",
+      "raw": "HGR",
+      "collapsed": "HGR",
+      "source": "note"
+    },
+    {
+      "id": "P06-questioning",
+      "route": "qualitative",
+      "group": "empirical",
+      "raw": "HGMC",
+      "collapsed": "HGMC",
+      "source": "note"
+    },
+    {
+      "id": "P07-reexamining",
+      "route": "conceptual",
+      "group": "design_conceptual",
+      "raw": "HGPQOC",
+      "collapsed": "HGPQOC",
+      "source": "note"
+    },
+    {
+      "id": "P12-toolkit-evaluation",
+      "route": "method",
+      "group": "review_method",
+      "raw": "HGMC",
+      "collapsed": "HGMC",
+      "source": "note"
+    },
+    {
+      "id": "P13-rtd-foundation",
+      "route": "method",
+      "group": "review_method",
+      "raw": "SGQ",
+      "collapsed": "SGQ",
+      "source": "note"
+    },
+    {
+      "id": "P16-dataset-politics",
+      "route": "qualitative",
+      "group": "empirical",
+      "raw": "HPGQF",
+      "collapsed": "HPGQF",
+      "source": "note+S16"
+    },
+    {
+      "id": "P18-vizwiz",
+      "route": "artifact",
+      "group": "systems_resources",
+      "raw": "HPC",
+      "collapsed": "HPC",
+      "source": "note"
+    },
+    {
+      "id": "P20-omnitouch",
+      "route": "artifact",
+      "group": "systems_resources",
+      "raw": "HGRGRC",
+      "collapsed": "HGRGRC",
+      "source": "note"
+    },
+    {
+      "id": "P23-sauron",
+      "route": "artifact",
+      "group": "systems_resources",
+      "raw": "HGRSFC",
+      "collapsed": "HGRSFC",
+      "source": "note"
+    },
+    {
+      "id": "P24-supple",
+      "route": "artifact",
+      "group": "systems_resources",
+      "raw": "HGPR",
+      "collapsed": "HGPR",
+      "source": "note"
+    },
+    {
+      "id": "P25-ui-xray",
+      "route": "artifact",
+      "group": "systems_resources",
+      "raw": "HGRCO",
+      "collapsed": "HGRCO",
+      "source": "note"
+    },
+    {
+      "id": "P28-webui",
+      "route": "resource",
+      "group": "systems_resources",
+      "raw": "GRGR",
+      "collapsed": "GRGR",
+      "source": "note"
+    },
+    {
+      "id": "P30-privacy-evil",
+      "route": "qualitative",
+      "group": "empirical",
+      "raw": "HGFC",
+      "collapsed": "HGFC",
+      "source": "note"
+    },
+    {
+      "id": "P32-tracking-care",
+      "route": "qualitative",
+      "group": "empirical",
+      "raw": "GRMC",
+      "collapsed": "GRMC",
+      "source": "note"
+    },
+    {
+      "id": "P33-indie-labor",
+      "route": "qualitative",
+      "group": "empirical",
+      "raw": "HGQMSC",
+      "collapsed": "HGQMSC",
+      "source": "note"
+    },
+    {
+      "id": "P35-racism-coping",
+      "route": "qualitative",
+      "group": "empirical",
+      "raw": "HGPQF",
+      "collapsed": "HGPQF",
+      "source": "note"
+    },
+    {
+      "id": "P36-ocean-coordination",
+      "route": "qualitative",
+      "group": "empirical",
+      "raw": "HGR",
+      "collapsed": "HGR",
+      "source": "note"
+    },
+    {
+      "id": "P37-mobile-sharing",
+      "route": "qualitative",
+      "group": "empirical",
+      "raw": "GPR",
+      "collapsed": "GPR",
+      "source": "note"
+    },
+    {
+      "id": "P39-woodshop",
+      "route": "design",
+      "group": "design_conceptual",
+      "raw": "HGRQ",
+      "collapsed": "HGRQ",
+      "source": "note"
+    },
+    {
+      "id": "P41-design-classroom",
+      "route": "qualitative",
+      "group": "empirical",
+      "raw": "GQSP",
+      "collapsed": "GQSP",
+      "source": "note"
+    },
+    {
+      "id": "P43-mechanical-sympathy",
+      "route": "design",
+      "group": "design_conceptual",
+      "raw": "HGR",
+      "collapsed": "HGR",
+      "source": "S13"
+    },
+    {
+      "id": "P44-morse-things",
+      "route": "design",
+      "group": "design_conceptual",
+      "raw": "RPQR",
+      "collapsed": "RPQR",
+      "source": "note+S14"
+    },
+    {
+      "id": "P46-annotated-portfolio",
+      "route": "conceptual",
+      "group": "design_conceptual",
+      "raw": "GRPR",
+      "collapsed": "GRPR",
+      "source": "note"
+    },
+    {
+      "id": "P47-core-memory",
+      "route": "design",
+      "group": "design_conceptual",
+      "raw": "HRMC",
+      "collapsed": "HRMC",
+      "source": "note"
+    },
+    {
+      "id": "P51-futures-review",
+      "route": "review",
+      "group": "review_method",
+      "raw": "HGPQ",
+      "collapsed": "HGPQ",
+      "source": "note"
+    },
+    {
+      "id": "P52-democratic-review",
+      "route": "review",
+      "group": "review_method",
+      "raw": "HMQ",
+      "collapsed": "HMQ",
+      "source": "note"
+    },
+    {
+      "id": "P55-understanding-touch",
+      "route": "quantitative",
+      "group": "empirical",
+      "raw": "PGQ",
+      "collapsed": "PGQ",
+      "source": "S15"
+    },
+    {
+      "id": "P57-gestures",
+      "route": "quantitative",
+      "group": "empirical",
+      "raw": "GPQMC",
+      "collapsed": "GPQMC",
+      "source": "note"
+    },
+    {
+      "id": "P60-fairness-explanations",
+      "route": "quantitative",
+      "group": "empirical",
+      "raw": "HGPS",
+      "collapsed": "HGPS",
+      "source": "note"
+    },
+    {
+      "id": "P61-accessibility-review",
+      "route": "review",
+      "group": "review_method",
+      "raw": "HGPQFC",
+      "collapsed": "HGPQFC",
+      "source": "note"
+    },
+    {
+      "id": "P62-fitts-review",
+      "route": "review",
+      "group": "review_method",
+      "raw": "HGR",
+      "collapsed": "HGR",
+      "source": "note+S18"
+    },
+    {
+      "id": "P63-phishing-warnings",
+      "route": "quantitative",
+      "group": "empirical",
+      "raw": "HGMF",
+      "collapsed": "HGMF",
+      "source": "note"
+    },
+    {
+      "id": "P64-typing",
+      "route": "quantitative",
+      "group": "empirical",
+      "raw": "HPGMC",
+      "collapsed": "HPGMC",
+      "source": "note"
+    },
+    {
+      "id": "P65-creativity-review",
+      "route": "review",
+      "group": "review_method",
+      "raw": "HPG",
+      "collapsed": "HPG",
+      "source": "note"
+    },
+    {
+      "id": "P66-infrastructure-review",
+      "route": "review",
+      "group": "review_method",
+      "raw": "HPGFC",
+      "collapsed": "HPGFC",
+      "source": "note"
+    },
+    {
+      "id": "P68-interaction",
+      "route": "conceptual",
+      "group": "design_conceptual",
+      "raw": "HGRC",
+      "collapsed": "HGRC",
+      "source": "note+S19"
+    },
+    {
+      "id": "P69-problem-solving",
+      "route": "conceptual",
+      "group": "design_conceptual",
+      "raw": "SGR",
+      "collapsed": "SGR",
+      "source": "note"
+    },
+    {
+      "id": "P71-teaching-soma",
+      "route": "method",
+      "group": "review_method",
+      "raw": "GRS",
+      "collapsed": "GRS",
+      "source": "note"
+    },
+    {
+      "id": "P72-annotation-strategies",
+      "route": "method",
+      "group": "review_method",
+      "raw": "HPR",
+      "collapsed": "HPR",
+      "source": "note"
+    },
+    {
+      "id": "P77-user-enactments",
+      "route": "method",
+      "group": "review_method",
+      "raw": "GQRSCO",
+      "collapsed": "GQRSCO",
+      "source": "note"
+    },
+    {
+      "id": "P78-posthuman-vocabulary",
+      "route": "review",
+      "group": "review_method",
+      "raw": "SCH",
+      "collapsed": "SCH",
+      "source": "note"
+    },
+    {
+      "id": "P79-tapsense",
+      "route": "artifact",
+      "group": "systems_resources",
+      "raw": "HGR",
+      "collapsed": "HGR",
+      "source": "note"
+    },
+    {
+      "id": "P80-inform",
+      "route": "artifact",
+      "group": "systems_resources",
+      "raw": "HGRO",
+      "collapsed": "HGRO",
+      "source": "note"
+    },
+    {
+      "id": "P81-pneui",
+      "route": "artifact",
+      "group": "systems_resources",
+      "raw": "GPR",
+      "collapsed": "GPR",
+      "source": "note"
+    },
+    {
+      "id": "P82-zooids",
+      "route": "artifact",
+      "group": "systems_resources",
+      "raw": "HGRC",
+      "collapsed": "HGRC",
+      "source": "note"
+    },
+    {
+      "id": "P91-iscore",
+      "route": "artifact",
+      "group": "systems_resources",
+      "raw": "HGRFC",
+      "collapsed": "HGRFC",
+      "source": "note"
+    },
+    {
+      "id": "P92-comics-captions",
+      "route": "artifact",
+      "group": "systems_resources",
+      "raw": "HGPR",
+      "collapsed": "HGPR",
+      "source": "note"
+    },
+    {
+      "id": "P93-team-formation",
+      "route": "qualitative",
+      "group": "empirical",
+      "raw": "HGPGMFC",
+      "collapsed": "HGPGMFC",
+      "source": "note"
+    },
+    {
+      "id": "P94-long-passwords",
+      "route": "quantitative",
+      "group": "empirical",
+      "raw": "HGCGMF",
+      "collapsed": "HGCGMF",
+      "source": "note"
+    },
+    {
+      "id": "P95-mobile-needs",
+      "route": "qualitative",
+      "group": "empirical",
+      "raw": "HGPR",
+      "collapsed": "HGPR",
+      "source": "note"
+    },
+    {
+      "id": "P99-politics-fear",
+      "route": "qualitative",
+      "group": "empirical",
+      "raw": "HGMRC",
+      "collapsed": "HGMRC",
+      "source": "note"
+    },
+    {
+      "id": "P100-bangladesh-misinformation",
+      "route": "qualitative",
+      "group": "empirical",
+      "raw": "HPMC",
+      "collapsed": "HPMC",
+      "source": "note"
+    },
+    {
+      "id": "P102-dance-physicalisations",
+      "route": "design",
+      "group": "design_conceptual",
+      "raw": "HRMC",
+      "collapsed": "HRMC",
+      "source": "note"
+    },
+    {
+      "id": "P103-devils-advocate",
+      "route": "quantitative",
+      "group": "empirical",
+      "raw": "HGPRMFC",
+      "collapsed": "HGPRMFC",
+      "source": "note+S04"
+    },
+    {
+      "id": "P104-mindphone",
+      "route": "quantitative",
+      "group": "empirical",
+      "raw": "GPGSRQMFC",
+      "collapsed": "GPGSRQMFC",
+      "source": "note"
+    },
+    {
+      "id": "P105-high-uncertainty",
+      "route": "quantitative",
+      "group": "empirical",
+      "raw": "PGQMFC",
+      "collapsed": "PGQMFC",
+      "source": "note"
+    },
+    {
+      "id": "P106-embodied-probes",
+      "route": "qualitative",
+      "group": "empirical",
+      "raw": "HGRMQC",
+      "collapsed": "HGRMQC",
+      "source": "note"
+    },
+    {
+      "id": "P107-screen2words",
+      "route": "resource",
+      "group": "systems_resources",
+      "raw": "HGC",
+      "collapsed": "HGC",
+      "source": "note"
+    },
+    {
+      "id": "P108-hapticcap",
+      "route": "resource",
+      "group": "systems_resources",
+      "raw": "HGRG",
+      "collapsed": "HGRG",
+      "source": "note"
+    },
+    {
+      "id": "P113-utopian-making",
+      "route": "conceptual",
+      "group": "design_conceptual",
+      "raw": "HPG",
+      "collapsed": "HPG",
+      "source": "note"
+    },
+    {
+      "id": "P117-explanations-helpful",
+      "route": "quantitative",
+      "group": "empirical",
+      "raw": "HPQ",
+      "collapsed": "HPQ",
+      "source": "note"
+    },
+    {
+      "id": "P118-plant-care",
+      "route": "qualitative",
+      "group": "empirical",
+      "raw": "HPGMFC",
+      "collapsed": "HPGMFC",
+      "source": "note"
+    },
+    {
+      "id": "P119-social-transparency",
+      "route": "conceptual",
+      "group": "design_conceptual",
+      "raw": "HGR",
+      "collapsed": "HGR",
+      "source": "note+S12"
+    },
+    {
+      "id": "P120-earhover",
+      "route": "artifact",
+      "group": "systems_resources",
+      "raw": "HGP",
+      "collapsed": "HGP",
+      "source": "note"
+    },
+    {
+      "id": "P121-ethics-transparency",
+      "route": "method",
+      "group": "review_method",
+      "raw": "HSGPC",
+      "collapsed": "HSGPC",
+      "source": "note+S07"
+    },
+    {
+      "id": "P122-queer-review",
+      "route": "review",
+      "group": "review_method",
+      "raw": "GPSQMFC",
+      "collapsed": "GPSQMFC",
+      "source": "note+S17"
+    },
+    {
+      "id": "P123-digital-legacy",
+      "route": "review",
+      "group": "review_method",
+      "raw": "HGR",
+      "collapsed": "HGR",
+      "source": "S06"
+    },
+    {
+      "id": "P125-wheeler",
+      "route": "artifact",
+      "group": "systems_resources",
+      "raw": "GRPGF",
+      "collapsed": "GRPGF",
+      "source": "note+S01"
+    },
+    {
+      "id": "P129-porous-design",
+      "route": "qualitative",
+      "group": "empirical",
+      "raw": "HGRFC",
+      "collapsed": "HGRFC",
+      "source": "note+S05"
+    },
+    {
+      "id": "P132-uicrit",
+      "route": "resource",
+      "group": "systems_resources",
+      "raw": "HGRFC",
+      "collapsed": "HGRFC",
+      "source": "note+S10"
+    },
+    {
+      "id": "P133-soundtoons",
+      "route": "artifact",
+      "group": "systems_resources",
+      "raw": "GRPRFC",
+      "collapsed": "GRPRFC",
+      "source": "note"
+    },
+    {
+      "id": "P134-chart4blind",
+      "route": "artifact",
+      "group": "systems_resources",
+      "raw": "HGPRC",
+      "collapsed": "HGPRC",
+      "source": "note+S03"
+    },
+    {
+      "id": "P135-invisible-labor",
+      "route": "quantitative",
+      "group": "empirical",
+      "raw": "HGSQMF",
+      "collapsed": "HGSQMF",
+      "source": "note"
+    }
+  ]
+}
