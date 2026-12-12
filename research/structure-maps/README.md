@@ -13,6 +13,10 @@ with `python3 scripts/assets/build_flow_atlas.py`.
 
 Korean version: [contribution-flows-ko.svg](../../assets/contribution-flows-ko.svg). Heading-level
 spines and their comparison: [structure-spines.svg](../../assets/structure-spines.svg).
+Introduction move coding for 75 notes, including fifteen of these maps' Introduction rows, is in
+[intro-moves.json](intro-moves.json) ([figure](../../assets/intro-anatomy-en.svg)). To compare a
+manuscript's own outline with these maps, run
+`python3 scripts/compare_outline.py path/to/main.tex`.
 
 | Map | Contribution/form | Hierarchy | Complete local paragraph maps | Sentence maps |
 |---|---|---|---|---|

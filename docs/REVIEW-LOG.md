@@ -719,3 +719,19 @@ motif regexes and the log-odds stoplist still need a label/topic ablation before
   headless Chrome and inspected; bilingual READMEs, the analysis report (§4b, §5b, §5c) and
   `assets/README.md` were updated. Not done: human validation of the spine coding and any
   behavior test of these outputs as drafting aids.
+
+## Introduction moves, flow atlas and outline comparison — 2026-12-12
+
+- **Flow atlas** (`flows.json`, `build_flow_atlas.py`): condensed argument path for each of the
+  twenty maps, rendered as a bilingual atlas and as a generated Mermaid block in every map; the
+  Mermaid blocks were rendered with mermaid.js without errors.
+- **Introduction moves** (`intro-moves.json`, `analyze_intro_moves.py`, `build_intro_anatomy.py`):
+  single-analyst coding of 75 notes with ten CARS-derived moves. Gap before response in
+  {gb['gap_first']}/{gb['papers_with_both']}, contribution statement closing in {cc['closing']}/{cc['papers_with_contribution']}, {d['distinct_sequences']} distinct orders; method/findings previews
+  {round(pr['empirical']*100)}% empirical vs {round(pr['systems_resources']*100)}% systems. `sections.md` gained a general paragraph stating these
+  regularities; no paper IDs were added, so evidence usage is unchanged.
+- **Outline comparison** (`scripts/compare_outline.py`, 8 tests): keyword role inference for
+  `\section` titles, include-following with cycle and outside-project guards, and ranked
+  `S01–S20` matches with order differences. Repository tool only.
+- Not done: human validation of move and flow coding; testing the outline tool on real
+  manuscripts beyond fixtures.

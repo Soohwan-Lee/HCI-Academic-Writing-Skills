@@ -282,11 +282,48 @@ installed skill for paper IDs, excluding `corpus-index.md`, which lists every pa
   19% of 190 file citations (Gini 0.46); the most-cited, `P03` and `P64`,
   are cited mainly as measured length examples.
 
+## 5d. Introduction Move Order Across 75 Analysis Notes
+
+![Introduction anatomy: move transitions, move prevalence by contribution group, five coded introductions](../assets/intro-anatomy-en.svg)
+
+Korean version: [intro-anatomy-ko.svg](../assets/intro-anatomy-ko.svg).
+
+[intro-moves.json](structure-maps/intro-moves.json) codes the introduction of every note that
+describes at least three ordered introduction moves (75 of 128) with ten moves adapted from
+Swales's CARS model: territory/stakes (H), prior work (P), gap/problem (G), question/aim (Q),
+the paper's response (R), stance/scope (S), method preview (M), findings preview (F),
+contribution statement (C) and roadmap (O). Fifteen codings also use the Introduction row of a
+structure map. [analyze_intro_moves.py](../scripts/analyze_intro_moves.py) writes
+[intro-moves.json](measurements/intro-moves.json).
+
+- **Two near-invariants.** Where a note records both a gap and the paper's response, the gap
+  comes first in 38/38. Where it records a contribution statement, that statement closes
+  the introduction (before an optional roadmap) in 35/38. 55 of 75 open with territory or
+  stakes and 14 open directly with a problem.
+- **No template.** The 75 introductions follow 59 distinct collapsed orders; the most common,
+  territory → gap → response, accounts for 8.
+- **What changes is the preview.** Method or findings previews appear in 69% of empirical
+  introductions but 25% of systems/resource introductions, which instead name the response
+  (85%) and never state questions (0%). Reviews and methods state a stance or scope most often
+  (40%). A label-permutation test flags method preview (p = 0.0023), response (p = 0.0184),
+  findings preview (p = 0.0338) and stance (p = 0.0439) as differing across groups; these are ten
+  unadjusted tests on groups of 11–29 papers.
+
+**Reading limits.** The codes describe what the notes say about each introduction, not a
+fresh reading of every paper; notes that describe introductions loosely were excluded, which
+may favor tidier introductions. The gap-before-response regularity partly reflects the scheme:
+a response introduced first and problematized later (P44) has no G at all. One analyst coded
+every paper.
+
+**Use.** [sections.md](../skills/hci-academic-writing/references/sections.md) now states the two
+regularities and the contribution-dependent preview in general terms, without turning them
+into a sequence to follow.
+
 ---
 
 ## 6. Direct Connection to the Drafting Skill & Reproducibility
 
-The analyses above are descriptive context for the skill; only items 1, 3 and 4 below
+The analyses above are descriptive context for the skill; only items 1, 3, 4 and 5 below
 correspond to edits made to the skill bundle in this revision, and none of the NLP outputs
 has been behavior-tested as a drafting aid:
 
@@ -305,6 +342,13 @@ has been behavior-tested as a drafting aid:
    lets the agent emit a compact dependency diagram (Mermaid or arrow lines inside working
    notes) mapping each planned section's knowledge output, prerequisite edges, and open
    `HCI-TODO[evidence]` gaps before prose expands.
+5. **Introduction order without a template:** [sections.md](../skills/hci-academic-writing/references/sections.md)
+   summarizes §5d: gap before response, contribution statement last, and previews that depend on
+   the contribution, while keeping the existing adaptable sequence.
+6. **Outline comparison outside the skill:** [compare_outline.py](../scripts/compare_outline.py)
+   reads a manuscript's `\section` headings, infers O/L/M/A/F/D/C roles and lists the closest
+   `S01–S20` maps with their flows and the differences in order. It is a repository tool, not part
+   of the installed skill.
 
 To reproduce all numbers and figures locally (requires `.local/papers/` PDFs for PDF hash
 checks; notes/JSON/SVGs verify offline):
@@ -315,7 +359,9 @@ python3 scripts/analyze_corpus_nlp.py --check research/measurements/nlp-analysis
 python3 scripts/analyze_structure_spines.py --check research/measurements/structure-spines.json
 python3 scripts/analyze_evidence_usage.py --check research/measurements/evidence-usage.json
 python3 scripts/assets/build_analysis_visuals.py --check
+python3 scripts/analyze_intro_moves.py --check research/measurements/intro-moves.json
 python3 scripts/assets/build_flow_atlas.py --check
+python3 scripts/assets/build_intro_anatomy.py --check
 ```
 
 ---

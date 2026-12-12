@@ -167,6 +167,8 @@ tables, captions, and footnotes. For normalized 6-role visual comparisons alongs
 - [structure-spines.json](structure-spines.json) compares the single-analyst role coding of the
   `S01–S20` top-level sections in [../structure-maps/spines.json](../structure-maps/spines.json).
 - [evidence-usage.json](evidence-usage.json) maps which analyzed papers the skill files cite.
+- [intro-moves.json](intro-moves.json) describes introduction move order coded from 75 notes in
+  [../structure-maps/intro-moves.json](../structure-maps/intro-moves.json).
 
 These describe analysis notes, coded maps and the skill bundle. They add no PDF measurements
 and must not be read as venue frequencies or writing targets.

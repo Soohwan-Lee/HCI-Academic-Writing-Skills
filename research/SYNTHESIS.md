@@ -42,6 +42,9 @@ An explicit RQ is useful when it sharpens the inquiry; an artifact or conceptual
 paper need not invent an experimental RQ merely to match a template. Abstracts
 must reconcile the actual claim, approach, evidence and contribution. Before data
 exist, future/planned wording and draft result slots preserve that contract.
+Coding the introductions of 75 notes supports this reading: a gap preceded the paper's response
+in all {gb['papers_with_both']} that contained both, yet the 75 followed {d['distinct_sequences']} distinct orders, and systems papers
+rarely previewed a study while most empirical papers did ([§5d](ANALYSIS-REPORT.md#5d-introduction-move-order-across-75-analysis-notes)).
 
 ## Related work makes a distinction the paper needs
 
