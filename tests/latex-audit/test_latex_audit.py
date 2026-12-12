@@ -137,6 +137,43 @@ class AuditTests(unittest.TestCase):
                                      capture_output=True, text=True)
             self.assertEqual(missing.returncode, 1, missing.stdout)
 
+    def test_bib_percent_in_url_and_paren_entry(self):
+        bib = (
+            '% @article{fake,}\n'
+            '@comment{ @book{ignored, title={nested}} }\n'
+            '@misc{withpct, url={https://example.com/a%20b}, note={95% accuracy}}\n'
+            '@article(paren, title={Parentheses ) inside {braces}})\n'
+            '@article{after, title={Survives percent}}\n'
+        )
+        result = self.temporary(r'\bibliography{r}\cite{withpct,paren,after}', {'r.bib': bib})
+        self.assertEqual(result['issues'], [])
+
+    def test_dotted_include_and_bib_paths(self):
+        result = self.temporary(
+            r'\input{sections/01.intro}\bibliography{refs.2026}\cite{k1}',
+            {
+                'sections/01.intro.tex': r'\label{sec:intro}\ref{sec:intro}',
+                'refs.2026.bib': '@article{k1, title={Ok}}',
+            },
+        )
+        self.assertEqual(result['issues'], [])
+        self.assertEqual(len(result['files']), 2)
+        self.assertEqual(result['bibliographies'], ['refs.2026.bib'])
+
+    def test_math_iff_not_treated_as_conditional(self):
+        result = self.temporary(r'$A \iff B$ \ref{missing}')
+        self.assertEqual(result['errors'], 1)
+        self.assertEqual(
+            [(i['severity'], i['code']) for i in result['issues']],
+            [('error', 'unresolved_reference')],
+        )
+
+    def test_whitespace_labels_trailing_commas_and_extended_commands(self):
+        result = self.temporary(
+            r'\label{ fig:a }\bibitem{ k1 }\subref{fig:a,}\cpageref{fig:a}\Citeauthor{k1,}\footcite{k1}'
+        )
+        self.assertEqual(result['issues'], [])
+
 
 if __name__ == '__main__':
     unittest.main()

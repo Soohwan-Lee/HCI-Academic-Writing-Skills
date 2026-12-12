@@ -9,6 +9,7 @@ import sys
 COMMAND = re.compile(r'\\([A-Za-z]+)\*?')
 VERBATIM = re.compile(r'\\begin\{(verbatim\*?|Verbatim|lstlisting|minted|comment)\}')
 DYNAMIC = re.compile(r'[\\#$~{}]')
+NON_CONDITIONAL_IF = {'iff'}
 TODO = re.compile(r'\b(?:TODO|FIXME|TBD|XXX)\b')
 # Evidence/literature gaps left by the skill, e.g. % HCI-TODO[evidence]: verify N.
 HCI_TODO = re.compile(r'HCI-TODO(?:\[([^\]\n]*)\])?:?[ \t]*([^\n]*)')
@@ -89,26 +90,56 @@ def commands(text):
         yield match.group(1), value, match.start(), end
 
 
-def bib_keys(text):
-    """Scan whole BibTeX entries so @comment bodies cannot invent entries."""
-    clean = masked(text)
-    cursor = 0
-    while True:
-        match = re.search(r'@([A-Za-z]+)\s*([{(])', clean[cursor:])
-        if not match:
-            return
-        start = cursor + match.start()
-        opening = cursor + match.end() - 1
-        op = clean[opening]
-        body, end = group(clean, opening, op, '}' if op == '{' else ')')
-        if body is None:
-            return
-        cursor = end
-        if match.group(1).lower() in {'comment', 'preamble', 'string'}:
+def _scan_bib_entry(text, opening, opener):
+    """Scan a BibTeX entry body without stripping literal % inside field values."""
+    pos = opening + 1
+    brace_depth = 1 if opener == '{' else 0
+    while pos < len(text):
+        c = text[pos]
+        if c == '\\':
+            pos += 2
             continue
-        key = body.split(',', 1)[0].strip()
-        if key:
-            yield key, start
+        if c == '{':
+            brace_depth += 1
+        elif c == '}':
+            if opener == '{':
+                brace_depth -= 1
+                if brace_depth == 0:
+                    return text[opening + 1:pos], pos + 1
+            elif brace_depth > 0:
+                brace_depth -= 1
+        elif c == ')' and opener == '(' and brace_depth == 0:
+            return text[opening + 1:pos], pos + 1
+        pos += 1
+    return None, pos
+
+
+def bib_keys(text):
+    """Scan whole BibTeX entries; skip top-level % comments without masking entry values."""
+    cursor = 0
+    length = len(text)
+    while cursor < length:
+        if text[cursor] == '%':
+            end = text.find('\n', cursor)
+            cursor = length if end < 0 else end + 1
+            continue
+        if text[cursor] == '@':
+            match = re.match(r'@([A-Za-z]+)\s*([{(])', text[cursor:])
+            if match:
+                start = cursor
+                opening = cursor + match.end() - 1
+                op = text[opening]
+                body, end = _scan_bib_entry(text, opening, op)
+                if body is None:
+                    return
+                cursor = end
+                if match.group(1).lower() in {'comment', 'preamble', 'string'}:
+                    continue
+                key = body.split(',', 1)[0].strip()
+                if key:
+                    yield key, start
+                continue
+        cursor += 1
 
 
 def audit(root, project_dir=None):
@@ -140,16 +171,24 @@ def audit(root, project_dir=None):
 
     def locate(value, suffix, path, text, offset):
         candidate = Path(value.strip())
-        if not candidate.suffix:
-            candidate = candidate.with_suffix(suffix)
         # TeX resolves relative paths from the compile working directory.
-        resolved = (project / candidate).resolve()
-        if not resolved.is_relative_to(project):
+        exact = (project / candidate).resolve()
+        if not exact.is_relative_to(project):
             issue('warning', 'outside_project', path, text, offset,
                   'Skipped path outside project: ' + value)
             uncertain['execution'] = True
             return None
-        return resolved
+        if exact.is_file():
+            return exact
+        if candidate.suffix != suffix:
+            with_ext = (project / Path(str(candidate) + suffix)).resolve()
+            if not with_ext.is_relative_to(project):
+                issue('warning', 'outside_project', path, text, offset,
+                      'Skipped path outside project: ' + value)
+                uncertain['execution'] = True
+                return None
+            return with_ext
+        return exact
 
     def read(path, kind, source=None, text='', offset=0):
         if not path.is_file():
@@ -194,7 +233,7 @@ def audit(root, project_dir=None):
             if not any(a <= match.start() < b for a, b in skill_spans):
                 issue('warning', 'todo', path, raw, match.start(), 'Authoring marker: ' + match.group())
         for name, value, offset, _ in commands(clean):
-            if name in {'newcommand', 'renewcommand', 'def', 'gdef', 'edef', 'newenvironment', 'includeonly', 'IfFileExists', 'import', 'subimport', 'inputfrom', 'subinputfrom', 'if', 'ifdefined', 'iffalse', 'iftrue'} or name.startswith('if'):
+            if name in {'newcommand', 'renewcommand', 'def', 'gdef', 'edef', 'newenvironment', 'includeonly', 'IfFileExists', 'import', 'subimport', 'inputfrom', 'subinputfrom', 'if', 'ifdefined', 'iffalse', 'iftrue'} or (name.startswith('if') and name not in NON_CONDITIONAL_IF):
                 uncertain['execution'] = True
                 issue('warning', 'unsupported_execution', path, raw, offset,
                       'Macro definitions, conditionals, or import-package paths are not expanded; lexical findings need review.')
@@ -209,6 +248,9 @@ def audit(root, project_dir=None):
             elif name in {'bibliography', 'addbibresource'}:
                 if literal(value, path, raw, offset, 'bibliography'):
                     for item in value.split(','):
+                        item = item.strip()
+                        if not item:
+                            continue
                         bib = locate(item, '.bib', path, raw, offset)
                         if bib is None:
                             uncertain['bibliography'] = True
@@ -224,19 +266,21 @@ def audit(root, project_dir=None):
                                     issue('error', 'duplicate_bib_key', bib, content, position, 'Duplicate bibliography key: ' + key)
                                 entries[key] = str(bib)
             elif name == 'bibitem' and literal(value, path, raw, offset, 'citation'):
-                if value in entries:
-                    issue('error', 'duplicate_bib_key', path, raw, offset, 'Duplicate bibliography key: ' + value)
-                entries[value] = str(path)
+                key = value.strip()
+                if key in entries:
+                    issue('error', 'duplicate_bib_key', path, raw, offset, 'Duplicate bibliography key: ' + key)
+                entries[key] = str(path)
             elif name == 'label' and literal(value, path, raw, offset, 'references'):
-                if value in labels:
-                    issue('error', 'duplicate_label', path, raw, offset, 'Duplicate label: ' + value)
-                labels[value] = str(path)
-            elif name in {'ref', 'pageref', 'eqref', 'autoref', 'cref', 'Cref', 'vref', 'nameref'}:
+                key = value.strip()
+                if key in labels:
+                    issue('error', 'duplicate_label', path, raw, offset, 'Duplicate label: ' + key)
+                labels[key] = str(path)
+            elif name in {'ref', 'pageref', 'eqref', 'autoref', 'cref', 'Cref', 'cpageref', 'Cpageref', 'labelcref', 'subref', 'vref', 'nameref'}:
                 if literal(value, path, raw, offset, 'references'):
-                    references.extend((key.strip(), path, raw, offset) for key in value.split(','))
-            elif name in {'cite', 'citep', 'citet', 'citealt', 'citealp', 'citeauthor', 'citeyear', 'citeyearpar', 'autocite', 'parencite', 'textcite', 'nocite', 'Cite', 'Citep', 'Citet'}:
+                    references.extend((key.strip(), path, raw, offset) for key in value.split(',') if key.strip())
+            elif name in {'cite', 'citep', 'citet', 'citealt', 'citealp', 'citeauthor', 'citeyear', 'citeyearpar', 'autocite', 'parencite', 'textcite', 'nocite', 'Cite', 'Citep', 'Citet', 'Citeauthor', 'Citealt', 'Citealp', 'shortcite', 'citenum', 'footcite', 'supercite', 'fullcite', 'smartcite'}:
                 if literal(value, path, raw, offset, 'citation'):
-                    citations.extend((key.strip(), path, raw, offset) for key in value.split(',') if key.strip() != '*')
+                    citations.extend((key.strip(), path, raw, offset) for key in value.split(',') if key.strip() and key.strip() != '*')
             elif name in {'todo', 'missingfigure'}:
                 issue('warning', 'todo_command', path, raw, offset, 'Unresolved authoring command: \\' + name)
         active.pop()
