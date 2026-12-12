@@ -220,6 +220,25 @@ exemplars into explicit structural choices:
 
 Participatory infrastructure (`S09`) and resource/benchmark construction (`S10`) currently retain
 single deep maps; no optimal length distribution, pooled word allocation, or venue-wide
-prevalence claim follows from these twenty qualitative maps. For quantitative NLP,
-motif scans, and visual profiles across all 128 notes and 12 body-measured PDFs, see the
-[quantitative NLP & visual analysis report](ANALYSIS-REPORT.md).
+prevalence claim follows from these twenty qualitative maps. The
+[flow atlas](../assets/contribution-flows-en.svg) places all twenty argument paths side by side.
+
+## Quantitative cross-checks of these interpretations
+
+The [analysis report](ANALYSIS-REPORT.md) tests several claims above against the notes and maps
+themselves; each check describes this archive, not source-paper norms.
+
+- **Contribution, not heading, carries the contrast.** Six of the twenty maps collapse to the same
+  Opening–Literature–Method–Findings–Discussion–Conclusion heading spine across different
+  families, and family does not predict the heading spine (permutation p = 0.33; §5b). The
+  within-family contrasts above therefore have to be read at subsection and paragraph level.
+- **Route vocabularies are real but uneven.** A held-out note's route is recovered from its words
+  at 76% balanced accuracy (65% without route-label words). Method notes are not separable and
+  resource notes separate only through label words (§4b), consistent with the taxonomy correction
+  above: the eight routes mix claim categories with method-oriented labels.
+- **Ethics and reflexivity are coded unevenly.** Systems and experimental notes rarely record
+  positionality or deployment harm (0/30 artifact notes name positionality; §4), a gap in the notes
+  that [sociotechnical.md](../skills/hci-academic-writing/references/sociotechnical.md) asks drafts to
+  close.
+- **Length evidence stays local.** The twelve body-measured papers span 54.6–81.1%
+  Methods+Findings for empirical and review papers but are never pooled across protocols (§5).

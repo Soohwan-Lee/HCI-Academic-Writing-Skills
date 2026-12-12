@@ -39,6 +39,15 @@ Public availability and known author/lab networks shaped discovery. Systems and 
 
 Full-text rhetorical notes cover 128 papers. Numeric body/section extraction covers only seven; selected paragraph-length measurements cover 32 paragraphs in 14 papers. These denominators are different. Original analytical notes were produced with AI agents and reviewed during integration; there is no independent human coding agreement or author-usage validation.
 
+## Use of analyzed papers in the skill
+
+Of the 128 notes, 89 are cited by at least one skill file and 39 are not
+([evidence-usage.json](measurements/evidence-usage.json); [figure](../assets/evidence-usage.svg)).
+The largest routes are used least in proportion — artifact 17/30 and qualitative
+14/25 — while design (10/11) and resource (6/6) are nearly fully used. Coverage gaps
+in the skill therefore differ from coverage gaps in the corpus: more artifact and qualitative papers
+are already analyzed than the skill draws on.
+
 ## Taxonomy follow-up
 P110 God-Saeng is explicitly profiled as sociotechnical phenomenon interpretation,
 with prospective design implications. Its legacy `primary_writing_route=qualitative`

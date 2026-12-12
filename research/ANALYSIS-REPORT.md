@@ -248,6 +248,11 @@ AI-assisted; each rule is written in the input file so it can be revised.
   section. The largest departures are the short critical essay `S08` (O-A-D), the comparative
   conceptual essay `S19` (O-L-A-C) and the participatory infrastructure account `S09`.
 
+The [flow atlas](../assets/contribution-flows-en.svg) ([Korean](../assets/contribution-flows-ko.svg))
+shows the subsection-level argument path of each map, condensed in
+[flows.json](structure-maps/flows.json) by `scripts/assets/build_flow_atlas.py`; it is the
+complement to the heading spines above.
+
 **Use.** Treat O-L-M-F-D-C convergence as a description of these maps' headings, not as
 evidence that the plain spine is preferred: the same headings carry different dependency
 orders inside them. When choosing an architecture, compare subsection-level dependencies in the
@@ -310,6 +315,7 @@ python3 scripts/analyze_corpus_nlp.py --check research/measurements/nlp-analysis
 python3 scripts/analyze_structure_spines.py --check research/measurements/structure-spines.json
 python3 scripts/analyze_evidence_usage.py --check research/measurements/evidence-usage.json
 python3 scripts/assets/build_analysis_visuals.py --check
+python3 scripts/assets/build_flow_atlas.py --check
 ```
 
 ---

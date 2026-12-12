@@ -142,6 +142,10 @@ Counts refer to reviewed analytical notes, not downloads or assigned candidates.
 CHI 41, COMPASS 1, CSCW 25, DIS 21, Findings of EMNLP 1, IUI 21, UIST 18.
 Coverage remains uneven; see [the audit](COVERAGE-AUDIT.md). Do not infer typical
 venue styles or statistical norms. “Unverified” does not mean non-awarded.
+A visual overview of routes, venues and structural families is in
+[corpus-landscape-en.svg](../assets/corpus-landscape-en.svg) /
+[corpus-landscape-ko.svg](../assets/corpus-landscape-ko.svg); quantitative checks of the notes are in
+the [analysis report](ANALYSIS-REPORT.md).
 
 Candidate P10 (arXiv:2310.19778) was obtained while looking for a synthesis
 example but not analyzed or included: its eventual venue is outside the requested
