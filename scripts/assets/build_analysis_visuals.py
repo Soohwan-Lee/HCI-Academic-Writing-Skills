@@ -629,6 +629,303 @@ def build_section_profiles(data: dict) -> str:
     return svg_shell(W, H, title, desc, body)
 
 
+def arrow_h(x1: float, y: float, x2: float, color: str = "#64748b", w: float = 1.6) -> list[str]:
+    tip = 6.0 if x2 > x1 else -6.0
+    return [
+        f'  <line x1="{x1:.1f}" y1="{y:.1f}" x2="{x2 - tip:.1f}" y2="{y:.1f}" stroke="{color}" stroke-width="{w}"/>',
+        f'  <polygon points="{x2:.1f},{y:.1f} {x2 - tip:.1f},{y - 3.6:.1f} {x2 - tip:.1f},{y + 3.6:.1f}" fill="{color}"/>',
+    ]
+
+
+def arrow_v(x: float, y1: float, y2: float, color: str = "#64748b", w: float = 1.6) -> list[str]:
+    tip = 6.0 if y2 > y1 else -6.0
+    return [
+        f'  <line x1="{x:.1f}" y1="{y1:.1f}" x2="{x:.1f}" y2="{y2 - tip:.1f}" stroke="{color}" stroke-width="{w}"/>',
+        f'  <polygon points="{x:.1f},{y2:.1f} {x - 3.6:.1f},{y2 - tip:.1f} {x + 3.6:.1f},{y2 - tip:.1f}" fill="{color}"/>',
+    ]
+
+
+def build_structuring_flow(lang: str) -> str:
+    """Schematic 4-stage visual blueprint showing how corpus claims organize manuscript spines."""
+    is_ko = lang == "ko"
+    W, H = 1200, 730
+
+    if is_ko:
+        eyebrow = "논문 구조화 도식도 · 학회 고정 틀이 아닌 조건부 출발점"
+        badge_r = "128편 분석 · S01–S20 11개 패밀리 기반"
+        title = "기여 중심 HCI 논문 구조화 청사진: 근거 입력에서 4단계 개요·검증까지"
+        subtitle = "고정 IMRaD 대신 독자가 다음 논증을 이해하기 위해 먼저 알아야 할 의존성 순서로 섹션 척추를 선택·점검합니다"
+        s1_tag = "1 · 입력 및 기여 분리"
+        s1_title = "자료 · 주장 입력"
+        c1_t, c1_s1, c1_s2 = "원자료 & 연구 노트", "코드 · 관찰 기록 · 인터뷰 · 수치", "(있는 근거와 빈틈을 먼저 구분)"
+        c2_t, c2_s1, c2_s2 = "지식 객체 분리", "방법 · 주제 · 학회 형식과 분리해", "핵심 기여(질문·해석·시스템) 특정"
+        c3_t, c3_s1, c3_s2 = "근거 계약 가드레일", "미확인 수치는 지어내지 않고", "% HCI-TODO[evidence]로 보류"
+        s1_bot1 = "8개 기여 경로 · 11개 패밀리 중"
+        s1_bot2 = "적합한 출발 경로 후보 선택"
+
+        s2_tag = "2 · 의존성 질문 관문 (Dependency Gate)"
+        s2_q = "핵심 질문: \"다음 장을 이해하기 위해 독자가 지금 반드시 먼저 알아야 할 것은 무엇인가?\""
+        s2_sub = "44.5%(57/128)의 노트가 섹션 순서를 관습이 아닌 개념적 선후 의존성으로 설명"
+
+        s3_tag = "3 · 조건부 논증 척추 (S01–S20 대표 대조 6유형)"
+        s3_sub = "노드 색상은 6대 기능 역할(서론 · 문헌 · 방법 · 아티팩트/개념 · 결과 · 논의)을 뜻하며 필요에 따라 조합·생략"
+
+        s4_tag = "4 · 4단계 개요 및 검증 루프"
+        s4_title = "세부 설계 & 점검"
+        lvl_hdr = "4단계 계층 동시 설계"
+        lvls = [
+            "① 섹션: 독자가 얻는 지식",
+            "② 하위섹션: 답하는 핵심 질문",
+            "③ 문단: 주장 1개 + 로컬 근거",
+            "④ 문장: 연결 · 결론 후치 배치",
+        ]
+        vis_note = "+ 선택적 도식 개요 (Mermaid/화살표)로"
+        vis_note2 = "집필 전 작업 노트에 의존성 시각화"
+        gate_hdr = "필수 검증 관문 3단계"
+        gates = [
+            ("맞바꾸기 시험 (Swap Test)", "인접 섹션 순서를 바꿔도 논지가", "안 무너지면 통합·재배치"),
+            ("주장–근거 대조 (93.0%)", "초록·결론에서 측정 대상과", "한계 경계를 끝까지 유지"),
+            ("latex_audit.py --todos", "참조 키·레이블·미해결 TODO를", "자동 점검 후 저자가 최종 확정"),
+        ]
+        footer = "범위 한정: S01–S20 심층 구조 지도에서 도출한 조건부 출발 도식이며, 고정 학회 양식이나 분량 비율을 강제하지 않습니다."
+
+        archetypes = [
+            ("시스템 · 역량 선행형 (S01 P125)", "#1d4ed8", [
+                ("상호작용 모드 개요", "#64748b"),
+                ("생태 · 설계 근거", "#0369a1"),
+                ("계층적 구현", "#1d4ed8"),
+                ("역량별 평가", "#b45309"),
+            ]),
+            ("시스템 · 형성탐구 선행형 (S03 P134)", "#1d4ed8", [
+                ("형성적 인터뷰 · 문제", "#0f766e"),
+                ("근거 기반 설계 원칙", "#0369a1"),
+                ("시스템 워크스루", "#1d4ed8"),
+                ("역할 분리 평가", "#b45309"),
+            ]),
+            ("실증/하이브리드 · 순차 소거형 (S15 P55)", "#b45309", [
+                ("오류 인터뷰 (단계 1)", "#0f766e"),
+                ("대안 모델 대조 (단계 2)", "#0369a1"),
+                ("순차 가설 소거 (단계 3)", "#1d4ed8"),
+                ("신규 장치 검증 (단계 4)", "#b45309"),
+            ]),
+            ("디자인 · 산문/사변 RtD (S13, S14)", "#15803d", [
+                ("제작 사례 · 사변 객체", "#1d4ed8"),
+                ("배치(프라이밍) vs 워크숍", "#0f766e"),
+                ("관계적 성질 · 변증법", "#b45309"),
+                ("수평적 사례 맥락화", "#6d28d9"),
+            ]),
+            ("개념 · 비교 분석형 (S19 P68, S11)", "#6d28d9", [
+                ("정의 공백 · 시대 구분", "#64748b"),
+                ("7대 개념 비교표 / 차원", "#0369a1"),
+                ("효용 및 메타 기준 렌즈", "#1d4ed8"),
+                ("공통 맹점 · 딜레마", "#6d28d9"),
+            ]),
+            ("리뷰 · 방법론 정렬형 (S18 P62, S20 P12)", "#be185d", [
+                ("수식 · 툴킷 목표(G1–G5)", "#64748b"),
+                ("선별 · 개념 병합 규칙", "#0f766e"),
+                ("요인별 분포 / 4박자 해부", "#b45309"),
+                ("보고 체크리스트 · 제거 시험", "#6d28d9"),
+            ]),
+        ]
+    else:
+        eyebrow = "SCHEMATIC STRUCTURING BLUEPRINT · CONDITIONAL STARTING SPINES"
+        badge_r = "Grounded in 128 notes & S01–S20 (11 families)"
+        title = "Contribution-First HCI Structuring Blueprint: From Raw Evidence to Audited Outline"
+        subtitle = "Instead of habit-driven IMRaD headings, select the section spine from what readers must understand BEFORE the next claim makes sense"
+        s1_tag = "1 · INTAKE & TRIAGE"
+        s1_title = "Evidence & Claim Intake"
+        c1_t, c1_s1, c1_s2 = "Author Notes & Artifacts", "Code, transcripts, logs, figures", "(map real vs. missing inputs)"
+        c2_t, c2_s1, c2_s2 = "Isolate Knowledge Object", "Split contribution from method,", "venue label & format track"
+        c3_t, c3_s1, c3_s2 = "Evidence Contract Guard", "Never fabricate missing metrics;", "emit % HCI-TODO[evidence]"
+        s1_bot1 = "Route candidate from 8 routes"
+        s1_bot2 = "& 11 structural families"
+
+        s2_tag = "2 · DEPENDENCY GATE"
+        s2_q = "Organizing Test: \"What must readers grasp BEFORE the next section holds?\""
+        s2_sub = "44.5% (57/128) of notes base section sequence on reader dependencies, not IMRaD habit"
+
+        s3_tag = "3 · CONDITIONAL SPINE ARCHETYPES (CONTRASTED ACROSS S01–S20)"
+        s3_sub = "Colors follow the 6 functional roles (Opening, Literature, Methods, Artifact/Concept, Findings, Discussion)"
+
+        s4_tag = "4 · OUTLINE & VERIFY"
+        s4_title = "4-Level Plan & Checks"
+        lvl_hdr = "Plan All 4 Levels Together"
+        lvls = [
+            "1. Section: knowledge gained",
+            "2. Subsection: question answered",
+            "3. Paragraph: claim + evidence",
+            "4. Sentence: handoff & tail-claim",
+        ]
+        vis_note = "+ Optional schematic blueprint"
+        vis_note2 = "(Mermaid / arrows in working notes)"
+        gate_hdr = "Three Verification Gates"
+        gates = [
+            ("Swap Test (architectures.md)", "If reordering two sections changes", "nothing, consolidate or re-order"),
+            ("Claim–Evidence Ledger (93%)", "Keep construct & scope boundaries", "consistent Abstract → Conclusion"),
+            ("latex_audit.py --todos", "Verify cites, labels & HCI-TODOs", "with author review before submit"),
+        ]
+        footer = "Scope boundary: Schematic blueprint synthesized from S01–S20 and architectures.md; conditional starting spines, not fixed venue formulas or budgets."
+
+        archetypes = [
+            ("Artifact · Capability-First (S01 P125)", "#1d4ed8", [
+                ("Modes Preview", "#64748b"),
+                ("Design Rationale", "#0369a1"),
+                ("Implementation", "#1d4ed8"),
+                ("Capability Evals", "#b45309"),
+            ]),
+            ("Artifact · Formative-First (S03 P134)", "#1d4ed8", [
+                ("Formative Inquiry", "#0f766e"),
+                ("Design Commitments", "#0369a1"),
+                ("System Walkthrough", "#1d4ed8"),
+                ("Split-Role Eval", "#b45309"),
+            ]),
+            ("Empirical / Hybrid · Funnel (S15 P55)", "#b45309", [
+                ("Error Interviews (1)", "#0f766e"),
+                ("Competing Models (2)", "#0369a1"),
+                ("Elimination Tests (3)", "#1d4ed8"),
+                ("Fresh Validation (4)", "#b45309"),
+            ]),
+            ("Design / RtD · Prose & Speculative (S13, S14)", "#15803d", [
+                ("Craft Case / Object", "#1d4ed8"),
+                ("Priming vs. Workshop", "#0f766e"),
+                ("Qualities / Dialectics", "#b45309"),
+                ("Horizontal Grounding", "#6d28d9"),
+            ]),
+            ("Conceptual · Comparative Audit (S19 P68)", "#6d28d9", [
+                ("Gap / Eras", "#64748b"),
+                ("Unified Matrix (Tbl 1)", "#0369a1"),
+                ("Utility & Meta-Lens", "#1d4ed8"),
+                ("Blind Spots / Dilemma", "#6d28d9"),
+            ]),
+            ("Review / Method · Harmonized (S18, S20)", "#be185d", [
+                ("Equations / Goals", "#64748b"),
+                ("Screening & Rules", "#0f766e"),
+                ("Facet / 4-Beat Flow", "#b45309"),
+                ("Checklist / Removal", "#6d28d9"),
+            ]),
+        ]
+
+    body: list[str] = []
+    # Eyebrows & Titles
+    pill_l_w = 446 if not is_ko else 390
+    pill_r_w = 344 if not is_ko else 306
+    body.append(f'  <rect x="40" y="28" width="{pill_l_w}" height="24" rx="12" fill="#e6eff6" stroke="#9fc1d9" stroke-width="1"/>')
+    body.append(text_el(40 + pill_l_w / 2, 44, eyebrow, size=11, weight="700", fill="#075985", anchor="middle"))
+    body.append(f'  <rect x="{W - 40 - pill_r_w}" y="28" width="{pill_r_w}" height="24" rx="12" fill="{CARD_ALT}" stroke="{BORDER_CARD}" stroke-width="1"/>')
+    body.append(text_el(W - 40 - pill_r_w / 2, 44, badge_r, size=11, weight="600", fill=INK_SEC, anchor="middle"))
+
+    body.append(text_el(40, 80, title, size=22, weight="700", fill=INK_DARK))
+    body.append(text_el(40, 102, subtitle, size=12.5, weight="400", fill=INK_SEC))
+
+    # --- STAGE 1 CARD (LEFT) ---
+    s1x, s1y, s1w, s1h = 40, 122, 222, 558
+    body.append(f'  <rect x="{s1x}" y="{s1y}" width="{s1w}" height="{s1h}" rx="14" fill="{CARD_FILL}" stroke="{BORDER_CARD}" stroke-width="1.2"/>')
+    body.append(f'  <rect x="{s1x + 14}" y="{s1y + 14}" width="134" height="22" rx="11" fill="#edf2f7" stroke="#cbd5e1" stroke-width="1"/>')
+    body.append(text_el(s1x + 81, s1y + 29, s1_tag, size=10.5, weight="700", fill="#334155", anchor="middle"))
+    body.append(text_el(s1x + 16, s1y + 58, s1_title, size=15, weight="700", fill=INK_DARK))
+
+    sub_cards = [
+        (s1y + 76, "#f8fafc", "#cbd5e1", c1_t, c1_s1, c1_s2),
+        (s1y + 194, "#eef5f2", "#86b9a6", c2_t, c2_s1, c2_s2),
+        (s1y + 312, "#fef2f2", "#fca5a5", c3_t, c3_s1, c3_s2),
+    ]
+    for i, (cy, bg, st, ct, cs1, cs2) in enumerate(sub_cards):
+        body.append(f'  <rect x="{s1x + 14}" y="{cy}" width="{s1w - 28}" height="92" rx="10" fill="{bg}" stroke="{st}" stroke-width="1.1"/>')
+        body.append(text_el(s1x + 24, cy + 24, ct, size=12.5, weight="700", fill=INK_DARK))
+        body.append(text_el(s1x + 24, cy + 47, cs1, size=11, weight="500", fill=INK_SEC))
+        body.append(text_el(s1x + 24, cy + 65, cs2, size=11, weight="600", fill="#991b1b" if i == 2 else INK_MUTED))
+        if i < 2:
+            body.extend(arrow_v(s1x + s1w / 2, cy + 92, cy + 118, "#64748b", 1.5))
+
+    # Bottom route pill in Stage 1
+    body.extend(arrow_v(s1x + s1w / 2, s1y + 404, s1y + 430, "#64748b", 1.5))
+    body.append(f'  <rect x="{s1x + 14}" y="{s1y + 430}" width="{s1w - 28}" height="106" rx="10" fill="{CARD_ALT}" stroke="#b8af9e" stroke-width="1.1"/>')
+    body.append(text_el(s1x + s1w / 2, s1y + 474, s1_bot1, size=11.5, weight="700", fill=INK_DARK, anchor="middle"))
+    body.append(text_el(s1x + s1w / 2, s1y + 494, s1_bot2, size=11.5, weight="700", fill="#0f766e", anchor="middle"))
+
+    # Arrow Stage 1 -> Stage 2/3
+    body.extend(arrow_h(s1x + s1w, 160, 286, "#475569", 1.8))
+    body.extend(arrow_h(s1x + s1w, 444, 286, "#475569", 1.8))
+
+    # --- STAGE 2 BANNER (TOP CENTER) ---
+    s2x, s2y, s2w, s2h = 286, 122, 608, 76
+    s2_pill_w = 240 if is_ko else 174
+    body.append(f'  <rect x="{s2x}" y="{s2y}" width="{s2w}" height="{s2h}" rx="12" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.3"/>')
+    body.append(f'  <rect x="{s2x + 16}" y="{s2y + 10}" width="{s2_pill_w}" height="20" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="0.9"/>')
+    body.append(text_el(s2x + 16 + s2_pill_w / 2, s2y + 24, s2_tag, size=10.5, weight="700", fill="#92400e", anchor="middle"))
+    body.append(text_el(s2x + 16, s2y + 48, s2_q, size=12.5, weight="700", fill=INK_DARK))
+    body.append(text_el(s2x + 16, s2y + 66, s2_sub, size=11, weight="400", fill=INK_SEC))
+
+    # Downward arrow Stage 2 -> Stage 3
+    body.extend(arrow_v(s2x + s2w / 2, s2y + s2h, 218, "#d97706", 1.8))
+
+    # --- STAGE 3 CENTER CARD (6 SPINES) ---
+    s3x, s3y, s3w, s3h = 286, 218, 608, 462
+    body.append(f'  <rect x="{s3x}" y="{s3y}" width="{s3w}" height="{s3h}" rx="14" fill="{CARD_FILL}" stroke="{BORDER_CARD}" stroke-width="1.2"/>')
+    body.append(text_el(s3x + 18, s3y + 26, s3_tag, size=14, weight="700", fill=INK_DARK))
+    body.append(text_el(s3x + 18, s3y + 44, s3_sub, size=10.8, weight="400", fill=INK_MUTED))
+
+    lane_y0 = s3y + 58
+    lane_h = 66
+    node_w = 129
+    node_h = 30
+    gap = 18
+    nx0 = s3x + 18
+
+    for idx, (arch_lbl, accent, nodes) in enumerate(archetypes):
+        ly = lane_y0 + idx * lane_h
+        body.append(f'  <rect x="{s3x + 12}" y="{ly}" width="{s3w - 24}" height="58" rx="8" fill="#f7f4ec" stroke="#e5dfd2" stroke-width="0.9"/>')
+        body.append(f'  <circle cx="{s3x + 24}" cy="{ly + 12}" r="4" fill="{accent}"/>')
+        body.append(text_el(s3x + 34, ly + 16, arch_lbl, size=11, weight="700", fill=INK_DARK))
+
+        for ni, (ntxt, ncol) in enumerate(nodes):
+            bx = nx0 + ni * (node_w + gap)
+            by = ly + 22
+            body.append(f'  <rect x="{bx}" y="{by}" width="{node_w}" height="{node_h}" rx="6" fill="#ffffff" stroke="{ncol}" stroke-width="1.4"/>')
+            body.append(f'  <rect x="{bx}" y="{by}" width="5" height="{node_h}" rx="2" fill="{ncol}"/>')
+            body.append(text_el(bx + node_w / 2 + 2, by + 19, ntxt, size=10.5, weight="600", fill=INK_DARK, anchor="middle"))
+            if ni < 3:
+                body.extend(arrow_h(bx + node_w, by + node_h / 2, bx + node_w + gap, "#64748b", 1.4))
+
+    # Arrow Stage 3 -> Stage 4
+    body.extend(arrow_h(s3x + s3w, 444, 918, "#475569", 1.8))
+
+    # --- STAGE 4 CARD (RIGHT) ---
+    s4x, s4y, s4w, s4h = 918, 122, 242, 558
+    body.append(f'  <rect x="{s4x}" y="{s4y}" width="{s4w}" height="{s4h}" rx="14" fill="{CARD_FILL}" stroke="{BORDER_CARD}" stroke-width="1.2"/>')
+    body.append(f'  <rect x="{s4x + 14}" y="{s4y + 14}" width="140" height="22" rx="11" fill="#f3e8ff" stroke="#c084fc" stroke-width="1"/>')
+    body.append(text_el(s4x + 84, s4y + 29, s4_tag, size=10.5, weight="700", fill="#6b21a8", anchor="middle"))
+    body.append(text_el(s4x + 16, s4y + 58, s4_title, size=15, weight="700", fill=INK_DARK))
+
+    # Top block in Stage 4: 4-level cascade + optional visual blueprint
+    b4_y = s4y + 72
+    body.append(f'  <rect x="{s4x + 14}" y="{b4_y}" width="{s4w - 28}" height="184" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.1"/>')
+    body.append(text_el(s4x + 24, b4_y + 22, lvl_hdr, size=12, weight="700", fill=INK_DARK))
+    for li, lt in enumerate(lvls):
+        ly_i = b4_y + 34 + li * 26
+        body.append(f'  <rect x="{s4x + 22}" y="{ly_i}" width="{s4w - 44}" height="21" rx="5" fill="#ffffff" stroke="#d8dee6" stroke-width="0.9"/>')
+        body.append(text_el(s4x + 30, ly_i + 14, lt, size=10.5, weight="600", fill=INK_DARK))
+    body.append(text_el(s4x + 24, b4_y + 153, vis_note, size=10.2, weight="600", fill="#0369a1"))
+    body.append(text_el(s4x + 24, b4_y + 169, vis_note2, size=10.2, weight="500", fill=INK_MUTED))
+
+    body.extend(arrow_v(s4x + s4w / 2, b4_y + 184, b4_y + 206, "#64748b", 1.5))
+
+    # Verification Gates block in Stage 4
+    g_y0 = b4_y + 206
+    body.append(text_el(s4x + 16, g_y0 + 16, gate_hdr, size=12.5, weight="700", fill=INK_DARK))
+    for gi, (gt, gs1, gs2) in enumerate(gates):
+        gy = g_y0 + 26 + gi * 82
+        bg_g = "#ecfdf5" if gi == 0 else ("#f0f9ff" if gi == 1 else "#fefce8")
+        st_g = "#6ee7b7" if gi == 0 else ("#7dd3fc" if gi == 1 else "#fde047")
+        body.append(f'  <rect x="{s4x + 14}" y="{gy}" width="{s4w - 28}" height="72" rx="9" fill="{bg_g}" stroke="{st_g}" stroke-width="1.1"/>')
+        body.append(text_el(s4x + 24, gy + 21, gt, size=11.5, weight="700", fill=INK_DARK))
+        body.append(text_el(s4x + 24, gy + 41, gs1, size=10.3, weight="500", fill=INK_SEC))
+        body.append(text_el(s4x + 24, gy + 57, gs2, size=10.3, weight="600", fill=INK_SEC))
+
+    body.append(text_el(40, H - 20, footer, size=11.5, weight="500", fill=INK_MUTED))
+    return svg_shell(W, H, title, footer, body)
+
+
 def render_all(data: dict) -> dict[str, str]:
     return {
         "corpus-landscape-en.svg": build_landscape(data, "en"),
@@ -636,6 +933,8 @@ def render_all(data: dict) -> dict[str, str]:
         "rhetorical-map.svg": build_rhetorical_map(data),
         "route-distinctive-terms.svg": build_distinctive_terms(data),
         "section-profiles.svg": build_section_profiles(data),
+        "paper-structuring-flow-en.svg": build_structuring_flow("en"),
+        "paper-structuring-flow-ko.svg": build_structuring_flow("ko"),
     }
 
 
