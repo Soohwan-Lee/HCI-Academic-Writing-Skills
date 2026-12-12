@@ -158,7 +158,9 @@ GUARDRAIL_MOTIFS: list[dict[str, str]] = [
         "id": "dependency_first_order",
         "label": "Reader-dependency ordering",
         "description": "Explains section sequence via conceptual dependencies (what readers must know before the next move).",
-        "regex": r"\b(?:dependency|intelligib(?:le|ility)|before (?:introducing|presenting|turning|the)|reader needs|depends on|argument spine|conceptual order)\b",
+        # Generic "before the/introducing/..." phrases were removed after review: they matched
+        # 21 of 57 notes without any statement about dependency.
+        "regex": r"\b(?:dependency|dependencies|intelligib(?:le|ility)|reader needs|depends on|argument spine|conceptual order)\b",
     },
     {
         "id": "paragraph_micro_handoff",
@@ -167,10 +169,16 @@ GUARDRAIL_MOTIFS: list[dict[str, str]] = [
         "regex": r"\b(?:handoff|sentence[- ]level|micro-analysis|argument[- ]last|topic[- ]last|paragraph flow|adjacent paragraph|given[-–]new|sentence sequence)\b",
     },
     {
-        "id": "positionality_power_ethics",
-        "label": "Positionality, power & ethics reflexivity",
-        "description": "Notes author positionality, institutional accountability, stakeholder asymmetry, or consent/labor politics.",
-        "regex": r"\b(?:positionalit\w+|reflexiv\w+|institutional|accountab\w+|power asymmetr\w+|marginaliz\w+|consent|ethical\w*|participant labor|harm)\b",
+        "id": "positionality_reflexivity",
+        "label": "Positionality / reflexivity",
+        "description": "Names author positionality or reflexivity explicitly (narrow reflexive vocabulary only).",
+        "regex": r"\b(?:positionalit\w+|reflexiv\w+)\b",
+    },
+    {
+        "id": "power_harm_accountability",
+        "label": "Power, harm & accountability vocabulary",
+        "description": "Mentions institutions, accountability, harm, consent or marginalization; mixes ethics checks with CSCW subject matter, so it is topic-sensitive.",
+        "regex": r"\b(?:institutional|accountab\w+|power asymmetr\w+|marginaliz\w+|consent|ethical\w*|participant labor|harm)\b",
     },
     {
         "id": "negative_tension_disclosure",
@@ -326,13 +334,21 @@ def monroe_log_odds(
     min_route_df: int = 2,
     prior_strength: float = 500.0,
     top_k: int = 12,
+    exclude: frozenset[str] = frozenset(),
+    min_route_df_share: float = 0.0,
 ) -> dict:
-    """Informative Dirichlet Log-Odds (Monroe et al., 2008) per route against rest of corpus."""
+    """Informative Dirichlet Log-Odds (Monroe et al., 2008) per route against rest of corpus.
+
+    `exclude` drops terms before scoring (used for the route-label ablation) and
+    `min_route_df_share` requires a term to occur in at least that share of the route's
+    notes, which suppresses topic words carried by one or two papers.
+    """
+    route_docs = collections.Counter(id_to_route.values())
     bg_counts: collections.Counter[str] = collections.Counter()
     route_counts: dict[str, collections.Counter[str]] = {r: collections.Counter() for r in ROUTE_ORDER}
     route_df: dict[str, collections.Counter[str]] = {r: collections.Counter() for r in ROUTE_ORDER}
 
-    vocab = {w for w, df in df_counts.items() if df >= min_df}
+    vocab = {w for w, df in df_counts.items() if df >= min_df and w not in exclude}
     for pid, toks in docs_by_id.items():
         r = id_to_route[pid]
         filtered = [t for t in toks if t in vocab]
@@ -350,10 +366,11 @@ def monroe_log_odds(
         rdf = route_df[r]
         n_r = sum(rc.values())
         n_other = total_bg - n_r
+        df_floor = max(min_route_df, math.ceil(min_route_df_share * route_docs[r] - 1e-9))
         scored = []
         for w in vocab:
             y_r = rc[w]
-            if y_r < 3 or rdf[w] < min_route_df:
+            if y_r < 3 or rdf[w] < df_floor:
                 continue
             y_o = bg_counts[w] - y_r
             a_w = alphas[w]
@@ -383,6 +400,8 @@ def monroe_log_odds(
         "method": "Monroe et al. (2008) Informative Dirichlet Log-Odds z-score",
         "min_doc_freq": min_df,
         "min_route_df": min_route_df,
+        "min_route_df_share": min_route_df_share,
+        "excluded_terms": sorted(exclude),
         "min_route_count": 3,
         "prior_strength_tokens": prior_strength,
         "filtered_vocab_size": len(vocab),
@@ -588,6 +607,281 @@ def analyze_guardrail_motifs(
     }
 
 
+# Words that restate the label used to sort notes into routes. Removing them tests how much
+# route separation is circular (the note says "review" because it was filed under review).
+ROUTE_LABEL_LEXEMES = frozenset({
+    "artifact", "artifacts", "qualitative", "quantitative", "conceptual", "conceptually",
+    "concept", "concepts", "review", "reviews", "design", "designs", "designed", "designing",
+    "designer", "designers", "rtd", "methodological", "methodology", "methodologies",
+    "resource", "resources", "dataset", "datasets",
+})
+ROBUSTNESS_SEED = 20261212
+N_PERMUTATIONS = 999
+N_BOOTSTRAP = 500
+
+
+def normalized_doc_vectors(
+    docs_by_id: dict[str, list[str]],
+    df_counts: collections.Counter[str],
+    min_df: int = 2,
+    exclude: frozenset[str] = frozenset(),
+) -> tuple[list[str], list[dict[str, float]], int]:
+    """Sublinear TF-IDF document vectors (same weighting as the route-similarity analysis)."""
+    ids = sorted(docs_by_id)
+    n_docs = len(ids)
+    vocab = {w for w, df in df_counts.items() if df >= min_df and w not in exclude}
+    idf = {w: math.log((1.0 + n_docs) / (1.0 + df_counts[w])) + 1.0 for w in vocab}
+    vecs = []
+    for pid in ids:
+        tf = collections.Counter(t for t in docs_by_id[pid] if t in idf)
+        vec = {w: (1.0 + math.log(c)) * idf[w] for w, c in tf.items()}
+        norm = math.sqrt(sum(v * v for v in vec.values())) or 1.0
+        vecs.append({w: v / norm for w, v in vec.items()})
+    return ids, vecs, len(vocab)
+
+
+def gram_matrix(vecs: list[dict[str, float]]) -> list[list[float]]:
+    n = len(vecs)
+    g = [[0.0] * n for _ in range(n)]
+    for i in range(n):
+        vi = vecs[i]
+        for j in range(i, n):
+            vj = vecs[j]
+            a, b = (vi, vj) if len(vi) <= len(vj) else (vj, vi)
+            d = sum(val * b.get(w, 0.0) for w, val in a.items())
+            g[i][j] = g[j][i] = d
+    return g
+
+
+def loo_nearest_centroid(g: list[list[float]], labels: list[int], k: int) -> list[int]:
+    """Leave-one-out nearest-centroid predictions computed from the Gram matrix.
+
+    A route centroid is the sum of its unit document vectors with the held-out note removed;
+    cosine to a sum equals cosine to the mean, so scale does not matter.
+    """
+    n = len(labels)
+    row = [[0.0] * k for _ in range(n)]
+    for i in range(n):
+        gi, ri = g[i], row[i]
+        for j in range(n):
+            ri[labels[j]] += gi[j]
+    within = [0.0] * k
+    for i in range(n):
+        within[labels[i]] += row[i][labels[i]]
+    preds = []
+    for i in range(n):
+        best_r, best_s = -1, -math.inf
+        for r in range(k):
+            if r == labels[i]:
+                dot = row[i][r] - g[i][i]
+                norm2 = within[r] - 2.0 * row[i][r] + g[i][i]
+            else:
+                dot = row[i][r]
+                norm2 = within[r]
+            if norm2 <= 1e-12:
+                continue
+            score = dot / math.sqrt(norm2)
+            if score > best_s:
+                best_r, best_s = r, score
+        preds.append(best_r)
+    return preds
+
+
+def _accuracy(preds: list[int], labels: list[int], k: int) -> tuple[float, float, list[float]]:
+    recalls = []
+    for r in range(k):
+        idx = [i for i, y in enumerate(labels) if y == r]
+        recalls.append(sum(preds[i] == r for i in idx) / len(idx) if idx else 0.0)
+    acc = sum(p == y for p, y in zip(preds, labels)) / len(labels)
+    return acc, sum(recalls) / k, recalls
+
+
+def classification_test(g: list[list[float]], labels: list[int], k: int, rng) -> dict:
+    preds = loo_nearest_centroid(g, labels, k)
+    acc, bal, recalls = _accuracy(preds, labels, k)
+    null_bal = []
+    perm = labels[:]
+    for _ in range(N_PERMUTATIONS):
+        rng.shuffle(perm)
+        _, b, _ = _accuracy(loo_nearest_centroid(g, perm, k), perm, k)
+        null_bal.append(b)
+    null_sorted = sorted(null_bal)
+    confusion = [[0] * k for _ in range(k)]
+    for p_, y in zip(preds, labels):
+        confusion[y][p_] += 1
+    return {
+        "accuracy": round(acc, 4),
+        "balanced_accuracy": round(bal, 4),
+        "chance_balanced_accuracy": round(1.0 / k, 4),
+        "permutation_null_balanced_accuracy_mean": round(sum(null_bal) / len(null_bal), 4),
+        "permutation_null_balanced_accuracy_p95": round(null_sorted[int(0.95 * len(null_sorted))], 4),
+        "permutation_p_value": round((1 + sum(b >= bal for b in null_bal)) / (1 + len(null_bal)), 4),
+        "per_route_recall": {ROUTE_ORDER[r]: round(recalls[r], 4) for r in range(k)},
+        "confusion_rows_true_cols_predicted": confusion,
+    }
+
+
+def _rank(values: list[float]) -> list[float]:
+    order = sorted(range(len(values)), key=lambda i: values[i])
+    ranks = [0.0] * len(values)
+    i = 0
+    while i < len(order):
+        j = i
+        while j + 1 < len(order) and values[order[j + 1]] == values[order[i]]:
+            j += 1
+        for t in range(i, j + 1):
+            ranks[order[t]] = (i + j) / 2.0 + 1.0
+        i = j + 1
+    return ranks
+
+
+def spearman(a: list[float], b: list[float]) -> float:
+    ra, rb = _rank(a), _rank(b)
+    ma, mb = sum(ra) / len(ra), sum(rb) / len(rb)
+    cov = sum((x - ma) * (y - mb) for x, y in zip(ra, rb))
+    va = math.sqrt(sum((x - ma) ** 2 for x in ra))
+    vb = math.sqrt(sum((y - mb) ** 2 for y in rb))
+    return cov / (va * vb) if va and vb else 0.0
+
+
+def bootstrap_route_similarity(
+    g: list[list[float]], labels: list[int], k: int, rng, centroid_matrix: list[list[float]]
+) -> dict:
+    """Mean between-note cosine per route pair, with within-route bootstrap intervals.
+
+    Centroid cosine rises with the number of notes averaged (a 6-note centroid is noisier
+    than a 30-note one), so resampling it is biased. The mean cosine over note pairs does not
+    depend on route size; self-pairs are excluded. IDF stays fixed from the full archive.
+    """
+    n = len(labels)
+    members = [[i for i in range(n) if labels[i] == r] for r in range(k)]
+
+    def mean_pairwise(weights: list[float]) -> list[list[float]]:
+        num = [[0.0] * k for _ in range(k)]
+        den = [[0.0] * k for _ in range(k)]
+        active = [i for i in range(n) if weights[i]]
+        for i in active:
+            wi, gi, li = weights[i], g[i], labels[i]
+            for j in active:
+                if i == j:
+                    continue
+                wij = wi * weights[j]
+                num[li][labels[j]] += wij * gi[j]
+                den[li][labels[j]] += wij
+        return [[num[a][b] / den[a][b] if den[a][b] else 0.0 for b in range(k)] for a in range(k)]
+
+    observed = mean_pairwise([1.0] * n)
+    samples = []
+    for _ in range(N_BOOTSTRAP):
+        w = [0.0] * n
+        for idx in members:
+            for _ in idx:
+                w[rng.choice(idx)] += 1.0
+        samples.append(mean_pairwise(w))
+
+    def nn(mat: list[list[float]], a: int) -> int:
+        return max((b for b in range(k) if b != a), key=lambda b: mat[a][b])
+
+    def ci(vals: list[float]) -> tuple[float, float]:
+        vals = sorted(vals)
+        return vals[int(0.025 * len(vals))], vals[int(0.975 * len(vals)) - 1]
+
+    pairs, cent_off, pair_off = [], [], []
+    for a in range(k):
+        for b in range(a + 1, k):
+            lo, hi = ci([m[a][b] for m in samples])
+            pairs.append({
+                "pair": [ROUTE_ORDER[a], ROUTE_ORDER[b]],
+                "mean_note_cosine": round(observed[a][b], 4),
+                "ci95_low": round(lo, 4),
+                "ci95_high": round(hi, 4),
+                "centroid_cosine": round(centroid_matrix[a][b], 4),
+            })
+            cent_off.append(centroid_matrix[a][b])
+            pair_off.append(observed[a][b])
+    cohesion = {}
+    for a in range(k):
+        lo, hi = ci([m[a][a] for m in samples])
+        cohesion[ROUTE_ORDER[a]] = {
+            "mean_within_route_cosine": round(observed[a][a], 4),
+            "ci95_low": round(lo, 4),
+            "ci95_high": round(hi, 4),
+            "notes": len(members[a]),
+        }
+    stability = {}
+    for a in range(k):
+        obs_nn = nn(observed, a)
+        stability[ROUTE_ORDER[a]] = {
+            "nearest_neighbor": ROUTE_ORDER[obs_nn],
+            "share_of_resamples_same_neighbor": round(sum(nn(m, a) == obs_nn for m in samples) / len(samples), 4),
+        }
+    sizes = [len(members[r]) for r in range(k)]
+    mean_centroid_sim = [sum(centroid_matrix[a][b] for b in range(k) if b != a) / (k - 1) for a in range(k)]
+    mean_pair_sim = [sum(observed[a][b] for b in range(k) if b != a) / (k - 1) for a in range(k)]
+    return {
+        "statistic": "mean cosine over note pairs (self-pairs excluded), percentile bootstrap within routes",
+        "pairs": pairs,
+        "within_route_cohesion": cohesion,
+        "nearest_neighbor_stability": stability,
+        "spearman_centroid_vs_mean_note_cosine": round(spearman(cent_off, pair_off), 4),
+        "spearman_route_size_vs_mean_centroid_similarity": round(spearman([float(x) for x in sizes], mean_centroid_sim), 4),
+        "spearman_route_size_vs_mean_note_similarity": round(spearman([float(x) for x in sizes], mean_pair_sim), 4),
+    }
+
+
+def robustness_checks(
+    docs_by_id: dict[str, list[str]],
+    id_to_route: dict[str, str],
+    df_counts: collections.Counter[str],
+    original_log_odds: dict,
+    centroid_matrix: list[list[float]],
+) -> dict:
+    import random
+
+    k = len(ROUTE_ORDER)
+    out: dict = {
+        "scope_note": (
+            "Tests whether route-level vocabulary differences in the analysis notes exceed chance and survive removing "
+            "route-label words. Describes the notes, not the source papers. Fixed seed; IDF from the full archive."
+        ),
+        "seed": ROBUSTNESS_SEED,
+        "n_permutations": N_PERMUTATIONS,
+        "n_bootstrap": N_BOOTSTRAP,
+        "route_label_lexemes": sorted(ROUTE_LABEL_LEXEMES),
+        "classification": {},
+    }
+    for name, excl in (("full_vocabulary", frozenset()), ("route_labels_removed", ROUTE_LABEL_LEXEMES)):
+        ids, vecs, vsize = normalized_doc_vectors(docs_by_id, df_counts, exclude=excl)
+        labels = [ROUTE_ORDER.index(id_to_route[pid]) for pid in ids]
+        g = gram_matrix(vecs)
+        rng = random.Random(ROBUSTNESS_SEED)
+        res = classification_test(g, labels, k, rng)
+        res["vocab_size"] = vsize
+        out["classification"][name] = res
+        if name == "full_vocabulary":
+            out["bootstrap_similarity"] = bootstrap_route_similarity(
+                g, labels, k, random.Random(ROBUSTNESS_SEED), centroid_matrix
+            )
+
+    ablated = monroe_log_odds(docs_by_id, id_to_route, df_counts, exclude=ROUTE_LABEL_LEXEMES, min_route_df_share=0.25)
+    retention = {}
+    for r in ROUTE_ORDER:
+        orig6 = [t["term"] for t in original_log_odds["routes"][r]["top_terms"][:6]]
+        new6 = [t["term"] for t in ablated["routes"][r]["top_terms"][:6]]
+        retention[r] = {
+            "original_top6": orig6,
+            "ablated_top6": new6,
+            "retained": [t for t in orig6 if t in new6],
+            "dropped_as_label": [t for t in orig6 if t in ROUTE_LABEL_LEXEMES],
+        }
+    out["log_odds_ablation"] = {
+        "method": "Same Monroe log-odds with route-label lexemes removed and route DF >= 25% of the route's notes",
+        "routes": {r: {"top_terms": ablated["routes"][r]["top_terms"][:8]} for r in ROUTE_ORDER},
+        "top6_retention": retention,
+    }
+    return out
+
+
 def build_section_profiles() -> dict:
     protocol_files = [
         ("Protocol A", "counts.json", "pdftotext default + frontmatter/citation removal (pilot)"),
@@ -714,6 +1008,9 @@ def analyze_corpus() -> dict:
     if len(s_files) != 20:
         raise ValueError(f"Expected 20 structure maps S01-S20, found {len(s_files)}")
 
+    log_odds = monroe_log_odds(docs_by_id, id_to_route, df_counts)
+    similarity = route_tfidf_similarity_and_mds(docs_by_id, id_to_route, df_counts)
+
     return {
         "metadata": {
             "description": "Reproducible stdlib NLP and corpus analytics across HCI-Academic-Writing-Skills repository artifacts",
@@ -742,10 +1039,13 @@ def analyze_corpus() -> dict:
                 for fid, label, maps in STRUCTURE_FAMILY_MAP
             ],
         },
-        "distinctive_terms_by_route": monroe_log_odds(docs_by_id, id_to_route, df_counts),
-        "route_similarity": route_tfidf_similarity_and_mds(docs_by_id, id_to_route, df_counts),
+        "distinctive_terms_by_route": log_odds,
+        "route_similarity": similarity,
         "guardrail_motifs": analyze_guardrail_motifs(cleaned_bodies, id_to_route),
         "section_profiles_12": build_section_profiles(),
+        "robustness": robustness_checks(
+            docs_by_id, id_to_route, df_counts, log_odds, similarity["cosine_similarity_matrix"]
+        ),
     }
 
 

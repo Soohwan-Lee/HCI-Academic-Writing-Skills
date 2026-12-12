@@ -195,5 +195,5 @@
   <rect x="980" y="606" width="42" height="12" fill="#0f766e" stroke="#dfd9cd" stroke-width="0.6"/>
   <text x="804.0" y="616.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.5" font-weight="600" fill="#68707d" text-anchor="end">0.31 (low)</text>
   <text x="1030.0" y="616.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.5" font-weight="600" fill="#4d5562" text-anchor="start">0.60 (high off-diag)</text>
-  <text x="40.0" y="666.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="11.5" font-weight="500" fill="#68707d" text-anchor="start">Interpretation note: High Kruskal stress-1 (0.492) shows 2D coordinates flatten real multi-dimensional nuance; read 2D positions alongside the exact matrix.</text>
+  <text x="40.0" y="666.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="11.5" font-weight="500" fill="#68707d" text-anchor="start">Caveats: stress-1 0.492 (2D flattens the space); centroid cosine rises with route size (Spearman 0.79), so small routes look far. See robustness-checks.svg.</text>
 </svg>

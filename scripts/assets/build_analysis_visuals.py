@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Render five archival-palette editorial SVG visualizations from nlp-analysis.json.
+"""Render archival-palette editorial SVG visualizations from nlp-analysis.json.
 
 Outputs:
 - assets/corpus-landscape-en.svg
@@ -7,6 +7,8 @@ Outputs:
 - assets/rhetorical-map.svg
 - assets/route-distinctive-terms.svg
 - assets/section-profiles.svg
+- assets/paper-structuring-flow-{en,ko}.svg
+- assets/robustness-checks.svg
 
 All figures share the repository's `#f7f5ef` archival paper canvas, `#dedad0` border,
 subtle `#dfd9cd` dot grid, accessible `<title>`/`<desc>` elements, and explicit
@@ -302,13 +304,23 @@ def build_landscape(data: dict, lang: str) -> str:
         "claim_evidence_calibration": "주장–근거–보증 범위 보정",
         "paragraph_micro_handoff": "문단·문장 간 연결(handoff) 점검",
         "dependency_first_order": "독자 이해 의존성 순서 배열",
-        "positionality_power_ethics": "위치성 · 권력 · 연구윤리 성찰",
+        "power_harm_accountability": "권력 · 피해 · 책임 관련 어휘",
+        "positionality_reflexivity": "위치성 · 성찰성 명시",
+        "negative_tension_disclosure": "부정 사례 · 긴장 공개",
+        "anti_ceremony_formative": "형식적 형성연구 · 사용성 지양",
+        "sample_version_boundary": "출처 버전 · 표본 범위 한정",
+        "non_prescription_guard": "비처방 · 레시피 지양",
     }
     motif_en = {
         "claim_evidence_calibration": "Claim–evidence–warrant calibration",
         "paragraph_micro_handoff": "Paragraph / sentence handoff analysis",
         "dependency_first_order": "Reader-dependency section order",
-        "positionality_power_ethics": "Positionality, power & ethics check",
+        "power_harm_accountability": "Power, harm & accountability terms",
+        "positionality_reflexivity": "Positionality / reflexivity named",
+        "negative_tension_disclosure": "Negative case & tension disclosure",
+        "anti_ceremony_formative": "Anti-ceremony (formative / usability)",
+        "sample_version_boundary": "Source-version / sample scope bound",
+        "non_prescription_guard": "Non-prescription / anti-recipe guard",
     }
     top4 = motifs[:4]
     for idx, m in enumerate(top4):
@@ -462,7 +474,7 @@ def build_rhetorical_map(data: dict) -> str:
         text_el(
             40,
             H - 20,
-            "Interpretation note: High Kruskal stress-1 (0.492) shows 2D coordinates flatten real multi-dimensional nuance; read 2D positions alongside the exact matrix.",
+            f"Caveats: stress-1 {stress:.3f} (2D flattens the space); centroid cosine rises with route size (Spearman {data['robustness']['bootstrap_similarity']['spearman_route_size_vs_mean_centroid_similarity']:.2f}), so small routes look far. See robustness-checks.svg.",
             size=11.5,
             weight="500",
             fill=INK_MUTED,
@@ -530,7 +542,7 @@ def build_distinctive_terms(data: dict) -> str:
         text_el(
             40,
             H - 18,
-            "Note: Terms reflect what both source papers and coding notes emphasize in each route; small routes (method n=9, resource n=6) naturally show larger variance.",
+            "Note: terms describe the analysis notes; some restate route labels (review, resource, conceptual) or paper topics. Label-ablated lists: robustness-checks.svg.",
             size=11.5,
             weight="500",
             fill=INK_MUTED,
@@ -926,6 +938,115 @@ def build_structuring_flow(lang: str) -> str:
     return svg_shell(W, H, title, footer, body)
 
 
+def build_robustness(data: dict) -> str:
+    W, H = 1200, 740
+    rob = data["robustness"]
+    cls_full = rob["classification"]["full_vocabulary"]
+    cls_abl = rob["classification"]["route_labels_removed"]
+    boot = rob["bootstrap_similarity"]
+    ret = rob["log_odds_ablation"]["top6_retention"]
+    counts = data["corpus_composition"]["routes"]
+    routes = list(counts.keys())
+
+    title = "Robustness Checks: Do Route Vocabularies Survive Chance, Label Removal and Size?"
+    desc = (
+        "Leave-one-out nearest-centroid recall per route with and without route-label words, a permutation baseline, "
+        "route-size effects on centroid similarity, and top-term retention after label ablation."
+    )
+    body: list[str] = []
+    body.append('  <rect x="40" y="28" width="420" height="24" rx="12" fill="#ede9fe" stroke="#c4b5fd" stroke-width="1"/>')
+    body.append(text_el(250, 44, "ANALYSIS-NOTE VOCABULARY · NOT SOURCE-PAPER NORMS", size=11, weight="700", fill="#5b21b6", anchor="middle"))
+    body.append(text_el(40, 80, title, size=22, weight="700", fill=INK_DARK))
+    body.append(text_el(
+        40, 102,
+        f"Fixed seed {rob['seed']} · {rob['n_permutations']} label permutations · {rob['n_bootstrap']} within-route bootstrap resamples · IDF from all 128 notes",
+        size=12.5, fill=INK_SEC,
+    ))
+
+    # Panel A: per-route recall
+    ax, ay, aw, ah = 40, 120, 560, 410
+    body.append(f'  <rect x="{ax}" y="{ay}" width="{aw}" height="{ah}" rx="14" fill="{CARD_FILL}" stroke="{BORDER_CARD}" stroke-width="1.2"/>')
+    body.append(text_el(ax + 20, ay + 28, "A · Can a held-out note's route be recovered from its words?", size=14.5, weight="700"))
+    body.append(text_el(
+        ax + 20, ay + 48,
+        f"Balanced acc. {cls_full['balanced_accuracy'] * 100:.1f}% → {cls_abl['balanced_accuracy'] * 100:.1f}% without label words · "
+        f"null p95 {cls_full['permutation_null_balanced_accuracy_p95'] * 100:.1f}%, p = {cls_full['permutation_p_value']:.3f}",
+        size=11, fill=INK_SEC,
+    ))
+    bx, bw = ax + 170, 300
+    body.append(f'  <rect x="{ax + 20}" y="{ay + 62}" width="12" height="10" rx="2" fill="#94a3b8"/>')
+    body.append(text_el(ax + 38, ay + 71, "all words", size=10.5, weight="600", fill=INK_SEC))
+    body.append(f'  <rect x="{ax + 110}" y="{ay + 62}" width="12" height="10" rx="2" fill="#5b21b6"/>')
+    body.append(text_el(ax + 128, ay + 71, "route-label words removed", size=10.5, weight="600", fill=INK_SEC))
+    chance_x = bx + bw * cls_full["chance_balanced_accuracy"]
+    for i, r in enumerate(routes):
+        ry = ay + 92 + i * 38
+        f_val = cls_full["per_route_recall"][r]
+        a_val = cls_abl["per_route_recall"][r]
+        body.append(text_el(ax + 20, ry + 14, f"{r} (n={counts[r]})", size=11.5, weight="600"))
+        body.append(f'  <rect x="{bx}" y="{ry}" width="{bw}" height="11" rx="3" fill="#efeae0"/>')
+        body.append(f'  <rect x="{bx}" y="{ry}" width="{bw * f_val:.1f}" height="11" rx="3" fill="#94a3b8"/>')
+        body.append(f'  <rect x="{bx}" y="{ry + 13}" width="{bw}" height="11" rx="3" fill="#efeae0"/>')
+        body.append(f'  <rect x="{bx}" y="{ry + 13}" width="{bw * a_val:.1f}" height="11" rx="3" fill="#5b21b6"/>')
+        body.append(text_el(bx + bw + 8, ry + 10, f"{f_val * 100:.0f}%", size=10.5, weight="600", fill=INK_SEC))
+        body.append(text_el(bx + bw + 8, ry + 23, f"{a_val * 100:.0f}%", size=10.5, weight="700", fill="#5b21b6"))
+    body.append(f'  <line x1="{chance_x:.1f}" y1="{ay + 86}" x2="{chance_x:.1f}" y2="{ay + 92 + 8 * 38 - 6}" stroke="#b91c1c" stroke-width="1" stroke-dasharray="3 3"/>')
+    body.append(text_el(chance_x + 4, ay + 92 + 8 * 38 + 6, "chance 12.5%", size=10, weight="600", fill="#b91c1c"))
+
+    # Panel B: size effect
+    bxp, byp, bwp, bhp = 620, 120, 540, 410
+    body.append(f'  <rect x="{bxp}" y="{byp}" width="{bwp}" height="{bhp}" rx="14" fill="{CARD_FILL}" stroke="{BORDER_CARD}" stroke-width="1.2"/>')
+    body.append(text_el(bxp + 20, byp + 28, "B · Route size shapes centroid similarity", size=14.5, weight="700"))
+    body.append(text_el(
+        bxp + 20, byp + 48,
+        f"Spearman(size, mean centroid cosine) = {boot['spearman_route_size_vs_mean_centroid_similarity']:.2f}; "
+        f"size vs mean note-pair cosine = {boot['spearman_route_size_vs_mean_note_similarity']:.2f}",
+        size=11, fill=INK_SEC,
+    ))
+    body.append(text_el(bxp + 20, byp + 66, "Nearest neighbour by mean note-pair cosine, with bootstrap stability:", size=11, weight="600", fill=INK_DARK))
+    stab = boot["nearest_neighbor_stability"]
+    cent = data["route_similarity"]["nearest_neighbors"]
+    body.append(text_el(bxp + 20, byp + 92, "route", size=10.5, weight="700", fill=INK_MUTED))
+    body.append(text_el(bxp + 150, byp + 92, "centroid NN", size=10.5, weight="700", fill=INK_MUTED))
+    body.append(text_el(bxp + 280, byp + 92, "note-pair NN", size=10.5, weight="700", fill=INK_MUTED))
+    body.append(text_el(bxp + 410, byp + 92, "stable in", size=10.5, weight="700", fill=INK_MUTED))
+    for i, r in enumerate(routes):
+        ry = byp + 116 + i * 34
+        if i % 2 == 0:
+            body.append(f'  <rect x="{bxp + 12}" y="{ry - 16}" width="{bwp - 24}" height="28" rx="6" fill="{CARD_ALT}"/>')
+        st = stab[r]
+        same = cent[r][0]["route"] == st["nearest_neighbor"]
+        body.append(text_el(bxp + 20, ry + 3, f"{r} (n={counts[r]})", size=11.5, weight="600"))
+        body.append(text_el(bxp + 150, ry + 3, cent[r][0]["route"], size=11.5, fill=INK_SEC))
+        body.append(text_el(bxp + 280, ry + 3, st["nearest_neighbor"], size=11.5, weight="700", fill=INK_DARK if same else "#b45309"))
+        share = st["share_of_resamples_same_neighbor"]
+        body.append(f'  <rect x="{bxp + 410}" y="{ry - 7}" width="80" height="10" rx="3" fill="#efeae0"/>')
+        body.append(f'  <rect x="{bxp + 410}" y="{ry - 7}" width="{80 * share:.1f}" height="10" rx="3" fill="#0f766e"/>')
+        body.append(text_el(bxp + 496, ry + 3, f"{share * 100:.0f}%", size=10.5, weight="600", fill=INK_SEC))
+
+    # Panel C: log-odds retention
+    cy, ch = 546, 150
+    body.append(f'  <rect x="40" y="{cy}" width="1120" height="{ch}" rx="14" fill="{CARD_FILL}" stroke="{BORDER_CARD}" stroke-width="1.2"/>')
+    body.append(text_el(60, cy + 26, "C · Top-6 log-odds terms kept after removing route-label words and requiring route DF ≥ 25%", size=14.5, weight="700"))
+    for i, r in enumerate(routes):
+        col, row_i = i % 4, i // 4
+        tx = 60 + col * 276
+        ty = cy + 52 + row_i * 50
+        kept = len(ret[r]["retained"])
+        new_terms = [t for t in ret[r]["ablated_top6"] if t not in ret[r]["original_top6"]][:3]
+        color = ROUTE_COLORS[r]
+        body.append(f'  <rect x="{tx}" y="{ty - 12}" width="6" height="34" rx="3" fill="{color}"/>')
+        body.append(text_el(tx + 14, ty + 2, f"{r}: {kept}/6 kept", size=12, weight="700", fill=INK_DARK))
+        body.append(text_el(tx + 14, ty + 18, ("new: " + ", ".join(new_terms)) if new_terms else "no change", size=10.5, fill=INK_SEC))
+
+    body.append(text_el(
+        40, H - 22,
+        "Reading: routes are lexically separable well above chance, but method notes are not, resource separation depends on label words, and small-route distances are size-sensitive.",
+        size=11.5, weight="500", fill=INK_MUTED,
+    ))
+    return svg_shell(W, H, title, desc, body)
+
+
 def render_all(data: dict) -> dict[str, str]:
     return {
         "corpus-landscape-en.svg": build_landscape(data, "en"),
@@ -935,11 +1056,12 @@ def render_all(data: dict) -> dict[str, str]:
         "section-profiles.svg": build_section_profiles(data),
         "paper-structuring-flow-en.svg": build_structuring_flow("en"),
         "paper-structuring-flow-ko.svg": build_structuring_flow("ko"),
+        "robustness-checks.svg": build_robustness(data),
     }
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Build or check the 5 editorial SVG assets.")
+    parser = argparse.ArgumentParser(description="Build or check the editorial SVG assets.")
     parser.add_argument("--check", action="store_true", help="Verify committed SVGs match generated output and parse as valid XML.")
     args = parser.parse_args()
 

@@ -149,11 +149,11 @@
   <text x="1058.0" y="538.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="11.5" font-weight="700" fill="#4d5562" text-anchor="start">60.9% (78/128)</text>
   <text x="610.0" y="568.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="11.5" font-weight="600" fill="#1c2128" text-anchor="start">독자 이해 의존성 순서 배열</text>
   <rect x="848" y="557" width="200" height="14" rx="4" fill="#ece8dc"/>
-  <rect x="848" y="557" width="89.0" height="14" rx="4" fill="#0f766e"/>
-  <text x="1058.0" y="568.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="11.5" font-weight="700" fill="#4d5562" text-anchor="start">44.5% (57/128)</text>
-  <text x="610.0" y="598.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="11.5" font-weight="600" fill="#1c2128" text-anchor="start">위치성 · 권력 · 연구윤리 성찰</text>
+  <rect x="848" y="557" width="62.4" height="14" rx="4" fill="#0f766e"/>
+  <text x="1058.0" y="568.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="11.5" font-weight="700" fill="#4d5562" text-anchor="start">31.2% (40/128)</text>
+  <text x="610.0" y="598.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="11.5" font-weight="600" fill="#1c2128" text-anchor="start">권력 · 피해 · 책임 관련 어휘</text>
   <rect x="848" y="587" width="200" height="14" rx="4" fill="#ece8dc"/>
-  <rect x="848" y="587" width="76.6" height="14" rx="4" fill="#0f766e"/>
-  <text x="1058.0" y="598.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="11.5" font-weight="700" fill="#4d5562" text-anchor="start">38.3% (49/128)</text>
+  <rect x="848" y="587" width="62.4" height="14" rx="4" fill="#0f766e"/>
+  <text x="1058.0" y="598.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="11.5" font-weight="700" fill="#4d5562" text-anchor="start">31.2% (40/128)</text>
   <text x="40.0" y="652.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="11.5" font-weight="500" fill="#68707d" text-anchor="start">범위 한정: 의도적으로 선정한 공개 전문 논문의 수사학 코딩 노트 분석이며, SIGCHI/ACM 전체 출판 비율이나 고정 분량 규범이 아닙니다.</text>
 </svg>

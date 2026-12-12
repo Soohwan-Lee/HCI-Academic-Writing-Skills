@@ -51,7 +51,7 @@ python3 scripts/assets/build_workflow_diagram.py
 
 ## Corpus and NLP analysis figures
 
-Seven archival-palette analytical SVGs live alongside the overview diagrams:
+Eight archival-palette analytical SVGs live alongside the overview diagrams:
 
 | Asset | Scope & source | Replay check |
 |---|---|---|
@@ -60,8 +60,9 @@ Seven archival-palette analytical SVGs live alongside the overview diagrams:
 | `route-distinctive-terms.svg` | Monroe Informative Dirichlet Log-Odds distinctive terms (`DF >= 3`, `route DF >= 2`) | `python3 scripts/assets/build_analysis_visuals.py --check` |
 | `section-profiles.svg` | Non-pooled 6-role body allocations across 12 papers grouped by Protocols A–D | `python3 scripts/assets/build_analysis_visuals.py --check` |
 | `paper-structuring-flow-en.svg`, `paper-structuring-flow-ko.svg` | 4-stage schematic structuring blueprint from intake & dependency gate through six `S01–S20` spine archetypes to Swap Test & `latex_audit.py --todos` verification | `python3 scripts/assets/build_analysis_visuals.py --check` |
+| `robustness-checks.svg` | Leave-one-out route recovery with/without route-label words against a permutation baseline, route-size effects on centroid similarity, and label-ablated log-odds retention | `python3 scripts/assets/build_analysis_visuals.py --check` |
 
-All seven figures are deterministic code-authored outputs built by
+All eight figures are deterministic code-authored outputs built by
 `scripts/assets/build_analysis_visuals.py` (reading [nlp-analysis.json](../research/measurements/nlp-analysis.json)
 for data panels), retain explicit sample/archive disclaimers, avoid pooling distinct
 extraction protocols, and were inspected via rendered PNG previews in headless Chrome at

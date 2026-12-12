@@ -266,6 +266,8 @@
     "method": "Monroe et al. (2008) Informative Dirichlet Log-Odds z-score",
     "min_doc_freq": 3,
     "min_route_df": 2,
+    "min_route_df_share": 0.0,
+    "excluded_terms": [],
     "min_route_count": 3,
     "prior_strength_tokens": 500.0,
     "filtered_vocab_size": 2670,
@@ -1351,7 +1353,7 @@
   "guardrail_motifs": {
     "scope_note": "Counts document how many of the 128 analytical notes match each explicit regex in cleaned non-provenance body sections. Because notes reflect analyst coding priorities as well as source paper moves, these shares characterize the repository archive, not venue-wide frequencies.",
     "total_notes": 128,
-    "mean_motifs_per_note": 3.24,
+    "mean_motifs_per_note": 3.2,
     "motifs": [
       {
         "id": "claim_evidence_calibration",
@@ -1441,37 +1443,37 @@
         "id": "dependency_first_order",
         "label": "Reader-dependency ordering",
         "description": "Explains section sequence via conceptual dependencies (what readers must know before the next move).",
-        "regex": "\\b(?:dependency|intelligib(?:le|ility)|before (?:introducing|presenting|turning|the)|reader needs|depends on|argument spine|conceptual order)\\b",
-        "note_count": 57,
-        "pct_of_128_notes": 44.5,
+        "regex": "\\b(?:dependency|dependencies|intelligib(?:le|ility)|reader needs|depends on|argument spine|conceptual order)\\b",
+        "note_count": 40,
+        "pct_of_128_notes": 31.2,
         "by_route": {
           "artifact": {
-            "count": 18,
-            "pct_of_route": 60.0
+            "count": 10,
+            "pct_of_route": 33.3
           },
           "qualitative": {
-            "count": 8,
-            "pct_of_route": 32.0
+            "count": 7,
+            "pct_of_route": 28.0
           },
           "quantitative": {
-            "count": 9,
-            "pct_of_route": 50.0
+            "count": 5,
+            "pct_of_route": 27.8
           },
           "conceptual": {
-            "count": 8,
-            "pct_of_route": 47.1
+            "count": 7,
+            "pct_of_route": 41.2
           },
           "review": {
-            "count": 2,
-            "pct_of_route": 16.7
+            "count": 3,
+            "pct_of_route": 25.0
           },
           "design": {
-            "count": 5,
-            "pct_of_route": 45.5
+            "count": 3,
+            "pct_of_route": 27.3
           },
           "method": {
-            "count": 3,
-            "pct_of_route": 33.3
+            "count": 1,
+            "pct_of_route": 11.1
           },
           "resource": {
             "count": 4,
@@ -1480,36 +1482,36 @@
         }
       },
       {
-        "id": "positionality_power_ethics",
-        "label": "Positionality, power & ethics reflexivity",
-        "description": "Notes author positionality, institutional accountability, stakeholder asymmetry, or consent/labor politics.",
-        "regex": "\\b(?:positionalit\\w+|reflexiv\\w+|institutional|accountab\\w+|power asymmetr\\w+|marginaliz\\w+|consent|ethical\\w*|participant labor|harm)\\b",
-        "note_count": 49,
-        "pct_of_128_notes": 38.3,
+        "id": "power_harm_accountability",
+        "label": "Power, harm & accountability vocabulary",
+        "description": "Mentions institutions, accountability, harm, consent or marginalization; mixes ethics checks with CSCW subject matter, so it is topic-sensitive.",
+        "regex": "\\b(?:institutional|accountab\\w+|power asymmetr\\w+|marginaliz\\w+|consent|ethical\\w*|participant labor|harm)\\b",
+        "note_count": 40,
+        "pct_of_128_notes": 31.2,
         "by_route": {
           "artifact": {
             "count": 1,
             "pct_of_route": 3.3
           },
           "qualitative": {
-            "count": 18,
-            "pct_of_route": 72.0
+            "count": 16,
+            "pct_of_route": 64.0
           },
           "quantitative": {
             "count": 3,
             "pct_of_route": 16.7
           },
           "conceptual": {
-            "count": 9,
-            "pct_of_route": 52.9
+            "count": 6,
+            "pct_of_route": 35.3
           },
           "review": {
-            "count": 7,
-            "pct_of_route": 58.3
+            "count": 6,
+            "pct_of_route": 50.0
           },
           "design": {
-            "count": 6,
-            "pct_of_route": 54.5
+            "count": 3,
+            "pct_of_route": 27.3
           },
           "method": {
             "count": 3,
@@ -1686,6 +1688,48 @@
           "resource": {
             "count": 2,
             "pct_of_route": 33.3
+          }
+        }
+      },
+      {
+        "id": "positionality_reflexivity",
+        "label": "Positionality / reflexivity",
+        "description": "Names author positionality or reflexivity explicitly (narrow reflexive vocabulary only).",
+        "regex": "\\b(?:positionalit\\w+|reflexiv\\w+)\\b",
+        "note_count": 21,
+        "pct_of_128_notes": 16.4,
+        "by_route": {
+          "artifact": {
+            "count": 0,
+            "pct_of_route": 0.0
+          },
+          "qualitative": {
+            "count": 8,
+            "pct_of_route": 32.0
+          },
+          "quantitative": {
+            "count": 0,
+            "pct_of_route": 0.0
+          },
+          "conceptual": {
+            "count": 4,
+            "pct_of_route": 23.5
+          },
+          "review": {
+            "count": 4,
+            "pct_of_route": 33.3
+          },
+          "design": {
+            "count": 5,
+            "pct_of_route": 45.5
+          },
+          "method": {
+            "count": 0,
+            "pct_of_route": 0.0
+          },
+          "resource": {
+            "count": 0,
+            "pct_of_route": 0.0
           }
         }
       }
@@ -2417,5 +2461,1379 @@
         ]
       }
     ]
+  },
+  "robustness": {
+    "scope_note": "Tests whether route-level vocabulary differences in the analysis notes exceed chance and survive removing route-label words. Describes the notes, not the source papers. Fixed seed; IDF from the full archive.",
+    "seed": 20261212,
+    "n_permutations": 999,
+    "n_bootstrap": 500,
+    "route_label_lexemes": [
+      "artifact",
+      "artifacts",
+      "concept",
+      "concepts",
+      "conceptual",
+      "conceptually",
+      "dataset",
+      "datasets",
+      "design",
+      "designed",
+      "designer",
+      "designers",
+      "designing",
+      "designs",
+      "methodological",
+      "methodologies",
+      "methodology",
+      "qualitative",
+      "quantitative",
+      "resource",
+      "resources",
+      "review",
+      "reviews",
+      "rtd"
+    ],
+    "classification": {
+      "full_vocabulary": {
+        "accuracy": 0.8203,
+        "balanced_accuracy": 0.7626,
+        "chance_balanced_accuracy": 0.125,
+        "permutation_null_balanced_accuracy_mean": 0.1137,
+        "permutation_null_balanced_accuracy_p95": 0.157,
+        "permutation_p_value": 0.001,
+        "per_route_recall": {
+          "artifact": 0.9333,
+          "qualitative": 0.96,
+          "quantitative": 0.8889,
+          "conceptual": 0.6471,
+          "review": 1.0,
+          "design": 0.7273,
+          "method": 0.1111,
+          "resource": 0.8333
+        },
+        "confusion_rows_true_cols_predicted": [
+          [
+            28,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            1,
+            24,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            16,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            3,
+            0,
+            11,
+            1,
+            2,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            12,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            2,
+            0,
+            8,
+            0,
+            0
+          ],
+          [
+            2,
+            2,
+            0,
+            2,
+            0,
+            2,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            5
+          ]
+        ],
+        "vocab_size": 3722
+      },
+      "route_labels_removed": {
+        "accuracy": 0.7734,
+        "balanced_accuracy": 0.654,
+        "chance_balanced_accuracy": 0.125,
+        "permutation_null_balanced_accuracy_mean": 0.1138,
+        "permutation_null_balanced_accuracy_p95": 0.1552,
+        "permutation_p_value": 0.001,
+        "per_route_recall": {
+          "artifact": 0.9333,
+          "qualitative": 0.96,
+          "quantitative": 0.8889,
+          "conceptual": 0.6471,
+          "review": 1.0,
+          "design": 0.6364,
+          "method": 0.0,
+          "resource": 0.1667
+        },
+        "confusion_rows_true_cols_predicted": [
+          [
+            28,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            1,
+            24,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            16,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            2,
+            0,
+            11,
+            1,
+            2,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            12,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            2,
+            0,
+            2,
+            0,
+            7,
+            0,
+            0
+          ],
+          [
+            3,
+            3,
+            0,
+            1,
+            0,
+            2,
+            0,
+            0
+          ],
+          [
+            4,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        "vocab_size": 3700
+      }
+    },
+    "bootstrap_similarity": {
+      "statistic": "mean cosine over note pairs (self-pairs excluded), percentile bootstrap within routes",
+      "pairs": [
+        {
+          "pair": [
+            "artifact",
+            "qualitative"
+          ],
+          "mean_note_cosine": 0.0713,
+          "ci95_low": 0.0672,
+          "ci95_high": 0.0756,
+          "centroid_cosine": 0.4992
+        },
+        {
+          "pair": [
+            "artifact",
+            "quantitative"
+          ],
+          "mean_note_cosine": 0.0918,
+          "ci95_low": 0.0864,
+          "ci95_high": 0.0976,
+          "centroid_cosine": 0.5908
+        },
+        {
+          "pair": [
+            "artifact",
+            "conceptual"
+          ],
+          "mean_note_cosine": 0.0736,
+          "ci95_low": 0.0676,
+          "ci95_high": 0.0799,
+          "centroid_cosine": 0.4929
+        },
+        {
+          "pair": [
+            "artifact",
+            "review"
+          ],
+          "mean_note_cosine": 0.0711,
+          "ci95_low": 0.0664,
+          "ci95_high": 0.0764,
+          "centroid_cosine": 0.4049
+        },
+        {
+          "pair": [
+            "artifact",
+            "design"
+          ],
+          "mean_note_cosine": 0.0748,
+          "ci95_low": 0.0693,
+          "ci95_high": 0.0803,
+          "centroid_cosine": 0.4398
+        },
+        {
+          "pair": [
+            "artifact",
+            "method"
+          ],
+          "mean_note_cosine": 0.0858,
+          "ci95_low": 0.0784,
+          "ci95_high": 0.092,
+          "centroid_cosine": 0.5018
+        },
+        {
+          "pair": [
+            "artifact",
+            "resource"
+          ],
+          "mean_note_cosine": 0.1009,
+          "ci95_low": 0.088,
+          "ci95_high": 0.1144,
+          "centroid_cosine": 0.4866
+        },
+        {
+          "pair": [
+            "qualitative",
+            "quantitative"
+          ],
+          "mean_note_cosine": 0.0844,
+          "ci95_low": 0.0794,
+          "ci95_high": 0.0905,
+          "centroid_cosine": 0.545
+        },
+        {
+          "pair": [
+            "qualitative",
+            "conceptual"
+          ],
+          "mean_note_cosine": 0.0885,
+          "ci95_low": 0.0821,
+          "ci95_high": 0.0953,
+          "centroid_cosine": 0.5949
+        },
+        {
+          "pair": [
+            "qualitative",
+            "review"
+          ],
+          "mean_note_cosine": 0.092,
+          "ci95_low": 0.0858,
+          "ci95_high": 0.098,
+          "centroid_cosine": 0.5253
+        },
+        {
+          "pair": [
+            "qualitative",
+            "design"
+          ],
+          "mean_note_cosine": 0.0954,
+          "ci95_low": 0.0876,
+          "ci95_high": 0.1038,
+          "centroid_cosine": 0.5624
+        },
+        {
+          "pair": [
+            "qualitative",
+            "method"
+          ],
+          "mean_note_cosine": 0.087,
+          "ci95_low": 0.0786,
+          "ci95_high": 0.0954,
+          "centroid_cosine": 0.5106
+        },
+        {
+          "pair": [
+            "qualitative",
+            "resource"
+          ],
+          "mean_note_cosine": 0.0762,
+          "ci95_low": 0.0696,
+          "ci95_high": 0.0834,
+          "centroid_cosine": 0.3687
+        },
+        {
+          "pair": [
+            "quantitative",
+            "conceptual"
+          ],
+          "mean_note_cosine": 0.0806,
+          "ci95_low": 0.0739,
+          "ci95_high": 0.0875,
+          "centroid_cosine": 0.4979
+        },
+        {
+          "pair": [
+            "quantitative",
+            "review"
+          ],
+          "mean_note_cosine": 0.0818,
+          "ci95_low": 0.0752,
+          "ci95_high": 0.0885,
+          "centroid_cosine": 0.4292
+        },
+        {
+          "pair": [
+            "quantitative",
+            "design"
+          ],
+          "mean_note_cosine": 0.0782,
+          "ci95_low": 0.0717,
+          "ci95_high": 0.0841,
+          "centroid_cosine": 0.4237
+        },
+        {
+          "pair": [
+            "quantitative",
+            "method"
+          ],
+          "mean_note_cosine": 0.0872,
+          "ci95_low": 0.0806,
+          "ci95_high": 0.0933,
+          "centroid_cosine": 0.4703
+        },
+        {
+          "pair": [
+            "quantitative",
+            "resource"
+          ],
+          "mean_note_cosine": 0.0934,
+          "ci95_low": 0.0804,
+          "ci95_high": 0.1043,
+          "centroid_cosine": 0.4154
+        },
+        {
+          "pair": [
+            "conceptual",
+            "review"
+          ],
+          "mean_note_cosine": 0.0973,
+          "ci95_low": 0.0903,
+          "ci95_high": 0.104,
+          "centroid_cosine": 0.5319
+        },
+        {
+          "pair": [
+            "conceptual",
+            "design"
+          ],
+          "mean_note_cosine": 0.0981,
+          "ci95_low": 0.0863,
+          "ci95_high": 0.1096,
+          "centroid_cosine": 0.5535
+        },
+        {
+          "pair": [
+            "conceptual",
+            "method"
+          ],
+          "mean_note_cosine": 0.0946,
+          "ci95_low": 0.0855,
+          "ci95_high": 0.1048,
+          "centroid_cosine": 0.531
+        },
+        {
+          "pair": [
+            "conceptual",
+            "resource"
+          ],
+          "mean_note_cosine": 0.0763,
+          "ci95_low": 0.0673,
+          "ci95_high": 0.0847,
+          "centroid_cosine": 0.3533
+        },
+        {
+          "pair": [
+            "review",
+            "design"
+          ],
+          "mean_note_cosine": 0.0899,
+          "ci95_low": 0.0827,
+          "ci95_high": 0.0974,
+          "centroid_cosine": 0.4307
+        },
+        {
+          "pair": [
+            "review",
+            "method"
+          ],
+          "mean_note_cosine": 0.0914,
+          "ci95_low": 0.0808,
+          "ci95_high": 0.1013,
+          "centroid_cosine": 0.436
+        },
+        {
+          "pair": [
+            "review",
+            "resource"
+          ],
+          "mean_note_cosine": 0.0855,
+          "ci95_low": 0.079,
+          "ci95_high": 0.0921,
+          "centroid_cosine": 0.3362
+        },
+        {
+          "pair": [
+            "design",
+            "method"
+          ],
+          "mean_note_cosine": 0.0988,
+          "ci95_low": 0.0848,
+          "ci95_high": 0.1137,
+          "centroid_cosine": 0.4865
+        },
+        {
+          "pair": [
+            "design",
+            "resource"
+          ],
+          "mean_note_cosine": 0.077,
+          "ci95_low": 0.0652,
+          "ci95_high": 0.0892,
+          "centroid_cosine": 0.3125
+        },
+        {
+          "pair": [
+            "method",
+            "resource"
+          ],
+          "mean_note_cosine": 0.0885,
+          "ci95_low": 0.079,
+          "ci95_high": 0.0976,
+          "centroid_cosine": 0.3574
+        }
+      ],
+      "within_route_cohesion": {
+        "artifact": {
+          "mean_within_route_cosine": 0.1138,
+          "ci95_low": 0.1075,
+          "ci95_high": 0.1199,
+          "notes": 30
+        },
+        "qualitative": {
+          "mean_within_route_cosine": 0.1066,
+          "ci95_low": 0.0977,
+          "ci95_high": 0.1163,
+          "notes": 25
+        },
+        "quantitative": {
+          "mean_within_route_cosine": 0.1196,
+          "ci95_low": 0.1089,
+          "ci95_high": 0.1332,
+          "notes": 18
+        },
+        "conceptual": {
+          "mean_within_route_cosine": 0.1026,
+          "ci95_low": 0.0898,
+          "ci95_high": 0.116,
+          "notes": 17
+        },
+        "review": {
+          "mean_within_route_cosine": 0.1441,
+          "ci95_low": 0.1326,
+          "ci95_high": 0.1568,
+          "notes": 12
+        },
+        "design": {
+          "mean_within_route_cosine": 0.1223,
+          "ci95_low": 0.1043,
+          "ci95_high": 0.138,
+          "notes": 11
+        },
+        "method": {
+          "mean_within_route_cosine": 0.1046,
+          "ci95_low": 0.0868,
+          "ci95_high": 0.1221,
+          "notes": 9
+        },
+        "resource": {
+          "mean_within_route_cosine": 0.1602,
+          "ci95_low": 0.1054,
+          "ci95_high": 0.2204,
+          "notes": 6
+        }
+      },
+      "nearest_neighbor_stability": {
+        "artifact": {
+          "nearest_neighbor": "resource",
+          "share_of_resamples_same_neighbor": 0.902
+        },
+        "qualitative": {
+          "nearest_neighbor": "design",
+          "share_of_resamples_same_neighbor": 0.746
+        },
+        "quantitative": {
+          "nearest_neighbor": "resource",
+          "share_of_resamples_same_neighbor": 0.592
+        },
+        "conceptual": {
+          "nearest_neighbor": "design",
+          "share_of_resamples_same_neighbor": 0.454
+        },
+        "review": {
+          "nearest_neighbor": "conceptual",
+          "share_of_resamples_same_neighbor": 0.732
+        },
+        "design": {
+          "nearest_neighbor": "method",
+          "share_of_resamples_same_neighbor": 0.444
+        },
+        "method": {
+          "nearest_neighbor": "design",
+          "share_of_resamples_same_neighbor": 0.588
+        },
+        "resource": {
+          "nearest_neighbor": "artifact",
+          "share_of_resamples_same_neighbor": 0.83
+        }
+      },
+      "spearman_centroid_vs_mean_note_cosine": 0.4439,
+      "spearman_route_size_vs_mean_centroid_similarity": 0.7857,
+      "spearman_route_size_vs_mean_note_similarity": -0.7619
+    },
+    "log_odds_ablation": {
+      "method": "Same Monroe log-odds with route-label lexemes removed and route DF >= 25% of the route's notes",
+      "routes": {
+        "artifact": {
+          "top_terms": [
+            {
+              "term": "implementation",
+              "z_score": 7.353,
+              "log_odds_delta": 1.6648,
+              "route_count": 51,
+              "route_df": 23,
+              "corpus_df": 44
+            },
+            {
+              "term": "interaction",
+              "z_score": 7.144,
+              "log_odds_delta": 1.3433,
+              "route_count": 61,
+              "route_df": 21,
+              "corpus_df": 48
+            },
+            {
+              "term": "capability",
+              "z_score": 6.894,
+              "log_odds_delta": 2.2365,
+              "route_count": 37,
+              "route_df": 20,
+              "corpus_df": 28
+            },
+            {
+              "term": "sensing",
+              "z_score": 6.668,
+              "log_odds_delta": 2.5402,
+              "route_count": 34,
+              "route_df": 8,
+              "corpus_df": 13
+            },
+            {
+              "term": "workflow",
+              "z_score": 6.59,
+              "log_odds_delta": 3.0021,
+              "route_count": 35,
+              "route_df": 10,
+              "corpus_df": 13
+            },
+            {
+              "term": "mechanism",
+              "z_score": 6.302,
+              "log_odds_delta": 1.2707,
+              "route_count": 51,
+              "route_df": 23,
+              "corpus_df": 46
+            },
+            {
+              "term": "evaluation",
+              "z_score": 6.053,
+              "log_odds_delta": 0.8991,
+              "route_count": 78,
+              "route_df": 25,
+              "corpus_df": 72
+            },
+            {
+              "term": "system",
+              "z_score": 5.71,
+              "log_odds_delta": 1.0214,
+              "route_count": 57,
+              "route_df": 19,
+              "corpus_df": 55
+            }
+          ]
+        },
+        "qualitative": {
+          "top_terms": [
+            {
+              "term": "interviews",
+              "z_score": 6.76,
+              "log_odds_delta": 1.7447,
+              "route_count": 37,
+              "route_df": 21,
+              "corpus_df": 36
+            },
+            {
+              "term": "access",
+              "z_score": 6.258,
+              "log_odds_delta": 1.6745,
+              "route_count": 33,
+              "route_df": 14,
+              "corpus_df": 32
+            },
+            {
+              "term": "care",
+              "z_score": 6.127,
+              "log_odds_delta": 2.5508,
+              "route_count": 25,
+              "route_df": 7,
+              "corpus_df": 14
+            },
+            {
+              "term": "social",
+              "z_score": 5.821,
+              "log_odds_delta": 1.857,
+              "route_count": 26,
+              "route_df": 13,
+              "corpus_df": 24
+            },
+            {
+              "term": "accounts",
+              "z_score": 5.637,
+              "log_odds_delta": 1.229,
+              "route_count": 39,
+              "route_df": 21,
+              "corpus_df": 51
+            },
+            {
+              "term": "practices",
+              "z_score": 5.201,
+              "log_odds_delta": 1.4852,
+              "route_count": 26,
+              "route_df": 16,
+              "corpus_df": 31
+            },
+            {
+              "term": "participant",
+              "z_score": 5.057,
+              "log_odds_delta": 1.1861,
+              "route_count": 33,
+              "route_df": 17,
+              "corpus_df": 41
+            },
+            {
+              "term": "account",
+              "z_score": 4.894,
+              "log_odds_delta": 0.8906,
+              "route_count": 48,
+              "route_df": 20,
+              "corpus_df": 65
+            }
+          ]
+        },
+        "quantitative": {
+          "top_terms": [
+            {
+              "term": "explanation",
+              "z_score": 8.458,
+              "log_odds_delta": 1.7295,
+              "route_count": 47,
+              "route_df": 14,
+              "corpus_df": 46
+            },
+            {
+              "term": "measurement",
+              "z_score": 7.627,
+              "log_odds_delta": 2.6444,
+              "route_count": 29,
+              "route_df": 12,
+              "corpus_df": 23
+            },
+            {
+              "term": "hypotheses",
+              "z_score": 5.784,
+              "log_odds_delta": 2.435,
+              "route_count": 17,
+              "route_df": 7,
+              "corpus_df": 15
+            },
+            {
+              "term": "task",
+              "z_score": 5.774,
+              "log_odds_delta": 1.1941,
+              "route_count": 36,
+              "route_df": 13,
+              "corpus_df": 40
+            },
+            {
+              "term": "measures",
+              "z_score": 5.474,
+              "log_odds_delta": 2.5911,
+              "route_count": 15,
+              "route_df": 12,
+              "corpus_df": 18
+            },
+            {
+              "term": "explanations",
+              "z_score": 4.914,
+              "log_odds_delta": 1.3404,
+              "route_count": 22,
+              "route_df": 9,
+              "corpus_df": 28
+            },
+            {
+              "term": "outcomes",
+              "z_score": 4.726,
+              "log_odds_delta": 1.4657,
+              "route_count": 18,
+              "route_df": 11,
+              "corpus_df": 33
+            },
+            {
+              "term": "uncertainty",
+              "z_score": 4.726,
+              "log_odds_delta": 1.4657,
+              "route_count": 18,
+              "route_df": 7,
+              "corpus_df": 21
+            }
+          ]
+        },
+        "conceptual": {
+          "top_terms": [
+            {
+              "term": "argumentative",
+              "z_score": 5.788,
+              "log_odds_delta": 2.059,
+              "route_count": 17,
+              "route_df": 9,
+              "corpus_df": 22
+            },
+            {
+              "term": "intellectual",
+              "z_score": 5.113,
+              "log_odds_delta": 2.3927,
+              "route_count": 12,
+              "route_df": 8,
+              "corpus_df": 14
+            },
+            {
+              "term": "definitions",
+              "z_score": 4.331,
+              "log_odds_delta": 1.5531,
+              "route_count": 13,
+              "route_df": 6,
+              "corpus_df": 22
+            },
+            {
+              "term": "commitments",
+              "z_score": 4.233,
+              "log_odds_delta": 1.5006,
+              "route_count": 13,
+              "route_df": 6,
+              "corpus_df": 20
+            },
+            {
+              "term": "stance",
+              "z_score": 4.123,
+              "log_odds_delta": 1.7762,
+              "route_count": 10,
+              "route_df": 5,
+              "corpus_df": 11
+            },
+            {
+              "term": "alternative",
+              "z_score": 3.735,
+              "log_odds_delta": 1.065,
+              "route_count": 17,
+              "route_df": 10,
+              "corpus_df": 37
+            },
+            {
+              "term": "critique",
+              "z_score": 3.602,
+              "log_odds_delta": 1.0572,
+              "route_count": 16,
+              "route_df": 6,
+              "corpus_df": 23
+            },
+            {
+              "term": "interpretations",
+              "z_score": 3.536,
+              "log_odds_delta": 1.2378,
+              "route_count": 12,
+              "route_df": 8,
+              "corpus_df": 29
+            }
+          ]
+        },
+        "review": {
+          "top_terms": [
+            {
+              "term": "synthesis",
+              "z_score": 8.886,
+              "log_odds_delta": 1.7925,
+              "route_count": 40,
+              "route_df": 11,
+              "corpus_df": 50
+            },
+            {
+              "term": "search",
+              "z_score": 6.476,
+              "log_odds_delta": 2.2239,
+              "route_count": 17,
+              "route_df": 9,
+              "corpus_df": 16
+            },
+            {
+              "term": "screening",
+              "z_score": 5.958,
+              "log_odds_delta": 2.6355,
+              "route_count": 13,
+              "route_df": 7,
+              "corpus_df": 11
+            },
+            {
+              "term": "analytical",
+              "z_score": 5.497,
+              "log_odds_delta": 1.4264,
+              "route_count": 21,
+              "route_df": 9,
+              "corpus_df": 30
+            },
+            {
+              "term": "framework",
+              "z_score": 5.11,
+              "log_odds_delta": 1.6302,
+              "route_count": 15,
+              "route_df": 7,
+              "corpus_df": 19
+            },
+            {
+              "term": "publications",
+              "z_score": 5.001,
+              "log_odds_delta": 2.9489,
+              "route_count": 9,
+              "route_df": 6,
+              "corpus_df": 10
+            },
+            {
+              "term": "agenda",
+              "z_score": 4.958,
+              "log_odds_delta": 1.6407,
+              "route_count": 14,
+              "route_df": 7,
+              "corpus_df": 18
+            },
+            {
+              "term": "descriptive",
+              "z_score": 4.954,
+              "log_odds_delta": 1.5584,
+              "route_count": 15,
+              "route_df": 7,
+              "corpus_df": 29
+            }
+          ]
+        },
+        "design": {
+          "top_terms": [
+            {
+              "term": "project",
+              "z_score": 6.326,
+              "log_odds_delta": 2.7581,
+              "route_count": 14,
+              "route_df": 7,
+              "corpus_df": 13
+            },
+            {
+              "term": "inquiry",
+              "z_score": 5.999,
+              "log_odds_delta": 1.6454,
+              "route_count": 20,
+              "route_df": 9,
+              "corpus_df": 30
+            },
+            {
+              "term": "material",
+              "z_score": 5.918,
+              "log_odds_delta": 1.3849,
+              "route_count": 25,
+              "route_df": 8,
+              "corpus_df": 38
+            },
+            {
+              "term": "first-person",
+              "z_score": 5.615,
+              "log_odds_delta": 2.8023,
+              "route_count": 11,
+              "route_df": 7,
+              "corpus_df": 12
+            },
+            {
+              "term": "narrative",
+              "z_score": 4.865,
+              "log_odds_delta": 1.6605,
+              "route_count": 13,
+              "route_df": 6,
+              "corpus_df": 21
+            },
+            {
+              "term": "incidents",
+              "z_score": 4.772,
+              "log_odds_delta": 3.1624,
+              "route_count": 8,
+              "route_df": 5,
+              "corpus_df": 8
+            },
+            {
+              "term": "perspective",
+              "z_score": 4.701,
+              "log_odds_delta": 1.791,
+              "route_count": 11,
+              "route_df": 3,
+              "corpus_df": 16
+            },
+            {
+              "term": "situated",
+              "z_score": 4.567,
+              "log_odds_delta": 1.2728,
+              "route_count": 17,
+              "route_df": 10,
+              "corpus_df": 41
+            }
+          ]
+        },
+        "method": {
+          "top_terms": [
+            {
+              "term": "criteria",
+              "z_score": 7.104,
+              "log_odds_delta": 2.338,
+              "route_count": 17,
+              "route_df": 3,
+              "corpus_df": 17
+            },
+            {
+              "term": "experience",
+              "z_score": 4.691,
+              "log_odds_delta": 1.2609,
+              "route_count": 17,
+              "route_df": 4,
+              "corpus_df": 42
+            },
+            {
+              "term": "assessment",
+              "z_score": 4.427,
+              "log_odds_delta": 2.1986,
+              "route_count": 7,
+              "route_df": 3,
+              "corpus_df": 8
+            },
+            {
+              "term": "intermediate",
+              "z_score": 4.18,
+              "log_odds_delta": 2.2927,
+              "route_count": 6,
+              "route_df": 3,
+              "corpus_df": 9
+            },
+            {
+              "term": "guidelines",
+              "z_score": 4.088,
+              "log_odds_delta": 2.9382,
+              "route_count": 5,
+              "route_df": 3,
+              "corpus_df": 6
+            },
+            {
+              "term": "desirable",
+              "z_score": 3.917,
+              "log_odds_delta": 2.4422,
+              "route_count": 5,
+              "route_df": 3,
+              "corpus_df": 7
+            },
+            {
+              "term": "cases",
+              "z_score": 3.725,
+              "log_odds_delta": 1.0762,
+              "route_count": 14,
+              "route_df": 6,
+              "corpus_df": 37
+            },
+            {
+              "term": "knowledge",
+              "z_score": 3.642,
+              "log_odds_delta": 0.833,
+              "route_count": 21,
+              "route_df": 8,
+              "corpus_df": 78
+            }
+          ]
+        },
+        "resource": {
+          "top_terms": [
+            {
+              "term": "collection",
+              "z_score": 8.14,
+              "log_odds_delta": 2.284,
+              "route_count": 20,
+              "route_df": 5,
+              "corpus_df": 27
+            },
+            {
+              "term": "annotation",
+              "z_score": 6.682,
+              "log_odds_delta": 2.3688,
+              "route_count": 13,
+              "route_df": 3,
+              "corpus_df": 10
+            },
+            {
+              "term": "screen",
+              "z_score": 6.618,
+              "log_odds_delta": 2.9318,
+              "route_count": 11,
+              "route_df": 3,
+              "corpus_df": 8
+            },
+            {
+              "term": "retrieval",
+              "z_score": 5.312,
+              "log_odds_delta": 2.1772,
+              "route_count": 9,
+              "route_df": 4,
+              "corpus_df": 16
+            },
+            {
+              "term": "app",
+              "z_score": 5.106,
+              "log_odds_delta": 2.6051,
+              "route_count": 7,
+              "route_df": 2,
+              "corpus_df": 6
+            },
+            {
+              "term": "downstream",
+              "z_score": 5.015,
+              "log_odds_delta": 2.4907,
+              "route_count": 7,
+              "route_df": 3,
+              "corpus_df": 10
+            },
+            {
+              "term": "annotations",
+              "z_score": 4.921,
+              "log_odds_delta": 3.1284,
+              "route_count": 6,
+              "route_df": 5,
+              "corpus_df": 8
+            },
+            {
+              "term": "quality",
+              "z_score": 4.626,
+              "log_odds_delta": 1.6428,
+              "route_count": 10,
+              "route_df": 4,
+              "corpus_df": 29
+            }
+          ]
+        }
+      },
+      "top6_retention": {
+        "artifact": {
+          "original_top6": [
+            "implementation",
+            "interaction",
+            "capability",
+            "sensing",
+            "workflow",
+            "mechanism"
+          ],
+          "ablated_top6": [
+            "implementation",
+            "interaction",
+            "capability",
+            "sensing",
+            "workflow",
+            "mechanism"
+          ],
+          "retained": [
+            "implementation",
+            "interaction",
+            "capability",
+            "sensing",
+            "workflow",
+            "mechanism"
+          ],
+          "dropped_as_label": []
+        },
+        "qualitative": {
+          "original_top6": [
+            "interviews",
+            "access",
+            "care",
+            "social",
+            "accounts",
+            "labor"
+          ],
+          "ablated_top6": [
+            "interviews",
+            "access",
+            "care",
+            "social",
+            "accounts",
+            "practices"
+          ],
+          "retained": [
+            "interviews",
+            "access",
+            "care",
+            "social",
+            "accounts"
+          ],
+          "dropped_as_label": []
+        },
+        "quantitative": {
+          "original_top6": [
+            "explanation",
+            "measurement",
+            "task",
+            "hypotheses",
+            "measures",
+            "explanations"
+          ],
+          "ablated_top6": [
+            "explanation",
+            "measurement",
+            "hypotheses",
+            "task",
+            "measures",
+            "explanations"
+          ],
+          "retained": [
+            "explanation",
+            "measurement",
+            "task",
+            "hypotheses",
+            "measures",
+            "explanations"
+          ],
+          "dropped_as_label": []
+        },
+        "conceptual": {
+          "original_top6": [
+            "conceptual",
+            "argumentative",
+            "craft",
+            "intellectual",
+            "philosophical",
+            "objection"
+          ],
+          "ablated_top6": [
+            "argumentative",
+            "intellectual",
+            "definitions",
+            "commitments",
+            "stance",
+            "alternative"
+          ],
+          "retained": [
+            "argumentative",
+            "intellectual"
+          ],
+          "dropped_as_label": [
+            "conceptual"
+          ]
+        },
+        "review": {
+          "original_top6": [
+            "review",
+            "synthesis",
+            "search",
+            "screening",
+            "analytical",
+            "framework"
+          ],
+          "ablated_top6": [
+            "synthesis",
+            "search",
+            "screening",
+            "analytical",
+            "framework",
+            "publications"
+          ],
+          "retained": [
+            "synthesis",
+            "search",
+            "screening",
+            "analytical",
+            "framework"
+          ],
+          "dropped_as_label": [
+            "review"
+          ]
+        },
+        "design": {
+          "original_top6": [
+            "project",
+            "inquiry",
+            "material",
+            "first-person",
+            "rtd",
+            "narrative"
+          ],
+          "ablated_top6": [
+            "project",
+            "inquiry",
+            "material",
+            "first-person",
+            "narrative",
+            "incidents"
+          ],
+          "retained": [
+            "project",
+            "inquiry",
+            "material",
+            "first-person",
+            "narrative"
+          ],
+          "dropped_as_label": [
+            "rtd"
+          ]
+        },
+        "method": {
+          "original_top6": [
+            "methodological",
+            "criteria",
+            "toolkit",
+            "experience",
+            "strategy",
+            "assessment"
+          ],
+          "ablated_top6": [
+            "criteria",
+            "experience",
+            "assessment",
+            "intermediate",
+            "guidelines",
+            "desirable"
+          ],
+          "retained": [
+            "criteria",
+            "experience",
+            "assessment"
+          ],
+          "dropped_as_label": [
+            "methodological"
+          ]
+        },
+        "resource": {
+          "original_top6": [
+            "resource",
+            "dataset",
+            "collection",
+            "datasets",
+            "annotation",
+            "screen"
+          ],
+          "ablated_top6": [
+            "collection",
+            "annotation",
+            "screen",
+            "retrieval",
+            "app",
+            "downstream"
+          ],
+          "retained": [
+            "collection",
+            "annotation",
+            "screen"
+          ],
+          "dropped_as_label": [
+            "resource",
+            "dataset",
+            "datasets"
+          ]
+        }
+      }
+    }
   }
 }

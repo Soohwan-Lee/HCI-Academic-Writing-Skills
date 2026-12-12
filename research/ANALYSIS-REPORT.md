@@ -12,7 +12,7 @@ All metrics and figures regenerate deterministically using Python 3 standard lib
 with byte-identical verification (`--check`):
 
 - Corpus analytics JSON: `python3 scripts/analyze_corpus_nlp.py` (source: [nlp-analysis.json](measurements/nlp-analysis.json))
-- Vector figures (5 SVGs): `python3 scripts/assets/build_analysis_visuals.py`
+- Vector figures (8 SVGs): `python3 scripts/assets/build_analysis_visuals.py`
 
 ---
 
@@ -71,12 +71,14 @@ classical multidimensional scaling (MDS).
   papers.
 - **Nearest off-diagonal neighbors:** `qualitative ↔ conceptual` (`cos = 0.595`),
   `artifact ↔ quantitative` (`cos = 0.591`), `qualitative ↔ design` (`cos = 0.562`),
-  and `conceptual ↔ design` (`cos = 0.554`). By contrast, `resource` stays farthest from
-  `design` (`0.312`), `review` (`0.336`), and `conceptual` (`0.353`).
+  and `conceptual ↔ design` (`cos = 0.554`). `resource` looks farthest from `design`
+  (`0.312`), `review` (`0.336`) and `conceptual` (`0.353`), but centroid cosine rises with route
+  size, so this distance is partly a small-sample effect (see §4b).
 - **Transparent dimensionality caveat:** Kruskal stress-1 is **`0.492`**, demonstrating that
   an 8-route space spans more than two latent dimensions (e.g., `method` bridges both
   statistical experimentation and RtD/toolkit framing: `0.531` with `conceptual`, `0.502`
-  with `artifact`). Always read the 2D MDS scatter together with the exact `8×8` cosine matrix.
+  with `artifact`). Always read the 2D MDS scatter together with the exact `8×8` cosine matrix
+  and the size-neutral checks in §4b.
 
 ---
 
@@ -120,32 +122,71 @@ as a check on what the notes emphasize, not as vocabulary to imitate.
 
 ## 4. Epistemic & Structural Guardrail Motifs Across 128 Notes
 
-Explicit regex probes across cleaned non-provenance sections show **where analytical rigor
-concentrates — and where our own notes reveal uneven emphasis** (`mean = 3.24` matched
-motifs per note):
+Explicit regex probes across cleaned non-provenance sections show what **the analysis notes**
+record, not how often source papers make these moves (`mean = 3.2` matched
+motifs per note). After review, the dependency probe no longer counts generic phrases such as
+*before the*, and the former ethics probe is split into a narrow reflexivity probe and a
+topic-sensitive power/harm vocabulary probe:
 
 | Guardrail motif | Notes matching | Artifact | Qual | Quant | Concept | Review | Design | Method | Resource |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | **Claim–evidence–warrant calibration** | **119 (93.0%)** | 90% | 96% | 83% | 100% | 100% | 91% | 89% | 100% |
-| **Paragraph / sentence handoff** | **78 (60.9%)** | 73% | 44% | 50% | 77% | 75% | 55% | 44% | 67% |
-| **Reader-dependency section order** | **57 (44.5%)** | 60% | 32% | 50% | 47% | 17% | 46% | 33% | 67% |
-| **Positionality, power & ethics check** | **49 (38.3%)** | **3%** | **72%** | **17%** | 53% | 58% | 55% | 33% | 33% |
+| **Paragraph / sentence-level handoff** | **78 (60.9%)** | 73% | 44% | 50% | 76% | 75% | 54% | 44% | 67% |
+| **Reader-dependency ordering** | **40 (31.2%)** | 33% | 28% | 28% | 41% | 25% | 27% | 11% | 67% |
+| **Power, harm & accountability vocabulary** | **40 (31.2%)** | 3% | 64% | 17% | 35% | 50% | 27% | 33% | 33% |
 | **Negative case & tension disclosure** | **34 (26.6%)** | 27% | 32% | 17% | 29% | 0% | 46% | 22% | 50% |
-| **Anti-ceremony (formative / usability)** | **27 (21.1%)** | 17% | 24% | 6% | 18% | 33% | 27% | **56%** | 0% |
+| **Anti-ceremony (formative / usability)** | **27 (21.1%)** | 17% | 24% | 6% | 18% | 33% | 27% | 56% | 0% |
 | **Source-version / sample scope bound** | **26 (20.3%)** | 7% | 56% | 11% | 12% | 17% | 27% | 0% | 17% |
 | **Non-prescription / anti-recipe guard** | **25 (19.5%)** | 7% | 24% | 11% | 35% | 33% | 18% | 11% | 33% |
+| **Positionality / reflexivity** | **21 (16.4%)** | 0% | 32% | 0% | 24% | 33% | 46% | 0% | 0% |
 
-**Self-critical finding from motif analysis:** While claim–evidence calibration reaches
-`93.0%` across every route, **positionality, power & ethics reflexivity appears in `72.0%`
-of qualitative notes but only `3.3%` of artifact notes (1/30) and `16.7%` of quantitative
-notes (3/18)**. This measures the notes, not the source papers: the regex mixes reflexive
-vocabulary (*positionality*, *reflexivity*) with topic words common in CSCW subject matter
-(*institutional*, *harm*, *accountability*, *consent*), and `positionality|reflexiv*` alone
-matches 0/30 artifact and 0/18 quantitative notes versus 8/25 qualitative notes. Read it as
-a gap in how this archive's notes were coded — systems and experimental notes rarely record
-deployment harm or stakeholder asymmetry — and a reminder reinforced by
+**What the motifs do and do not show.** Claim–evidence calibration appears across every route,
+but that partly reflects the analysis template, which asks each note for an evidence-to-claim
+reading. The reader-dependency probe matches 40 notes (31.2%) once generic
+phrases are excluded. Power, harm and accountability vocabulary appears in 16/25 qualitative
+notes but 1/30 artifact and 3/18 quantitative notes, and explicit
+positionality/reflexivity appears in 8/25 qualitative, 5/11 design and
+0/30 artifact notes. Because those words are also CSCW subject matter, read this as a gap in
+how systems and experimental notes were coded — they rarely record deployment harm or stakeholder
+asymmetry — and a reminder reinforced by
 [`sociotechnical.md`](../skills/hci-academic-writing/references/sociotechnical.md) and
-[`contribution-catalogue.md`](../skills/hci-academic-writing/references/contribution-catalogue.md).
+[`contribution-catalogue.md`](../skills/hci-academic-writing/references/contribution-catalogue.md),
+not as a finding about the source papers.
+
+---
+
+## 4b. Robustness Checks: Chance, Route Labels and Route Size
+
+![Leave-one-out route recovery, size effects on centroid similarity, and label-ablated log-odds retention](../assets/robustness-checks.svg)
+
+Three checks test whether §§2–4 describe more than artifacts of the method
+(`robustness` in [nlp-analysis.json](measurements/nlp-analysis.json); seed `20261212`,
+999 permutations, 500 bootstrap resamples, IDF fixed from all 128 notes):
+
+1. **Route recovery above chance.** A leave-one-out nearest-centroid classifier recovers a held-out
+   note's route with **76.3% balanced accuracy** (chance 12.5%; permutation
+   95th percentile 15.7%, `p = 0.001`). Removing
+   24 route-label words (*review*, *resource*, *design*, …) lowers it to
+   **65.4%**. Artifact, qualitative, quantitative and review notes stay recoverable
+   (≥ 89%); **method notes are not separable** (11% → 0%), and
+   **resource separation depends on label words** (83% → 17%).
+2. **Route size inflates centroid similarity.** Centroid cosine rises with the number of notes
+   averaged: Spearman ρ between route size and mean centroid similarity is
+   **0.79**, whereas the size-neutral mean note-pair cosine runs the
+   other way (ρ = -0.76); the two similarity orders agree only moderately
+   (ρ = 0.44 over 28 pairs). The isolated position of `resource` (n = 6) in §2 is
+   therefore partly a small-sample effect: by note-pair cosine its nearest neighbour is `artifact`,
+   stable in 83% of resamples. Neighbourhoods of `conceptual`
+   (45%) and `design` (44%) are unstable.
+3. **Log-odds terms after label ablation.** With route-label words removed and terms required in
+   ≥ 25% of a route's notes, top-6 retention is: artifact 6/6, qualitative 5/6, quantitative 6/6, conceptual 2/6, review 5/6, design 5/6, method 3/6, resource 3/6. Conceptual notes shift from
+   *conceptual/craft/philosophical* to *definitions/commitments/stance*; review and design lists
+   change little.
+
+**Implication.** Route vocabularies in the notes are real but uneven: they support using routes
+as navigation aids for artifact, qualitative, quantitative, review and design work, while
+method and resource routes are defined more by their label than by distinctive analytical
+language. Pairwise distances in §2 should not be read without the size caveat.
 
 ---
 
@@ -222,9 +263,8 @@ practical visual workflow highlights four connected stages:
    separate the primary knowledge contribution from method, venue label, and manuscript
    format; mark gaps explicitly as `% HCI-TODO[evidence]`.
 2. **Dependency gate:** Ask what readers must grasp first before subsequent claims hold
-   (the `dependency_first_order` keyword probe matches 44.5% of notes, but 21 of those 57
-   matches come only from generic phrases such as *before the*; it is not evidence of how
-   often source papers justify order by dependency).
+   (grounded in the `S01–S20` dependency tables; the `dependency_first_order` keyword probe
+   in §4 describes the notes, not how often source papers justify order by dependency).
 3. **Conditional spine selection (`S01–S20`):** Pick or blend a starting spine matching the
    claim (e.g., capability-first `S01`, formative-first `S03`, sequential elimination
    `S15`, prose/speculative RtD `S13/S14`, comparative conceptual `S19`, harmonized method
