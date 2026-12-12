@@ -30,3 +30,5 @@ every paragraph in a manuscript. See the [active plan](../../docs/STRUCTURE-ANAL
 
 These twenty cases span all 11 structural families in [the structure analysis plan](../../docs/STRUCTURE-ANALYSIS-PLAN.md) and illustrate within-family and cross-family contrasts, not saturation, representativeness, or complete coverage.
 No numeric section or paragraph-length sample is enlarged by these maps.
+
+Top-level sections of all twenty maps are coded by functional role in [spines.json](spines.json); the comparison is in [ANALYSIS-REPORT.md §5b](../ANALYSIS-REPORT.md#5b-coded-section-spines-across-the-20-structure-maps).

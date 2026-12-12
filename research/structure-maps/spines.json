@@ -1,0 +1,83 @@
+{
+  "status": "Single-analyst (AI-assisted) functional coding of the top-level sections recorded in each S01-S20 map's 'Actual hierarchy'. Interpretive coding, not a measurement; acknowledgments, references and appendices are omitted. Revise here, then run scripts/analyze_structure_spines.py.",
+  "coded_on": "2026-12-12",
+  "roles": {
+    "O": "Opening: problem framing, contribution statement, early preview or objectives",
+    "L": "Literature / background / conceptual positioning",
+    "M": "Method: study design, procedure, corpus selection, stance/positionality, formative or participatory inquiry",
+    "A": "Contribution object developed: artifact, system, design case, concept/argument, criteria, dataset construction, model candidates",
+    "F": "Findings / results / evaluation / analytical periods or categories",
+    "D": "Discussion, implications, recommendations, provocations, limitations, future work",
+    "C": "Conclusion / closing recap"
+  },
+  "coding_rules": [
+    "Code each top-level section once; nested subsections are not coded separately.",
+    "A study section that reports its own procedure and results (e.g. S15 steps, S20 types) is coded F; the method it contains is not split out.",
+    "Formative or need-finding inquiry that precedes and shapes an artifact is coded M.",
+    "Argument sections of conceptual or critical papers are coded A (concept development), matching the role used for section profiles.",
+    "Limitations sections are coded D."
+  ],
+  "maps": [
+    {"id": "S01", "paper": "P125", "family": "artifact_capability", "sections": [
+      ["Introduction", "O"], ["Background/related work", "L"], ["Overview", "A"], ["Ideation", "M"],
+      ["Implementation", "A"], ["Evaluation", "F"], ["Diary", "F"], ["Discussion", "D"], ["Conclusion", "C"]]},
+    {"id": "S02", "paper": "P128", "family": "design_rtd", "sections": [
+      ["Abstract and introduction", "O"], ["Finished installation", "A"], ["Situated collaboration", "M"],
+      ["Why bookkeeping / ledger lens", "L"], ["Six case pages", "A"], ["Discussion and cross-cutting themes", "D"],
+      ["Creating/sharing ledgers and conclusion", "C"]]},
+    {"id": "S03", "paper": "P134", "family": "artifact_capability", "sections": [
+      ["Introduction", "O"], ["Related work", "L"], ["Need-finding", "M"], ["System", "A"], ["Usability study", "F"],
+      ["Output-accessibility exploration", "F"], ["Limitations/future work", "D"], ["Conclusion", "C"]]},
+    {"id": "S04", "paper": "P103", "family": "empirical_comparison", "sections": [
+      ["Introduction", "O"], ["Related work", "L"], ["Study design", "M"], ["Results", "F"], ["Discussion", "D"], ["Conclusion", "C"]]},
+    {"id": "S05", "paper": "P129", "family": "situated_sociotechnical", "sections": [
+      ["Introduction", "O"], ["Related work", "L"], ["Methods", "M"], ["Findings", "F"], ["Discussion", "D"], ["Conclusion", "C"]]},
+    {"id": "S06", "paper": "P123", "family": "literature_synthesis", "sections": [
+      ["Introduction", "O"], ["Methods", "M"], ["Findings", "F"], ["Discussion", "D"], ["Limitations", "D"], ["Conclusion", "C"]]},
+    {"id": "S07", "paper": "P121", "family": "method_measurement", "sections": [
+      ["Introduction", "O"], ["Related work", "L"], ["Criteria", "A"], ["Method", "M"], ["Results", "F"],
+      ["Screening tool", "A"], ["Discussion", "D"], ["Conclusion", "C"]]},
+    {"id": "S08", "paper": "P111", "family": "critical_normative_historical", "sections": [
+      ["Opening on HCI's expansion", "O"], ["Articulating absence (three questions)", "A"], ["Discussion", "D"],
+      ["Practice arguments", "D"]]},
+    {"id": "S09", "paper": "P112", "family": "participatory_action", "sections": [
+      ["Introduction", "O"], ["Method and our stance", "M"], ["AMT background", "L"], ["Motivation", "L"],
+      ["System", "A"], ["Discussion", "D"], ["Ambivalence of activist success", "D"], ["Unheaded recap", "C"]]},
+    {"id": "S10", "paper": "P132", "family": "resource_benchmark", "sections": [
+      ["Introduction", "O"], ["Related work", "L"], ["Data collection", "A"], ["Dataset analysis", "F"],
+      ["Application", "F"], ["Discussion", "D"], ["Limitations", "D"], ["Conclusion", "C"]]},
+    {"id": "S11", "paper": "P115", "family": "critical_normative_historical", "sections": [
+      ["Introduction", "O"], ["Related work", "L"], ["Methodology", "M"], ["Four eras", "F"],
+      ["Three cross-era dimensions", "F"], ["Discussion", "D"], ["Conclusion", "C"]]},
+    {"id": "S12", "paper": "P119", "family": "conceptual_theoretical", "sections": [
+      ["Introduction", "O"], ["Related work", "L"], ["Scenario-based design exploration", "A"], ["Study methods", "M"],
+      ["Findings", "F"], ["Discussion", "D"], ["Limitations", "D"], ["Conclusion", "C"]]},
+    {"id": "S13", "paper": "P43", "family": "design_rtd", "sections": [
+      ["Introduction", "O"], ["Related work", "L"], ["Method", "M"], ["Design case", "A"],
+      ["Articulating the qualities", "A"], ["Grounding horizontally", "D"], ["Summary and conclusion", "C"]]},
+    {"id": "S14", "paper": "P44", "family": "design_rtd", "sections": [
+      ["Introduction", "O"], ["Background", "L"], ["The Morse Things", "A"], ["Our study", "M"], ["Data analysis", "M"],
+      ["Findings", "F"], ["Discussion", "D"], ["Call for future research", "D"], ["Conclusion", "C"]]},
+    {"id": "S15", "paper": "P55", "family": "empirical_comparison", "sections": [
+      ["Introduction", "O"], ["Understanding touch (preview, procedure, contribution)", "O"], ["Related work", "L"],
+      ["Step 1: user interviews", "F"], ["Step 2: picking candidate models", "A"], ["Step 3: eliminating models", "F"],
+      ["Step 4: evaluating the models", "F"], ["Implications for engineering", "D"], ["Conclusions", "C"]]},
+    {"id": "S16", "paper": "P16", "family": "situated_sociotechnical", "sections": [
+      ["Introduction", "O"], ["Related work", "L"], ["Methods", "M"], ["Findings", "F"], ["Discussion", "D"], ["Conclusion", "C"]]},
+    {"id": "S17", "paper": "P122", "family": "literature_synthesis", "sections": [
+      ["Introduction", "O"], ["Background and a note on language", "L"], ["Methods", "M"], ["Growth in representation", "F"],
+      ["How HCI discusses LGBTQ+ people (RQ2)", "F"], ["Genres of queer-focused HCI (RQ1)", "F"], ["Provocations", "D"],
+      ["Recommendations for broader HCI", "D"], ["Future work", "D"], ["Conclusion", "C"]]},
+    {"id": "S18", "paper": "P62", "family": "literature_synthesis", "sections": [
+      ["Introduction", "O"], ["Related work", "L"], ["Motivation and objectives", "O"], ["Methodology", "M"],
+      ["Results", "F"], ["Discussion", "D"], ["Conclusions", "C"]]},
+    {"id": "S19", "paper": "P68", "family": "conceptual_theoretical", "sections": [
+      ["Introduction", "O"], ["Missing in action: definitions", "L"], ["Concepts of interaction in HCI's theories", "A"],
+      ["What work do the concepts do?", "A"], ["Construing the human-computer relationship", "A"],
+      ["Three blind spots", "A"], ["Limits of constructive power", "A"], ["Interaction, revisited", "C"]]},
+    {"id": "S20", "paper": "P12", "family": "method_measurement", "sections": [
+      ["Introduction", "O"], ["What is a toolkit?", "L"], ["Methodology", "M"], ["Type 1: demonstration", "F"],
+      ["Type 2: usage", "F"], ["Type 3: technical performance", "F"], ["Type 4: heuristics", "F"], ["Discussion", "D"],
+      ["Conclusions", "C"]]}
+  ]
+}

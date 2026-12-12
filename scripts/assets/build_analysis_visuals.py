@@ -9,6 +9,7 @@ Outputs:
 - assets/section-profiles.svg
 - assets/paper-structuring-flow-{en,ko}.svg
 - assets/robustness-checks.svg
+- assets/structure-spines.svg (from structure-spines.json)
 
 All figures share the repository's `#f7f5ef` archival paper canvas, `#dedad0` border,
 subtle `#dfd9cd` dot grid, accessible `<title>`/`<desc>` elements, and explicit
@@ -27,6 +28,7 @@ import xml.etree.ElementTree as ET
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 NLP_JSON = ROOT / "research" / "measurements" / "nlp-analysis.json"
+SPINES_JSON = ROOT / "research" / "measurements" / "structure-spines.json"
 ASSETS_DIR = ROOT / "assets"
 
 FONT_STACK = "-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif"
@@ -1047,7 +1049,112 @@ def build_robustness(data: dict) -> str:
     return svg_shell(W, H, title, desc, body)
 
 
-def render_all(data: dict) -> dict[str, str]:
+SPINE_ROLE_COLORS = {
+    "O": "#64748b",
+    "L": "#0369a1",
+    "M": "#0f766e",
+    "A": "#1d4ed8",
+    "F": "#b45309",
+    "D": "#6d28d9",
+    "C": "#a8a29e",
+}
+SPINE_FAMILY_ORDER = [
+    ("artifact_capability", "Artifact / capability"),
+    ("empirical_comparison", "Empirical / sequential"),
+    ("situated_sociotechnical", "Situated / documentary"),
+    ("design_rtd", "Design / RtD"),
+    ("participatory_action", "Participatory / action"),
+    ("conceptual_theoretical", "Conceptual"),
+    ("critical_normative_historical", "Critical / historical"),
+    ("method_measurement", "Method / framework"),
+    ("resource_benchmark", "Resource"),
+    ("literature_synthesis", "Literature synthesis"),
+]
+
+
+def build_structure_spines(sp: dict) -> str:
+    rows = []
+    for fam, label in SPINE_FAMILY_ORDER:
+        for m in sp["maps"]:
+            if m["family"] == fam:
+                rows.append((label, m))
+    row_h = 27
+    top = 168
+    W = 1200
+    H = top + len(rows) * row_h + 92
+    ft = sp["family_test"]
+    summ = sp["summary"]
+
+    title = "Coded Section Spines of the 20 Structure Maps (S01–S20)"
+    desc = (
+        "One row per structure map; each block is a top-level section coded by functional role. "
+        "Right columns give the collapsed spine, its distance to a plain O-L-M-F-D-C sequence and its nearest map."
+    )
+    body: list[str] = []
+    body.append('  <rect x="40" y="28" width="380" height="24" rx="12" fill="#e7f3ef" stroke="#9cc9bb" stroke-width="1"/>')
+    body.append(text_el(230, 44, "SINGLE-ANALYST ROLE CODING · NOT A TEMPLATE", size=11, weight="700", fill="#0f5f53", anchor="middle"))
+    body.append(text_el(40, 80, title, size=22, weight="700"))
+    body.append(text_el(
+        40, 102,
+        f"{len(summ['maps_matching_OLMFDC_exactly'])} of 20 maps collapse to plain O-L-M-F-D-C; family label does not predict the top-level spine "
+        f"(within {ft['mean_within_family_distance']:.2f} vs between {ft['mean_between_family_distance']:.2f}, permutation p = {ft['permutation_p_value']:.2f}).",
+        size=12.5, fill=INK_SEC,
+    ))
+    lx = 40
+    for code, label in [("O", "Opening"), ("L", "Literature"), ("M", "Method"), ("A", "Artifact / concept"),
+                        ("F", "Findings"), ("D", "Discussion"), ("C", "Conclusion")]:
+        body.append(f'  <rect x="{lx}" y="118" width="16" height="14" rx="3" fill="{SPINE_ROLE_COLORS[code]}"/>')
+        body.append(text_el(lx + 8, 129, code, size=9.5, weight="700", fill="#ffffff", anchor="middle"))
+        body.append(text_el(lx + 22, 129, label, size=11, weight="600", fill=INK_SEC))
+        lx += 34 + len(label) * 6.6
+
+    card_h = len(rows) * row_h + 40
+    body.append(f'  <rect x="40" y="{top - 26}" width="1120" height="{card_h}" rx="14" fill="{CARD_FILL}" stroke="{BORDER_CARD}" stroke-width="1.2"/>')
+    body.append(text_el(60, top - 8, "map · family", size=10.5, weight="700", fill=INK_MUTED))
+    body.append(text_el(300, top - 8, "top-level sections in source order", size=10.5, weight="700", fill=INK_MUTED))
+    body.append(text_el(820, top - 8, "spine", size=10.5, weight="700", fill=INK_MUTED))
+    body.append(text_el(910, top - 8, "dist. to OLMFDC", size=10.5, weight="700", fill=INK_MUTED))
+    body.append(text_el(1040, top - 8, "nearest", size=10.5, weight="700", fill=INK_MUTED))
+    prev_label = None
+    for i, (label, m) in enumerate(rows):
+        y = top + i * row_h
+        if label != prev_label and i:
+            body.append(f'  <line x1="56" y1="{y - 2}" x2="1144" y2="{y - 2}" stroke="{BORDER_CARD}" stroke-width="1"/>')
+        body.append(text_el(60, y + 15, f"{m['id']} · {m['paper']}", size=11.5, weight="700"))
+        if label != prev_label:
+            body.append(text_el(150, y + 15, label, size=10.5, weight="600", fill=INK_SEC))
+        prev_label = label
+        bx = 300
+        for role in m["sequence"]:
+            body.append(f'  <rect x="{bx}" y="{y + 3}" width="44" height="18" rx="4" fill="{SPINE_ROLE_COLORS[role]}"/>')
+            body.append(text_el(bx + 22, y + 16, role, size=10.5, weight="700", fill="#ffffff", anchor="middle"))
+            bx += 48
+        body.append(text_el(820, y + 16, m["collapsed_spine"], size=11.5, weight="700", fill=INK_DARK,
+                            extra='letter-spacing="1"'))
+        d = m["distance_to_OLMFDC"]
+        body.append(f'  <rect x="910" y="{y + 7}" width="90" height="10" rx="3" fill="#efeae0"/>')
+        body.append(f'  <rect x="910" y="{y + 7}" width="{90 * d:.1f}" height="10" rx="3" fill="#0f766e"/>')
+        body.append(text_el(1006, y + 16, f"{d:.2f}", size=10.5, weight="600", fill=INK_SEC))
+        near = ", ".join(m["nearest"][:3]) + ("…" if len(m["nearest"]) > 3 else "")
+        body.append(text_el(1040, y + 16, near, size=10.5, fill=INK_SEC))
+
+    fy = top + len(rows) * row_h + 34
+    body.append(text_el(
+        40, fy,
+        f"No standalone literature: {', '.join(summ['maps_without_standalone_literature'])} · no method section: "
+        f"{', '.join(summ['maps_without_method_section'])} · no findings section: {', '.join(summ['maps_without_findings_section'])} · "
+        f"contribution object before method (or no method): {len(summ['maps_with_contribution_object_before_method_or_no_method'])}/20",
+        size=11.5, weight="600", fill=INK_SEC,
+    ))
+    body.append(text_el(
+        40, fy + 22,
+        "Top-level spines hide most within-family contrasts; the differences that matter for drafting sit in subsection and paragraph maps.",
+        size=11.5, weight="500", fill=INK_MUTED,
+    ))
+    return svg_shell(W, H, title, desc, body)
+
+
+def render_all(data: dict, spines: dict) -> dict[str, str]:
     return {
         "corpus-landscape-en.svg": build_landscape(data, "en"),
         "corpus-landscape-ko.svg": build_landscape(data, "ko"),
@@ -1057,6 +1164,7 @@ def render_all(data: dict) -> dict[str, str]:
         "paper-structuring-flow-en.svg": build_structuring_flow("en"),
         "paper-structuring-flow-ko.svg": build_structuring_flow("ko"),
         "robustness-checks.svg": build_robustness(data),
+        "structure-spines.svg": build_structure_spines(spines),
     }
 
 
@@ -1066,7 +1174,8 @@ def main() -> int:
     args = parser.parse_args()
 
     data = json.loads(NLP_JSON.read_text(encoding="utf-8"))
-    rendered = render_all(data)
+    spines = json.loads(SPINES_JSON.read_text(encoding="utf-8"))
+    rendered = render_all(data, spines)
 
     for fname, svg_text in rendered.items():
         ET.fromstring(svg_text)  # Always validate well-formed XML

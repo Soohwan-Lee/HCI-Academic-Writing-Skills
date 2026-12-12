@@ -12,7 +12,8 @@ All metrics and figures regenerate deterministically using Python 3 standard lib
 with byte-identical verification (`--check`):
 
 - Corpus analytics JSON: `python3 scripts/analyze_corpus_nlp.py` (source: [nlp-analysis.json](measurements/nlp-analysis.json))
-- Vector figures (8 SVGs): `python3 scripts/assets/build_analysis_visuals.py`
+- Structure-spine comparison: `python3 scripts/analyze_structure_spines.py` (source: [structure-spines.json](measurements/structure-spines.json))
+- Vector figures (9 SVGs): `python3 scripts/assets/build_analysis_visuals.py`
 
 ---
 
@@ -219,6 +220,40 @@ extractions** strictly by their four disclosed extraction protocols (`A` pilot, 
 
 ---
 
+## 5b. Coded Section Spines Across the 20 Structure Maps
+
+![Top-level section spines of S01–S20 coded by functional role](../assets/structure-spines.svg)
+
+To compare architectures rather than vocabulary, the top-level sections recorded in each
+map's *Actual hierarchy* were coded into seven roles (Opening, Literature, Method,
+Artifact/concept, Findings, Discussion, Conclusion) in
+[spines.json](structure-maps/spines.json) and compared by
+[analyze_structure_spines.py](../scripts/analyze_structure_spines.py)
+([structure-spines.json](measurements/structure-spines.json)). The coding is single-analyst and
+AI-assisted; each rule is written in the input file so it can be revised.
+
+- **Top-level spines converge.** 6 of 20 maps collapse to a plain
+  O-L-M-F-D-C spine (S04, S05, S11, S16, S17, S20), although they come from empirical, sociotechnical,
+  historical, critical-review and toolkit-review families. Mean distance to that spine is
+  0.20.
+- **Family does not predict the top-level spine.** Mean normalized edit distance is
+  0.28 within families and 0.30 between them (permutation
+  `p = 0.3316`, 9999 permutations). The contrasts the skill relies on — formative-first
+  vs capability-first artifacts, prose vs portfolio RtD, lifecycle vs critical reviews — sit
+  mainly at subsection and paragraph level, which is why the maps record four levels.
+- **Departures are specific.** The contribution object precedes any method section in
+  9/20 maps; S08, S10, S15, S19 have no method section;
+  S02, S08, S09, S13, S19 have no findings section; S06, S08 have no standalone literature
+  section. The largest departures are the short critical essay `S08` (O-A-D), the comparative
+  conceptual essay `S19` (O-L-A-C) and the participatory infrastructure account `S09`.
+
+**Use.** Treat O-L-M-F-D-C convergence as a description of these maps' headings, not as
+evidence that the plain spine is preferred: the same headings carry different dependency
+orders inside them. When choosing an architecture, compare subsection-level dependencies in the
+relevant map rather than top-level labels.
+
+---
+
 ## 6. Direct Connection to the Drafting Skill & Reproducibility
 
 The analyses above are descriptive context for the skill; only items 1, 3 and 4 below
@@ -247,6 +282,7 @@ checks; notes/JSON/SVGs verify offline):
 ```sh
 python3 scripts/measure_single_column_sections.py --check research/measurements/single-column-sections.json
 python3 scripts/analyze_corpus_nlp.py --check research/measurements/nlp-analysis.json
+python3 scripts/analyze_structure_spines.py --check research/measurements/structure-spines.json
 python3 scripts/assets/build_analysis_visuals.py --check
 ```
 
