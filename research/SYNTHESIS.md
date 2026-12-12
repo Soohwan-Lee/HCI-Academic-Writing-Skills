@@ -181,3 +181,43 @@ with a browser-extension measurement study. Method and exclusion rules earn spac
 alongside headline estimates so accounting denominators, operational proxies,
 associations and critical-theory discussion remain distinguishable. No numeric
 section or paragraph-length sample was added in this batch.
+
+## Within-family structural contrasts (S01–S20)
+
+Eight deeper 4-level structure maps (`S13–S20`) expand coverage across all eleven manuscript
+families in [the structure analysis plan](../docs/STRUCTURE-ANALYSIS-PLAN.md), turning single-case
+exemplars into explicit structural choices:
+
+- **Research through Design (`S02` vs. `S13` vs. `S14`):** Visual case portfolios (`P128`)
+  carry reflective transformation through caption–image pairs; prose concept essays (`P43`)
+  alternate lived case scenes with numbered theoretical extensions and close on horizontal
+  grounding; speculative deployments (`P44`) split field deployment (priming) from group
+  workshops (reflective sense-making) to develop dialectical tensions without turning ambiguity
+  into requirements.
+- **Empirical studies & hybrids (`S04` vs. `S15`):** Randomized treatment contrasts (`P103`)
+  pair one controlled experiment with exploratory conversation puzzles inside Results/Discussion,
+  whereas sequential elimination funnels (`P55`) chain interviews, models, elimination tests,
+  and re-evaluation across causal dependencies. Non-sequential mixed-methods convergence designs
+  remain open.
+- **Situated / sociotechnical (`S05` vs. `S16`):** Interview-based relational accounts (`P129`)
+  organize findings by human/structural relationships and end in responsibility critiques, whereas
+  documentary content audits (`P16`) place positionality and exclusion protocols upfront, layer
+  textual findings across corpus scales, and balance value trade-offs with counterexamples.
+- **Literature synthesis (`S06` vs. `S17` vs. `S18`):** Interpretive reviews (`P123`) synthesize
+  themes into a lifecycle model; critical reviews (`P122`) open with terminology/positionality
+  policy and separate tangential mentions from focal genres and audience-split provocations;
+  methodological reviews (`P62`) frontload equations, construct-merging rules, and reporting
+  checklists while keeping article (`119`) and study (`122`) denominators distinct.
+- **Conceptual / theoretical (`S12` vs. `S19`):** Single-lens extensions (`P119`) trace lineage
+  through one scenario-based artifact into a unified account; comparative concept audits (`P68`)
+  install an upfront comparison matrix (`Table 1`), check pragmatic work *before* shared blind
+  spots using a neutral metalanguage (`Bunge`), and formalize a discipline-wide trade-off.
+- **Method / measurement (`S07` vs. `S20`):** Instrument-plus-audit papers (`P121`) isolate
+  criteria construction, manual sample auditing, and a secondary tool prototype; field-practice
+  surveys (`P12`) frame domain goals (`G1–G5`), repeat an identical 4-beat cadence across
+  strategies (`Why / Techniques / Challenges / Reflection`), and replace blanket usability calls
+  with a counterfactual evaluation-removal test.
+
+Participatory infrastructure (`S09`) and resource/benchmark construction (`S10`) currently retain
+single deep maps; no optimal length distribution, pooled word allocation, or venue-wide
+prevalence claim follows from these twenty qualitative maps.

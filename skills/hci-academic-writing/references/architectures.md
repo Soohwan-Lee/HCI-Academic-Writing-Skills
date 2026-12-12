@@ -21,6 +21,33 @@ research. Find the contribution's argument before arranging the activities.
 
 ## Source-grounded structural alternatives
 
+### Quick architecture selector (conditional aids, not venue templates)
+
+Select a candidate spine by what becomes intelligible first, then adapt to the project's evidence:
+
+| Structural family | Knowledge claim / manuscript situation | Contrasting source spines | Primary structural separation |
+|---|---|---|---|
+| **Artifact / capability** | Novel interaction capability refined through workshops | **S01** [P125 Wheeler](https://doi.org/10.1145/3654777.3676396) | Modes overview → rationale → implementation → capability-specific evals |
+| **Artifact / capability** | Need-driven system uniting creator & recipient roles | **S03** [P134 Chart4Blind](https://doi.org/10.1145/3640543.3645175) | Nested formative inquiry → design translation → dual-perspective eval |
+| **Empirical (quant / multi-study)** | Randomized condition contrast + mechanism puzzle | **S04** [P103 Devil's Advocate](https://doi.org/10.1145/3640543.3645199) | RQ-led design → treatment/process results → outcome-puzzle Discussion |
+| **Empirical + Artifact hybrid** | Sequential elimination isolating root cause before fix | **S15** [P55 Understanding Touch](https://github.com/Soohwan-Lee/HCI-Academic-Writing-Skills/blob/main/research/analyses/P55-understanding-touch.md) ([S15 map](https://github.com/Soohwan-Lee/HCI-Academic-Writing-Skills/blob/main/research/structure-maps/S15-understanding-touch.md)) | Model preview → diagnostic steps (`1..N`) eliminating hypotheses → re-evaluated model |
+| **Situated / sociotechnical** | Relational interview study extending a lens | **S05** [P129 Porous by Design](https://doi.org/10.1145/3643834.3661552) | Relationship-grouped findings → relational lens & responsibility Discussion |
+| **Situated / documentary** | Content/archival audit surfacing epistemic values | **S16** [P16 Dataset Politics](https://doi.org/10.1145/3476058) ([S16 map](https://github.com/Soohwan-Lee/HCI-Academic-Writing-Skills/blob/main/research/structure-maps/S16-dataset-politics.md)) | Positionality-first documentary methods → multi-level findings → value tensions |
+| **Design / RtD (visual)** | Visual-argument portfolio with cross-case themes | **S02** [P128 Design Bookkeeping](https://doi.org/10.1145/3643834.3660754) | Context → lens → uniform visual cases → cross-case cultivation |
+| **Design / RtD (prose concept)** | First-person craft case articulating relational qualities | **S13** [P43 Mechanical Sympathy](https://doi.org/10.1145/3643834.3661514) ([S13 map](https://github.com/Soohwan-Lee/HCI-Academic-Writing-Skills/blob/main/research/structure-maps/S13-mechanical-sympathy.md)) | Design case → articulated qualities & extensions → horizontal cross-case grounding |
+| **Design / RtD (speculative)** | Speculative deployment + workshop probing ambiguity | **S14** [P44 Morse Things](https://doi.org/10.1145/3064663.3064734) ([S14 map](https://github.com/Soohwan-Lee/HCI-Academic-Writing-Skills/blob/main/research/structure-maps/S14-morse-things.md)) | Counterfactual artifact → priming-vs.-workshop split → dialectical themes → philosophy |
+| **Participatory / action** | Infrastructure deployed with ongoing labor & tension | **S09** [P112 Turkopticon](https://doi.org/10.1145/2470654.2470742) | Institutional stance → social/technical arrangements → maintenance & ambivalence |
+| **Conceptual / theoretical** | One novel lens illustrated through scenario design | **S12** [P119 Social Transparency](https://doi.org/10.1145/3411764.3445188) | Lineage → illustrative design → interpreted contexts → conceptual account |
+| **Conceptual / comparative** | Competing implicit theories audited on one footing | **S19** [P68 Interaction](https://doi.org/10.1145/3025453.3025765) ([S19 map](https://github.com/Soohwan-Lee/HCI-Academic-Writing-Skills/blob/main/research/structure-maps/S19-interaction.md)) | Definitional gap → comparative table/catalog → utility → neutral meta-lens → dilemma |
+| **Critical / normative** | Concise position essay challenging solutionism | **S08** [P111 Non-design](https://doi.org/10.1145/1978942.1979275) | Escalating critical cases → reframed research stance → practice implications |
+| **Historical / genealogical** | Multi-decade corpus traced across continuity/shift | **S11** [P115 Genealogy](https://doi.org/10.1145/3788066) | Chronological eras → cross-era analytical dimensions (at a separate level) |
+| **Method / measurement** | New reporting instrument + empirical audit + tool | **S07** [P121 Criteria Audit](https://doi.org/10.1145/3544548.3580848) | Statistical/method gap → criteria design → manual audit → separate tool branch |
+| **Method / taxonomy** | Survey of field evaluation practices & alignment rule | **S20** [P12 Toolkit Evaluation](https://doi.org/10.1145/3173574.3173610) ([S20 map](https://github.com/Soohwan-Lee/HCI-Academic-Writing-Skills/blob/main/research/structure-maps/S20-toolkit-evaluation.md)) | Domain goals → prevalence table → invariant 4-beat categories → removal test |
+| **Resource / benchmark** | Curated dataset with multiple downstream tasks | **S10** [P132 UICrit](https://doi.org/10.1145/3654777.3676381) | Provenance & schema → characterization & external comparison → task utility branches |
+| **Literature synthesis (model)** | Qualitative themes synthesized into a lifecycle model | **S06** [P123 Digital Legacy](https://doi.org/10.1145/3610059) | Thematic map → relational lifecycle model → multi-actor/temporal interrogation → agenda |
+| **Literature synthesis (critical)** | Politically situated corpus audit by genre & framing | **S17** [P122 Queer HCI](https://doi.org/10.1145/3613904.3642494) ([S17 map](https://github.com/Soohwan-Lee/HCI-Academic-Writing-Skills/blob/main/research/structure-maps/S17-queer-review.md)) | Language/positionality stance → timeline → peripheral discourse → focal genres → provocations |
+| **Literature synthesis (method)** | Equation-led harmonization & checklist synthesis | **S18** [P62 Fitts' XR Review](https://doi.org/10.1145/3706598.3713623) ([S18 map](https://github.com/Soohwan-Lee/HCI-Academic-Writing-Skills/blob/main/research/structure-maps/S18-fitts-review.md)) | Formal equations → PRISMA & merge/exclude rules → facet distributions → checklist |
+
 ### Capability first, rationale second
 
 [P125 Wheeler](https://doi.org/10.1145/3654777.3676396), author PDF §§3–6,
@@ -242,6 +269,124 @@ plan is an editorial proposal; the observed section order is source-specific. Un
 system paper, the illustrative design supports conceptual development; interviews
 need not become either requirements or an effectiveness test.
 
+### Relational design qualities and horizontal grounding
+
+[P43 Mechanical Sympathy](https://doi.org/10.1145/3643834.3661514) (DIS 2024 Best Paper;
+[S13 map](https://github.com/Soohwan-Lee/HCI-Academic-Writing-Skills/blob/main/research/structure-maps/S13-mechanical-sympathy.md))
+uses first-person Research through Design without a Results–Discussion split: Stance &
+literature → Method → Design Case (`How to Train Your Drone`) → `Articulating the Qualities`
+→ `Grounding Horizontally` → Conclusion.
+
+A working outline can build the Design Case around sensory engagement and field-note traces,
+then devote one subsection per proposed quality where lived encounters alternate with
+derived conceptual extensions (`E1..E5`). Close with horizontal grounding across adjacent
+RtD artifacts and design domains rather than claiming post-hoc generalizability. Do not
+force this prose RtD organization into a summative usability evaluation or a portfolio-style
+visual case grid (`S02`).
+
+### Material speculation with a role-split study
+
+[P44 Morse Things](https://doi.org/10.1145/3064663.3064734) (DIS 2017;
+[S14 map](https://github.com/Soohwan-Lee/HCI-Academic-Writing-Skills/blob/main/research/structure-maps/S14-morse-things.md))
+organizes speculative design around counterfactual framing → artifact/system account →
+explicitly split study phases (home deployment for priming/defamiliarization; group
+workshop for shared reflection) → dialectical findings (`Searching for Humanness`, `Things
+for Themselves`, `In-Between`) → philosophical Discussion → Call for Future Research.
+
+Keep the causal roles of multi-stage deployments distinct in Methods and Findings so open
+deployment works as sensory priming while group workshops elicit reflective ambiguity. Do
+not flatten dialectical tensions (*humanness vs. thing-centeredness*) into tidy usability
+wins, and avoid fabricating design requirements out of speculative encounters.
+
+### Sequential hypothesis elimination across studies
+
+[P55 Understanding Touch](https://github.com/Soohwan-Lee/HCI-Academic-Writing-Skills/blob/main/research/analyses/P55-understanding-touch.md)
+(CHI 2011; [S15 map](https://github.com/Soohwan-Lee/HCI-Academic-Writing-Skills/blob/main/research/structure-maps/S15-understanding-touch.md))
+chains qualitative interviews and quantitative apparatus experiments as a cumulative
+diagnostic funnel (`Steps 1–4`): problem & early preview → user error interviews (`Step 1`)
+→ competing mental/optical models (`Step 2`) → sequential elimination isolating root cause
+(`Step 3`) → fresh-apparatus validation (`Step 4`) → engineering translation.
+
+Each step's design must depend visibly on what the previous step eliminated or left
+ambiguous. Prefer a sequential funnel when a single omnibus experiment would leave
+mechanisms confounded; use `S04` (`P103`) instead for one randomized contrast with post-hoc
+process checks, and reserve mixed-methods designs where qualitative and quantitative
+strands run independently for explicit convergence/divergence synthesis.
+
+### Documentary inspection leading to value tensions
+
+[P16 Do Datasets Have Politics?](https://doi.org/10.1145/3476058) (CSCW 2021;
+[S16 map](https://github.com/Soohwan-Lee/HCI-Academic-Writing-Skills/blob/main/research/structure-maps/S16-dataset-politics.md))
+inspects dataset documentation with positionality and sampling upfront (`§3`), multi-level
+textual findings (`§4`), value-tension trade-offs (`§5` pairing dominant values with
+counterexamples), and concrete practice recommendations (`§6`).
+
+Place positionality, institutional scope, and systematic exclusion rules ahead of findings,
+structure documentary evidence from document-level anatomy to cross-corpus themes, and
+frame normative discussion as competing institutional values illustrated with non-dominant
+counterexamples rather than undifferentiated deficit lists. Contrast with `S05` (`P129`)
+for interview-based relational fieldwork.
+
+### Politically situated critical literature review
+
+[P122 Cruising Queer HCI](https://doi.org/10.1145/3613904.3642494) (CHI 2024;
+[S17 map](https://github.com/Soohwan-Lee/HCI-Academic-Writing-Skills/blob/main/research/structure-maps/S17-queer-review.md))
+omits a standalone Related Work section in favor of an upfront language/citation-policy
+statement (`§2`) and positionality-grounded corpus methods (`§3`), before separating timeline
+trends (`§4`), peripheral versus substantive research (`§5`, RQ2), and interpretive genre
+critiques (`§6`, RQ1), ending with audience-split provocations (`§7`, `§9`).
+
+Put terminological policy before screening when keyword inclusion carries political or
+definitional stakes, separate superficial corpus mentions from substantive engagement
+into different findings sections, and divide implications clearly across practitioner and
+reviewing communities. Unlike `S06` (`P123`), this spine delivers critical historiography
+rather than an operational lifecycle model.
+
+### Construct-harmonizing methodological review
+
+[P62 Fitts' Law in 3D XR](https://doi.org/10.1145/3706598.3713623) (CHI 2025;
+[S18 map](https://github.com/Soohwan-Lee/HCI-Academic-Writing-Skills/blob/main/research/structure-maps/S18-fitts-review.md))
+frontloads mathematical equations (`§2`) and corpus growth objectives (`§3`) so readers can
+follow PRISMA screening (`1,957 → 119 papers / 122 studies`), explicit semantic merge and
+exclusion rules (`§4.3`), and self-critiqued risk of bias (`§4.4–§4.5`) before facet-by-facet
+distributions (`§5`), comparability diagnosis (`§6.3`), and runnable checklists (`Appendix B`).
+
+Place construct definitions upfront whenever variable names diverge across primary studies,
+keep article counts distinct from study/experiment counts, report plot-digitization precision
+limits and partial study weights openly, and distinguish observed modal practice from
+validated experimental optimality. Contrast with `S06` (`P123`) and `S17` (`P122`).
+
+### Comparative multi-concept synthesis and dilemma
+
+[P68 What Is Interaction?](https://doi.org/10.1145/3025453.3025765) (CHI 2017 Best Paper;
+[S19 map](https://github.com/Soohwan-Lee/HCI-Academic-Writing-Skills/blob/main/research/structure-maps/S19-interaction.md))
+recovers seven latent theories of interaction using an upfront unified matrix (`Table 1`),
+shifts to pragmatic scholarly uses (`WHAT WORK DO THE CONCEPTS DO?`), introduces a neutral
+determination metalanguage (`Bunge`), diagnoses shared blind spots, and formalizes a
+fundamental trade-off (`Constructive Power`: broad sensitizing scope vs. narrow local
+determinacy).
+
+When comparing rival theoretical traditions, install the unifying facet grid early, establish
+what each tradition makes tractable *before* auditing its blind spots, supply an independent
+analytical yardstick, and place formal definitions *after* worked intuitive anchors (`S19 §4`).
+Contrast with `S12` (`P119`) when advancing a single conceptual framework rather than
+reconciling plural traditions.
+
+### Methodological taxonomy and claim-alignment review
+
+[P12 Toolkit Evaluation](https://doi.org/10.1145/3173574.3173610) (CHI 2018;
+[S20 map](https://github.com/Soohwan-Lee/HCI-Academic-Writing-Skills/blob/main/research/structure-maps/S20-toolkit-evaluation.md))
+defines domain contribution goals (`G1–G5`) before presenting a 68-paper prevalence grid
+(`Table 1–2`), walks through four evaluation strategies using an invariant 4-beat subsection
+rhythm (`Why → Techniques → Challenges → Reflection and Opportunities`), and pivots in
+Discussion to claim–method alignment (`Rethinking Evaluation`'s counterfactual removal test).
+
+Frontload contribution goals so readers evaluate methods against claims rather than habit,
+repeat identical subheadings across taxonomy categories to enable horizontal scanning,
+separate demonstration legitimacy and narrow usability traps cleanly, and treat survey
+prevalence as descriptive landscape rather than prescriptive proof. Contrast with `S07`
+(`P121`) for single-instrument construction and statistical auditing.
+
 ## Produce an actionable outline
 
 For a substantial outline request, provide enough detail to draft from:
@@ -264,8 +409,13 @@ later claim depends on an earlier definition, case or comparison, preserve that
 order or provide the necessary preview. An early system overview and a later design
 rationale can both be legitimate even when research occurred in another order.
 
-Coverage note: these twelve source-specific contrasts are an initial architecture
-layer. Within-family alternatives remain incomplete, especially prose-oriented RtD,
-empirical and review organizations. Use the relevant route/catalogue and a suitable
-source example when a claim needs another structure. No optimal paragraph counts
-or venue-wide frequencies have been established.
+Coverage note: these twenty source-specific contrasts (`S01–S20`) span all eleven
+structural families documented in the repository, adding within-family variation across
+prose RtD (`S13`, `S14`), sequential multi-study empirical chains (`S15`), documentary
+sociotechnical work (`S16`), critical and methodological literature syntheses (`S17`,
+`S18`), comparative conceptual essays (`S19`), and survey-driven methodological frameworks
+(`S20`). Single-map families (participatory infrastructure `S09`, resource construction
+`S10`) and non-sequential mixed-methods hybrids remain open for future within-family
+contrast. Use the relevant route, contribution catalogue, and a verified source map when
+a claim needs another organization; no optimal paragraph counts or venue-wide frequencies
+have been established.
