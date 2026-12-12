@@ -1,0 +1,1183 @@
+{
+  "status": "Five purposively selected single-column extracted-body examples (P09, P118, P123, P134, P135); descriptive extraction estimates, not prose-only counts, ACM counts, target allocations, or venue norms.",
+  "extraction": {
+    "tool": "pdftotext version 26.04.0",
+    "command": "pdftotext SOURCE.pdf -",
+    "page_split": "form feed, one-based pages",
+    "normalization": [
+      "Unicode NFKC",
+      "remove soft hyphens (U+00AD)",
+      "join hyphen + line break between ASCII letter and lowercase ASCII letter",
+      "collapse whitespace and strip each page"
+    ],
+    "dehyphenation_regex": "(?<=[A-Za-z])-\\s*\\n\\s*(?=[a-z])",
+    "token_regex": "[A-Za-z0-9]+(?:[’'-][A-Za-z0-9]+)*",
+    "includes": "top-level section headings, prose, block quotations, numeric citations, footnotes, and extractable figure/table captions and labels inside body page ranges",
+    "excludes": "title/authors/affiliations, abstract, keywords, CCS concepts, Reference Format, permission notices, running headers/footers/page numbers, acknowledgments, references, appendices, and front-page teasers",
+    "offsets": "disjoint half-open Python Unicode character offsets [start, end) in normalized page text"
+  },
+  "papers": [
+    {
+      "id": "P09-historicism",
+      "doi": "10.1145/3479603",
+      "venue": "CSCW 2021",
+      "primary_writing_route": "conceptual",
+      "pdf_sha256": "b189ce840aa46f75082d2f8ba82a2b39f84206864e83f6813996df1914f455ca",
+      "analyzed_version": "author-hosted PACMHCI 5 CSCW2 article 459 (18 pages; main text pp. 1–13); final publisher byte identity unverified",
+      "boundary_note": "Excludes p. 1 title/abstract/keywords/ACM Reference Format/permission block, running article headers and PACMHCI footers on pp. 1–13, and Acknowledgements/References from p. 13 onward. Contains zero figures or tables.",
+      "extracted_body_tokens": 7438,
+      "sections": [
+        {
+          "section": "1 Introduction",
+          "tokens": 964,
+          "selectors": [
+            {
+              "pdf_page": 1,
+              "normalized_page_sha256": "90c47448fc6e735900b650374d475c551d7cbbd963c423e9d80adf846f0a26a6",
+              "start_character_inclusive": 1633,
+              "end_character_exclusive": 2452,
+              "selected_text_sha256": "41aaf79b01631586ddd17715364c42950651e3acace9a4b2c32a412e9722aebb"
+            },
+            {
+              "pdf_page": 2,
+              "normalized_page_sha256": "36c4ae141a5204ff3f57f054590247f8ef26b28dfa075e8e4c267652834686f9",
+              "start_character_inclusive": 26,
+              "end_character_exclusive": 4259,
+              "selected_text_sha256": "3086c4da54c475004951bd06079efd890989ad8285ae50ad53484ef71cf6db38"
+            },
+            {
+              "pdf_page": 3,
+              "normalized_page_sha256": "681142838206197930244b172f490f60ea741603edfa2051caacd465695bbf75",
+              "start_character_inclusive": 35,
+              "end_character_exclusive": 1243,
+              "selected_text_sha256": "e69b4379d8ede24cb153a770065b51b9faff6ec88be9d791aa6705513abc9a54"
+            }
+          ],
+          "normalized_section_sha256": "efdcd22e850d64dd95d0812f5a307fa1c1d45090fdbd906cc609861c0b56aba7",
+          "percent_of_extracted_body": 12.96
+        },
+        {
+          "section": "2 The Risks of Presentism",
+          "tokens": 573,
+          "selectors": [
+            {
+              "pdf_page": 3,
+              "normalized_page_sha256": "681142838206197930244b172f490f60ea741603edfa2051caacd465695bbf75",
+              "start_character_inclusive": 1244,
+              "end_character_exclusive": 4109,
+              "selected_text_sha256": "12f2fc42f1b7127487364107b29eed69548be36e99d20837fd781d8df650461a"
+            },
+            {
+              "pdf_page": 4,
+              "normalized_page_sha256": "26a19f02b28775d1db47638fed8b53307e012396e1032074e1a3c565a3fd056c",
+              "start_character_inclusive": 26,
+              "end_character_exclusive": 809,
+              "selected_text_sha256": "08eea34ac7dc28cdeba177eed759cc64bd10768d109fdac23eaffb01f9d7138b"
+            }
+          ],
+          "normalized_section_sha256": "3d767475a9572b9714b9c062b72edec3db4a12a0f1aea91c840d01f6e86bac95",
+          "percent_of_extracted_body": 7.7
+        },
+        {
+          "section": "3 Touchpoints for an Historicist Sensibility in CSCW",
+          "tokens": 1339,
+          "selectors": [
+            {
+              "pdf_page": 4,
+              "normalized_page_sha256": "26a19f02b28775d1db47638fed8b53307e012396e1032074e1a3c565a3fd056c",
+              "start_character_inclusive": 810,
+              "end_character_exclusive": 4232,
+              "selected_text_sha256": "ecce8cb942cbdc3d3558aebe1ba151908966c52b4abfeec0e0d192c3888ca38d"
+            },
+            {
+              "pdf_page": 5,
+              "normalized_page_sha256": "57f6351d44dab450280547c096bd04d1fb42fca925c30cba4c72ce68b0f91963",
+              "start_character_inclusive": 35,
+              "end_character_exclusive": 4256,
+              "selected_text_sha256": "777977a41cfd7e9df53cfffbb7441bb09c73be18043eb14b53a14c8771ba12f5"
+            },
+            {
+              "pdf_page": 6,
+              "normalized_page_sha256": "f3f8591624f38121402633e06fa1cc16df0e4392c9c43b5dece1702262e7ce1f",
+              "start_character_inclusive": 26,
+              "end_character_exclusive": 1335,
+              "selected_text_sha256": "0411671be1513f0add84b3f0a9c2bac0b81a915540da50fdd03eea4f98cb371c"
+            }
+          ],
+          "normalized_section_sha256": "4916d67ba271d727227c9daa67c6b16d459854f721e54bd9fb9c1e0ffa351391",
+          "percent_of_extracted_body": 18.0
+        },
+        {
+          "section": "4 An Historicist Sensibility for CSCW",
+          "tokens": 3790,
+          "selectors": [
+            {
+              "pdf_page": 6,
+              "normalized_page_sha256": "f3f8591624f38121402633e06fa1cc16df0e4392c9c43b5dece1702262e7ce1f",
+              "start_character_inclusive": 1336,
+              "end_character_exclusive": 3774,
+              "selected_text_sha256": "d5b57863bdce5310082bc0c61ec94a35b2a3a1452c7652857b808d629334005b"
+            },
+            {
+              "pdf_page": 7,
+              "normalized_page_sha256": "2dd68506b083783085bbe4fdc0b822f467b24050b15654f829e66bbbe2624507",
+              "start_character_inclusive": 35,
+              "end_character_exclusive": 4235,
+              "selected_text_sha256": "b5bbc1684380b289b379f053b01293e8f57202d6c85683a956349613d876d5be"
+            },
+            {
+              "pdf_page": 8,
+              "normalized_page_sha256": "b9bf693bc2e8448547164940027dec34a3d339bdf248be77501265b80d47e5fa",
+              "start_character_inclusive": 26,
+              "end_character_exclusive": 4063,
+              "selected_text_sha256": "3a2778b008195cf63a67b6bf7f24626663e7e2de262538e28640b9e85af1afc3"
+            },
+            {
+              "pdf_page": 9,
+              "normalized_page_sha256": "64113327451776af29708b47d5bf333f8e1fb8cb1793474614a6419f33da7e25",
+              "start_character_inclusive": 35,
+              "end_character_exclusive": 4148,
+              "selected_text_sha256": "90b23cdf930793108bfb491f4fe34b0e49f1edd4f04038533fe8379f5ccfa063"
+            },
+            {
+              "pdf_page": 10,
+              "normalized_page_sha256": "b7e2ca44fddc8f62159ab0afa569c8f83b2f2b9ab2bef8ff67b127669f8fe441",
+              "start_character_inclusive": 27,
+              "end_character_exclusive": 4176,
+              "selected_text_sha256": "483dcb44839b760ccd5bff3023b1e0e5c5b96adcb9f8cae988e2d5ad855a3114"
+            },
+            {
+              "pdf_page": 11,
+              "normalized_page_sha256": "4f11ada05b8991e31a4a7dbd0096b6d155b36663fe64699bad54c9c2bf4d4244",
+              "start_character_inclusive": 36,
+              "end_character_exclusive": 4206,
+              "selected_text_sha256": "7a7d51555876d80b45d89df2f164f23695a9b6d3848aacb348aeae862f4b8ffe"
+            },
+            {
+              "pdf_page": 12,
+              "normalized_page_sha256": "2e9fba2b486f50f7120db06460f2bea296040d6f5beabbd67d2390591dfc723f",
+              "start_character_inclusive": 27,
+              "end_character_exclusive": 1904,
+              "selected_text_sha256": "4d5515157b238a036dcc73b954a11d7d147d2172f37c27a5e34eca52e7585337"
+            }
+          ],
+          "normalized_section_sha256": "ce566f8a61b9feae6b948c47b1bfca92275eac1670490f2276fcaabbebf2357b",
+          "percent_of_extracted_body": 50.95
+        },
+        {
+          "section": "5 Conclusion",
+          "tokens": 772,
+          "selectors": [
+            {
+              "pdf_page": 12,
+              "normalized_page_sha256": "2e9fba2b486f50f7120db06460f2bea296040d6f5beabbd67d2390591dfc723f",
+              "start_character_inclusive": 1905,
+              "end_character_exclusive": 4165,
+              "selected_text_sha256": "09e73b60e08799c3724abb127028589bfe9bb85eb68f43d5649766162e9d072c"
+            },
+            {
+              "pdf_page": 13,
+              "normalized_page_sha256": "128a17720329cde60eb815b1945bf77b25a56bd8aeb6123fad9c5f59c996dc50",
+              "start_character_inclusive": 36,
+              "end_character_exclusive": 2891,
+              "selected_text_sha256": "41152b0c456774a8b3120e34044b7b8ca9943d0792a9183f53b0a10a2c709b41"
+            }
+          ],
+          "normalized_section_sha256": "a06ae5af0a645e5aa850dca69d33fd7b5db580118960f0303c31cadfe9418ddc",
+          "percent_of_extracted_body": 10.38
+        }
+      ]
+    },
+    {
+      "id": "P118-plant-care",
+      "doi": "10.1145/3715336.3735689",
+      "venue": "DIS 2025",
+      "primary_writing_route": "qualitative",
+      "pdf_sha256": "273ea1385b84eade1facfe7b275cf8515ab8c69dc99fcd642424f947608d5cec",
+      "analyzed_version": "OSF preprint v1 (24 pages; main text pp. 1–21, Acknowledgements/References pp. 22–24); not the 19-page proceedings version",
+      "boundary_note": "Excludes p. 1 front matter/teaser Figure 1/abstract/author addresses, p. 22 Acknowledgments/References, and running headers/page numbers on pp. 2–21. On p. 3, default pdftotext reorders '2 BACKGROUND' and page number '3'; disjoint selectors recover '2 BACKGROUND' while dropping '3'. On p. 21, disjoint selectors split around interleaved page number '21' in '5.4 Limitations'. Includes Table 1–2, Fig. 2–7 captions, and p. 8 footnote.",
+      "extracted_body_tokens": 9802,
+      "sections": [
+        {
+          "section": "1 Introduction",
+          "tokens": 712,
+          "selectors": [
+            {
+              "pdf_page": 1,
+              "normalized_page_sha256": "c212caa9ae4a9f6781681f3bd0977f2c941cbf8fc84fe2351ee9db567ae4ad31",
+              "start_character_inclusive": 1954,
+              "end_character_exclusive": 2200,
+              "selected_text_sha256": "e8fffc020a670e0063056d8916fa87e7d92dd4683cf15c460262ce85b9cba89c"
+            },
+            {
+              "pdf_page": 2,
+              "normalized_page_sha256": "c38b74c1b60602005491d6560db1b07fce45501d7524738dc0ccdf093b68e021",
+              "start_character_inclusive": 73,
+              "end_character_exclusive": 4613,
+              "selected_text_sha256": "506bcc330c8a06007b7fae7411fedb2884adf2213d9e006a373a73c90d34f480"
+            }
+          ],
+          "normalized_section_sha256": "fe51910345d2017802b6bc9eaa5d527870f30a0f30796f5f9181bc6eec269e73",
+          "percent_of_extracted_body": 7.26
+        },
+        {
+          "section": "2 Background [3 BACKGROUND in PDF default reading order]",
+          "tokens": 844,
+          "selectors": [
+            {
+              "pdf_page": 3,
+              "normalized_page_sha256": "74484ad5e7e5862bc206ac254a70d1de260bc3f68074962fda1e460f1379351a",
+              "start_character_inclusive": 56,
+              "end_character_exclusive": 57,
+              "selected_text_sha256": "d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35"
+            },
+            {
+              "pdf_page": 3,
+              "normalized_page_sha256": "74484ad5e7e5862bc206ac254a70d1de260bc3f68074962fda1e460f1379351a",
+              "start_character_inclusive": 60,
+              "end_character_exclusive": 4079,
+              "selected_text_sha256": "5aec9ee565976977d7df2cf76e4e7d2cb38e4e2320762cce33ed151fe13556fb"
+            },
+            {
+              "pdf_page": 4,
+              "normalized_page_sha256": "73398ab33555c94ecb5b6ae591a0a791c4d329e8a342453427ef3d2f5c3145f2",
+              "start_character_inclusive": 73,
+              "end_character_exclusive": 1860,
+              "selected_text_sha256": "7d70eb2cd201495714a19e7751d8f17acb728d3eb66434f7fd68174739c0c24d"
+            }
+          ],
+          "normalized_section_sha256": "357394adbf9a9c595c30b83ccfdb8b78ab34bc9780d0414f71c25bcef4732d9a",
+          "percent_of_extracted_body": 8.61
+        },
+        {
+          "section": "3 Method",
+          "tokens": 2891,
+          "selectors": [
+            {
+              "pdf_page": 4,
+              "normalized_page_sha256": "73398ab33555c94ecb5b6ae591a0a791c4d329e8a342453427ef3d2f5c3145f2",
+              "start_character_inclusive": 1861,
+              "end_character_exclusive": 4286,
+              "selected_text_sha256": "8242c89db675d1abe7ff76c0ad3b04963d9e6bc0a734704755273edcb87438a0"
+            },
+            {
+              "pdf_page": 5,
+              "normalized_page_sha256": "08161583a8783d00b4ca29b7e60fe4c43afc0aa49d829864416865f785542934",
+              "start_character_inclusive": 58,
+              "end_character_exclusive": 4199,
+              "selected_text_sha256": "1d26eb53291c654a844f05628833c4a29058cea8f67afab42e68c7cefc87da91"
+            },
+            {
+              "pdf_page": 6,
+              "normalized_page_sha256": "84e294a34bd67395b2697f224933c204755040656e408dece67d2767e2812b2d",
+              "start_character_inclusive": 73,
+              "end_character_exclusive": 1621,
+              "selected_text_sha256": "ef9d9afb9fac628f928191d93c285647df68b90c1c6cbcbdf290563a56984739"
+            },
+            {
+              "pdf_page": 7,
+              "normalized_page_sha256": "ca4a5b00634ec11c4c364398e12469f8e8e497699b526aad3b513f9e22a24967",
+              "start_character_inclusive": 58,
+              "end_character_exclusive": 1975,
+              "selected_text_sha256": "8ae0778d6c9f54c601a9ef9c15cccb716c4ea4235b45370a989e84bf9950e993"
+            },
+            {
+              "pdf_page": 8,
+              "normalized_page_sha256": "536b346608d264f5b04fa35a6f1a54d025128b16b7d8f48a6c2cade54eaa3e8d",
+              "start_character_inclusive": 73,
+              "end_character_exclusive": 2532,
+              "selected_text_sha256": "cea0931f792683b2a30f630ce2ad2ce5255085c184fb5b765815ab6a280c3ce2"
+            },
+            {
+              "pdf_page": 9,
+              "normalized_page_sha256": "d354083821ca37577ee8a14ee344d01178c73625dec3e7cdab6a7f74d5425377",
+              "start_character_inclusive": 58,
+              "end_character_exclusive": 3216,
+              "selected_text_sha256": "2c9047e73eb333da646e19fca2b366ed958fc2a9bdd70aba0e19da921c14b2a9"
+            },
+            {
+              "pdf_page": 10,
+              "normalized_page_sha256": "566b6db4be1830c0705103be6456afed239417f0e085f88c70c3d6d22a29b588",
+              "start_character_inclusive": 74,
+              "end_character_exclusive": 3074,
+              "selected_text_sha256": "b650c76c85252832e16028f66a00f3e35293ec8fa1998f0e4bc18116ba20eee3"
+            }
+          ],
+          "normalized_section_sha256": "6917b3d165d0a5ff1a407f5dcfadea23b103067d8ef942f1ecb426190cc3d921",
+          "percent_of_extracted_body": 29.49
+        },
+        {
+          "section": "4 Findings",
+          "tokens": 3683,
+          "selectors": [
+            {
+              "pdf_page": 10,
+              "normalized_page_sha256": "566b6db4be1830c0705103be6456afed239417f0e085f88c70c3d6d22a29b588",
+              "start_character_inclusive": 3075,
+              "end_character_exclusive": 4019,
+              "selected_text_sha256": "6427de9a0dbe48381ad7c91428dd4250f3011b45cb06d04087e71ea9b224ec56"
+            },
+            {
+              "pdf_page": 11,
+              "normalized_page_sha256": "79d622a8b638672f19ac1458cbd3382c3e95d3e0c19c7fdc26f6b6dac5af079e",
+              "start_character_inclusive": 59,
+              "end_character_exclusive": 2028,
+              "selected_text_sha256": "9c620846c63b22bbbb80ac28013c2c9fb0ae05a4b8a42a9ae552e5d82e1f0042"
+            },
+            {
+              "pdf_page": 12,
+              "normalized_page_sha256": "e36d59440ed86230749bd7d2968ca9a7f6bcfa9dfba728622b3fc2c4d0093933",
+              "start_character_inclusive": 74,
+              "end_character_exclusive": 4191,
+              "selected_text_sha256": "a3660e5e27f4b3637dd17b5a74233be4a0a20aa9014209c31622cef6df7976c5"
+            },
+            {
+              "pdf_page": 13,
+              "normalized_page_sha256": "e2f1a72de8376d291263350e6fa71a2f28166a422abd614b487ae3bd7439af32",
+              "start_character_inclusive": 59,
+              "end_character_exclusive": 4382,
+              "selected_text_sha256": "a9d03e2b09867daefdd328de96a2fa37f17464f4b9a6f4dfb9aeda0043ce6ae5"
+            },
+            {
+              "pdf_page": 14,
+              "normalized_page_sha256": "061b6609b81ab3e43e6bc914ddc8bb3ff2b2c6281964b438b231a39554107e79",
+              "start_character_inclusive": 74,
+              "end_character_exclusive": 1172,
+              "selected_text_sha256": "373b1fa32fc6c7cdfcdc12cc655ea86b968e7e524fb74ce6ef752b40aa8021d3"
+            },
+            {
+              "pdf_page": 15,
+              "normalized_page_sha256": "479dc4d1ad8e9a44d2f799d8d625d2ff315018f99102773ed9aa3b99722707b6",
+              "start_character_inclusive": 59,
+              "end_character_exclusive": 651,
+              "selected_text_sha256": "3cf2a75a2ac7d5db1434ca344e82e46d3970629ecb6d95743d94cf0ef0982a9d"
+            },
+            {
+              "pdf_page": 16,
+              "normalized_page_sha256": "460abe786dc6fcc8d35a952fa27e6fc36fc865703add335886578b828e1d8725",
+              "start_character_inclusive": 74,
+              "end_character_exclusive": 4164,
+              "selected_text_sha256": "175766e9a370e236cf166ceea1d1f7d642d949a6fdf40b9c60a13257d8f02cc4"
+            },
+            {
+              "pdf_page": 17,
+              "normalized_page_sha256": "2cc4f04b0ded5f9126cddf0906448c7d9b7ec71f2aaed4367bd29c479aafac3a",
+              "start_character_inclusive": 59,
+              "end_character_exclusive": 4329,
+              "selected_text_sha256": "2f659f2ae5446fc069c6c3e8d9e96540e3bf5fe9dbae0a413fdb65cb7e087694"
+            },
+            {
+              "pdf_page": 18,
+              "normalized_page_sha256": "174f6a6762896f5cb3676afc9a90e0dae181fd96f3793aa563272c94af759940",
+              "start_character_inclusive": 74,
+              "end_character_exclusive": 2234,
+              "selected_text_sha256": "92ddf42f099237b4f7e72f525582adb5d2c7e65dd46ac6e143efcd10921042fd"
+            }
+          ],
+          "normalized_section_sha256": "780da279ba5be98fc96b6d0b7a9196f990d6030df959be3cbdaffdbe0ebaa016",
+          "percent_of_extracted_body": 37.57
+        },
+        {
+          "section": "5 Discussion",
+          "tokens": 1560,
+          "selectors": [
+            {
+              "pdf_page": 18,
+              "normalized_page_sha256": "174f6a6762896f5cb3676afc9a90e0dae181fd96f3793aa563272c94af759940",
+              "start_character_inclusive": 2235,
+              "end_character_exclusive": 4288,
+              "selected_text_sha256": "ab0a5ad1b25e7d473e54365095f9e162901702f2ecabc71b44be43969ea8caea"
+            },
+            {
+              "pdf_page": 19,
+              "normalized_page_sha256": "0d784b9974890e739e1ba37c8942b922d3f229f2d7e951f96c3f4bfebb791297",
+              "start_character_inclusive": 59,
+              "end_character_exclusive": 2048,
+              "selected_text_sha256": "8f2faa5f784508a095a43f466892d243cde7cc4d4016975a3a99c0c243618dd3"
+            },
+            {
+              "pdf_page": 20,
+              "normalized_page_sha256": "7e8290d96647b133627b9dd619ab20ce8c572ed2881b30828a413a06e472712f",
+              "start_character_inclusive": 74,
+              "end_character_exclusive": 3979,
+              "selected_text_sha256": "57a0e43bd3c9c02470c5a308c63d7ae2896178cdb6d7c6ed67b53c580fb3ea56"
+            },
+            {
+              "pdf_page": 21,
+              "normalized_page_sha256": "4de2f0568c683be30918e0bd43b9e7ca8342ec4b2049d4079049bdf30573df61",
+              "start_character_inclusive": 56,
+              "end_character_exclusive": 59,
+              "selected_text_sha256": "96b9eb6b674a9bb50ac65c0bc22892e967a16cacd7f655e8fb59b2e79ed04d85"
+            },
+            {
+              "pdf_page": 21,
+              "normalized_page_sha256": "4de2f0568c683be30918e0bd43b9e7ca8342ec4b2049d4079049bdf30573df61",
+              "start_character_inclusive": 63,
+              "end_character_exclusive": 2935,
+              "selected_text_sha256": "6279425ea5884887322d9a59507fb91c8b2b9ae0ff53faba9c9533a4b0ab0dc3"
+            }
+          ],
+          "normalized_section_sha256": "77a5af20f1e44f988609bcf3bfa84d1423d90ec0c3ec6098854ae36516501fff",
+          "percent_of_extracted_body": 15.92
+        },
+        {
+          "section": "6 Conclusion",
+          "tokens": 112,
+          "selectors": [
+            {
+              "pdf_page": 21,
+              "normalized_page_sha256": "4de2f0568c683be30918e0bd43b9e7ca8342ec4b2049d4079049bdf30573df61",
+              "start_character_inclusive": 2936,
+              "end_character_exclusive": 3720,
+              "selected_text_sha256": "556a46157f28d386514c7c9f5c8f00c99dd798bf4c5099aca4979a1f3e6736d9"
+            }
+          ],
+          "normalized_section_sha256": "556a46157f28d386514c7c9f5c8f00c99dd798bf4c5099aca4979a1f3e6736d9",
+          "percent_of_extracted_body": 1.14
+        }
+      ]
+    },
+    {
+      "id": "P123-digital-legacy",
+      "doi": "10.1145/3610059",
+      "venue": "CSCW 2023",
+      "primary_writing_route": "review",
+      "pdf_sha256": "cdfb131b9d1d90700c188ffe4d07c8dd4a6a78e31b907b620e44b02206b275a5",
+      "analyzed_version": "Author-lab PDF (26 pages; main text pp. 1–23, Acknowledgments/References pp. 23–26); publisher byte identity unverified",
+      "boundary_note": "Excludes p. 1 title/abstract/CCS/author addresses/rights block, running headers/PACMHCI footers on pp. 1–23, and Acknowledgments/References on pp. 23–26. Includes Table 1 (p. 8) inside Findings and Fig. 1–3 diagram text (pp. 16, 19–20) inside Discussion; retains top-level Limitations heading separate from Discussion.",
+      "extracted_body_tokens": 13029,
+      "sections": [
+        {
+          "section": "Introduction",
+          "tokens": 1029,
+          "selectors": [
+            {
+              "pdf_page": 1,
+              "normalized_page_sha256": "c11faf8352da6d2fbb4bd91af8f46dc2d11f5acdcaeee64d9d813068be97b9fb",
+              "start_character_inclusive": 2109,
+              "end_character_exclusive": 3126,
+              "selected_text_sha256": "6b0147926d008e4343b5375bfd7c870c608a0d7430d42953532fd414d2f0cb59"
+            },
+            {
+              "pdf_page": 2,
+              "normalized_page_sha256": "8da4040ef5c1493579412119b3d66cb6c98ee8f5175f361f74a4da4934a2aa74",
+              "start_character_inclusive": 43,
+              "end_character_exclusive": 4403,
+              "selected_text_sha256": "097d2200e529c1f39265f31c1e9aa7550539af8e3b9cc3b730967d89b2903d75"
+            },
+            {
+              "pdf_page": 3,
+              "normalized_page_sha256": "207504a5f9cd170f10ef5123cd00a48f3790432f450629be527686063ff22d2b",
+              "start_character_inclusive": 53,
+              "end_character_exclusive": 1277,
+              "selected_text_sha256": "83190aab5d6167ba13e3647483353601e83925183a8343aba3017eee18328906"
+            }
+          ],
+          "normalized_section_sha256": "74707f974ac6a2a01487e721d0d8efd554d35f0a179f06b9a8b392b4beded219",
+          "percent_of_extracted_body": 7.9
+        },
+        {
+          "section": "Methods",
+          "tokens": 2485,
+          "selectors": [
+            {
+              "pdf_page": 3,
+              "normalized_page_sha256": "207504a5f9cd170f10ef5123cd00a48f3790432f450629be527686063ff22d2b",
+              "start_character_inclusive": 1278,
+              "end_character_exclusive": 3588,
+              "selected_text_sha256": "50382012dd249aeab453322f2f955ce77f2272ba549b0f4f3164ac291e5cf8b6"
+            },
+            {
+              "pdf_page": 4,
+              "normalized_page_sha256": "7b36f80d525f93d44c8fd7fe52611bcda30ecc0c7377cba66678c49ea761348f",
+              "start_character_inclusive": 43,
+              "end_character_exclusive": 3170,
+              "selected_text_sha256": "3a59b353a7edbb266f7535d17240346b3b44646696f6010d28e6253fe14cccaf"
+            },
+            {
+              "pdf_page": 5,
+              "normalized_page_sha256": "7fc8249330837e1fc0e3d011515af021a0f38a07fd7b57fb342deea259f72d00",
+              "start_character_inclusive": 53,
+              "end_character_exclusive": 4173,
+              "selected_text_sha256": "f51afce9d65d5f4b5493f9477c3d4bece17e10eaaffde9c4de921aff224cfd77"
+            },
+            {
+              "pdf_page": 6,
+              "normalized_page_sha256": "4677bc09c10d5884ae1ec24e8844bab179741dbbadd5d02f796400aa51ba89ad",
+              "start_character_inclusive": 43,
+              "end_character_exclusive": 3965,
+              "selected_text_sha256": "40329172f0b7ae2f9b94f6886d207227e7d10d2359fbb42aa7cb602b21d46849"
+            },
+            {
+              "pdf_page": 7,
+              "normalized_page_sha256": "c7357154e42da46e1bc2003e06d4609b63756ee36af12168aa8cedfcdc77f7f3",
+              "start_character_inclusive": 53,
+              "end_character_exclusive": 2398,
+              "selected_text_sha256": "711f2d9c62caa184a442e8e3362a9abded027e9ab50c9a254208d4cc63cff8be"
+            }
+          ],
+          "normalized_section_sha256": "b18ee8f3acfde63b3204b4b3c3a7f702c9e686e4e23e8b6972a06de52e342541",
+          "percent_of_extracted_body": 19.07
+        },
+        {
+          "section": "Findings",
+          "tokens": 4624,
+          "selectors": [
+            {
+              "pdf_page": 7,
+              "normalized_page_sha256": "c7357154e42da46e1bc2003e06d4609b63756ee36af12168aa8cedfcdc77f7f3",
+              "start_character_inclusive": 2399,
+              "end_character_exclusive": 4228,
+              "selected_text_sha256": "08bc3dcebbf9ec2db25135397bb6a236580c7d8607d825d28caf38973e80c37a"
+            },
+            {
+              "pdf_page": 8,
+              "normalized_page_sha256": "17542d7c483e33d382a7f2271db0f6070e9594aad29b188a0255de2acaeaf362",
+              "start_character_inclusive": 43,
+              "end_character_exclusive": 2179,
+              "selected_text_sha256": "c746d52682ed30e5e2ffd92f75ab35c495d177eabec18315f6b8cf0a770f9cec"
+            },
+            {
+              "pdf_page": 9,
+              "normalized_page_sha256": "a8ec786639622e1c9afe5ad79a3a59cd338cecfb1d6e581ac772e659a9c87a3d",
+              "start_character_inclusive": 53,
+              "end_character_exclusive": 4149,
+              "selected_text_sha256": "cb1d9b173f4a6e847d7a37798f6d500c45500558551fcafe40611943f7f758cb"
+            },
+            {
+              "pdf_page": 10,
+              "normalized_page_sha256": "71775c70958662eec7b68ee3d4ee0d25d1a4d38b82f5aa46128bdf6bb0efc2b3",
+              "start_character_inclusive": 44,
+              "end_character_exclusive": 4206,
+              "selected_text_sha256": "5a8b433ae2db4961844b30436cea3a2ba4a0d73578d3dd527b0309dee6e55119"
+            },
+            {
+              "pdf_page": 11,
+              "normalized_page_sha256": "798fecd5034a2dbe5d1bd78408755afbb8dd32d9abd91c5e2c7a9bc0a84ac87c",
+              "start_character_inclusive": 54,
+              "end_character_exclusive": 4389,
+              "selected_text_sha256": "b80c9e7df7b0e43f8f1b29858a93be71e9daf4dd1c6e976162d18446acbce6f1"
+            },
+            {
+              "pdf_page": 12,
+              "normalized_page_sha256": "0af60b5cc3d48eaa009933e694e48d2e025dc7001e67bbfee54cd406044c4017",
+              "start_character_inclusive": 44,
+              "end_character_exclusive": 4247,
+              "selected_text_sha256": "b4c2b5983ee547bb1b516000b9a7c5d82a06e7e032a08c34794908bc7bed1e08"
+            },
+            {
+              "pdf_page": 13,
+              "normalized_page_sha256": "baeb44b6145f5b4f4398ad707c5b222dd0fb848965c1794ccb84ebcdf7d19f2e",
+              "start_character_inclusive": 54,
+              "end_character_exclusive": 4312,
+              "selected_text_sha256": "2f1e648c3cfc77f349788ec6388c5eaed6ce0fc30945f997d48090b270f739f5"
+            },
+            {
+              "pdf_page": 14,
+              "normalized_page_sha256": "717ee5ea5eb863007f2bc9e4d7fe01f8e20fd8c1ae65cbe4e9496a5eb06333ef",
+              "start_character_inclusive": 44,
+              "end_character_exclusive": 4160,
+              "selected_text_sha256": "028120566f37a594c6c9742d7b35acf93327db56cb29d9fe86f5c0329aa0e9c9"
+            },
+            {
+              "pdf_page": 15,
+              "normalized_page_sha256": "62e912fa13263b28333243f1519434ceab7eed84f456ea63f36a65c24a2f5f7c",
+              "start_character_inclusive": 54,
+              "end_character_exclusive": 343,
+              "selected_text_sha256": "7a798353c5f6fe8227f1addfb1f22552daaa398efacf76d215588f187a00f493"
+            }
+          ],
+          "normalized_section_sha256": "4e09ca2631d9292e626de4708e978ba3cf6f400c8d1af94cd55f8210b7dc36d9",
+          "percent_of_extracted_body": 35.49
+        },
+        {
+          "section": "Discussion",
+          "tokens": 4510,
+          "selectors": [
+            {
+              "pdf_page": 15,
+              "normalized_page_sha256": "62e912fa13263b28333243f1519434ceab7eed84f456ea63f36a65c24a2f5f7c",
+              "start_character_inclusive": 344,
+              "end_character_exclusive": 4087,
+              "selected_text_sha256": "8f78661a175dbb911dee7a3355b19c35b95abdfcfe311c9b6c725d29206ff6c6"
+            },
+            {
+              "pdf_page": 16,
+              "normalized_page_sha256": "b9d97948c93594d76d94b226604770dc12d37e080697696383d1b394cdc0d804",
+              "start_character_inclusive": 44,
+              "end_character_exclusive": 3255,
+              "selected_text_sha256": "9ae3f3c5489071fd7f9598222a02c515e9dfa070770558948368e25c76cd5861"
+            },
+            {
+              "pdf_page": 17,
+              "normalized_page_sha256": "801521b20450aa99be42ddb7f1293848255b31d6008c5914df5d0b9b95bf8336",
+              "start_character_inclusive": 54,
+              "end_character_exclusive": 4142,
+              "selected_text_sha256": "df8bbc82be92d01b986b45901c4dbbfc8a7bf74565e5d5f573861f1b5ade291b"
+            },
+            {
+              "pdf_page": 18,
+              "normalized_page_sha256": "07a5627e5e80aa98b5da894d524fcb9827ca62267ca196ab66e6ecd77f4a7a75",
+              "start_character_inclusive": 44,
+              "end_character_exclusive": 4211,
+              "selected_text_sha256": "b4cca5a4ef2ea25839ea1b74489e266aef1376601761217c770650d265b493ec"
+            },
+            {
+              "pdf_page": 19,
+              "normalized_page_sha256": "a0888153e20bd0f7bee194595761aedd376cbacc95ca261adc096e6013f92973",
+              "start_character_inclusive": 54,
+              "end_character_exclusive": 2436,
+              "selected_text_sha256": "09afbe36b3e50e60ed3cbd6528c2ddbf3644a4fb497af2bf68cf9b7cb4878969"
+            },
+            {
+              "pdf_page": 20,
+              "normalized_page_sha256": "2bef98a15d9766584c6c4619330c339e932a33a85008fb2b4e9de43c70aebcab",
+              "start_character_inclusive": 44,
+              "end_character_exclusive": 2468,
+              "selected_text_sha256": "dd9ff6728cdf2664948c33bc32578d274801c76c260e55726b67c5f904c17a09"
+            },
+            {
+              "pdf_page": 21,
+              "normalized_page_sha256": "def857676921454545fea40bad1a53438f230692a5a56595dd770c950b0a6fc7",
+              "start_character_inclusive": 54,
+              "end_character_exclusive": 4237,
+              "selected_text_sha256": "0bf3710fded3003645c9fbd6a677f0d024df629b11ea0dd1d027b9eb175a5f0b"
+            },
+            {
+              "pdf_page": 22,
+              "normalized_page_sha256": "89a922634130eafe1d64565abbf3e38017004a7675235533a36d4ea6918518b6",
+              "start_character_inclusive": 44,
+              "end_character_exclusive": 4250,
+              "selected_text_sha256": "8f90c17eb9f0d1e6c9fe91e45b42e5d6851359db1afd91c95622b1b3964e03ef"
+            },
+            {
+              "pdf_page": 23,
+              "normalized_page_sha256": "1df2230c3f436f81a29f91c58f85977baece991332614082a3ffed353054f60a",
+              "start_character_inclusive": 54,
+              "end_character_exclusive": 972,
+              "selected_text_sha256": "720c5eab6aa088bc92db850b82952e48bbb3942cc1d839e1617c2514126b64e8"
+            }
+          ],
+          "normalized_section_sha256": "774d81ab98d7bbfc34a6db8c84b261189702edca10a917195214595888d52759",
+          "percent_of_extracted_body": 34.62
+        },
+        {
+          "section": "Limitations",
+          "tokens": 187,
+          "selectors": [
+            {
+              "pdf_page": 23,
+              "normalized_page_sha256": "1df2230c3f436f81a29f91c58f85977baece991332614082a3ffed353054f60a",
+              "start_character_inclusive": 973,
+              "end_character_exclusive": 2240,
+              "selected_text_sha256": "976d4dda505fbaf50fcc7cbea70c5cf457b2d6f10d57b595368bed2a05a4b867"
+            }
+          ],
+          "normalized_section_sha256": "976d4dda505fbaf50fcc7cbea70c5cf457b2d6f10d57b595368bed2a05a4b867",
+          "percent_of_extracted_body": 1.44
+        },
+        {
+          "section": "Conclusion",
+          "tokens": 194,
+          "selectors": [
+            {
+              "pdf_page": 23,
+              "normalized_page_sha256": "1df2230c3f436f81a29f91c58f85977baece991332614082a3ffed353054f60a",
+              "start_character_inclusive": 2241,
+              "end_character_exclusive": 3532,
+              "selected_text_sha256": "9f5611862eb03c592a209dcf76a560dceab992d030603a578be620150a37d4c7"
+            }
+          ],
+          "normalized_section_sha256": "9f5611862eb03c592a209dcf76a560dceab992d030603a578be620150a37d4c7",
+          "percent_of_extracted_body": 1.49
+        }
+      ]
+    },
+    {
+      "id": "P134-chart4blind",
+      "doi": "10.1145/3640543.3645175",
+      "venue": "IUI 2024",
+      "primary_writing_route": "artifact",
+      "pdf_sha256": "262768ad2510c940b55db9b1763bf29fffd92e6f1a442a14c68fbb2d1f1567e0",
+      "analyzed_version": "arXiv 2403.06693v2 (19 pages; main text pp. 2–16, Acknowledgments/References pp. 16–19)",
+      "boundary_note": "Excludes p. 1 title/abstract/teaser Figure 1/permission notice, p. 2 CCS/Reference Format before '1 INTRODUCTION', running headers/page numbers on pp. 2–16, and Acknowledgments/References from p. 16 onward. On p. 15, disjoint slices keep subfigure label '(a)' while dropping the interleaved 'IUI ’24...' header. Includes Table 1–2, Fig. 2–7 captions, and URL footnotes on pp. 5–6.",
+      "extracted_body_tokens": 7003,
+      "sections": [
+        {
+          "section": "1 Introduction",
+          "tokens": 701,
+          "selectors": [
+            {
+              "pdf_page": 2,
+              "normalized_page_sha256": "f952fdb7944ebad31475a131dba302840300fbe99eb0ac84a6adc8ef04c98122",
+              "start_character_inclusive": 674,
+              "end_character_exclusive": 4297,
+              "selected_text_sha256": "469242bb74dc98fb8cd7f5576adeb9c070fa44b4d375bce9abc5d995139fbbe1"
+            },
+            {
+              "pdf_page": 3,
+              "normalized_page_sha256": "71a4dab9e8f105c6a4414f337f5fc0f9d5ec1355474d9f5514e9687d59d122ea",
+              "start_character_inclusive": 121,
+              "end_character_exclusive": 1360,
+              "selected_text_sha256": "ac492cf2b1ec3e6ab4f078e132a1ce83f89bc621d187419098b346c2a68ebeb6"
+            }
+          ],
+          "normalized_section_sha256": "0a9f5142e50acf67b2e3e993ab736dcab2c51c681fd0e05250e008f1c3da59bd",
+          "percent_of_extracted_body": 10.01
+        },
+        {
+          "section": "2 Related Work",
+          "tokens": 916,
+          "selectors": [
+            {
+              "pdf_page": 3,
+              "normalized_page_sha256": "71a4dab9e8f105c6a4414f337f5fc0f9d5ec1355474d9f5514e9687d59d122ea",
+              "start_character_inclusive": 1361,
+              "end_character_exclusive": 3936,
+              "selected_text_sha256": "e0fcd06e31a8e89ac896707b4aa16aea9c9b6567ba88cf8a5977f2de5873681b"
+            },
+            {
+              "pdf_page": 4,
+              "normalized_page_sha256": "c0a3e0062a0c9c3d6544f870044c9cc374bf721ef1e7b9d6a3bc478c20ff5237",
+              "start_character_inclusive": 85,
+              "end_character_exclusive": 3764,
+              "selected_text_sha256": "742384bf1e5a5cacf2783c7557072fdb230f3a52a170eec8c84b6bea50f64307"
+            }
+          ],
+          "normalized_section_sha256": "46e682202b8176731e8d7ba878467722e96df815c5c27a08d29d412d3829694f",
+          "percent_of_extracted_body": 13.08
+        },
+        {
+          "section": "3 Need-Finding Interviews",
+          "tokens": 1282,
+          "selectors": [
+            {
+              "pdf_page": 4,
+              "normalized_page_sha256": "c0a3e0062a0c9c3d6544f870044c9cc374bf721ef1e7b9d6a3bc478c20ff5237",
+              "start_character_inclusive": 3765,
+              "end_character_exclusive": 4021,
+              "selected_text_sha256": "940a3a6254af332f47ffffdbc2c7f45f5890eada56e8618737b9b785c9a0a8b5"
+            },
+            {
+              "pdf_page": 5,
+              "normalized_page_sha256": "be6458a7d5c1a78e6ced87cdcc6599bc7c6aea25be3d9cfdf53e8dc102986165",
+              "start_character_inclusive": 121,
+              "end_character_exclusive": 3054,
+              "selected_text_sha256": "d91e209683b1c816d13f39437f81946a8f2eac92a574b039dba2c98942a29505"
+            },
+            {
+              "pdf_page": 6,
+              "normalized_page_sha256": "1db75ff18dcc79475ff34a360b38d1d0a797338504e8631fab78fe90e2cb32e9",
+              "start_character_inclusive": 85,
+              "end_character_exclusive": 3928,
+              "selected_text_sha256": "3f6119f903e3bcb41e9855329fb7f30f7ab848543d5ce7a74db7899c8c75ecc4"
+            },
+            {
+              "pdf_page": 7,
+              "normalized_page_sha256": "414ba8c687520ba725190cb12838859c1530a0fac2721d671434400a837a8dff",
+              "start_character_inclusive": 121,
+              "end_character_exclusive": 1843,
+              "selected_text_sha256": "d602c075081618d451c04f1feb7b7ee602be8a2cdf49e92ead9521bbec631157"
+            }
+          ],
+          "normalized_section_sha256": "f4187976e3c26da6eaf552c22f071beebde39e9e59b4d717659a908c31ee385c",
+          "percent_of_extracted_body": 18.31
+        },
+        {
+          "section": "4 The Chart4Blind System",
+          "tokens": 1789,
+          "selectors": [
+            {
+              "pdf_page": 7,
+              "normalized_page_sha256": "414ba8c687520ba725190cb12838859c1530a0fac2721d671434400a837a8dff",
+              "start_character_inclusive": 1844,
+              "end_character_exclusive": 3778,
+              "selected_text_sha256": "a16871a084d4d80102a644b657b596a193ded89ba5e30cd50f34b2bd0db251e4"
+            },
+            {
+              "pdf_page": 8,
+              "normalized_page_sha256": "d60e575c3674e918162bb3621e6031ce976ad5bd9c3e2057332ac3809374c077",
+              "start_character_inclusive": 85,
+              "end_character_exclusive": 3401,
+              "selected_text_sha256": "c0080f5a494bc9f2828487a79d3c46625bbb59b03e7b4cdb32c0c92a84694ec2"
+            },
+            {
+              "pdf_page": 9,
+              "normalized_page_sha256": "f85447f8b09a45ae34577d13f206a4b54152de9672245fc76bbbc655dc0337dd",
+              "start_character_inclusive": 121,
+              "end_character_exclusive": 3081,
+              "selected_text_sha256": "20d6a212d563a9599d2b11055cedbbfe00a6a9bd35c2bb84e6d6e52bbb7651ae"
+            },
+            {
+              "pdf_page": 10,
+              "normalized_page_sha256": "742ed6746363eed71fe6f69ce22fb9be2df782a495aa9206e1ba1186794adff7",
+              "start_character_inclusive": 85,
+              "end_character_exclusive": 2795,
+              "selected_text_sha256": "4707fa40991b9c6c3202b495d5e1e5bd2606a53d100f7fd4cd7cdc0fcb4e4248"
+            },
+            {
+              "pdf_page": 11,
+              "normalized_page_sha256": "de9058bb5fc588a1f0b3dfa34ff91bacc7565782515e7a6eaff188cbe3819c8b",
+              "start_character_inclusive": 121,
+              "end_character_exclusive": 595,
+              "selected_text_sha256": "c92d605ef284acb991dbf4e1b56ec79a66ef0f623e38c73005ad5dd836b08e87"
+            }
+          ],
+          "normalized_section_sha256": "66654e7112e15246c2d55c90d5a7dfdc80f62e6fa3ef94650f2007162a6bc7f7",
+          "percent_of_extracted_body": 25.55
+        },
+        {
+          "section": "5 Usability Study",
+          "tokens": 1398,
+          "selectors": [
+            {
+              "pdf_page": 11,
+              "normalized_page_sha256": "de9058bb5fc588a1f0b3dfa34ff91bacc7565782515e7a6eaff188cbe3819c8b",
+              "start_character_inclusive": 596,
+              "end_character_exclusive": 2080,
+              "selected_text_sha256": "39f1c51d97482570c58241999f0d66cb96330dcf0486335cb1bbaaa12e4c65a2"
+            },
+            {
+              "pdf_page": 12,
+              "normalized_page_sha256": "96fb49294838e34a5997d3846a5c8a36e5624d61184ac863eaad4a2af60aef42",
+              "start_character_inclusive": 85,
+              "end_character_exclusive": 2398,
+              "selected_text_sha256": "95838c48fa7934517850d9fe828389d9c1a0aa3c18608b3ea5f65854dc0d7984"
+            },
+            {
+              "pdf_page": 13,
+              "normalized_page_sha256": "dbf83b6a0ea385e9fca45eb56dfec9cb269baf64ff6ed3479db71d84becf0fc8",
+              "start_character_inclusive": 121,
+              "end_character_exclusive": 2941,
+              "selected_text_sha256": "6d6889d216228d3a75ef0cafff3a562c7a7f3cd46d423d95d32fd8f3a701b7d4"
+            },
+            {
+              "pdf_page": 14,
+              "normalized_page_sha256": "4e970e5b040775d7a1a7c38130c62fc0a7561969070f1d0e8b1a41c1e3ad3216",
+              "start_character_inclusive": 85,
+              "end_character_exclusive": 2461,
+              "selected_text_sha256": "5d2d87cf23da8ed4fbf3c0830d0d9b60dddc98c2dedb87ad182d96dca5ae51ab"
+            }
+          ],
+          "normalized_section_sha256": "d7c55155a738a8f5af7a7b430050aef977c529482dc3649e1b1b3a8578b4ec93",
+          "percent_of_extracted_body": 19.96
+        },
+        {
+          "section": "6 Exploratory Evaluation of Output Accessibility",
+          "tokens": 395,
+          "selectors": [
+            {
+              "pdf_page": 14,
+              "normalized_page_sha256": "4e970e5b040775d7a1a7c38130c62fc0a7561969070f1d0e8b1a41c1e3ad3216",
+              "start_character_inclusive": 2462,
+              "end_character_exclusive": 3631,
+              "selected_text_sha256": "7c0075f0b12e7d01ccd64d878bceb3fd634503c142b654854341fe9ce8397f57"
+            },
+            {
+              "pdf_page": 15,
+              "normalized_page_sha256": "767e8b502009b395d54af5e62b8a4b6b3b91e4fb96df5fe3e63e41f6e4be193a",
+              "start_character_inclusive": 73,
+              "end_character_exclusive": 76,
+              "selected_text_sha256": "f89bf797c3b1dda4ee48380783e5e979067686a6a9540c5a40e8d75ae5f3d199"
+            },
+            {
+              "pdf_page": 15,
+              "normalized_page_sha256": "767e8b502009b395d54af5e62b8a4b6b3b91e4fb96df5fe3e63e41f6e4be193a",
+              "start_character_inclusive": 125,
+              "end_character_exclusive": 1507,
+              "selected_text_sha256": "de1f7918ea14cac5c7491701796183866a8f47022c4fd5c225d86a70e362cdb6"
+            }
+          ],
+          "normalized_section_sha256": "6b2972e93c025f5ae4185796abf9498627ecb1edf8d9ace0688f5dc1b984ef62",
+          "percent_of_extracted_body": 5.64
+        },
+        {
+          "section": "7 Limitations and Future Work",
+          "tokens": 369,
+          "selectors": [
+            {
+              "pdf_page": 15,
+              "normalized_page_sha256": "767e8b502009b395d54af5e62b8a4b6b3b91e4fb96df5fe3e63e41f6e4be193a",
+              "start_character_inclusive": 1508,
+              "end_character_exclusive": 2554,
+              "selected_text_sha256": "cc0ed5fdc8c3d67f4c4f9357b9e41cc65b0b90864e883d2944324d379e4c2db1"
+            },
+            {
+              "pdf_page": 16,
+              "normalized_page_sha256": "b32a58d10583e68b74aa79c419cc91180f566fc2b7da9b04f8ad70ae8dfb9f9f",
+              "start_character_inclusive": 85,
+              "end_character_exclusive": 1603,
+              "selected_text_sha256": "3b0415f8399dcaf05a5d92dfeaa6c5c039f4a26ca6b0a0f8279923e7ca4d68f3"
+            }
+          ],
+          "normalized_section_sha256": "7c486c135e82adeb024cbe7868cc174556dbe5b801bf8d15d9f2a53611760617",
+          "percent_of_extracted_body": 5.27
+        },
+        {
+          "section": "8 Conclusion",
+          "tokens": 153,
+          "selectors": [
+            {
+              "pdf_page": 16,
+              "normalized_page_sha256": "b32a58d10583e68b74aa79c419cc91180f566fc2b7da9b04f8ad70ae8dfb9f9f",
+              "start_character_inclusive": 1604,
+              "end_character_exclusive": 2793,
+              "selected_text_sha256": "79a000524b7f4b449f59c36d155dc8fa16f858a4199bcdc256a9c071830dd39d"
+            }
+          ],
+          "normalized_section_sha256": "79a000524b7f4b449f59c36d155dc8fa16f858a4199bcdc256a9c071830dd39d",
+          "percent_of_extracted_body": 2.18
+        }
+      ]
+    },
+    {
+      "id": "P135-invisible-labor",
+      "doi": "10.1145/3476060",
+      "venue": "CSCW 2021",
+      "primary_writing_route": "quantitative",
+      "pdf_sha256": "43468d6b13ae714e46eaf5b1bcfa7f12e3a4c2d8c49dc10bd452720462e6506e",
+      "analyzed_version": "arXiv 2110.00169v1 (26 pages; main text pp. 1–21, Acknowledgments/References pp. 21–26)",
+      "boundary_note": "Excludes p. 1 arXiv stamp/title/abstract/author addresses, p. 21 Acknowledgments/grant sentence and References, and running headers/footers on pp. 1–21. On p. 8, disjoint slices preserve '3.2' + 'Field Study' while excluding the interleaved author running header. Includes Table 1–5 and Fig. 1–6 captions/cells inside Results.",
+      "extracted_body_tokens": 12419,
+      "sections": [
+        {
+          "section": "1 Introduction",
+          "tokens": 900,
+          "selectors": [
+            {
+              "pdf_page": 1,
+              "normalized_page_sha256": "6b0b71c9b246bb24af24c917e968b2ec4482d826c2a4e44cbd86da242a30a717",
+              "start_character_inclusive": 2099,
+              "end_character_exclusive": 4090,
+              "selected_text_sha256": "6b7899e10496b49b6c5f7af6619691d06082b1201e73d7b6b97170c36c383c70"
+            },
+            {
+              "pdf_page": 2,
+              "normalized_page_sha256": "dfbbc46f3f0899ef3713ca04f8740d406a830728a006eee9e7c3806afc14466d",
+              "start_character_inclusive": 48,
+              "end_character_exclusive": 3417,
+              "selected_text_sha256": "594e6cb70459d239fb2b8fccbd0bf41f207bedc498dadc9e2395b4c66dcd0330"
+            }
+          ],
+          "normalized_section_sha256": "b62505247647d8d152a8140d4eb7c9946e4971cd255e870745021f2bb0e4f79f",
+          "percent_of_extracted_body": 7.25
+        },
+        {
+          "section": "2 Related Work",
+          "tokens": 912,
+          "selectors": [
+            {
+              "pdf_page": 2,
+              "normalized_page_sha256": "dfbbc46f3f0899ef3713ca04f8740d406a830728a006eee9e7c3806afc14466d",
+              "start_character_inclusive": 3418,
+              "end_character_exclusive": 4073,
+              "selected_text_sha256": "2b3e1ae33d5f590112a82685de7d2d2b86b6d3d61d537b7aa1d6d8dba1b3af9a"
+            },
+            {
+              "pdf_page": 3,
+              "normalized_page_sha256": "79a3a80c63b7b5367937c2c649559c5737844d87b410ef6b8451fd2459bee327",
+              "start_character_inclusive": 48,
+              "end_character_exclusive": 4336,
+              "selected_text_sha256": "53490a8854fd28b614b5d55e42797a444edadf3b289a6e96fe5e85399c1c7420"
+            },
+            {
+              "pdf_page": 4,
+              "normalized_page_sha256": "71309cf4c9b9e8f936ae4c2e1fb1f17ed78846c63591730d85974ab0b005519a",
+              "start_character_inclusive": 48,
+              "end_character_exclusive": 794,
+              "selected_text_sha256": "5ffe68e7326acb256e1ece4d481c737026baa026eb873edade248442048ef6d8"
+            }
+          ],
+          "normalized_section_sha256": "281dc4ca29c2336c09a9e8da2d24bf50484096b36a62fa07c0a5486c884d49db",
+          "percent_of_extracted_body": 7.34
+        },
+        {
+          "section": "3 Methods",
+          "tokens": 3081,
+          "selectors": [
+            {
+              "pdf_page": 4,
+              "normalized_page_sha256": "71309cf4c9b9e8f936ae4c2e1fb1f17ed78846c63591730d85974ab0b005519a",
+              "start_character_inclusive": 795,
+              "end_character_exclusive": 4149,
+              "selected_text_sha256": "82436260aa5447094ceee0311afb4cd465f3450c7dd55a4f69ac86413e3a70cf"
+            },
+            {
+              "pdf_page": 5,
+              "normalized_page_sha256": "20f8d8c543d3f216b4c50a05bc9c442c264eaea63be130b5c861773a7bfb289f",
+              "start_character_inclusive": 48,
+              "end_character_exclusive": 4322,
+              "selected_text_sha256": "1849d725f8d94afdb087d73a6c5318b1a892152fa6741e9a75d8f93145f92e1a"
+            },
+            {
+              "pdf_page": 6,
+              "normalized_page_sha256": "26667261a563456bbdf580ce793ad0cb8958dac129cf14237a8824ac266583eb",
+              "start_character_inclusive": 48,
+              "end_character_exclusive": 4077,
+              "selected_text_sha256": "c8642cf4324ebdbb35efaf14f937a95d04777451eeb9116f9a064fe4175fa82c"
+            },
+            {
+              "pdf_page": 7,
+              "normalized_page_sha256": "07a614e946dd8c881c775d32c306238fabe1a9ce844fc68249f064c469c4811f",
+              "start_character_inclusive": 48,
+              "end_character_exclusive": 4014,
+              "selected_text_sha256": "677ad9b04a5b7c50e4bef589d4988ca5a88a4ca461ff5a275ee2b208079447fc"
+            },
+            {
+              "pdf_page": 8,
+              "normalized_page_sha256": "c39390bdca1374b60e5797e5be873374fba9fa097cc4acbab4d76acfbfaf71c7",
+              "start_character_inclusive": 2,
+              "end_character_exclusive": 5,
+              "selected_text_sha256": "3135d2d71bff77be4838a7102bbac5b87af7fd0b9aef3d416f963a5afbb19061"
+            },
+            {
+              "pdf_page": 8,
+              "normalized_page_sha256": "c39390bdca1374b60e5797e5be873374fba9fa097cc4acbab4d76acfbfaf71c7",
+              "start_character_inclusive": 52,
+              "end_character_exclusive": 2774,
+              "selected_text_sha256": "b3bc16fbc5c03ea9e2ff44ca13116eee4681b3b74ae37ba5797dfb94f9ab9f79"
+            }
+          ],
+          "normalized_section_sha256": "5683c45ff6a163e10e9b68e051bf085b48726530a1420f1be39996b888d96f8e",
+          "percent_of_extracted_body": 24.81
+        },
+        {
+          "section": "4 Results",
+          "tokens": 4373,
+          "selectors": [
+            {
+              "pdf_page": 8,
+              "normalized_page_sha256": "c39390bdca1374b60e5797e5be873374fba9fa097cc4acbab4d76acfbfaf71c7",
+              "start_character_inclusive": 2775,
+              "end_character_exclusive": 4164,
+              "selected_text_sha256": "291a01ec8c63eabcde99462cd58dbb03b623abc06403fce4499db303a57e25de"
+            },
+            {
+              "pdf_page": 9,
+              "normalized_page_sha256": "1578c30488fee3bd8dc12a0a504e16c01dd7773d375f3510f4ee6b8f550892b5",
+              "start_character_inclusive": 48,
+              "end_character_exclusive": 2155,
+              "selected_text_sha256": "8c566e66ebb1f21d0aa81d912a4b80e657d80e4bac7d61a339561d853c8effa8"
+            },
+            {
+              "pdf_page": 10,
+              "normalized_page_sha256": "6705ffd3e5323b713f3cd88871ca53e728c74f3954b27810843d47bb868f15ae",
+              "start_character_inclusive": 49,
+              "end_character_exclusive": 1973,
+              "selected_text_sha256": "337442f3fd4916b99f3759be69747a6a0dcc27d4ace8fbede0d7a510a7e57cde"
+            },
+            {
+              "pdf_page": 11,
+              "normalized_page_sha256": "bf084cd2fc551ec13fae25120631a00c76b96747199c639d017de000a781a408",
+              "start_character_inclusive": 49,
+              "end_character_exclusive": 2821,
+              "selected_text_sha256": "65c48297f9a30014fe2f8dea77c9acba13c852886bfe1fb20f1c32b20b55698e"
+            },
+            {
+              "pdf_page": 12,
+              "normalized_page_sha256": "7d176db1a39c1b8b75e104e515e0f9333005e59c034d94742d912373cafe9b07",
+              "start_character_inclusive": 49,
+              "end_character_exclusive": 1886,
+              "selected_text_sha256": "0f79037293e366eb5f6fb33b3d9c50bcaf2db7e6c0f24d3844b7053618ce8f88"
+            },
+            {
+              "pdf_page": 13,
+              "normalized_page_sha256": "8ef9b80a2881ffb5b8acc41b1320726eec47856241c2aa62f63ad9551f630762",
+              "start_character_inclusive": 49,
+              "end_character_exclusive": 4378,
+              "selected_text_sha256": "77313a720111931a5394b93a2c0d3deb682f3633db29f869da1e86f850bb4283"
+            },
+            {
+              "pdf_page": 14,
+              "normalized_page_sha256": "e0156be396c2a0bca5c8b3989fc13af2e6c0ecb424606d44c6edd687b660f05d",
+              "start_character_inclusive": 49,
+              "end_character_exclusive": 3232,
+              "selected_text_sha256": "0760085fd26dc798c65aeafe2ad8b5ad2e700f4a08ce641ffdbf4a0536f25236"
+            },
+            {
+              "pdf_page": 15,
+              "normalized_page_sha256": "2c383158d56b85a9cb224a9243101f36db324bbe77e2ece63461fbaf9fccb86b",
+              "start_character_inclusive": 49,
+              "end_character_exclusive": 4484,
+              "selected_text_sha256": "1b714e10f44e3960a9063539b5ca82fae4aa52c1e2e036cc6b367a680394e99b"
+            },
+            {
+              "pdf_page": 16,
+              "normalized_page_sha256": "94d1183790fe9427a8ac024d4e49208d2333b6cb13fa0be69bcbba6fc4a235dc",
+              "start_character_inclusive": 49,
+              "end_character_exclusive": 2409,
+              "selected_text_sha256": "812659eb99afd7bfaa162f67b0adc600de3568b779f573a7f6e8a8545292c4e9"
+            },
+            {
+              "pdf_page": 17,
+              "normalized_page_sha256": "65533237461468ef8d3a324e961b55de310c81f9ef78ac3a4859aaca97ae3100",
+              "start_character_inclusive": 49,
+              "end_character_exclusive": 873,
+              "selected_text_sha256": "c716ecdfda7a9080766c87138c113bb7a2edae11e62349d6260e77b9a3c4f785"
+            }
+          ],
+          "normalized_section_sha256": "f05dfad95e3b5d9ac9ea54b3b00bf4a7b0a6819c893810f217ecc018ac919ee6",
+          "percent_of_extracted_body": 35.21
+        },
+        {
+          "section": "5 Discussion",
+          "tokens": 2977,
+          "selectors": [
+            {
+              "pdf_page": 17,
+              "normalized_page_sha256": "65533237461468ef8d3a324e961b55de310c81f9ef78ac3a4859aaca97ae3100",
+              "start_character_inclusive": 874,
+              "end_character_exclusive": 4298,
+              "selected_text_sha256": "12517bf78f84a9d11f8624df464855e800e9740eabcaf4fa1605ce4b78fe4ee4"
+            },
+            {
+              "pdf_page": 18,
+              "normalized_page_sha256": "5309ee12b30f45bc614fa5f5bfbbb19a768dfb4353c2999c371e78c0c0da49ac",
+              "start_character_inclusive": 49,
+              "end_character_exclusive": 4547,
+              "selected_text_sha256": "5e01702608cc6899735d39cd469ad075ba56d055a4be29c57766bfb74e63d9c8"
+            },
+            {
+              "pdf_page": 19,
+              "normalized_page_sha256": "fcf8fa53f5c3e49be7a8a0a677073b3896eff758025a3ba7d5b21407f3de3be0",
+              "start_character_inclusive": 49,
+              "end_character_exclusive": 4555,
+              "selected_text_sha256": "dc6cf3393d8055db25cea29eac8eb4ebd542638b589098b355b3bc6c423061dc"
+            },
+            {
+              "pdf_page": 20,
+              "normalized_page_sha256": "ba6e1d4ff6b9e8597c75377d589b27c14a273bee3f902ce43bc8813cb500c5ee",
+              "start_character_inclusive": 49,
+              "end_character_exclusive": 4557,
+              "selected_text_sha256": "9b02c0fde25f9432bc027c3f4fd70b486e63702d3b79222bd30ba3e22fdc2ce8"
+            },
+            {
+              "pdf_page": 21,
+              "normalized_page_sha256": "2f025dc0fd12a9380c63aaa3f5bed5286fe0ae36406a0ebfea4b51098abaf97b",
+              "start_character_inclusive": 49,
+              "end_character_exclusive": 1654,
+              "selected_text_sha256": "3000e38ff3581108873746710aa52350f30cf0eb79c750477a071208137b0e23"
+            }
+          ],
+          "normalized_section_sha256": "9bb5c872a3776b28b1c05aaceb945ca56091e286a8ceef939e525702dfdf0b62",
+          "percent_of_extracted_body": 23.97
+        },
+        {
+          "section": "6 Conclusion",
+          "tokens": 176,
+          "selectors": [
+            {
+              "pdf_page": 21,
+              "normalized_page_sha256": "2f025dc0fd12a9380c63aaa3f5bed5286fe0ae36406a0ebfea4b51098abaf97b",
+              "start_character_inclusive": 1655,
+              "end_character_exclusive": 2752,
+              "selected_text_sha256": "376c49ad83b49e2ba0d84f5aaa5b0d14781199260f8bd3db7f8018fd89231836"
+            }
+          ],
+          "normalized_section_sha256": "376c49ad83b49e2ba0d84f5aaa5b0d14781199260f8bd3db7f8018fd89231836",
+          "percent_of_extracted_body": 1.42
+        }
+      ]
+    }
+  ]
+}

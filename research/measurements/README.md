@@ -90,12 +90,14 @@ paragraphs are nested inside its two records. Deliberate token-count and PDF-has
 mutations in temporary local fixtures were rejected; they did not modify the
 published measurements.
 
-## Five additional body/section examples
+## Additional and single-column body/section examples
 
-The complete body/section subset is now **seven papers**: the two pilot examples
-above plus the five below. The 32-paragraph/14-paper subset is unchanged. These
-are extraction estimates, not prose-only manuscript counts or comparable venue
-statistics. No distribution over all 128 analyses has been measured.
+The complete extracted body/section subset is now **twelve papers**: the two pilot
+examples above, the five earlier additions below, and five single-column additions (`P09`,
+`P118`, `P123`, `P134`, `P135`) in [single-column-sections.json](single-column-sections.json).
+The 32-paragraph/14-paper subset is unchanged. These are extraction estimates, not
+prose-only manuscript counts or comparable venue statistics. No distribution over all
+128 analyses has been measured.
 
 | Paper | Extracted body tokens | Main-section count | Extraction |
 |---|---:|---:|---|
@@ -126,3 +128,31 @@ The second compares the full generated metadata with the saved record. Both were
 replayed successfully on 2026-10-30. Private PDFs are intentionally not distributed;
 obtain the recorded source versions before replaying. Poppler changes may alter
 extraction, requiring investigation rather than blind record replacement.
+
+### Single-column protocol (P09, P118, P123, P134, P135)
+
+[Single-column records](single-column-sections.json) extend body/section measurements
+across conceptual, qualitative ethnographic, systematic literature review, assistive
+system, and quantitative labor-audit single-column PDFs using normalized `pdftotext` spans
+and disjoint page selectors verified against [research/corpus.json](../corpus.json):
+
+| Paper | Venue & route | Extracted body tokens | Main-section count | Extraction |
+|---|---|---:|---:|---|
+| P09-historicism | CSCW 2021 · conceptual | 7,438 | 5 | Disjoint normalized text spans |
+| P118-plant-care | DIS 2025 (OSF v1) · qualitative | 9,802 | 6 | Disjoint normalized text spans |
+| P123-digital-legacy | CSCW 2023 · review | 13,029 | 6 | Disjoint normalized text spans |
+| P134-chart4blind | IUI 2024 (arXiv v2) · artifact | 7,003 | 8 | Disjoint normalized text spans |
+| P135-invisible-labor | CSCW 2021 (arXiv v1) · quantitative | 12,419 | 6 | Disjoint normalized text spans |
+
+```sh
+python3 scripts/measure_single_column_sections.py --check research/measurements/single-column-sections.json
+```
+
+All five records trim top/bottom running headers, footers, page numbers, front matter,
+acknowledgments, and references via disjoint per-page character offsets (including split
+slices where `pdftotext` interleaves page numbers or author headers with `2 BACKGROUND`,
+`3.2 Field Study`, `5.4 Limitations`, or subfigure labels). Retain the boundary disclaimers
+in [single-column-sections.json](single-column-sections.json) and do not pool across the
+four extraction protocols (`counts.json`, `empirical-sections.json`,
+`additional-sections.json`, `single-column-sections.json`) without accounting for included
+tables, captions, and footnotes.

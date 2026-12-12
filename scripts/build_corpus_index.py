@@ -15,7 +15,8 @@ def render():
              'These links lead to public analytical notes; loading this index does not mean you have read those notes or the papers. '
              'The installed core skill works offline; linked evidence requires repository access or a network. '
              'Primary routes are navigation aids; the knowledge objects below preserve hybrids.\n\n'
-             'Section/body estimates: P03, P07, P61, P64, P80, P98, P102. '
+             'Section/body estimates (12 papers, 4 protocols): P03, P07, P09, P61, P64, P80, P98, P102, P118, P123, P134, P135. '
+             'Deep 4-level structure maps (S01–S20) span 11 structural families. '
              'Paragraph-length subset: 32 paragraphs in 14 papers; no universal paragraph target follows. '
              'See the [measurement protocols](https://github.com/Soohwan-Lee/HCI-Academic-Writing-Skills/blob/main/research/measurements/README.md).\n\n')
     for route in sorted({r['primary_writing_route'] for r in rows}):
