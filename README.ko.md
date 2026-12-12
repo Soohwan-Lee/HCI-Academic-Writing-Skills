@@ -236,10 +236,18 @@ sections/evaluation.tex:17 [hci_todo] [evidence] state whether cross-day recogni
 | 위계, 문단 역할, 문장 흐름 | [구조 지도 (`S01–S20`)](research/structure-maps/README.md) |
 | 논문 간 해석 | [종합](research/SYNTHESIS.md) · [코퍼스 색인](skills/hci-academic-writing/references/corpus-index.md) |
 | NLP · 시각화 코퍼스 분석 | [분석 보고서](research/ANALYSIS-REPORT.md) · [nlp-analysis.json](research/measurements/nlp-analysis.json): 원 논문의 규범이 아니라 분석 노트가 무엇을 강조하는지 기술 |
+| 구조 척추와 스킬의 근거 활용 | [척추 코딩](research/structure-maps/spines.json) · [척추 비교](research/measurements/structure-spines.json) · [스킬이 인용하는 논문](research/measurements/evidence-usage.json) |
 | 분량 관찰 | [측정](research/measurements/README.md): 본문·섹션 예시 12편(4개 프로토콜), 14편의 문단 32개 |
 | 결정과 리뷰 기록 | [현재 계획](docs/STRUCTURE-ANALYSIS-PLAN.md) · [리뷰 로그](docs/REVIEW-LOG.md) |
 
 교육용으로 의도적으로 고른 사례 모음이며, AI의 도움을 받아 분석하고 통합 과정에서 검토했습니다. 대표 표본이 아니며, 문단 길이나 섹션 비율을 규범으로 제시하지 않습니다.
+
+코퍼스 분석으로 추가로 알게 된 점과 그 한계는 다음과 같습니다([보고서](research/ANALYSIS-REPORT.md)).
+
+- **기여 경로는 구분되지만 고르지 않습니다.** 분석 노트 하나를 빼고 나머지로 학습했을 때, 단어만으로 그 노트의 경로를 균형 정확도 76%로 맞힙니다(경로 이름 단어를 빼면 65%, 우연 수준 12.5%). 방법론 노트는 구분되지 않고, 데이터셋·자원 노트는 경로 이름 단어 덕분에만 구분됩니다([견고성 점검](assets/robustness-checks.svg)).
+- **유사도 지도에는 표본 크기 효과가 섞여 있습니다.** 경로 중심 벡터의 유사도는 경로에 속한 노트 수가 많을수록 커집니다(Spearman 0.79). 그래서 작은 경로가 실제보다 멀어 보입니다.
+- **최상위 헤딩만 보면 차이가 가려집니다.** 구조 지도 20편 중 6편은 패밀리가 달라도 똑같이 도입–문헌–방법–결과–논의–결론 척추로 접힙니다. 패밀리로 최상위 척추를 예측할 수 없고(p = 0.33), 집필에 중요한 차이는 하위 섹션과 문단 수준에 있습니다([척추 코딩](assets/structure-spines.svg)).
+- **스킬은 128편 중 89편을 인용합니다.** 아티팩트와 질적 연구 노트의 활용 비율이 가장 낮고, 수상이 확인된 논문과 미확인 논문의 인용 비율은 같습니다([근거 활용](assets/evidence-usage.svg)).
 
 ## 어디까지 검증했나요?
 
@@ -297,6 +305,7 @@ CHI, CSCW, UIST, DIS, IUI 논문에서 나온 지침과 사례로, 시스템, �
 2. 더 많은 과제와 사람 채점자로 스킬 있음/없음 비교를 반복합니다.
 3. Codex와 Antigravity에서 실제 편집을 검증합니다.
 4. 현재 비통합 본문·섹션 예시 12편을 넘어 형식 간 비교 가능 측정을 보강한 뒤 정량 지침을 강화합니다.
+5. 아직 인용하지 않은 아티팩트·질적 연구 노트 24편에서 대조 사례를 더 끌어오고, 빠른 구조 선택표의 실제 동작을 검증합니다.
 
 진행 기준은 [현재 계획](docs/STRUCTURE-ANALYSIS-PLAN.md)에 기록합니다.
 
@@ -314,5 +323,7 @@ python3 -m unittest discover -s tests/install -v
 python3 -m unittest discover -s tests/latex-audit -v
 python3 scripts/build_corpus_index.py --check
 python3 scripts/analyze_corpus_nlp.py --check research/measurements/nlp-analysis.json
+python3 scripts/analyze_structure_spines.py --check research/measurements/structure-spines.json
+python3 scripts/analyze_evidence_usage.py --check research/measurements/evidence-usage.json
 python3 scripts/assets/build_analysis_visuals.py --check
 ```

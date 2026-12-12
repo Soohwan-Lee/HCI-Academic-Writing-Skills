@@ -236,10 +236,18 @@ The repository contains **128 full-text analytical notes**: CHI 41, CSCW 25, UIS
 | Hierarchy, paragraph roles and sentence flow | [Structure maps (`S01–S20`)](research/structure-maps/README.md) |
 | Cross-paper interpretation | [Synthesis](research/SYNTHESIS.md) · [corpus index](skills/hci-academic-writing/references/corpus-index.md) |
 | NLP & visual corpus analysis | [Analysis report](research/ANALYSIS-REPORT.md) · [nlp-analysis.json](research/measurements/nlp-analysis.json): describes what the analysis notes emphasize, not norms of the source papers |
+| Structure spines and skill evidence use | [Coded spines](research/structure-maps/spines.json) · [spine comparison](research/measurements/structure-spines.json) · [papers cited by the skill](research/measurements/evidence-usage.json) |
 | Length observations | [Measurements](research/measurements/README.md): 12 body/section examples across 4 protocols, 32 paragraphs in 14 papers |
 | Decisions and reviews | [Active plan](docs/STRUCTURE-ANALYSIS-PLAN.md) · [review log](docs/REVIEW-LOG.md) |
 
 This is a purposive teaching collection analyzed with AI assistance and reviewed during integration. It is not a representative sample, and it does not establish paragraph lengths or section ratios as norms.
+
+What the corpus analyses add, with their limits ([report](research/ANALYSIS-REPORT.md)):
+
+- **Routes are distinguishable, unevenly.** A held-out analysis note's route can be recovered from its words with 76% balanced accuracy (65% after removing route-label words; chance 12.5%). Method notes are not separable, and resource notes are separable only through label words ([robustness checks](assets/robustness-checks.svg)).
+- **Similarity maps carry a size effect.** Centroid similarity rises with route size (Spearman 0.79), so small routes look farther apart than they are.
+- **Top-level headings hide the contrasts.** Six of the 20 maps collapse to the same Opening–Literature–Method–Findings–Discussion–Conclusion spine across different families; family does not predict the top-level spine (p = 0.33). The differences that matter sit at subsection and paragraph level ([coded spines](assets/structure-spines.svg)).
+- **The skill draws on 89 of 128 notes.** Artifact and qualitative notes are used least in proportion; verified-award and unverified papers are cited at the same rate ([evidence use](assets/evidence-usage.svg)).
 
 ## What has been tested
 
@@ -297,6 +305,7 @@ You can write requests and notes in Korean. The agent drafts the manuscript text
 2. Repeat the with/without comparison with more cases and a human rater.
 3. Test live editing in Codex and Antigravity.
 4. Harmonize across formats and expand beyond the 12 non-pooled body/section examples before giving stronger quantitative guidance.
+5. Draw further contrasts from the 24 uncited artifact and qualitative notes, and behavior-test the quick architecture selector.
 
 The [active plan](docs/STRUCTURE-ANALYSIS-PLAN.md) tracks these gates.
 
@@ -314,5 +323,7 @@ python3 -m unittest discover -s tests/install -v
 python3 -m unittest discover -s tests/latex-audit -v
 python3 scripts/build_corpus_index.py --check
 python3 scripts/analyze_corpus_nlp.py --check research/measurements/nlp-analysis.json
+python3 scripts/analyze_structure_spines.py --check research/measurements/structure-spines.json
+python3 scripts/analyze_evidence_usage.py --check research/measurements/evidence-usage.json
 python3 scripts/assets/build_analysis_visuals.py --check
 ```

@@ -700,3 +700,22 @@ inspected and match real headings. Fixes from the review:
 
 Open (not changed): the new selector and eight architecture contrasts have no behavior test;
 motif regexes and the log-odds stoplist still need a label/topic ablation before further use.
+
+## Corpus analysis extensions after the independent review — 2026-12-12
+
+- **Robustness of note-level NLP** (`analyze_corpus_nlp.py`, `robustness`): leave-one-out
+  nearest-centroid route recovery reaches 76.3% balanced accuracy (permutation p = 0.001), 65.4%
+  without 24 route-label words; method notes are not separable and resource notes depend on label
+  words. Centroid similarity tracks route size (Spearman 0.79), so a size-neutral note-pair cosine
+  with within-route bootstrap was added. A first bootstrap of centroid cosine was discarded because
+  resampling with duplicates biases centroid cosine downward. Motif regexes were revised
+  (dependency without generic phrases; ethics split into reflexivity and power/harm vocabulary).
+- **Coded structure spines** (`spines.json`, `analyze_structure_spines.py`): single-analyst
+  role coding of S01–S20 top-level sections; 6/20 collapse to O-L-M-F-D-C and family does not
+  predict the top-level spine (p = 0.33).
+- **Skill evidence usage** (`analyze_evidence_usage.py`): 89/128 notes cited; artifact and
+  qualitative notes least used in proportion; award status does not change citation rate.
+- Three new SVGs (`robustness-checks`, `structure-spines`, `evidence-usage`) were rendered in
+  headless Chrome and inspected; bilingual READMEs, the analysis report (§4b, §5b, §5c) and
+  `assets/README.md` were updated. Not done: human validation of the spine coding and any
+  behavior test of these outputs as drafting aids.

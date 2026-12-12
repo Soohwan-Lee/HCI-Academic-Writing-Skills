@@ -158,3 +158,15 @@ four extraction protocols (`counts.json`, `empirical-sections.json`,
 tables, captions, and footnotes. For normalized 6-role visual comparisons alongside
 128-note NLP analytics, see [nlp-analysis.json](nlp-analysis.json) and the
 [NLP analysis report](../ANALYSIS-REPORT.md).
+
+## Derived analyses (not measurements of source papers)
+
+- [nlp-analysis.json](nlp-analysis.json) now includes `robustness`: leave-one-out route recovery
+  with a permutation baseline, a route-label ablation, size-neutral note-pair similarity with
+  bootstrap intervals, and label-ablated log-odds terms.
+- [structure-spines.json](structure-spines.json) compares the single-analyst role coding of the
+  `S01–S20` top-level sections in [../structure-maps/spines.json](../structure-maps/spines.json).
+- [evidence-usage.json](evidence-usage.json) maps which analyzed papers the skill files cite.
+
+These describe analysis notes, coded maps and the skill bundle. They add no PDF measurements
+and must not be read as venue frequencies or writing targets.
