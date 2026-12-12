@@ -348,7 +348,9 @@ has been behavior-tested as a drafting aid:
 6. **Outline comparison outside the skill:** [compare_outline.py](../scripts/compare_outline.py)
    reads a manuscript's `\section` headings, infers O/L/M/A/F/D/C roles and lists the closest
    `S01–S20` maps with their flows and the differences in order. It is a repository tool, not part
-   of the installed skill.
+   of the installed skill. [Validation on 55 arXiv sources](../docs/OUTLINE-TOOL-VALIDATION.md):
+   2.5% (tuning) and 8.6% (unseen) of titles unrecognized; 38/38 roles agree for the five mapped
+   papers with sources, which also informed the keyword revision.
 
 To reproduce all numbers and figures locally (requires `.local/papers/` PDFs for PDF hash
 checks; notes/JSON/SVGs verify offline):

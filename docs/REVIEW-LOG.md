@@ -733,5 +733,16 @@ motif regexes and the log-odds stoplist still need a label/topic ablation before
 - **Outline comparison** (`scripts/compare_outline.py`, 8 tests): keyword role inference for
   `\section` titles, include-following with cycle and outside-project guards, and ranked
   `S01–S20` matches with order differences. Repository tool only.
-- Not done: human validation of move and flow coding; testing the outline tool on real
-  manuscripts beyond fixtures.
+- Not done: human validation of move and flow coding.
+
+## Outline tool validation on arXiv sources — 2026-12-12
+
+- Ran `compare_outline.py` on 17 corpus arXiv sources and 38 unseen recent `cs.HC` manuscripts
+  ([record](OUTLINE-TOOL-VALIDATION.md)). Before revision: 37/38 roles agreed with hand coding for
+  five mapped papers (one unrecognized), 6.6% and 17.3% of titles unrecognized.
+- Revisions: added generic keywords found in the tuning set; from the unseen set, skipped
+  back-matter statements (AI-use disclosures, ethics statements, funding, data availability) and
+  treated sections after the first conclusion as appendices. After: 2.5% and 8.6% unrecognized;
+  the unseen figure is no longer strictly held-out. Three tests added (39 in total).
+- A ten-manuscript spot check found two wrong roles, both journal-style method subsections.
+- `sections.md`: replaced "your purpose" with "the paper's purpose".
