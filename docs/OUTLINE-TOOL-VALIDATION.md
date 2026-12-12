@@ -13,8 +13,10 @@ repository; the arXiv identifiers below let the run be repeated. The main file w
   P99 2410.15207, P100 2007.12841, P110 2603.00847, P115 2602.16853, P119 2101.04719,
   P125 2408.13166, P134 2403.06693, P135 2110.00169. (P89 2501.17099 offers only a PDF.)
   Five of these (S01, S03, S11, S12, S16) have hand-coded spines in
-  [spines.json](../research/structure-maps/spines.json). The other fifteen mapped papers have no
-  arXiv source that title search could find.
+  [spines.json](../research/structure-maps/spines.json). Of the other fifteen mapped papers, title
+  search returned no match for seven (P43, P62, P111, P112, P121, P123, P129); searches for the
+  remaining eight (P12, P44, P55, P68, P103, P122, P128, P132) failed under arXiv API rate limits
+  and were not retried, so some of them may have sources.
 - **Unseen set (39 manuscripts).** Recent primary-`cs.HC` submissions from the arXiv listing
   (offset 200), excluding PDF-only uploads: 2611.36961, 2611.37021, 2611.37484, 2611.37505,
   2611.38232, 2611.38380, 2611.38532, 2611.38626, 2611.38839, 2611.39021, 2611.39077,
