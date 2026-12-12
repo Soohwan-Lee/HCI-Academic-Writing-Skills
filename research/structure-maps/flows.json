@@ -1,0 +1,65 @@
+{
+  "status": "Condensed argumentative flow of each S01-S20 map (4-6 nodes), paraphrased from the map's hierarchy and dependency notes and the quick-selector separation. Editorial summary for navigation, not a template; roles use the codes in spines.json. Regenerate visuals and map blocks with scripts/assets/build_flow_atlas.py.",
+  "maps": [
+    {"id": "S01", "paper": "P125 Wheeler", "family": "artifact_capability", "nodes": [
+      ["Modes overview", "모드 개요", "A"], ["Workshop rationale", "워크숍 기반 근거", "M"], ["Implementation", "구현", "A"],
+      ["Capability evals", "역량별 평가", "F"], ["Diary & discussion", "일지 · 논의", "D"]]},
+    {"id": "S03", "paper": "P134 Chart4Blind", "family": "artifact_capability", "nodes": [
+      ["Need-finding interviews", "요구 발굴 인터뷰", "M"], ["Design principles", "설계 원칙", "A"], ["System walkthrough", "시스템 설명", "A"],
+      ["Creator + recipient evals", "제작자·수용자 평가", "F"], ["Limitations", "한계", "D"]]},
+    {"id": "S04", "paper": "P103 Devil's Advocate", "family": "empirical_comparison", "nodes": [
+      ["RQs & conditions", "연구 질문 · 조건", "M"], ["Treatment results", "처치 효과 결과", "F"], ["Process results", "과정 지표 결과", "F"],
+      ["Outcome puzzle", "결과 수수께끼 논의", "D"]]},
+    {"id": "S15", "paper": "P55 Understanding Touch", "family": "empirical_comparison", "nodes": [
+      ["Model preview", "모델 미리보기", "O"], ["Step 1 interviews", "1단계 인터뷰", "F"], ["Candidate models", "후보 모델", "A"],
+      ["Step 3 elimination", "3단계 가설 소거", "F"], ["Fresh validation", "새 장치 검증", "F"], ["Engineering implications", "공학적 함의", "D"]]},
+    {"id": "S05", "paper": "P129 Porous by Design", "family": "situated_sociotechnical", "nodes": [
+      ["Interview methods", "인터뷰 방법", "M"], ["Findings by relationship", "관계별 결과", "F"], ["Surveillance & isolation", "감시 · 고립 긴장", "F"],
+      ["Relational lens", "관계적 관점", "D"], ["Design responsibility", "설계 책임", "D"]]},
+    {"id": "S16", "paper": "P16 Dataset Politics", "family": "situated_sociotechnical", "nodes": [
+      ["Positionality & sampling", "위치성 · 표집", "M"], ["Document anatomy", "문서 구조 분석", "F"], ["Cross-corpus themes", "코퍼스 횡단 주제", "F"],
+      ["Value tensions", "가치 긴장 · 반례", "D"], ["Recommendations", "실천 권고", "D"]]},
+    {"id": "S02", "paper": "P128 Design Bookkeeping", "family": "design_rtd", "nodes": [
+      ["Installation context", "설치물 맥락", "A"], ["Situated collaboration", "협업 과정", "M"], ["Ledger lens", "장부 관점", "L"],
+      ["Six visual cases", "시각 사례 6개", "A"], ["Cross-case themes", "사례 횡단 주제", "D"]]},
+    {"id": "S13", "paper": "P43 Mechanical Sympathy", "family": "design_rtd", "nodes": [
+      ["Stance & literature", "입장 · 문헌", "L"], ["First-person method", "1인칭 방법", "M"], ["Design case", "디자인 사례", "A"],
+      ["Qualities + extensions", "성질 · 확장", "A"], ["Horizontal grounding", "수평적 근거화", "D"]]},
+    {"id": "S14", "paper": "P44 Morse Things", "family": "design_rtd", "nodes": [
+      ["Counterfactual framing", "반사실적 문제 설정", "O"], ["Morse Things artifact", "Morse Things 사물", "A"], ["Home priming", "가정 내 프라이밍", "M"],
+      ["Group workshop", "그룹 워크숍", "M"], ["Dialectical themes", "변증법적 주제", "F"], ["Philosophical discussion", "철학적 논의", "D"]]},
+    {"id": "S09", "paper": "P112 Turkopticon", "family": "participatory_action", "nodes": [
+      ["Method & stance", "방법 · 입장", "M"], ["Labor background", "노동 배경", "L"], ["Socio-technical system", "사회기술 시스템", "A"],
+      ["Maintenance & repair", "유지 · 보수", "D"], ["Ambivalent success", "양가적 성공", "D"]]},
+    {"id": "S12", "paper": "P119 Social Transparency", "family": "conceptual_theoretical", "nodes": [
+      ["Concept lineage", "개념 계보", "L"], ["Scenario design", "시나리오 설계", "A"], ["Interview study", "인터뷰 연구", "M"],
+      ["Interpreted contexts", "해석된 맥락", "F"], ["Conceptual account", "개념적 설명", "D"]]},
+    {"id": "S19", "paper": "P68 What Is Interaction?", "family": "conceptual_theoretical", "nodes": [
+      ["Definitional gap", "정의의 공백", "L"], ["Seven-concept matrix", "7개 개념 비교표", "A"], ["What concepts do", "개념의 쓰임", "A"],
+      ["Neutral meta-lens", "중립적 메타 관점", "A"], ["Blind spots", "공통 맹점", "A"], ["Constructive power", "구성력 딜레마", "A"]]},
+    {"id": "S08", "paper": "P111 Non-design", "family": "critical_normative_historical", "nodes": [
+      ["Field tendency", "분야의 경향", "O"], ["Low/no-tech question", "저·무기술 질문", "A"], ["Harm over benefit", "이익보다 큰 해악", "A"],
+      ["Problem transformation", "문제의 변형", "A"], ["Reframed stance", "재구성된 입장", "D"], ["Practice arguments", "실천 논증", "D"]]},
+    {"id": "S11", "paper": "P115 Genealogy", "family": "critical_normative_historical", "nodes": [
+      ["Archive & positionality", "아카이브 · 위치성", "M"], ["Four eras", "네 시대", "F"], ["Cross-era dimensions", "시대 횡단 차원", "F"],
+      ["Implications", "함의", "D"], ["Method reflection", "방법 성찰", "D"]]},
+    {"id": "S07", "paper": "P121 Criteria Audit", "family": "method_measurement", "nodes": [
+      ["Reporting gap", "보고 관행의 공백", "L"], ["Criteria design", "기준 설계", "A"], ["Audit method", "감사 방법", "M"],
+      ["Audit results", "감사 결과", "F"], ["Screening tool", "선별 도구", "A"], ["Discussion", "논의", "D"]]},
+    {"id": "S20", "paper": "P12 Toolkit Evaluation", "family": "method_measurement", "nodes": [
+      ["Toolkit goals G1-G5", "툴킷 목표 G1–G5", "L"], ["68-paper sample", "논문 68편 표본", "M"], ["Prevalence tables", "빈도 표", "F"],
+      ["4 strategies x 4 beats", "4전략 × 4단계 서술", "F"], ["Removal test", "제거 시험", "D"]]},
+    {"id": "S10", "paper": "P132 UICrit", "family": "resource_benchmark", "nodes": [
+      ["Collection & schema", "수집 · 스키마", "A"], ["Characterization", "데이터 특성 분석", "F"], ["Region task", "영역 과제", "F"],
+      ["Whole-screen task", "전체 화면 과제", "F"], ["Limits & reuse", "한계 · 재사용", "D"]]},
+    {"id": "S06", "paper": "P123 Digital Legacy", "family": "literature_synthesis", "nodes": [
+      ["Review method", "리뷰 방법", "M"], ["Thematic findings", "주제별 결과", "F"], ["Lifecycle model", "생애주기 모델", "A"],
+      ["Multi-actor & time", "다주체 · 시간성", "D"], ["Research agenda", "연구 의제", "D"]]},
+    {"id": "S17", "paper": "P122 Queer HCI", "family": "literature_synthesis", "nodes": [
+      ["Language policy", "용어 정책", "L"], ["Corpus & positionality", "코퍼스 · 위치성", "M"], ["Timeline", "시기별 추이", "F"],
+      ["Peripheral discourse", "주변적 담론", "F"], ["Focal genres", "핵심 장르", "F"], ["Provocations & recs", "도발 · 권고", "D"]]},
+    {"id": "S18", "paper": "P62 Fitts' XR Review", "family": "literature_synthesis", "nodes": [
+      ["Formal equations", "수식 정의", "L"], ["PRISMA & merge rules", "PRISMA · 병합 규칙", "M"], ["Risk of bias", "편향 위험", "M"],
+      ["Facet distributions", "요인별 분포", "F"], ["Comparability recs", "비교 가능성 권고", "D"], ["Checklist", "체크리스트", "D"]]}
+  ]
+}

@@ -5,6 +5,15 @@ organization from proposed writing guidance. A completed paper note is not
 necessarily a completed map, and a map can cover selected subsections rather than
 every paragraph in a manuscript. See the [active plan](../../docs/STRUCTURE-ANALYSIS-PLAN.md).
 
+Each map opens with a generated **Flow at a glance** diagram (Mermaid, rendered on GitHub). The
+condensed flows live in [flows.json](flows.json) and also feed the atlas below; regenerate both
+with `python3 scripts/assets/build_flow_atlas.py`.
+
+![Contribution flow atlas of S01–S20 grouped by structural family](../../assets/contribution-flows-en.svg)
+
+Korean version: [contribution-flows-ko.svg](../../assets/contribution-flows-ko.svg). Heading-level
+spines and their comparison: [structure-spines.svg](../../assets/structure-spines.svg).
+
 | Map | Contribution/form | Hierarchy | Complete local paragraph maps | Sentence maps |
 |---|---|---|---|---|
 | [S01 Wheeler](S01-wheeler.md) | Capability-led artifact with participatory refinement | Main sections and nested evaluation/rationale | Four ideation subsections | Two paragraphs |

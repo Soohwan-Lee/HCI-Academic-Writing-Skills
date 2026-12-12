@@ -1,0 +1,452 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 926" width="1200" height="926" role="img" aria-labelledby="title desc">
+  <title id="title">Contribution Flow Atlas: Argument Paths in the 20 Structure Maps (S01–S20)</title>
+  <desc id="desc">Each row condenses one paper&#x27;s argument into 4–6 steps; colour marks functional role, and rows in a family show within-family contrasts.</desc>
+  <defs>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="12" r="1.1" fill="#dfd9cd"/>
+    </pattern>
+  </defs>
+  <rect x="0" y="0" width="1200" height="926" rx="20" fill="#f7f5ef" stroke="#dedad0" stroke-width="1.5"/>
+  <rect x="16" y="16" width="1168" height="894" rx="14" fill="url(#dots)" opacity="0.55"/>
+  <rect x="40" y="28" width="300" height="24" rx="12" fill="#e7f3ef" stroke="#9cc9bb" stroke-width="1"/>
+  <text x="190.0" y="44.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="11" font-weight="700" fill="#0f5f53" text-anchor="middle">CONDITIONAL STARTING POINTS · NOT TEMPLATES</text>
+  <text x="40.0" y="82.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="22" font-weight="700" fill="#1c2128" text-anchor="start">Contribution Flow Atlas: Argument Paths in the 20 Structure Maps (S01–S20)</text>
+  <text x="40.0" y="106.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="12.5" font-weight="400" fill="#4d5562" text-anchor="start">Each row condenses one paper&#x27;s argument into 4–6 steps; colour marks functional role, and rows in a family show within-family contrasts.</text>
+  <rect x="40" y="124" width="14" height="14" rx="3" fill="#64748b"/>
+  <text x="60.0" y="135.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="11" font-weight="600" fill="#4d5562" text-anchor="start">Opening</text>
+  <rect x="122.19999999999999" y="124" width="14" height="14" rx="3" fill="#0369a1"/>
+  <text x="142.2" y="135.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="11" font-weight="600" fill="#4d5562" text-anchor="start">Literature</text>
+  <rect x="224.2" y="124" width="14" height="14" rx="3" fill="#0f766e"/>
+  <text x="244.2" y="135.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="11" font-weight="600" fill="#4d5562" text-anchor="start">Method</text>
+  <rect x="299.79999999999995" y="124" width="14" height="14" rx="3" fill="#1d4ed8"/>
+  <text x="319.8" y="135.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="11" font-weight="600" fill="#4d5562" text-anchor="start">Artifact / concept</text>
+  <rect x="454.59999999999997" y="124" width="14" height="14" rx="3" fill="#b45309"/>
+  <text x="474.6" y="135.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="11" font-weight="600" fill="#4d5562" text-anchor="start">Findings</text>
+  <rect x="543.4" y="124" width="14" height="14" rx="3" fill="#6d28d9"/>
+  <text x="563.4" y="135.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="11" font-weight="600" fill="#4d5562" text-anchor="start">Discussion</text>
+  <rect x="40" y="154" width="1120" height="710" rx="14" fill="#fcfbf7" stroke="#dfd9cd" stroke-width="1.2"/>
+  <text x="58.0" y="185.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10" font-weight="700" fill="#68707d" text-anchor="start">Artifact / capability</text>
+  <text x="58.0" y="199.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="11" font-weight="700" fill="#1c2128" text-anchor="start">S01 · P125 Wheeler</text>
+  <rect x="262" y="178" width="134" height="24" rx="6" fill="#1d4ed8" opacity="0.92"/>
+  <text x="329.0" y="194.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.2" font-weight="600" fill="#ffffff" text-anchor="middle">Modes overview</text>
+  <path d="M399 190 L410 190" stroke="#8a8f98" stroke-width="1.4"/>
+  <path d="M410 186 L415 190 L410 194 Z" fill="#8a8f98"/>
+  <rect x="415" y="178" width="134" height="24" rx="6" fill="#0f766e" opacity="0.92"/>
+  <text x="482.0" y="194.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.2" font-weight="600" fill="#ffffff" text-anchor="middle">Workshop rationale</text>
+  <path d="M552 190 L563 190" stroke="#8a8f98" stroke-width="1.4"/>
+  <path d="M563 186 L568 190 L563 194 Z" fill="#8a8f98"/>
+  <rect x="568" y="178" width="134" height="24" rx="6" fill="#1d4ed8" opacity="0.92"/>
+  <text x="635.0" y="194.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.2" font-weight="600" fill="#ffffff" text-anchor="middle">Implementation</text>
+  <path d="M705 190 L716 190" stroke="#8a8f98" stroke-width="1.4"/>
+  <path d="M716 186 L721 190 L716 194 Z" fill="#8a8f98"/>
+  <rect x="721" y="178" width="134" height="24" rx="6" fill="#b45309" opacity="0.92"/>
+  <text x="788.0" y="194.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.2" font-weight="600" fill="#ffffff" text-anchor="middle">Capability evals</text>
+  <path d="M858 190 L869 190" stroke="#8a8f98" stroke-width="1.4"/>
+  <path d="M869 186 L874 190 L869 194 Z" fill="#8a8f98"/>
+  <rect x="874" y="178" width="134" height="24" rx="6" fill="#6d28d9" opacity="0.92"/>
+  <text x="941.0" y="194.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.2" font-weight="600" fill="#ffffff" text-anchor="middle">Diary &amp; discussion</text>
+  <text x="58.0" y="233.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="11" font-weight="700" fill="#1c2128" text-anchor="start">S03 · P134 Chart4Blind</text>
+  <rect x="262" y="212" width="134" height="24" rx="6" fill="#0f766e" opacity="0.92"/>
+  <text x="329.0" y="228.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.2" font-weight="600" fill="#ffffff" text-anchor="middle">Need-finding interviews</text>
+  <path d="M399 224 L410 224" stroke="#8a8f98" stroke-width="1.4"/>
+  <path d="M410 220 L415 224 L410 228 Z" fill="#8a8f98"/>
+  <rect x="415" y="212" width="134" height="24" rx="6" fill="#1d4ed8" opacity="0.92"/>
+  <text x="482.0" y="228.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.2" font-weight="600" fill="#ffffff" text-anchor="middle">Design principles</text>
+  <path d="M552 224 L563 224" stroke="#8a8f98" stroke-width="1.4"/>
+  <path d="M563 220 L568 224 L563 228 Z" fill="#8a8f98"/>
+  <rect x="568" y="212" width="134" height="24" rx="6" fill="#1d4ed8" opacity="0.92"/>
+  <text x="635.0" y="228.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.2" font-weight="600" fill="#ffffff" text-anchor="middle">System walkthrough</text>
+  <path d="M705 224 L716 224" stroke="#8a8f98" stroke-width="1.4"/>
+  <path d="M716 220 L721 224 L716 228 Z" fill="#8a8f98"/>
+  <rect x="721" y="212" width="134" height="24" rx="6" fill="#b45309" opacity="0.92"/>
+  <text x="788.0" y="228.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.2" font-weight="600" fill="#ffffff" text-anchor="middle">Creator + recipient evals</text>
+  <path d="M858 224 L869 224" stroke="#8a8f98" stroke-width="1.4"/>
+  <path d="M869 220 L874 224 L869 228 Z" fill="#8a8f98"/>
+  <rect x="874" y="212" width="134" height="24" rx="6" fill="#6d28d9" opacity="0.92"/>
+  <text x="941.0" y="228.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.2" font-weight="600" fill="#ffffff" text-anchor="middle">Limitations</text>
+  <line x1="56" y1="240" x2="1144" y2="240" stroke="#dfd9cd" stroke-width="1"/>
+  <text x="58.0" y="253.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10" font-weight="700" fill="#68707d" text-anchor="start">Empirical / sequential</text>
+  <text x="58.0" y="267.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="11" font-weight="700" fill="#1c2128" text-anchor="start">S04 · P103 Devil&#x27;s Advocate</text>
+  <rect x="262" y="246" width="134" height="24" rx="6" fill="#0f766e" opacity="0.92"/>
+  <text x="329.0" y="262.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.2" font-weight="600" fill="#ffffff" text-anchor="middle">RQs &amp; conditions</text>
+  <path d="M399 258 L410 258" stroke="#8a8f98" stroke-width="1.4"/>
+  <path d="M410 254 L415 258 L410 262 Z" fill="#8a8f98"/>
+  <rect x="415" y="246" width="134" height="24" rx="6" fill="#b45309" opacity="0.92"/>
+  <text x="482.0" y="262.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.2" font-weight="600" fill="#ffffff" text-anchor="middle">Treatment results</text>
+  <path d="M552 258 L563 258" stroke="#8a8f98" stroke-width="1.4"/>
+  <path d="M563 254 L568 258 L563 262 Z" fill="#8a8f98"/>
+  <rect x="568" y="246" width="134" height="24" rx="6" fill="#b45309" opacity="0.92"/>
+  <text x="635.0" y="262.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.2" font-weight="600" fill="#ffffff" text-anchor="middle">Process results</text>
+  <path d="M705 258 L716 258" stroke="#8a8f98" stroke-width="1.4"/>
+  <path d="M716 254 L721 258 L716 262 Z" fill="#8a8f98"/>
+  <rect x="721" y="246" width="134" height="24" rx="6" fill="#6d28d9" opacity="0.92"/>
+  <text x="788.0" y="262.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.2" font-weight="600" fill="#ffffff" text-anchor="middle">Outcome puzzle</text>
+  <text x="58.0" y="301.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="11" font-weight="700" fill="#1c2128" text-anchor="start">S15 · P55 Understanding Touch</text>
+  <rect x="262" y="280" width="134" height="24" rx="6" fill="#64748b" opacity="0.92"/>
+  <text x="329.0" y="296.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.2" font-weight="600" fill="#ffffff" text-anchor="middle">Model preview</text>
+  <path d="M399 292 L410 292" stroke="#8a8f98" stroke-width="1.4"/>
+  <path d="M410 288 L415 292 L410 296 Z" fill="#8a8f98"/>
+  <rect x="415" y="280" width="134" height="24" rx="6" fill="#b45309" opacity="0.92"/>
+  <text x="482.0" y="296.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.2" font-weight="600" fill="#ffffff" text-anchor="middle">Step 1 interviews</text>
+  <path d="M552 292 L563 292" stroke="#8a8f98" stroke-width="1.4"/>
+  <path d="M563 288 L568 292 L563 296 Z" fill="#8a8f98"/>
+  <rect x="568" y="280" width="134" height="24" rx="6" fill="#1d4ed8" opacity="0.92"/>
+  <text x="635.0" y="296.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.2" font-weight="600" fill="#ffffff" text-anchor="middle">Candidate models</text>
+  <path d="M705 292 L716 292" stroke="#8a8f98" stroke-width="1.4"/>
+  <path d="M716 288 L721 292 L716 296 Z" fill="#8a8f98"/>
+  <rect x="721" y="280" width="134" height="24" rx="6" fill="#b45309" opacity="0.92"/>
+  <text x="788.0" y="296.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.2" font-weight="600" fill="#ffffff" text-anchor="middle">Step 3 elimination</text>
+  <path d="M858 292 L869 292" stroke="#8a8f98" stroke-width="1.4"/>
+  <path d="M869 288 L874 292 L869 296 Z" fill="#8a8f98"/>
+  <rect x="874" y="280" width="134" height="24" rx="6" fill="#b45309" opacity="0.92"/>
+  <text x="941.0" y="296.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.2" font-weight="600" fill="#ffffff" text-anchor="middle">Fresh validation</text>
+  <path d="M1011 292 L1022 292" stroke="#8a8f98" stroke-width="1.4"/>
+  <path d="M1022 288 L1027 292 L1022 296 Z" fill="#8a8f98"/>
+  <rect x="1027" y="280" width="134" height="24" rx="6" fill="#6d28d9" opacity="0.92"/>
+  <text x="1094.0" y="296.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.2" font-weight="600" fill="#ffffff" text-anchor="middle">Engineering implications</text>
+  <line x1="56" y1="308" x2="1144" y2="308" stroke="#dfd9cd" stroke-width="1"/>
+  <text x="58.0" y="321.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10" font-weight="700" fill="#68707d" text-anchor="start">Situated / documentary</text>
+  <text x="58.0" y="335.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="11" font-weight="700" fill="#1c2128" text-anchor="start">S05 · P129 Porous by Design</text>
+  <rect x="262" y="314" width="134" height="24" rx="6" fill="#0f766e" opacity="0.92"/>
+  <text x="329.0" y="330.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.2" font-weight="600" fill="#ffffff" text-anchor="middle">Interview methods</text>
+  <path d="M399 326 L410 326" stroke="#8a8f98" stroke-width="1.4"/>
+  <path d="M410 322 L415 326 L410 330 Z" fill="#8a8f98"/>
+  <rect x="415" y="314" width="134" height="24" rx="6" fill="#b45309" opacity="0.92"/>
+  <text x="482.0" y="330.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.2" font-weight="600" fill="#ffffff" text-anchor="middle">Findings by relationship</text>
+  <path d="M552 326 L563 326" stroke="#8a8f98" stroke-width="1.4"/>
+  <path d="M563 322 L568 326 L563 330 Z" fill="#8a8f98"/>
+  <rect x="568" y="314" width="134" height="24" rx="6" fill="#b45309" opacity="0.92"/>
+  <text x="635.0" y="330.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.2" font-weight="600" fill="#ffffff" text-anchor="middle">Surveillance &amp; isolation</text>
+  <path d="M705 326 L716 326" stroke="#8a8f98" stroke-width="1.4"/>
+  <path d="M716 322 L721 326 L716 330 Z" fill="#8a8f98"/>
+  <rect x="721" y="314" width="134" height="24" rx="6" fill="#6d28d9" opacity="0.92"/>
+  <text x="788.0" y="330.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.2" font-weight="600" fill="#ffffff" text-anchor="middle">Relational lens</text>
+  <path d="M858 326 L869 326" stroke="#8a8f98" stroke-width="1.4"/>
+  <path d="M869 322 L874 326 L869 330 Z" fill="#8a8f98"/>
+  <rect x="874" y="314" width="134" height="24" rx="6" fill="#6d28d9" opacity="0.92"/>
+  <text x="941.0" y="330.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.2" font-weight="600" fill="#ffffff" text-anchor="middle">Design responsibility</text>
+  <text x="58.0" y="369.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="11" font-weight="700" fill="#1c2128" text-anchor="start">S16 · P16 Dataset Politics</text>
+  <rect x="262" y="348" width="134" height="24" rx="6" fill="#0f766e" opacity="0.92"/>
+  <text x="329.0" y="364.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.2" font-weight="600" fill="#ffffff" text-anchor="middle">Positionality &amp; sampling</text>
+  <path d="M399 360 L410 360" stroke="#8a8f98" stroke-width="1.4"/>
+  <path d="M410 356 L415 360 L410 364 Z" fill="#8a8f98"/>
+  <rect x="415" y="348" width="134" height="24" rx="6" fill="#b45309" opacity="0.92"/>
+  <text x="482.0" y="364.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.2" font-weight="600" fill="#ffffff" text-anchor="middle">Document anatomy</text>
+  <path d="M552 360 L563 360" stroke="#8a8f98" stroke-width="1.4"/>
+  <path d="M563 356 L568 360 L563 364 Z" fill="#8a8f98"/>
+  <rect x="568" y="348" width="134" height="24" rx="6" fill="#b45309" opacity="0.92"/>
+  <text x="635.0" y="364.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.2" font-weight="600" fill="#ffffff" text-anchor="middle">Cross-corpus themes</text>
+  <path d="M705 360 L716 360" stroke="#8a8f98" stroke-width="1.4"/>
+  <path d="M716 356 L721 360 L716 364 Z" fill="#8a8f98"/>
+  <rect x="721" y="348" width="134" height="24" rx="6" fill="#6d28d9" opacity="0.92"/>
+  <text x="788.0" y="364.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.2" font-weight="600" fill="#ffffff" text-anchor="middle">Value tensions</text>
+  <path d="M858 360 L869 360" stroke="#8a8f98" stroke-width="1.4"/>
+  <path d="M869 356 L874 360 L869 364 Z" fill="#8a8f98"/>
+  <rect x="874" y="348" width="134" height="24" rx="6" fill="#6d28d9" opacity="0.92"/>
+  <text x="941.0" y="364.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.2" font-weight="600" fill="#ffffff" text-anchor="middle">Recommendations</text>
+  <line x1="56" y1="376" x2="1144" y2="376" stroke="#dfd9cd" stroke-width="1"/>
+  <text x="58.0" y="389.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10" font-weight="700" fill="#68707d" text-anchor="start">Design / RtD</text>
+  <text x="58.0" y="403.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="11" font-weight="700" fill="#1c2128" text-anchor="start">S02 · P128 Design Bookkeeping</text>
+  <rect x="262" y="382" width="134" height="24" rx="6" fill="#1d4ed8" opacity="0.92"/>
+  <text x="329.0" y="398.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.2" font-weight="600" fill="#ffffff" text-anchor="middle">Installation context</text>
+  <path d="M399 394 L410 394" stroke="#8a8f98" stroke-width="1.4"/>
+  <path d="M410 390 L415 394 L410 398 Z" fill="#8a8f98"/>
+  <rect x="415" y="382" width="134" height="24" rx="6" fill="#0f766e" opacity="0.92"/>
+  <text x="482.0" y="398.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.2" font-weight="600" fill="#ffffff" text-anchor="middle">Situated collaboration</text>
+  <path d="M552 394 L563 394" stroke="#8a8f98" stroke-width="1.4"/>
+  <path d="M563 390 L568 394 L563 398 Z" fill="#8a8f98"/>
+  <rect x="568" y="382" width="134" height="24" rx="6" fill="#0369a1" opacity="0.92"/>
+  <text x="635.0" y="398.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.2" font-weight="600" fill="#ffffff" text-anchor="middle">Ledger lens</text>
+  <path d="M705 394 L716 394" stroke="#8a8f98" stroke-width="1.4"/>
+  <path d="M716 390 L721 394 L716 398 Z" fill="#8a8f98"/>
+  <rect x="721" y="382" width="134" height="24" rx="6" fill="#1d4ed8" opacity="0.92"/>
+  <text x="788.0" y="398.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.2" font-weight="600" fill="#ffffff" text-anchor="middle">Six visual cases</text>
+  <path d="M858 394 L869 394" stroke="#8a8f98" stroke-width="1.4"/>
+  <path d="M869 390 L874 394 L869 398 Z" fill="#8a8f98"/>
+  <rect x="874" y="382" width="134" height="24" rx="6" fill="#6d28d9" opacity="0.92"/>
+  <text x="941.0" y="398.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.2" font-weight="600" fill="#ffffff" text-anchor="middle">Cross-case themes</text>
+  <text x="58.0" y="437.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="11" font-weight="700" fill="#1c2128" text-anchor="start">S13 · P43 Mechanical Sympathy</text>
+  <rect x="262" y="416" width="134" height="24" rx="6" fill="#0369a1" opacity="0.92"/>
+  <text x="329.0" y="432.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.2" font-weight="600" fill="#ffffff" text-anchor="middle">Stance &amp; literature</text>
+  <path d="M399 428 L410 428" stroke="#8a8f98" stroke-width="1.4"/>
+  <path d="M410 424 L415 428 L410 432 Z" fill="#8a8f98"/>
+  <rect x="415" y="416" width="134" height="24" rx="6" fill="#0f766e" opacity="0.92"/>
+  <text x="482.0" y="432.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.2" font-weight="600" fill="#ffffff" text-anchor="middle">First-person method</text>
+  <path d="M552 428 L563 428" stroke="#8a8f98" stroke-width="1.4"/>
+  <path d="M563 424 L568 428 L563 432 Z" fill="#8a8f98"/>
+  <rect x="568" y="416" width="134" height="24" rx="6" fill="#1d4ed8" opacity="0.92"/>
+  <text x="635.0" y="432.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.2" font-weight="600" fill="#ffffff" text-anchor="middle">Design case</text>
+  <path d="M705 428 L716 428" stroke="#8a8f98" stroke-width="1.4"/>
+  <path d="M716 424 L721 428 L716 432 Z" fill="#8a8f98"/>
+  <rect x="721" y="416" width="134" height="24" rx="6" fill="#1d4ed8" opacity="0.92"/>
+  <text x="788.0" y="432.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.2" font-weight="600" fill="#ffffff" text-anchor="middle">Qualities + extensions</text>
+  <path d="M858 428 L869 428" stroke="#8a8f98" stroke-width="1.4"/>
+  <path d="M869 424 L874 428 L869 432 Z" fill="#8a8f98"/>
+  <rect x="874" y="416" width="134" height="24" rx="6" fill="#6d28d9" opacity="0.92"/>
+  <text x="941.0" y="432.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.2" font-weight="600" fill="#ffffff" text-anchor="middle">Horizontal grounding</text>
+  <text x="58.0" y="471.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="11" font-weight="700" fill="#1c2128" text-anchor="start">S14 · P44 Morse Things</text>
+  <rect x="262" y="450" width="134" height="24" rx="6" fill="#64748b" opacity="0.92"/>
+  <text x="329.0" y="466.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.2" font-weight="600" fill="#ffffff" text-anchor="middle">Counterfactual framing</text>
+  <path d="M399 462 L410 462" stroke="#8a8f98" stroke-width="1.4"/>
+  <path d="M410 458 L415 462 L410 466 Z" fill="#8a8f98"/>
+  <rect x="415" y="450" width="134" height="24" rx="6" fill="#1d4ed8" opacity="0.92"/>
+  <text x="482.0" y="466.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.2" font-weight="600" fill="#ffffff" text-anchor="middle">Morse Things artifact</text>
+  <path d="M552 462 L563 462" stroke="#8a8f98" stroke-width="1.4"/>
+  <path d="M563 458 L568 462 L563 466 Z" fill="#8a8f98"/>
+  <rect x="568" y="450" width="134" height="24" rx="6" fill="#0f766e" opacity="0.92"/>
+  <text x="635.0" y="466.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.2" font-weight="600" fill="#ffffff" text-anchor="middle">Home priming</text>
+  <path d="M705 462 L716 462" stroke="#8a8f98" stroke-width="1.4"/>
+  <path d="M716 458 L721 462 L716 466 Z" fill="#8a8f98"/>
+  <rect x="721" y="450" width="134" height="24" rx="6" fill="#0f766e" opacity="0.92"/>
+  <text x="788.0" y="466.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.2" font-weight="600" fill="#ffffff" text-anchor="middle">Group workshop</text>
+  <path d="M858 462 L869 462" stroke="#8a8f98" stroke-width="1.4"/>
+  <path d="M869 458 L874 462 L869 466 Z" fill="#8a8f98"/>
+  <rect x="874" y="450" width="134" height="24" rx="6" fill="#b45309" opacity="0.92"/>
+  <text x="941.0" y="466.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.2" font-weight="600" fill="#ffffff" text-anchor="middle">Dialectical themes</text>
+  <path d="M1011 462 L1022 462" stroke="#8a8f98" stroke-width="1.4"/>
+  <path d="M1022 458 L1027 462 L1022 466 Z" fill="#8a8f98"/>
+  <rect x="1027" y="450" width="134" height="24" rx="6" fill="#6d28d9" opacity="0.92"/>
+  <text x="1094.0" y="466.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.2" font-weight="600" fill="#ffffff" text-anchor="middle">Philosophical discussion</text>
+  <line x1="56" y1="478" x2="1144" y2="478" stroke="#dfd9cd" stroke-width="1"/>
+  <text x="58.0" y="491.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10" font-weight="700" fill="#68707d" text-anchor="start">Participatory / action</text>
+  <text x="58.0" y="505.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="11" font-weight="700" fill="#1c2128" text-anchor="start">S09 · P112 Turkopticon</text>
+  <rect x="262" y="484" width="134" height="24" rx="6" fill="#0f766e" opacity="0.92"/>
+  <text x="329.0" y="500.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.2" font-weight="600" fill="#ffffff" text-anchor="middle">Method &amp; stance</text>
+  <path d="M399 496 L410 496" stroke="#8a8f98" stroke-width="1.4"/>
+  <path d="M410 492 L415 496 L410 500 Z" fill="#8a8f98"/>
+  <rect x="415" y="484" width="134" height="24" rx="6" fill="#0369a1" opacity="0.92"/>
+  <text x="482.0" y="500.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.2" font-weight="600" fill="#ffffff" text-anchor="middle">Labor background</text>
+  <path d="M552 496 L563 496" stroke="#8a8f98" stroke-width="1.4"/>
+  <path d="M563 492 L568 496 L563 500 Z" fill="#8a8f98"/>
+  <rect x="568" y="484" width="134" height="24" rx="6" fill="#1d4ed8" opacity="0.92"/>
+  <text x="635.0" y="500.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.2" font-weight="600" fill="#ffffff" text-anchor="middle">Socio-technical system</text>
+  <path d="M705 496 L716 496" stroke="#8a8f98" stroke-width="1.4"/>
+  <path d="M716 492 L721 496 L716 500 Z" fill="#8a8f98"/>
+  <rect x="721" y="484" width="134" height="24" rx="6" fill="#6d28d9" opacity="0.92"/>
+  <text x="788.0" y="500.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.2" font-weight="600" fill="#ffffff" text-anchor="middle">Maintenance &amp; repair</text>
+  <path d="M858 496 L869 496" stroke="#8a8f98" stroke-width="1.4"/>
+  <path d="M869 492 L874 496 L869 500 Z" fill="#8a8f98"/>
+  <rect x="874" y="484" width="134" height="24" rx="6" fill="#6d28d9" opacity="0.92"/>
+  <text x="941.0" y="500.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.2" font-weight="600" fill="#ffffff" text-anchor="middle">Ambivalent success</text>
+  <line x1="56" y1="512" x2="1144" y2="512" stroke="#dfd9cd" stroke-width="1"/>
+  <text x="58.0" y="525.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10" font-weight="700" fill="#68707d" text-anchor="start">Conceptual</text>
+  <text x="58.0" y="539.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="11" font-weight="700" fill="#1c2128" text-anchor="start">S12 · P119 Social Transparency</text>
+  <rect x="262" y="518" width="134" height="24" rx="6" fill="#0369a1" opacity="0.92"/>
+  <text x="329.0" y="534.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.2" font-weight="600" fill="#ffffff" text-anchor="middle">Concept lineage</text>
+  <path d="M399 530 L410 530" stroke="#8a8f98" stroke-width="1.4"/>
+  <path d="M410 526 L415 530 L410 534 Z" fill="#8a8f98"/>
+  <rect x="415" y="518" width="134" height="24" rx="6" fill="#1d4ed8" opacity="0.92"/>
+  <text x="482.0" y="534.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.2" font-weight="600" fill="#ffffff" text-anchor="middle">Scenario design</text>
+  <path d="M552 530 L563 530" stroke="#8a8f98" stroke-width="1.4"/>
+  <path d="M563 526 L568 530 L563 534 Z" fill="#8a8f98"/>
+  <rect x="568" y="518" width="134" height="24" rx="6" fill="#0f766e" opacity="0.92"/>
+  <text x="635.0" y="534.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.2" font-weight="600" fill="#ffffff" text-anchor="middle">Interview study</text>
+  <path d="M705 530 L716 530" stroke="#8a8f98" stroke-width="1.4"/>
+  <path d="M716 526 L721 530 L716 534 Z" fill="#8a8f98"/>
+  <rect x="721" y="518" width="134" height="24" rx="6" fill="#b45309" opacity="0.92"/>
+  <text x="788.0" y="534.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.2" font-weight="600" fill="#ffffff" text-anchor="middle">Interpreted contexts</text>
+  <path d="M858 530 L869 530" stroke="#8a8f98" stroke-width="1.4"/>
+  <path d="M869 526 L874 530 L869 534 Z" fill="#8a8f98"/>
+  <rect x="874" y="518" width="134" height="24" rx="6" fill="#6d28d9" opacity="0.92"/>
+  <text x="941.0" y="534.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.2" font-weight="600" fill="#ffffff" text-anchor="middle">Conceptual account</text>
+  <text x="58.0" y="573.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="11" font-weight="700" fill="#1c2128" text-anchor="start">S19 · P68 What Is Interaction?</text>
+  <rect x="262" y="552" width="134" height="24" rx="6" fill="#0369a1" opacity="0.92"/>
+  <text x="329.0" y="568.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.2" font-weight="600" fill="#ffffff" text-anchor="middle">Definitional gap</text>
+  <path d="M399 564 L410 564" stroke="#8a8f98" stroke-width="1.4"/>
+  <path d="M410 560 L415 564 L410 568 Z" fill="#8a8f98"/>
+  <rect x="415" y="552" width="134" height="24" rx="6" fill="#1d4ed8" opacity="0.92"/>
+  <text x="482.0" y="568.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.2" font-weight="600" fill="#ffffff" text-anchor="middle">Seven-concept matrix</text>
+  <path d="M552 564 L563 564" stroke="#8a8f98" stroke-width="1.4"/>
+  <path d="M563 560 L568 564 L563 568 Z" fill="#8a8f98"/>
+  <rect x="568" y="552" width="134" height="24" rx="6" fill="#1d4ed8" opacity="0.92"/>
+  <text x="635.0" y="568.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.2" font-weight="600" fill="#ffffff" text-anchor="middle">What concepts do</text>
+  <path d="M705 564 L716 564" stroke="#8a8f98" stroke-width="1.4"/>
+  <path d="M716 560 L721 564 L716 568 Z" fill="#8a8f98"/>
+  <rect x="721" y="552" width="134" height="24" rx="6" fill="#1d4ed8" opacity="0.92"/>
+  <text x="788.0" y="568.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.2" font-weight="600" fill="#ffffff" text-anchor="middle">Neutral meta-lens</text>
+  <path d="M858 564 L869 564" stroke="#8a8f98" stroke-width="1.4"/>
+  <path d="M869 560 L874 564 L869 568 Z" fill="#8a8f98"/>
+  <rect x="874" y="552" width="134" height="24" rx="6" fill="#1d4ed8" opacity="0.92"/>
+  <text x="941.0" y="568.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.2" font-weight="600" fill="#ffffff" text-anchor="middle">Blind spots</text>
+  <path d="M1011 564 L1022 564" stroke="#8a8f98" stroke-width="1.4"/>
+  <path d="M1022 560 L1027 564 L1022 568 Z" fill="#8a8f98"/>
+  <rect x="1027" y="552" width="134" height="24" rx="6" fill="#1d4ed8" opacity="0.92"/>
+  <text x="1094.0" y="568.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.2" font-weight="600" fill="#ffffff" text-anchor="middle">Constructive power</text>
+  <line x1="56" y1="580" x2="1144" y2="580" stroke="#dfd9cd" stroke-width="1"/>
+  <text x="58.0" y="593.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10" font-weight="700" fill="#68707d" text-anchor="start">Critical / historical</text>
+  <text x="58.0" y="607.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="11" font-weight="700" fill="#1c2128" text-anchor="start">S08 · P111 Non-design</text>
+  <rect x="262" y="586" width="134" height="24" rx="6" fill="#64748b" opacity="0.92"/>
+  <text x="329.0" y="602.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.2" font-weight="600" fill="#ffffff" text-anchor="middle">Field tendency</text>
+  <path d="M399 598 L410 598" stroke="#8a8f98" stroke-width="1.4"/>
+  <path d="M410 594 L415 598 L410 602 Z" fill="#8a8f98"/>
+  <rect x="415" y="586" width="134" height="24" rx="6" fill="#1d4ed8" opacity="0.92"/>
+  <text x="482.0" y="602.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.2" font-weight="600" fill="#ffffff" text-anchor="middle">Low/no-tech question</text>
+  <path d="M552 598 L563 598" stroke="#8a8f98" stroke-width="1.4"/>
+  <path d="M563 594 L568 598 L563 602 Z" fill="#8a8f98"/>
+  <rect x="568" y="586" width="134" height="24" rx="6" fill="#1d4ed8" opacity="0.92"/>
+  <text x="635.0" y="602.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.2" font-weight="600" fill="#ffffff" text-anchor="middle">Harm over benefit</text>
+  <path d="M705 598 L716 598" stroke="#8a8f98" stroke-width="1.4"/>
+  <path d="M716 594 L721 598 L716 602 Z" fill="#8a8f98"/>
+  <rect x="721" y="586" width="134" height="24" rx="6" fill="#1d4ed8" opacity="0.92"/>
+  <text x="788.0" y="602.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.2" font-weight="600" fill="#ffffff" text-anchor="middle">Problem transformation</text>
+  <path d="M858 598 L869 598" stroke="#8a8f98" stroke-width="1.4"/>
+  <path d="M869 594 L874 598 L869 602 Z" fill="#8a8f98"/>
+  <rect x="874" y="586" width="134" height="24" rx="6" fill="#6d28d9" opacity="0.92"/>
+  <text x="941.0" y="602.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.2" font-weight="600" fill="#ffffff" text-anchor="middle">Reframed stance</text>
+  <path d="M1011 598 L1022 598" stroke="#8a8f98" stroke-width="1.4"/>
+  <path d="M1022 594 L1027 598 L1022 602 Z" fill="#8a8f98"/>
+  <rect x="1027" y="586" width="134" height="24" rx="6" fill="#6d28d9" opacity="0.92"/>
+  <text x="1094.0" y="602.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.2" font-weight="600" fill="#ffffff" text-anchor="middle">Practice arguments</text>
+  <text x="58.0" y="641.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="11" font-weight="700" fill="#1c2128" text-anchor="start">S11 · P115 Genealogy</text>
+  <rect x="262" y="620" width="134" height="24" rx="6" fill="#0f766e" opacity="0.92"/>
+  <text x="329.0" y="636.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.2" font-weight="600" fill="#ffffff" text-anchor="middle">Archive &amp; positionality</text>
+  <path d="M399 632 L410 632" stroke="#8a8f98" stroke-width="1.4"/>
+  <path d="M410 628 L415 632 L410 636 Z" fill="#8a8f98"/>
+  <rect x="415" y="620" width="134" height="24" rx="6" fill="#b45309" opacity="0.92"/>
+  <text x="482.0" y="636.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.2" font-weight="600" fill="#ffffff" text-anchor="middle">Four eras</text>
+  <path d="M552 632 L563 632" stroke="#8a8f98" stroke-width="1.4"/>
+  <path d="M563 628 L568 632 L563 636 Z" fill="#8a8f98"/>
+  <rect x="568" y="620" width="134" height="24" rx="6" fill="#b45309" opacity="0.92"/>
+  <text x="635.0" y="636.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.2" font-weight="600" fill="#ffffff" text-anchor="middle">Cross-era dimensions</text>
+  <path d="M705 632 L716 632" stroke="#8a8f98" stroke-width="1.4"/>
+  <path d="M716 628 L721 632 L716 636 Z" fill="#8a8f98"/>
+  <rect x="721" y="620" width="134" height="24" rx="6" fill="#6d28d9" opacity="0.92"/>
+  <text x="788.0" y="636.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.2" font-weight="600" fill="#ffffff" text-anchor="middle">Implications</text>
+  <path d="M858 632 L869 632" stroke="#8a8f98" stroke-width="1.4"/>
+  <path d="M869 628 L874 632 L869 636 Z" fill="#8a8f98"/>
+  <rect x="874" y="620" width="134" height="24" rx="6" fill="#6d28d9" opacity="0.92"/>
+  <text x="941.0" y="636.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.2" font-weight="600" fill="#ffffff" text-anchor="middle">Method reflection</text>
+  <line x1="56" y1="648" x2="1144" y2="648" stroke="#dfd9cd" stroke-width="1"/>
+  <text x="58.0" y="661.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10" font-weight="700" fill="#68707d" text-anchor="start">Method / framework</text>
+  <text x="58.0" y="675.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="11" font-weight="700" fill="#1c2128" text-anchor="start">S07 · P121 Criteria Audit</text>
+  <rect x="262" y="654" width="134" height="24" rx="6" fill="#0369a1" opacity="0.92"/>
+  <text x="329.0" y="670.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.2" font-weight="600" fill="#ffffff" text-anchor="middle">Reporting gap</text>
+  <path d="M399 666 L410 666" stroke="#8a8f98" stroke-width="1.4"/>
+  <path d="M410 662 L415 666 L410 670 Z" fill="#8a8f98"/>
+  <rect x="415" y="654" width="134" height="24" rx="6" fill="#1d4ed8" opacity="0.92"/>
+  <text x="482.0" y="670.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.2" font-weight="600" fill="#ffffff" text-anchor="middle">Criteria design</text>
+  <path d="M552 666 L563 666" stroke="#8a8f98" stroke-width="1.4"/>
+  <path d="M563 662 L568 666 L563 670 Z" fill="#8a8f98"/>
+  <rect x="568" y="654" width="134" height="24" rx="6" fill="#0f766e" opacity="0.92"/>
+  <text x="635.0" y="670.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.2" font-weight="600" fill="#ffffff" text-anchor="middle">Audit method</text>
+  <path d="M705 666 L716 666" stroke="#8a8f98" stroke-width="1.4"/>
+  <path d="M716 662 L721 666 L716 670 Z" fill="#8a8f98"/>
+  <rect x="721" y="654" width="134" height="24" rx="6" fill="#b45309" opacity="0.92"/>
+  <text x="788.0" y="670.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.2" font-weight="600" fill="#ffffff" text-anchor="middle">Audit results</text>
+  <path d="M858 666 L869 666" stroke="#8a8f98" stroke-width="1.4"/>
+  <path d="M869 662 L874 666 L869 670 Z" fill="#8a8f98"/>
+  <rect x="874" y="654" width="134" height="24" rx="6" fill="#1d4ed8" opacity="0.92"/>
+  <text x="941.0" y="670.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.2" font-weight="600" fill="#ffffff" text-anchor="middle">Screening tool</text>
+  <path d="M1011 666 L1022 666" stroke="#8a8f98" stroke-width="1.4"/>
+  <path d="M1022 662 L1027 666 L1022 670 Z" fill="#8a8f98"/>
+  <rect x="1027" y="654" width="134" height="24" rx="6" fill="#6d28d9" opacity="0.92"/>
+  <text x="1094.0" y="670.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.2" font-weight="600" fill="#ffffff" text-anchor="middle">Discussion</text>
+  <text x="58.0" y="709.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="11" font-weight="700" fill="#1c2128" text-anchor="start">S20 · P12 Toolkit Evaluation</text>
+  <rect x="262" y="688" width="134" height="24" rx="6" fill="#0369a1" opacity="0.92"/>
+  <text x="329.0" y="704.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.2" font-weight="600" fill="#ffffff" text-anchor="middle">Toolkit goals G1-G5</text>
+  <path d="M399 700 L410 700" stroke="#8a8f98" stroke-width="1.4"/>
+  <path d="M410 696 L415 700 L410 704 Z" fill="#8a8f98"/>
+  <rect x="415" y="688" width="134" height="24" rx="6" fill="#0f766e" opacity="0.92"/>
+  <text x="482.0" y="704.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.2" font-weight="600" fill="#ffffff" text-anchor="middle">68-paper sample</text>
+  <path d="M552 700 L563 700" stroke="#8a8f98" stroke-width="1.4"/>
+  <path d="M563 696 L568 700 L563 704 Z" fill="#8a8f98"/>
+  <rect x="568" y="688" width="134" height="24" rx="6" fill="#b45309" opacity="0.92"/>
+  <text x="635.0" y="704.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.2" font-weight="600" fill="#ffffff" text-anchor="middle">Prevalence tables</text>
+  <path d="M705 700 L716 700" stroke="#8a8f98" stroke-width="1.4"/>
+  <path d="M716 696 L721 700 L716 704 Z" fill="#8a8f98"/>
+  <rect x="721" y="688" width="134" height="24" rx="6" fill="#b45309" opacity="0.92"/>
+  <text x="788.0" y="704.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.2" font-weight="600" fill="#ffffff" text-anchor="middle">4 strategies x 4 beats</text>
+  <path d="M858 700 L869 700" stroke="#8a8f98" stroke-width="1.4"/>
+  <path d="M869 696 L874 700 L869 704 Z" fill="#8a8f98"/>
+  <rect x="874" y="688" width="134" height="24" rx="6" fill="#6d28d9" opacity="0.92"/>
+  <text x="941.0" y="704.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.2" font-weight="600" fill="#ffffff" text-anchor="middle">Removal test</text>
+  <line x1="56" y1="716" x2="1144" y2="716" stroke="#dfd9cd" stroke-width="1"/>
+  <text x="58.0" y="729.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10" font-weight="700" fill="#68707d" text-anchor="start">Resource</text>
+  <text x="58.0" y="743.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="11" font-weight="700" fill="#1c2128" text-anchor="start">S10 · P132 UICrit</text>
+  <rect x="262" y="722" width="134" height="24" rx="6" fill="#1d4ed8" opacity="0.92"/>
+  <text x="329.0" y="738.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.2" font-weight="600" fill="#ffffff" text-anchor="middle">Collection &amp; schema</text>
+  <path d="M399 734 L410 734" stroke="#8a8f98" stroke-width="1.4"/>
+  <path d="M410 730 L415 734 L410 738 Z" fill="#8a8f98"/>
+  <rect x="415" y="722" width="134" height="24" rx="6" fill="#b45309" opacity="0.92"/>
+  <text x="482.0" y="738.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.2" font-weight="600" fill="#ffffff" text-anchor="middle">Characterization</text>
+  <path d="M552 734 L563 734" stroke="#8a8f98" stroke-width="1.4"/>
+  <path d="M563 730 L568 734 L563 738 Z" fill="#8a8f98"/>
+  <rect x="568" y="722" width="134" height="24" rx="6" fill="#b45309" opacity="0.92"/>
+  <text x="635.0" y="738.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.2" font-weight="600" fill="#ffffff" text-anchor="middle">Region task</text>
+  <path d="M705 734 L716 734" stroke="#8a8f98" stroke-width="1.4"/>
+  <path d="M716 730 L721 734 L716 738 Z" fill="#8a8f98"/>
+  <rect x="721" y="722" width="134" height="24" rx="6" fill="#b45309" opacity="0.92"/>
+  <text x="788.0" y="738.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.2" font-weight="600" fill="#ffffff" text-anchor="middle">Whole-screen task</text>
+  <path d="M858 734 L869 734" stroke="#8a8f98" stroke-width="1.4"/>
+  <path d="M869 730 L874 734 L869 738 Z" fill="#8a8f98"/>
+  <rect x="874" y="722" width="134" height="24" rx="6" fill="#6d28d9" opacity="0.92"/>
+  <text x="941.0" y="738.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.2" font-weight="600" fill="#ffffff" text-anchor="middle">Limits &amp; reuse</text>
+  <line x1="56" y1="750" x2="1144" y2="750" stroke="#dfd9cd" stroke-width="1"/>
+  <text x="58.0" y="763.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10" font-weight="700" fill="#68707d" text-anchor="start">Literature synthesis</text>
+  <text x="58.0" y="777.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="11" font-weight="700" fill="#1c2128" text-anchor="start">S06 · P123 Digital Legacy</text>
+  <rect x="262" y="756" width="134" height="24" rx="6" fill="#0f766e" opacity="0.92"/>
+  <text x="329.0" y="772.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.2" font-weight="600" fill="#ffffff" text-anchor="middle">Review method</text>
+  <path d="M399 768 L410 768" stroke="#8a8f98" stroke-width="1.4"/>
+  <path d="M410 764 L415 768 L410 772 Z" fill="#8a8f98"/>
+  <rect x="415" y="756" width="134" height="24" rx="6" fill="#b45309" opacity="0.92"/>
+  <text x="482.0" y="772.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.2" font-weight="600" fill="#ffffff" text-anchor="middle">Thematic findings</text>
+  <path d="M552 768 L563 768" stroke="#8a8f98" stroke-width="1.4"/>
+  <path d="M563 764 L568 768 L563 772 Z" fill="#8a8f98"/>
+  <rect x="568" y="756" width="134" height="24" rx="6" fill="#1d4ed8" opacity="0.92"/>
+  <text x="635.0" y="772.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.2" font-weight="600" fill="#ffffff" text-anchor="middle">Lifecycle model</text>
+  <path d="M705 768 L716 768" stroke="#8a8f98" stroke-width="1.4"/>
+  <path d="M716 764 L721 768 L716 772 Z" fill="#8a8f98"/>
+  <rect x="721" y="756" width="134" height="24" rx="6" fill="#6d28d9" opacity="0.92"/>
+  <text x="788.0" y="772.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.2" font-weight="600" fill="#ffffff" text-anchor="middle">Multi-actor &amp; time</text>
+  <path d="M858 768 L869 768" stroke="#8a8f98" stroke-width="1.4"/>
+  <path d="M869 764 L874 768 L869 772 Z" fill="#8a8f98"/>
+  <rect x="874" y="756" width="134" height="24" rx="6" fill="#6d28d9" opacity="0.92"/>
+  <text x="941.0" y="772.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.2" font-weight="600" fill="#ffffff" text-anchor="middle">Research agenda</text>
+  <text x="58.0" y="811.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="11" font-weight="700" fill="#1c2128" text-anchor="start">S17 · P122 Queer HCI</text>
+  <rect x="262" y="790" width="134" height="24" rx="6" fill="#0369a1" opacity="0.92"/>
+  <text x="329.0" y="806.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.2" font-weight="600" fill="#ffffff" text-anchor="middle">Language policy</text>
+  <path d="M399 802 L410 802" stroke="#8a8f98" stroke-width="1.4"/>
+  <path d="M410 798 L415 802 L410 806 Z" fill="#8a8f98"/>
+  <rect x="415" y="790" width="134" height="24" rx="6" fill="#0f766e" opacity="0.92"/>
+  <text x="482.0" y="806.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.2" font-weight="600" fill="#ffffff" text-anchor="middle">Corpus &amp; positionality</text>
+  <path d="M552 802 L563 802" stroke="#8a8f98" stroke-width="1.4"/>
+  <path d="M563 798 L568 802 L563 806 Z" fill="#8a8f98"/>
+  <rect x="568" y="790" width="134" height="24" rx="6" fill="#b45309" opacity="0.92"/>
+  <text x="635.0" y="806.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.2" font-weight="600" fill="#ffffff" text-anchor="middle">Timeline</text>
+  <path d="M705 802 L716 802" stroke="#8a8f98" stroke-width="1.4"/>
+  <path d="M716 798 L721 802 L716 806 Z" fill="#8a8f98"/>
+  <rect x="721" y="790" width="134" height="24" rx="6" fill="#b45309" opacity="0.92"/>
+  <text x="788.0" y="806.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.2" font-weight="600" fill="#ffffff" text-anchor="middle">Peripheral discourse</text>
+  <path d="M858 802 L869 802" stroke="#8a8f98" stroke-width="1.4"/>
+  <path d="M869 798 L874 802 L869 806 Z" fill="#8a8f98"/>
+  <rect x="874" y="790" width="134" height="24" rx="6" fill="#b45309" opacity="0.92"/>
+  <text x="941.0" y="806.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.2" font-weight="600" fill="#ffffff" text-anchor="middle">Focal genres</text>
+  <path d="M1011 802 L1022 802" stroke="#8a8f98" stroke-width="1.4"/>
+  <path d="M1022 798 L1027 802 L1022 806 Z" fill="#8a8f98"/>
+  <rect x="1027" y="790" width="134" height="24" rx="6" fill="#6d28d9" opacity="0.92"/>
+  <text x="1094.0" y="806.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.2" font-weight="600" fill="#ffffff" text-anchor="middle">Provocations &amp; recs</text>
+  <text x="58.0" y="845.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="11" font-weight="700" fill="#1c2128" text-anchor="start">S18 · P62 Fitts&#x27; XR Review</text>
+  <rect x="262" y="824" width="134" height="24" rx="6" fill="#0369a1" opacity="0.92"/>
+  <text x="329.0" y="840.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.2" font-weight="600" fill="#ffffff" text-anchor="middle">Formal equations</text>
+  <path d="M399 836 L410 836" stroke="#8a8f98" stroke-width="1.4"/>
+  <path d="M410 832 L415 836 L410 840 Z" fill="#8a8f98"/>
+  <rect x="415" y="824" width="134" height="24" rx="6" fill="#0f766e" opacity="0.92"/>
+  <text x="482.0" y="840.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.2" font-weight="600" fill="#ffffff" text-anchor="middle">PRISMA &amp; merge rules</text>
+  <path d="M552 836 L563 836" stroke="#8a8f98" stroke-width="1.4"/>
+  <path d="M563 832 L568 836 L563 840 Z" fill="#8a8f98"/>
+  <rect x="568" y="824" width="134" height="24" rx="6" fill="#0f766e" opacity="0.92"/>
+  <text x="635.0" y="840.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.2" font-weight="600" fill="#ffffff" text-anchor="middle">Risk of bias</text>
+  <path d="M705 836 L716 836" stroke="#8a8f98" stroke-width="1.4"/>
+  <path d="M716 832 L721 836 L716 840 Z" fill="#8a8f98"/>
+  <rect x="721" y="824" width="134" height="24" rx="6" fill="#b45309" opacity="0.92"/>
+  <text x="788.0" y="840.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.2" font-weight="600" fill="#ffffff" text-anchor="middle">Facet distributions</text>
+  <path d="M858 836 L869 836" stroke="#8a8f98" stroke-width="1.4"/>
+  <path d="M869 832 L874 836 L869 840 Z" fill="#8a8f98"/>
+  <rect x="874" y="824" width="134" height="24" rx="6" fill="#6d28d9" opacity="0.92"/>
+  <text x="941.0" y="840.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.2" font-weight="600" fill="#ffffff" text-anchor="middle">Comparability recs</text>
+  <path d="M1011 836 L1022 836" stroke="#8a8f98" stroke-width="1.4"/>
+  <path d="M1022 832 L1027 836 L1022 840 Z" fill="#8a8f98"/>
+  <rect x="1027" y="824" width="134" height="24" rx="6" fill="#6d28d9" opacity="0.92"/>
+  <text x="1094.0" y="840.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.2" font-weight="600" fill="#ffffff" text-anchor="middle">Checklist</text>
+  <text x="40.0" y="900.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="11.5" font-weight="500" fill="#68707d" text-anchor="start">Scope: editorial condensations of each structure map for navigation, not venue formats or templates. See each S-map for detail.</text>
+</svg>
