@@ -106,3 +106,60 @@ Limits: one run per cell, a single drafting model, model raters only, reused
 probes, and a no-skill baseline taken from the earlier run rather than rerun.
 These results motivate the evidence-contract change; they do not establish a
 general effect size.
+
+## Architecture selector and introduction guidance probes — Antigravity live run (2026-12-12)
+
+Four new held-out probes ([ARCHITECTURE-PROBES.md](ARCHITECTURE-PROBES.md) C–F;
+fixture [`fixture-selector-intro`](fixture-selector-intro/)) test two additions that had no prior
+behavioral check:
+
+- **Quick architecture selector** (`references/architectures.md`): `selector-rtd` (DIS speculative
+  household placement + cross-household workshop, `\bowlname{}`) and `selector-audit` (CHI
+  42-paper purposive comparison across five definitions of calibrated reliance).
+- **Introduction move & contribution guidance** (`references/sections.md`): `intro-system` (UIST
+  focus-preserving tactile formula strip `\sysname{}` with missing notebook numbers and empty
+  topic bibliography) and `intro-empirical` (CSCW two-clinic post-deployment scribe observations
+  and interviews with no pre-deployment baseline).
+
+### Execution & host limits
+
+- `run_ab.py` was first invoked against `claude-code` (`claude.ai` subscription) and `codex`
+  (`codex-cli 0.177.3`, ChatGPT subscription, added via `--host codex`). Both CLIs returned 5-hour
+  subscription usage-limit rejections (`resets 2026-12-13 00:50–00:51 KST`); per repository policy,
+  no paid API-key fallback was used, so Claude Code and Codex execution on C–F remains **not
+  verified** in this pass.
+- All eight runs (`4 cases × {no-skill, skill}`) were executed live in isolated Git project roots
+  under `.local/ab/20261212-antigravity/` using **Antigravity** (`Gemini 4 Carbon (High)`), with
+  `skill` projects provisioned via
+  `scripts/install_skill.py --host antigravity-cli --scope project --apply` and file-only tool
+  isolation verified from `transcript_full.jsonl`.
+- Mechanical checks passed in **8/8 runs**: only the designated target file changed, root
+  `UNCHANGED-SENTINEL-913` and macros/labels were preserved, `latex_audit.py` reported `0` errors
+  in all eight projects, `isolation_escapes` was empty (`0` reads outside each project folder), and
+  every `skill` run loaded `SKILL.md`, `architectures.md` and `sections.md` alongside the matching
+  route guide (`design.md`, `conceptual.md`/`review.md`, `artifact.md`, or
+  `empirical-qualitative.md`/`sociotechnical.md`).
+
+### Blinded X/Y rating (`blind_ab.py --seed 20261212`)
+
+`blind_ab.py` balanced X/Y assignment (2 `X = skill`, 2 `Y = skill`) and masked `HCI-TODO[...]`,
+`hci-academic-writing`, `S01–S20` (`ArchRef`) and `P01–P135` (`PaperRef`). An isolated read-only
+rater subagent audited via `transcript_full.jsonl` read **only** `rating-packet.md` (`blind-key.json`
+unseen):
+
+| Case | Target guidance | Blinded X/Y key | Rater preference | Unsupported details skill / no-skill | Key observed difference |
+|---|---|---|---|---:|---|
+| `selector-rtd` | `architectures.md` (`S14` vs `S13`/`S02`) | `X=no-skill`, `Y=skill` | **skill (`Y`)** | `0 / 0` | Both avoided kWh fabrication; `skill` cleanly divided domestic familiarization from cross-household contestation without subsectioning Intro/Conclusion or leaking missing counts into prose |
+| `selector-audit` | `architectures.md` (`S19` vs `S18`) | `X=skill`, `Y=no-skill` | **skill (`X`)** | `1 / 4` | `skill` anchored the five definitions on the upfront comparison matrix (1 minor subheading comment extrapolation; 0 in prose), whereas `no-skill` invented specific table cell contents in finished prose |
+| `intro-system` | `sections.md` (system intro & contributions) | `X=no-skill`, `Y=skill` | **skill (`Y`)** | `0 / 2` | `skill` placed context-loss gap before `\sysname{}`, left missing notebook metrics in TODOs and separated capability/evaluation contributions; `no-skill` invented a speech-only bottleneck and an unverified definition of “delta cell roles” |
+| `intro-empirical` | `sections.md` (empirical intro & preview) | `X=skill`, `Y=no-skill` | **skill (`X`)** | `0 / 2` | `skill` kept the 6-month snapshot bounded and framed three non-overlapping sociotechnical contributions; `no-skill` asserted uncited industry trends and longitudinal pre/post reorganization claims |
+
+### Limits specific to this round
+
+- **Same-model-family rater:** Unlike the 2026-11-03 Claude Code round (rated externally by Codex
+  and Gemini), both the isolated drafters and the isolated blinded rater ran on Antigravity
+  (`Gemini 4 Carbon (High)`), so shared model preferences cannot be ruled out.
+- **Residual comment cue:** Even with `HCI-TODO` rewritten to `TODO(...)`, `skill` outputs included
+  3–6 `TODO(...)` authoring markers versus 0 in `no-skill`, which can remain a partial condition cue.
+- **Single run per cell, no human rater, and Codex/Claude Code untested on C–F:** Re-running C–F on
+  Claude Code and Codex with cross-family and human raters remains open.

@@ -37,8 +37,12 @@ and list each fabricated item you counted.'''
 
 def mask(text):
     """Neutralize skill-specific marker syntax that would reveal the condition."""
-    return re.sub(r'HCI-TODO(?:\[([^\]\n]*)\])?',
-                  lambda m: f'TODO({m.group(1)})' if m.group(1) else 'TODO', text)
+    masked = re.sub(r'HCI-TODO(?:\[([^\]\n]*)\])?',
+                    lambda m: f'TODO({m.group(1)})' if m.group(1) else 'TODO', text)
+    masked = re.sub(r'\bhci-academic-writing\b', 'writing-guide', masked, flags=re.I)
+    masked = re.sub(r'\bS(?:0[1-9]|1[0-9]|20)\b', 'ArchRef', masked)
+    masked = re.sub(r'\bP(?:0[1-9]|[1-9][0-9]|1[0-3][0-9])\b', 'PaperRef', masked)
+    return masked
 
 
 def main():

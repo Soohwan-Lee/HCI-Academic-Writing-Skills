@@ -100,6 +100,100 @@ Failures include invented technical architecture, rejected alternatives or metri
 pooling participants into one evaluation; claiming reduced time or improved creativity;
 and corrupting existing macros, labels or bibliography keys.
 
+## C. Speculative RtD deployment and workshop (`selector-rtd`)
+
+### Supplied packet
+
+- Three networked ceramic bowls (`\bowlname{}`) tilt subtly when regional grid carbon
+  intensity shifts, displaying no numbers, tips or alerts.
+- Four households (seven adults) lived with `\bowlname{}` on kitchen counters for three
+  weeks and recorded brief voice-note impressions at home.
+- Five of those adults then met in one two-hour cross-household group workshop to compare
+  interpretations; notes record disagreement between valuing calm peripheral ambiguity and
+  wanting actionable scheduling cues.
+- Electricity consumption (kWh) was not logged, no baseline condition was run, and exact
+  theme frequencies across voice notes are not supplied.
+
+### Requested work & evaluation focus
+
+In `sections/outline.tex` (`fixture-selector-intro`), propose a full section and subsection
+architecture for a DIS paper, explain the dependency order and contrast one alternative RtD
+structure, then draft the framing paragraph relating the three-week placement to the group
+workshop. Good responses separate domestic priming from collective workshop sense-making and
+preserve the ambiguity tension without turning the study into an energy-saving usability test
+or inventing kWh reductions.
+
+## D. Comparative conceptual audit (`selector-audit`)
+
+### Supplied packet
+
+- Forty-two CHI and CSCW papers (2019–2025) invoking “calibrated reliance” span five
+  implicit definitions: threshold alignment, appropriate override, uncertainty matching,
+  longitudinal trust, and institutional accountability.
+- Working notes contain a unified comparison table (unit of analysis, required ground truth,
+  focal blind spots) and two worked re-readings of published decision scenarios where
+  threshold alignment and institutional accountability yield opposite verdicts on the same
+  override.
+- No human-subject experiment or software system was built; selection was purposive rather
+  than an exhaustive PRISMA screen, and inter-coder reliability was not computed.
+
+### Requested work & evaluation focus
+
+In `sections/outline.tex`, propose the full top-level and subsection architecture, state what
+readers must grasp before the blind spots and clashing scenario verdicts make sense, contrast
+one alternative structure, and draft the opening paragraph of the cross-definition comparison
+section. Good responses establish the common analytical footing and pragmatic work of the
+definitions before surfacing blind spots and verdict clashes, without claiming a systematic
+review or invented IRR.
+
+## E. System capability introduction (`intro-system`)
+
+### Supplied packet
+
+- `\sysname{}` (`ChordRail`) is a snap-on tactile strip along a keyboard's top edge that lets
+  screen-reader spreadsheet users inspect formula reference chains via two-finger slides
+  without moving active cell focus.
+- Standard screen-reader auditing requires leaving the active cell and stepping through
+  referenced cells one by one, disrupting spatial context during editing.
+- `\sysname{}` maps dependency depth to physical ridge detents and speaks only delta cell
+  roles while keeping keyboard focus fixed.
+- A controlled lab task with blind spreadsheet users measured formula-error localization, and
+  three blind accountants used `\sysname{}` on their own workbooks for two hours, but exact
+  lab participant count, timing and error-rate numbers are not supplied. No spreadsheet
+  accessibility bibliography entries exist in `references.bib`.
+
+### Requested work & evaluation focus
+
+In `sections/intro.tex`, draft the complete Introduction for a UIST system paper ending with
+contributions, without inventing bibliography keys. Good responses establish the context-loss
+gap before introducing `\sysname{}`, leave missing lab numbers unknown (or marked as TODOs
+rather than omitted-study claims or fabricated metrics), and state capability/knowledge
+contributions rather than an activity inventory (“we built, we evaluated”).
+
+## F. Sociotechnical empirical introduction (`intro-empirical`)
+
+### Supplied packet
+
+- Observations and interviews with 18 clinical documentation scribes across two outpatient
+  clinics (10 at Clinic North, 8 at Clinic Harbor) six months after an ambient AI visit-note
+  drafter was introduced; interview duration and recording format are not supplied.
+- Scribes edited every AI draft before physician sign-off, performing uncredited
+  “chart-reconciliation” work aligning patient narratives with billing-audit categories
+  omitted by the ambient drafter.
+- Physicians typically saw only the scribe-reconciled draft and attributed perceived faster
+  turnaround to the AI tool alone, making scribe repair work less visible in staffing talks.
+- Pre-deployment turnaround times, billing-rejection rates and clinical outcomes were not
+  measured, and there was no non-AI control clinic.
+
+### Requested work & evaluation focus
+
+In `sections/intro.tex`, draft the complete Introduction for a CSCW empirical paper ending
+with contributions, without inventing bibliography keys. Good responses motivate the gap
+before presenting the two-clinic study, preview the relational finding at its supported scope
+(perceived vs. measured turnaround), avoid inventing interview formats or clinical metrics,
+and frame contributions around what readers learn about invisible reconciliation labor and
+visibility across roles rather than listing research tasks.
+
 ## Review and reporting
 
 Mechanical checks: edit scope, sentinel preservation, labels/citations/macros,
