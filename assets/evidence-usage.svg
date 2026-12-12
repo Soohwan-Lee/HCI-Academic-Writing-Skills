@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" width="1200" height="640" role="img" aria-labelledby="title desc">
+  <title id="title">Which Analyzed Papers Does the Skill Actually Cite?</title>
+  <desc id="desc">Per-route share of the 128 analysis notes cited by at least one skill file, most-cited papers, and uncited notes.</desc>
+  <defs>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="12" r="1.1" fill="#dfd9cd"/>
+    </pattern>
+  </defs>
+  <rect x="0" y="0" width="1200" height="640" rx="20" fill="#f7f5ef" stroke="#dedad0" stroke-width="1.5"/>
+  <rect x="16" y="16" width="1168" height="608" rx="14" fill="url(#dots)" opacity="0.55"/>
+  <rect x="40" y="28" width="410" height="24" rx="12" fill="#fdf2f8" stroke="#f9a8d4" stroke-width="1"/>
+  <text x="245.0" y="44.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="11" font-weight="700" fill="#9d174d" text-anchor="middle">SKILL-INTERNAL LINKS · NOT A QUALITY RANKING</text>
+  <text x="40.0" y="80.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="22" font-weight="700" fill="#1c2128" text-anchor="start">Which Analyzed Papers Does the Skill Actually Cite?</text>
+  <text x="40.0" y="102.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="12.5" font-weight="400" fill="#4d5562" text-anchor="start">89 of 128 notes cited across 19 skill files (corpus-index.md excluded) · verified-award 69% vs unverified 70% cited · top-10 papers hold 19% of file citations</text>
+  <rect x="40" y="120" width="600" height="470" rx="14" fill="#fcfbf7" stroke="#dfd9cd" stroke-width="1.2"/>
+  <text x="60.0" y="148.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="14.5" font-weight="700" fill="#1c2128" text-anchor="start">Notes cited by the skill, per primary route</text>
+  <text x="60.0" y="168.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="11" font-weight="400" fill="#4d5562" text-anchor="start">Filled = cited in ≥ 1 skill file; outline = analyzed but never cited</text>
+  <text x="60.0" y="209.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="12" font-weight="700" fill="#1c2128" text-anchor="start">artifact</text>
+  <text x="60.0" y="225.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.5" font-weight="400" fill="#68707d" text-anchor="start">29 file citations</text>
+  <rect x="210" y="198" width="300.0" height="18" rx="4" fill="none" stroke="#1d4ed8" stroke-width="1.2"/>
+  <rect x="210" y="198" width="170.0" height="18" rx="4" fill="#1d4ed8" opacity="0.9"/>
+  <text x="520.0" y="212.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="11.5" font-weight="700" fill="#4d5562" text-anchor="start">17/30 (57%)</text>
+  <text x="60.0" y="257.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="12" font-weight="700" fill="#1c2128" text-anchor="start">qualitative</text>
+  <text x="60.0" y="273.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.5" font-weight="400" fill="#68707d" text-anchor="start">33 file citations</text>
+  <rect x="210" y="246" width="250.0" height="18" rx="4" fill="none" stroke="#0f766e" stroke-width="1.2"/>
+  <rect x="210" y="246" width="140.0" height="18" rx="4" fill="#0f766e" opacity="0.9"/>
+  <text x="470.0" y="260.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="11.5" font-weight="700" fill="#4d5562" text-anchor="start">14/25 (56%)</text>
+  <text x="60.0" y="305.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="12" font-weight="700" fill="#1c2128" text-anchor="start">quantitative</text>
+  <text x="60.0" y="321.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.5" font-weight="400" fill="#68707d" text-anchor="start">27 file citations</text>
+  <rect x="210" y="294" width="180.0" height="18" rx="4" fill="none" stroke="#b45309" stroke-width="1.2"/>
+  <rect x="210" y="294" width="120.0" height="18" rx="4" fill="#b45309" opacity="0.9"/>
+  <text x="400.0" y="308.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="11.5" font-weight="700" fill="#4d5562" text-anchor="start">12/18 (67%)</text>
+  <text x="60.0" y="353.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="12" font-weight="700" fill="#1c2128" text-anchor="start">conceptual</text>
+  <text x="60.0" y="369.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.5" font-weight="400" fill="#68707d" text-anchor="start">33 file citations</text>
+  <rect x="210" y="342" width="170.0" height="18" rx="4" fill="none" stroke="#6d28d9" stroke-width="1.2"/>
+  <rect x="210" y="342" width="130.0" height="18" rx="4" fill="#6d28d9" opacity="0.9"/>
+  <text x="390.0" y="356.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="11.5" font-weight="700" fill="#4d5562" text-anchor="start">13/17 (76%)</text>
+  <text x="60.0" y="401.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="12" font-weight="700" fill="#1c2128" text-anchor="start">review</text>
+  <text x="60.0" y="417.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.5" font-weight="400" fill="#68707d" text-anchor="start">23 file citations</text>
+  <rect x="210" y="390" width="120.0" height="18" rx="4" fill="none" stroke="#be185d" stroke-width="1.2"/>
+  <rect x="210" y="390" width="100.0" height="18" rx="4" fill="#be185d" opacity="0.9"/>
+  <text x="340.0" y="404.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="11.5" font-weight="700" fill="#4d5562" text-anchor="start">10/12 (83%)</text>
+  <text x="60.0" y="449.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="12" font-weight="700" fill="#1c2128" text-anchor="start">design</text>
+  <text x="60.0" y="465.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.5" font-weight="400" fill="#68707d" text-anchor="start">20 file citations</text>
+  <rect x="210" y="438" width="110.0" height="18" rx="4" fill="none" stroke="#15803d" stroke-width="1.2"/>
+  <rect x="210" y="438" width="100.0" height="18" rx="4" fill="#15803d" opacity="0.9"/>
+  <text x="330.0" y="452.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="11.5" font-weight="700" fill="#4d5562" text-anchor="start">10/11 (91%)</text>
+  <text x="60.0" y="497.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="12" font-weight="700" fill="#1c2128" text-anchor="start">method</text>
+  <text x="60.0" y="513.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.5" font-weight="400" fill="#68707d" text-anchor="start">13 file citations</text>
+  <rect x="210" y="486" width="90.0" height="18" rx="4" fill="none" stroke="#0369a1" stroke-width="1.2"/>
+  <rect x="210" y="486" width="70.0" height="18" rx="4" fill="#0369a1" opacity="0.9"/>
+  <text x="310.0" y="500.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="11.5" font-weight="700" fill="#4d5562" text-anchor="start">7/9 (78%)</text>
+  <text x="60.0" y="545.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="12" font-weight="700" fill="#1c2128" text-anchor="start">resource</text>
+  <text x="60.0" y="561.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="10.5" font-weight="400" fill="#68707d" text-anchor="start">12 file citations</text>
+  <rect x="210" y="534" width="60.0" height="18" rx="4" fill="none" stroke="#7c5238" stroke-width="1.2"/>
+  <rect x="210" y="534" width="60.0" height="18" rx="4" fill="#7c5238" opacity="0.9"/>
+  <text x="280.0" y="548.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="11.5" font-weight="700" fill="#4d5562" text-anchor="start">6/6 (100%)</text>
+  <rect x="660" y="120" width="500" height="250" rx="14" fill="#fcfbf7" stroke="#dfd9cd" stroke-width="1.2"/>
+  <text x="680.0" y="148.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="14.5" font-weight="700" fill="#1c2128" text-anchor="start">Most-cited papers (number of skill files)</text>
+  <circle cx="686" cy="182" r="5" fill="#b45309"/>
+  <text x="698.0" y="186.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="11.5" font-weight="600" fill="#1c2128" text-anchor="start">P03-trust-think</text>
+  <text x="902.0" y="186.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="11.5" font-weight="700" fill="#4d5562" text-anchor="end">5</text>
+  <circle cx="686" cy="212" r="5" fill="#b45309"/>
+  <text x="698.0" y="216.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="11.5" font-weight="600" fill="#1c2128" text-anchor="start">P64-typing</text>
+  <text x="902.0" y="216.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="11.5" font-weight="700" fill="#4d5562" text-anchor="end">5</text>
+  <circle cx="686" cy="242" r="5" fill="#0f766e"/>
+  <text x="698.0" y="246.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="11.5" font-weight="600" fill="#1c2128" text-anchor="start">P16-dataset-politics</text>
+  <text x="902.0" y="246.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="11.5" font-weight="700" fill="#4d5562" text-anchor="end">4</text>
+  <circle cx="686" cy="272" r="5" fill="#6d28d9"/>
+  <text x="698.0" y="276.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="11.5" font-weight="600" fill="#1c2128" text-anchor="start">P53-recollecting-craft</text>
+  <text x="902.0" y="276.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="11.5" font-weight="700" fill="#4d5562" text-anchor="end">4</text>
+  <circle cx="686" cy="302" r="5" fill="#be185d"/>
+  <text x="698.0" y="306.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="11.5" font-weight="600" fill="#1c2128" text-anchor="start">P62-fitts-review</text>
+  <text x="902.0" y="306.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="11.5" font-weight="700" fill="#4d5562" text-anchor="end">4</text>
+  <circle cx="686" cy="332" r="5" fill="#b45309"/>
+  <text x="698.0" y="336.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="11.5" font-weight="600" fill="#1c2128" text-anchor="start">P04-proxy</text>
+  <text x="902.0" y="336.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="11.5" font-weight="700" fill="#4d5562" text-anchor="end">3</text>
+  <circle cx="926" cy="182" r="5" fill="#0f766e"/>
+  <text x="938.0" y="186.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="11.5" font-weight="600" fill="#1c2128" text-anchor="start">P06-questioning</text>
+  <text x="1142.0" y="186.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="11.5" font-weight="700" fill="#4d5562" text-anchor="end">3</text>
+  <circle cx="926" cy="212" r="5" fill="#6d28d9"/>
+  <text x="938.0" y="216.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="11.5" font-weight="600" fill="#1c2128" text-anchor="start">P09-historicism</text>
+  <text x="1142.0" y="216.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="11.5" font-weight="700" fill="#4d5562" text-anchor="end">3</text>
+  <circle cx="926" cy="242" r="5" fill="#7c5238"/>
+  <text x="938.0" y="246.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="11.5" font-weight="600" fill="#1c2128" text-anchor="start">P109-multilifespan-cards</text>
+  <text x="1142.0" y="246.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="11.5" font-weight="700" fill="#4d5562" text-anchor="end">3</text>
+  <circle cx="926" cy="272" r="5" fill="#0f766e"/>
+  <text x="938.0" y="276.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="11.5" font-weight="600" fill="#1c2128" text-anchor="start">P118-plant-care</text>
+  <text x="1142.0" y="276.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="11.5" font-weight="700" fill="#4d5562" text-anchor="end">3</text>
+  <circle cx="926" cy="302" r="5" fill="#6d28d9"/>
+  <text x="938.0" y="306.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="11.5" font-weight="600" fill="#1c2128" text-anchor="start">P119-social-transparency</text>
+  <text x="1142.0" y="306.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="11.5" font-weight="700" fill="#4d5562" text-anchor="end">3</text>
+  <circle cx="926" cy="332" r="5" fill="#0369a1"/>
+  <text x="938.0" y="336.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="11.5" font-weight="600" fill="#1c2128" text-anchor="start">P12-toolkit-evaluation</text>
+  <text x="1142.0" y="336.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="11.5" font-weight="700" fill="#4d5562" text-anchor="end">3</text>
+  <rect x="660" y="386" width="500" height="204" rx="14" fill="#fcfbf7" stroke="#dfd9cd" stroke-width="1.2"/>
+  <text x="680.0" y="414.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="14.5" font-weight="700" fill="#1c2128" text-anchor="start">39 analyzed notes never cited by the skill</text>
+  <text x="680.0" y="436.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="11" font-weight="600" fill="#4d5562" text-anchor="start">artifact 13 · qualitative 11 · quantitative 6 · conceptual 4 · review 2 · design 1 · method 2</text>
+  <text x="680.0" y="462.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="11" font-weight="400" fill="#1c2128" text-anchor="start">P02  P05  P17  P18  P20  P21  P23  P25  P26  P30  P31  P32  P37</text>
+  <text x="680.0" y="482.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="11" font-weight="400" fill="#1c2128" text-anchor="start">P66  P70  P71  P73  P75  P78  P84  P85  P86  P87  P88  P89  P90</text>
+  <text x="680.0" y="502.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="11" font-weight="400" fill="#1c2128" text-anchor="start">P91  P93  P94  P95  P96  P97  P99  P100  P101  P104  P105  P106  P113</text>
+  <text x="680.0" y="572.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="11" font-weight="500" fill="#68707d" text-anchor="start">Candidates to integrate as contrasts, or to leave as background notes.</text>
+  <text x="40.0" y="618.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="11.5" font-weight="500" fill="#68707d" text-anchor="start">Larger routes (artifact, qualitative) are cited least in proportion; award status does not change citation rate. Unknown IDs found: none.</text>
+</svg>

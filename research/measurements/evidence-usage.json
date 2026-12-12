@@ -1,0 +1,1521 @@
+{
+  "status": "Internal citation map of the skill bundle (corpus-index.md excluded). Describes which analyzed papers the skill relies on, not paper quality; a cited ID may appear briefly or as a central example.",
+  "files_scanned": [
+    "SKILL.md",
+    "references/architectures.md",
+    "references/contribution-catalogue.md",
+    "references/korean-drafting.md",
+    "references/latex-workflow.md",
+    "references/paragraphs.md",
+    "references/review-responses.md",
+    "references/routes/artifact.md",
+    "references/routes/conceptual.md",
+    "references/routes/design.md",
+    "references/routes/empirical-qualitative.md",
+    "references/routes/empirical-quantitative.md",
+    "references/routes/hybrids.md",
+    "references/routes/method.md",
+    "references/routes/resource.md",
+    "references/routes/review.md",
+    "references/sections.md",
+    "references/sociotechnical.md",
+    "references/word-budgets.md"
+  ],
+  "papers_total": 128,
+  "papers_cited": 89,
+  "papers_never_cited": [
+    "P02-soylent",
+    "P05-ryelands",
+    "P17-iui-contrast",
+    "P18-vizwiz",
+    "P20-omnitouch",
+    "P21-lightspace",
+    "P23-sauron",
+    "P25-ui-xray",
+    "P26-bingo",
+    "P30-privacy-evil",
+    "P31-impaired-cyborg",
+    "P32-tracking-care",
+    "P37-mobile-sharing",
+    "P66-infrastructure-review",
+    "P70-open-interpretation",
+    "P71-teaching-soma",
+    "P73-experience-prototyping",
+    "P75-awareness",
+    "P78-posthuman-vocabulary",
+    "P84-intelligent-iui",
+    "P85-explanatory-debugging",
+    "P86-screen-relationships",
+    "P87-framekit",
+    "P88-radar-gestures",
+    "P89-vocabulary-images",
+    "P90-teaching-uncertainty",
+    "P91-iscore",
+    "P93-team-formation",
+    "P94-long-passwords",
+    "P95-mobile-needs",
+    "P96-ubifit-field",
+    "P97-health-sharing",
+    "P99-politics-fear",
+    "P100-bangladesh-misinformation",
+    "P101-meeting-mediator",
+    "P104-mindphone",
+    "P105-high-uncertainty",
+    "P106-embodied-probes",
+    "P113-utopian-making"
+  ],
+  "file_citations_total": 190,
+  "top10_share_of_file_citations": 0.1947,
+  "gini_file_citations": 0.4648,
+  "most_cited": [
+    {
+      "id": "P03-trust-think",
+      "route": "quantitative",
+      "skill_files_citing": 5
+    },
+    {
+      "id": "P64-typing",
+      "route": "quantitative",
+      "skill_files_citing": 5
+    },
+    {
+      "id": "P16-dataset-politics",
+      "route": "qualitative",
+      "skill_files_citing": 4
+    },
+    {
+      "id": "P53-recollecting-craft",
+      "route": "conceptual",
+      "skill_files_citing": 4
+    },
+    {
+      "id": "P62-fitts-review",
+      "route": "review",
+      "skill_files_citing": 4
+    },
+    {
+      "id": "P04-proxy",
+      "route": "quantitative",
+      "skill_files_citing": 3
+    },
+    {
+      "id": "P06-questioning",
+      "route": "qualitative",
+      "skill_files_citing": 3
+    },
+    {
+      "id": "P09-historicism",
+      "route": "conceptual",
+      "skill_files_citing": 3
+    },
+    {
+      "id": "P109-multilifespan-cards",
+      "route": "resource",
+      "skill_files_citing": 3
+    },
+    {
+      "id": "P118-plant-care",
+      "route": "qualitative",
+      "skill_files_citing": 3
+    },
+    {
+      "id": "P119-social-transparency",
+      "route": "conceptual",
+      "skill_files_citing": 3
+    },
+    {
+      "id": "P12-toolkit-evaluation",
+      "route": "method",
+      "skill_files_citing": 3
+    }
+  ],
+  "by_route": {
+    "artifact": {
+      "notes": 30,
+      "cited_in_skill": 17,
+      "share_cited": 0.5667,
+      "file_citations": 29
+    },
+    "qualitative": {
+      "notes": 25,
+      "cited_in_skill": 14,
+      "share_cited": 0.56,
+      "file_citations": 33
+    },
+    "quantitative": {
+      "notes": 18,
+      "cited_in_skill": 12,
+      "share_cited": 0.6667,
+      "file_citations": 27
+    },
+    "conceptual": {
+      "notes": 17,
+      "cited_in_skill": 13,
+      "share_cited": 0.7647,
+      "file_citations": 33
+    },
+    "review": {
+      "notes": 12,
+      "cited_in_skill": 10,
+      "share_cited": 0.8333,
+      "file_citations": 23
+    },
+    "design": {
+      "notes": 11,
+      "cited_in_skill": 10,
+      "share_cited": 0.9091,
+      "file_citations": 20
+    },
+    "method": {
+      "notes": 9,
+      "cited_in_skill": 7,
+      "share_cited": 0.7778,
+      "file_citations": 13
+    },
+    "resource": {
+      "notes": 6,
+      "cited_in_skill": 6,
+      "share_cited": 1.0,
+      "file_citations": 12
+    }
+  },
+  "by_award_status": {
+    "verified_award": {
+      "notes": 42,
+      "cited": 29,
+      "share_cited": 0.6905
+    },
+    "unverified": {
+      "notes": 86,
+      "cited": 60,
+      "share_cited": 0.6977
+    }
+  },
+  "per_file_distinct_papers": {
+    "SKILL.md": 1,
+    "references/architectures.md": 20,
+    "references/contribution-catalogue.md": 56,
+    "references/korean-drafting.md": 0,
+    "references/latex-workflow.md": 0,
+    "references/paragraphs.md": 7,
+    "references/review-responses.md": 0,
+    "references/routes/artifact.md": 12,
+    "references/routes/conceptual.md": 8,
+    "references/routes/design.md": 10,
+    "references/routes/empirical-qualitative.md": 8,
+    "references/routes/empirical-quantitative.md": 7,
+    "references/routes/hybrids.md": 9,
+    "references/routes/method.md": 6,
+    "references/routes/resource.md": 9,
+    "references/routes/review.md": 10,
+    "references/sections.md": 7,
+    "references/sociotechnical.md": 7,
+    "references/word-budgets.md": 13
+  },
+  "unknown_ids": {},
+  "papers": [
+    {
+      "id": "P01-generative-agents",
+      "route": "artifact",
+      "venue": "UIST",
+      "award_verified": true,
+      "skill_files_citing": 1,
+      "files": [
+        "references/contribution-catalogue.md"
+      ]
+    },
+    {
+      "id": "P02-soylent",
+      "route": "artifact",
+      "venue": "UIST",
+      "award_verified": true,
+      "skill_files_citing": 0,
+      "files": []
+    },
+    {
+      "id": "P03-trust-think",
+      "route": "quantitative",
+      "venue": "CSCW",
+      "award_verified": false,
+      "skill_files_citing": 5,
+      "files": [
+        "references/contribution-catalogue.md",
+        "references/routes/empirical-quantitative.md",
+        "references/routes/hybrids.md",
+        "references/sections.md",
+        "references/word-budgets.md"
+      ]
+    },
+    {
+      "id": "P04-proxy",
+      "route": "quantitative",
+      "venue": "IUI",
+      "award_verified": true,
+      "skill_files_citing": 3,
+      "files": [
+        "references/contribution-catalogue.md",
+        "references/routes/empirical-quantitative.md",
+        "references/routes/hybrids.md"
+      ]
+    },
+    {
+      "id": "P05-ryelands",
+      "route": "design",
+      "venue": "DIS",
+      "award_verified": true,
+      "skill_files_citing": 0,
+      "files": []
+    },
+    {
+      "id": "P06-questioning",
+      "route": "qualitative",
+      "venue": "CHI",
+      "award_verified": true,
+      "skill_files_citing": 3,
+      "files": [
+        "references/contribution-catalogue.md",
+        "references/routes/empirical-qualitative.md",
+        "references/routes/hybrids.md"
+      ]
+    },
+    {
+      "id": "P07-reexamining",
+      "route": "conceptual",
+      "venue": "CHI",
+      "award_verified": true,
+      "skill_files_citing": 1,
+      "files": [
+        "references/word-budgets.md"
+      ]
+    },
+    {
+      "id": "P08-guidelines",
+      "route": "method",
+      "venue": "CHI",
+      "award_verified": true,
+      "skill_files_citing": 2,
+      "files": [
+        "references/contribution-catalogue.md",
+        "references/routes/method.md"
+      ]
+    },
+    {
+      "id": "P09-historicism",
+      "route": "conceptual",
+      "venue": "CSCW",
+      "award_verified": true,
+      "skill_files_citing": 3,
+      "files": [
+        "references/contribution-catalogue.md",
+        "references/routes/method.md",
+        "references/word-budgets.md"
+      ]
+    },
+    {
+      "id": "P11-group-review",
+      "route": "review",
+      "venue": "CSCW",
+      "award_verified": false,
+      "skill_files_citing": 1,
+      "files": [
+        "references/routes/review.md"
+      ]
+    },
+    {
+      "id": "P12-toolkit-evaluation",
+      "route": "method",
+      "venue": "CHI",
+      "award_verified": false,
+      "skill_files_citing": 3,
+      "files": [
+        "references/architectures.md",
+        "references/contribution-catalogue.md",
+        "references/routes/method.md"
+      ]
+    },
+    {
+      "id": "P13-rtd-foundation",
+      "route": "method",
+      "venue": "CHI",
+      "award_verified": false,
+      "skill_files_citing": 1,
+      "files": [
+        "references/routes/design.md"
+      ]
+    },
+    {
+      "id": "P14-rico",
+      "route": "resource",
+      "venue": "UIST",
+      "award_verified": false,
+      "skill_files_citing": 2,
+      "files": [
+        "references/contribution-catalogue.md",
+        "references/routes/resource.md"
+      ]
+    },
+    {
+      "id": "P15-crip-plants",
+      "route": "design",
+      "venue": "DIS",
+      "award_verified": true,
+      "skill_files_citing": 2,
+      "files": [
+        "references/contribution-catalogue.md",
+        "references/routes/design.md"
+      ]
+    },
+    {
+      "id": "P16-dataset-politics",
+      "route": "qualitative",
+      "venue": "CSCW",
+      "award_verified": true,
+      "skill_files_citing": 4,
+      "files": [
+        "references/architectures.md",
+        "references/contribution-catalogue.md",
+        "references/routes/empirical-qualitative.md",
+        "references/routes/hybrids.md"
+      ]
+    },
+    {
+      "id": "P17-iui-contrast",
+      "route": "artifact",
+      "venue": "IUI",
+      "award_verified": true,
+      "skill_files_citing": 0,
+      "files": []
+    },
+    {
+      "id": "P18-vizwiz",
+      "route": "artifact",
+      "venue": "UIST",
+      "award_verified": true,
+      "skill_files_citing": 0,
+      "files": []
+    },
+    {
+      "id": "P19-printed-optics",
+      "route": "artifact",
+      "venue": "UIST",
+      "award_verified": false,
+      "skill_files_citing": 1,
+      "files": [
+        "references/contribution-catalogue.md"
+      ]
+    },
+    {
+      "id": "P20-omnitouch",
+      "route": "artifact",
+      "venue": "UIST",
+      "award_verified": false,
+      "skill_files_citing": 0,
+      "files": []
+    },
+    {
+      "id": "P21-lightspace",
+      "route": "artifact",
+      "venue": "UIST",
+      "award_verified": false,
+      "skill_files_citing": 0,
+      "files": []
+    },
+    {
+      "id": "P22-wireprint",
+      "route": "artifact",
+      "venue": "UIST",
+      "award_verified": false,
+      "skill_files_citing": 2,
+      "files": [
+        "references/contribution-catalogue.md",
+        "references/routes/artifact.md"
+      ]
+    },
+    {
+      "id": "P23-sauron",
+      "route": "artifact",
+      "venue": "UIST",
+      "award_verified": false,
+      "skill_files_citing": 0,
+      "files": []
+    },
+    {
+      "id": "P24-supple",
+      "route": "artifact",
+      "venue": "IUI",
+      "award_verified": false,
+      "skill_files_citing": 2,
+      "files": [
+        "references/contribution-catalogue.md",
+        "references/routes/artifact.md"
+      ]
+    },
+    {
+      "id": "P25-ui-xray",
+      "route": "artifact",
+      "venue": "IUI",
+      "award_verified": true,
+      "skill_files_citing": 0,
+      "files": []
+    },
+    {
+      "id": "P26-bingo",
+      "route": "artifact",
+      "venue": "IUI",
+      "award_verified": true,
+      "skill_files_citing": 0,
+      "files": []
+    },
+    {
+      "id": "P27-webzeitgeist",
+      "route": "artifact",
+      "venue": "CHI",
+      "award_verified": true,
+      "skill_files_citing": 2,
+      "files": [
+        "references/contribution-catalogue.md",
+        "references/routes/resource.md"
+      ]
+    },
+    {
+      "id": "P28-webui",
+      "route": "resource",
+      "venue": "CHI",
+      "award_verified": false,
+      "skill_files_citing": 2,
+      "files": [
+        "references/contribution-catalogue.md",
+        "references/routes/resource.md"
+      ]
+    },
+    {
+      "id": "P29-prefab",
+      "route": "artifact",
+      "venue": "CHI",
+      "award_verified": false,
+      "skill_files_citing": 2,
+      "files": [
+        "references/contribution-catalogue.md",
+        "references/routes/artifact.md"
+      ]
+    },
+    {
+      "id": "P30-privacy-evil",
+      "route": "qualitative",
+      "venue": "CSCW",
+      "award_verified": true,
+      "skill_files_citing": 0,
+      "files": []
+    },
+    {
+      "id": "P31-impaired-cyborg",
+      "route": "qualitative",
+      "venue": "CSCW",
+      "award_verified": true,
+      "skill_files_citing": 0,
+      "files": []
+    },
+    {
+      "id": "P32-tracking-care",
+      "route": "qualitative",
+      "venue": "CSCW",
+      "award_verified": true,
+      "skill_files_citing": 0,
+      "files": []
+    },
+    {
+      "id": "P33-indie-labor",
+      "route": "qualitative",
+      "venue": "CSCW",
+      "award_verified": true,
+      "skill_files_citing": 3,
+      "files": [
+        "references/contribution-catalogue.md",
+        "references/routes/empirical-qualitative.md",
+        "references/sociotechnical.md"
+      ]
+    },
+    {
+      "id": "P34-wikipedia-order",
+      "route": "qualitative",
+      "venue": "CSCW",
+      "award_verified": false,
+      "skill_files_citing": 1,
+      "files": [
+        "references/routes/empirical-qualitative.md"
+      ]
+    },
+    {
+      "id": "P35-racism-coping",
+      "route": "qualitative",
+      "venue": "CSCW",
+      "award_verified": true,
+      "skill_files_citing": 2,
+      "files": [
+        "references/contribution-catalogue.md",
+        "references/routes/empirical-qualitative.md"
+      ]
+    },
+    {
+      "id": "P36-ocean-coordination",
+      "route": "qualitative",
+      "venue": "CSCW",
+      "award_verified": true,
+      "skill_files_citing": 3,
+      "files": [
+        "references/contribution-catalogue.md",
+        "references/routes/empirical-qualitative.md",
+        "references/sociotechnical.md"
+      ]
+    },
+    {
+      "id": "P37-mobile-sharing",
+      "route": "qualitative",
+      "venue": "CHI",
+      "award_verified": false,
+      "skill_files_citing": 0,
+      "files": []
+    },
+    {
+      "id": "P38-weaving-touch",
+      "route": "qualitative",
+      "venue": "CHI",
+      "award_verified": true,
+      "skill_files_citing": 2,
+      "files": [
+        "references/contribution-catalogue.md",
+        "references/routes/empirical-qualitative.md"
+      ]
+    },
+    {
+      "id": "P39-woodshop",
+      "route": "design",
+      "venue": "CHI",
+      "award_verified": true,
+      "skill_files_citing": 2,
+      "files": [
+        "references/contribution-catalogue.md",
+        "references/routes/hybrids.md"
+      ]
+    },
+    {
+      "id": "P40-diy-empowerment",
+      "route": "qualitative",
+      "venue": "DIS",
+      "award_verified": false,
+      "skill_files_citing": 2,
+      "files": [
+        "references/routes/empirical-qualitative.md",
+        "references/routes/hybrids.md"
+      ]
+    },
+    {
+      "id": "P41-design-classroom",
+      "route": "qualitative",
+      "venue": "DIS",
+      "award_verified": false,
+      "skill_files_citing": 1,
+      "files": [
+        "references/routes/hybrids.md"
+      ]
+    },
+    {
+      "id": "P42-photobox",
+      "route": "design",
+      "venue": "DIS",
+      "award_verified": false,
+      "skill_files_citing": 2,
+      "files": [
+        "references/contribution-catalogue.md",
+        "references/routes/design.md"
+      ]
+    },
+    {
+      "id": "P43-mechanical-sympathy",
+      "route": "design",
+      "venue": "DIS",
+      "award_verified": true,
+      "skill_files_citing": 3,
+      "files": [
+        "references/architectures.md",
+        "references/contribution-catalogue.md",
+        "references/routes/design.md"
+      ]
+    },
+    {
+      "id": "P44-morse-things",
+      "route": "design",
+      "venue": "DIS",
+      "award_verified": false,
+      "skill_files_citing": 3,
+      "files": [
+        "references/architectures.md",
+        "references/contribution-catalogue.md",
+        "references/routes/design.md"
+      ]
+    },
+    {
+      "id": "P45-undertable",
+      "route": "design",
+      "venue": "DIS",
+      "award_verified": true,
+      "skill_files_citing": 2,
+      "files": [
+        "references/contribution-catalogue.md",
+        "references/routes/design.md"
+      ]
+    },
+    {
+      "id": "P46-annotated-portfolio",
+      "route": "conceptual",
+      "venue": "DIS",
+      "award_verified": false,
+      "skill_files_citing": 2,
+      "files": [
+        "references/contribution-catalogue.md",
+        "references/routes/design.md"
+      ]
+    },
+    {
+      "id": "P47-core-memory",
+      "route": "design",
+      "venue": "CHI",
+      "award_verified": false,
+      "skill_files_citing": 1,
+      "files": [
+        "references/routes/design.md"
+      ]
+    },
+    {
+      "id": "P48-implications",
+      "route": "conceptual",
+      "venue": "CHI",
+      "award_verified": false,
+      "skill_files_citing": 3,
+      "files": [
+        "references/contribution-catalogue.md",
+        "references/routes/conceptual.md",
+        "references/sections.md"
+      ]
+    },
+    {
+      "id": "P49-feminist-hci",
+      "route": "conceptual",
+      "venue": "CHI",
+      "award_verified": false,
+      "skill_files_citing": 3,
+      "files": [
+        "references/contribution-catalogue.md",
+        "references/paragraphs.md",
+        "references/routes/conceptual.md"
+      ]
+    },
+    {
+      "id": "P50-rtd-expectations",
+      "route": "conceptual",
+      "venue": "CHI",
+      "award_verified": false,
+      "skill_files_citing": 3,
+      "files": [
+        "references/routes/conceptual.md",
+        "references/routes/design.md",
+        "references/sections.md"
+      ]
+    },
+    {
+      "id": "P51-futures-review",
+      "route": "review",
+      "venue": "CHI",
+      "award_verified": true,
+      "skill_files_citing": 3,
+      "files": [
+        "references/contribution-catalogue.md",
+        "references/routes/review.md",
+        "references/sections.md"
+      ]
+    },
+    {
+      "id": "P52-democratic-review",
+      "route": "review",
+      "venue": "CSCW",
+      "award_verified": false,
+      "skill_files_citing": 2,
+      "files": [
+        "references/contribution-catalogue.md",
+        "references/routes/review.md"
+      ]
+    },
+    {
+      "id": "P53-recollecting-craft",
+      "route": "conceptual",
+      "venue": "CSCW",
+      "award_verified": false,
+      "skill_files_citing": 4,
+      "files": [
+        "references/contribution-catalogue.md",
+        "references/paragraphs.md",
+        "references/routes/conceptual.md",
+        "references/sections.md"
+      ]
+    },
+    {
+      "id": "P54-interruptions",
+      "route": "quantitative",
+      "venue": "CHI",
+      "award_verified": false,
+      "skill_files_citing": 2,
+      "files": [
+        "references/contribution-catalogue.md",
+        "references/routes/empirical-quantitative.md"
+      ]
+    },
+    {
+      "id": "P55-understanding-touch",
+      "route": "quantitative",
+      "venue": "CHI",
+      "award_verified": false,
+      "skill_files_citing": 3,
+      "files": [
+        "references/architectures.md",
+        "references/contribution-catalogue.md",
+        "references/routes/empirical-quantitative.md"
+      ]
+    },
+    {
+      "id": "P56-bubble-cursor",
+      "route": "artifact",
+      "venue": "CHI",
+      "award_verified": false,
+      "skill_files_citing": 1,
+      "files": [
+        "references/contribution-catalogue.md"
+      ]
+    },
+    {
+      "id": "P57-gestures",
+      "route": "quantitative",
+      "venue": "CHI",
+      "award_verified": false,
+      "skill_files_citing": 1,
+      "files": [
+        "references/routes/hybrids.md"
+      ]
+    },
+    {
+      "id": "P58-art",
+      "route": "method",
+      "venue": "CHI",
+      "award_verified": false,
+      "skill_files_citing": 2,
+      "files": [
+        "references/contribution-catalogue.md",
+        "references/routes/method.md"
+      ]
+    },
+    {
+      "id": "P60-fairness-explanations",
+      "route": "quantitative",
+      "venue": "IUI",
+      "award_verified": false,
+      "skill_files_citing": 3,
+      "files": [
+        "references/routes/empirical-quantitative.md",
+        "references/routes/hybrids.md",
+        "references/sections.md"
+      ]
+    },
+    {
+      "id": "P61-accessibility-review",
+      "route": "review",
+      "venue": "CHI",
+      "award_verified": true,
+      "skill_files_citing": 3,
+      "files": [
+        "references/contribution-catalogue.md",
+        "references/routes/review.md",
+        "references/word-budgets.md"
+      ]
+    },
+    {
+      "id": "P62-fitts-review",
+      "route": "review",
+      "venue": "CHI",
+      "award_verified": false,
+      "skill_files_citing": 4,
+      "files": [
+        "references/architectures.md",
+        "references/contribution-catalogue.md",
+        "references/paragraphs.md",
+        "references/routes/review.md"
+      ]
+    },
+    {
+      "id": "P63-phishing-warnings",
+      "route": "quantitative",
+      "venue": "CHI",
+      "award_verified": false,
+      "skill_files_citing": 1,
+      "files": [
+        "references/paragraphs.md"
+      ]
+    },
+    {
+      "id": "P64-typing",
+      "route": "quantitative",
+      "venue": "CHI",
+      "award_verified": true,
+      "skill_files_citing": 5,
+      "files": [
+        "references/contribution-catalogue.md",
+        "references/paragraphs.md",
+        "references/routes/resource.md",
+        "references/sections.md",
+        "references/word-budgets.md"
+      ]
+    },
+    {
+      "id": "P65-creativity-review",
+      "route": "review",
+      "venue": "CHI",
+      "award_verified": false,
+      "skill_files_citing": 2,
+      "files": [
+        "references/contribution-catalogue.md",
+        "references/routes/review.md"
+      ]
+    },
+    {
+      "id": "P66-infrastructure-review",
+      "route": "review",
+      "venue": "CSCW",
+      "award_verified": false,
+      "skill_files_citing": 0,
+      "files": []
+    },
+    {
+      "id": "P67-community-review",
+      "route": "review",
+      "venue": "CHI",
+      "award_verified": false,
+      "skill_files_citing": 2,
+      "files": [
+        "references/contribution-catalogue.md",
+        "references/routes/review.md"
+      ]
+    },
+    {
+      "id": "P68-interaction",
+      "route": "conceptual",
+      "venue": "CHI",
+      "award_verified": false,
+      "skill_files_citing": 3,
+      "files": [
+        "references/architectures.md",
+        "references/contribution-catalogue.md",
+        "references/routes/conceptual.md"
+      ]
+    },
+    {
+      "id": "P69-problem-solving",
+      "route": "conceptual",
+      "venue": "CHI",
+      "award_verified": false,
+      "skill_files_citing": 2,
+      "files": [
+        "references/contribution-catalogue.md",
+        "references/routes/conceptual.md"
+      ]
+    },
+    {
+      "id": "P70-open-interpretation",
+      "route": "conceptual",
+      "venue": "DIS",
+      "award_verified": false,
+      "skill_files_citing": 0,
+      "files": []
+    },
+    {
+      "id": "P71-teaching-soma",
+      "route": "method",
+      "venue": "DIS",
+      "award_verified": false,
+      "skill_files_citing": 0,
+      "files": []
+    },
+    {
+      "id": "P72-annotation-strategies",
+      "route": "method",
+      "venue": "DIS",
+      "award_verified": false,
+      "skill_files_citing": 1,
+      "files": [
+        "references/contribution-catalogue.md"
+      ]
+    },
+    {
+      "id": "P73-experience-prototyping",
+      "route": "method",
+      "venue": "DIS",
+      "award_verified": false,
+      "skill_files_citing": 0,
+      "files": []
+    },
+    {
+      "id": "P74-future-crowd",
+      "route": "conceptual",
+      "venue": "CSCW",
+      "award_verified": false,
+      "skill_files_citing": 2,
+      "files": [
+        "references/contribution-catalogue.md",
+        "references/routes/conceptual.md"
+      ]
+    },
+    {
+      "id": "P75-awareness",
+      "route": "conceptual",
+      "venue": "CSCW",
+      "award_verified": false,
+      "skill_files_citing": 0,
+      "files": []
+    },
+    {
+      "id": "P76-reflective-informatics",
+      "route": "conceptual",
+      "venue": "CHI",
+      "award_verified": false,
+      "skill_files_citing": 2,
+      "files": [
+        "references/contribution-catalogue.md",
+        "references/routes/conceptual.md"
+      ]
+    },
+    {
+      "id": "P77-user-enactments",
+      "route": "method",
+      "venue": "DIS",
+      "award_verified": false,
+      "skill_files_citing": 2,
+      "files": [
+        "references/contribution-catalogue.md",
+        "references/routes/method.md"
+      ]
+    },
+    {
+      "id": "P78-posthuman-vocabulary",
+      "route": "review",
+      "venue": "COMPASS",
+      "award_verified": false,
+      "skill_files_citing": 0,
+      "files": []
+    },
+    {
+      "id": "P79-tapsense",
+      "route": "artifact",
+      "venue": "UIST",
+      "award_verified": false,
+      "skill_files_citing": 2,
+      "files": [
+        "references/contribution-catalogue.md",
+        "references/routes/artifact.md"
+      ]
+    },
+    {
+      "id": "P80-inform",
+      "route": "artifact",
+      "venue": "UIST",
+      "award_verified": false,
+      "skill_files_citing": 3,
+      "files": [
+        "references/contribution-catalogue.md",
+        "references/routes/artifact.md",
+        "references/word-budgets.md"
+      ]
+    },
+    {
+      "id": "P81-pneui",
+      "route": "artifact",
+      "venue": "UIST",
+      "award_verified": true,
+      "skill_files_citing": 2,
+      "files": [
+        "references/contribution-catalogue.md",
+        "references/routes/artifact.md"
+      ]
+    },
+    {
+      "id": "P82-zooids",
+      "route": "artifact",
+      "venue": "UIST",
+      "award_verified": true,
+      "skill_files_citing": 1,
+      "files": [
+        "references/routes/artifact.md"
+      ]
+    },
+    {
+      "id": "P83-erica",
+      "route": "artifact",
+      "venue": "UIST",
+      "award_verified": false,
+      "skill_files_citing": 3,
+      "files": [
+        "references/contribution-catalogue.md",
+        "references/routes/artifact.md",
+        "references/routes/resource.md"
+      ]
+    },
+    {
+      "id": "P84-intelligent-iui",
+      "route": "conceptual",
+      "venue": "IUI",
+      "award_verified": false,
+      "skill_files_citing": 0,
+      "files": []
+    },
+    {
+      "id": "P85-explanatory-debugging",
+      "route": "artifact",
+      "venue": "IUI",
+      "award_verified": false,
+      "skill_files_citing": 0,
+      "files": []
+    },
+    {
+      "id": "P86-screen-relationships",
+      "route": "artifact",
+      "venue": "IUI",
+      "award_verified": false,
+      "skill_files_citing": 0,
+      "files": []
+    },
+    {
+      "id": "P87-framekit",
+      "route": "artifact",
+      "venue": "IUI",
+      "award_verified": true,
+      "skill_files_citing": 0,
+      "files": []
+    },
+    {
+      "id": "P88-radar-gestures",
+      "route": "artifact",
+      "venue": "IUI",
+      "award_verified": true,
+      "skill_files_citing": 0,
+      "files": []
+    },
+    {
+      "id": "P89-vocabulary-images",
+      "route": "quantitative",
+      "venue": "IUI",
+      "award_verified": true,
+      "skill_files_citing": 0,
+      "files": []
+    },
+    {
+      "id": "P90-teaching-uncertainty",
+      "route": "quantitative",
+      "venue": "IUI",
+      "award_verified": true,
+      "skill_files_citing": 0,
+      "files": []
+    },
+    {
+      "id": "P91-iscore",
+      "route": "artifact",
+      "venue": "IUI",
+      "award_verified": false,
+      "skill_files_citing": 0,
+      "files": []
+    },
+    {
+      "id": "P92-comics-captions",
+      "route": "artifact",
+      "venue": "IUI",
+      "award_verified": true,
+      "skill_files_citing": 1,
+      "files": [
+        "references/routes/artifact.md"
+      ]
+    },
+    {
+      "id": "P93-team-formation",
+      "route": "qualitative",
+      "venue": "CHI",
+      "award_verified": false,
+      "skill_files_citing": 0,
+      "files": []
+    },
+    {
+      "id": "P94-long-passwords",
+      "route": "quantitative",
+      "venue": "CHI",
+      "award_verified": false,
+      "skill_files_citing": 0,
+      "files": []
+    },
+    {
+      "id": "P95-mobile-needs",
+      "route": "qualitative",
+      "venue": "CHI",
+      "award_verified": false,
+      "skill_files_citing": 0,
+      "files": []
+    },
+    {
+      "id": "P96-ubifit-field",
+      "route": "qualitative",
+      "venue": "CHI",
+      "award_verified": false,
+      "skill_files_citing": 0,
+      "files": []
+    },
+    {
+      "id": "P97-health-sharing",
+      "route": "qualitative",
+      "venue": "CSCW",
+      "award_verified": false,
+      "skill_files_citing": 0,
+      "files": []
+    },
+    {
+      "id": "P98-accessible-collaboration",
+      "route": "qualitative",
+      "venue": "CSCW",
+      "award_verified": false,
+      "skill_files_citing": 3,
+      "files": [
+        "references/contribution-catalogue.md",
+        "references/sociotechnical.md",
+        "references/word-budgets.md"
+      ]
+    },
+    {
+      "id": "P99-politics-fear",
+      "route": "qualitative",
+      "venue": "CSCW",
+      "award_verified": false,
+      "skill_files_citing": 0,
+      "files": []
+    },
+    {
+      "id": "P100-bangladesh-misinformation",
+      "route": "qualitative",
+      "venue": "CSCW",
+      "award_verified": false,
+      "skill_files_citing": 0,
+      "files": []
+    },
+    {
+      "id": "P101-meeting-mediator",
+      "route": "quantitative",
+      "venue": "CSCW",
+      "award_verified": false,
+      "skill_files_citing": 0,
+      "files": []
+    },
+    {
+      "id": "P102-dance-physicalisations",
+      "route": "design",
+      "venue": "DIS",
+      "award_verified": false,
+      "skill_files_citing": 1,
+      "files": [
+        "references/word-budgets.md"
+      ]
+    },
+    {
+      "id": "P103-devils-advocate",
+      "route": "quantitative",
+      "venue": "IUI",
+      "award_verified": false,
+      "skill_files_citing": 1,
+      "files": [
+        "references/architectures.md"
+      ]
+    },
+    {
+      "id": "P104-mindphone",
+      "route": "quantitative",
+      "venue": "DIS",
+      "award_verified": false,
+      "skill_files_citing": 0,
+      "files": []
+    },
+    {
+      "id": "P105-high-uncertainty",
+      "route": "quantitative",
+      "venue": "IUI",
+      "award_verified": false,
+      "skill_files_citing": 0,
+      "files": []
+    },
+    {
+      "id": "P106-embodied-probes",
+      "route": "qualitative",
+      "venue": "DIS",
+      "award_verified": false,
+      "skill_files_citing": 0,
+      "files": []
+    },
+    {
+      "id": "P107-screen2words",
+      "route": "resource",
+      "venue": "UIST",
+      "award_verified": false,
+      "skill_files_citing": 2,
+      "files": [
+        "references/contribution-catalogue.md",
+        "references/routes/resource.md"
+      ]
+    },
+    {
+      "id": "P108-hapticcap",
+      "route": "resource",
+      "venue": "Findings of EMNLP",
+      "award_verified": false,
+      "skill_files_citing": 1,
+      "files": [
+        "references/routes/resource.md"
+      ]
+    },
+    {
+      "id": "P109-multilifespan-cards",
+      "route": "resource",
+      "venue": "DIS",
+      "award_verified": false,
+      "skill_files_citing": 3,
+      "files": [
+        "SKILL.md",
+        "references/routes/resource.md",
+        "references/word-budgets.md"
+      ]
+    },
+    {
+      "id": "P110-godsaeng",
+      "route": "qualitative",
+      "venue": "CHI",
+      "award_verified": false,
+      "skill_files_citing": 2,
+      "files": [
+        "references/contribution-catalogue.md",
+        "references/sociotechnical.md"
+      ]
+    },
+    {
+      "id": "P111-nondesign",
+      "route": "conceptual",
+      "venue": "CHI",
+      "award_verified": false,
+      "skill_files_citing": 2,
+      "files": [
+        "references/architectures.md",
+        "references/contribution-catalogue.md"
+      ]
+    },
+    {
+      "id": "P112-turkopticon",
+      "route": "design",
+      "venue": "CHI",
+      "award_verified": false,
+      "skill_files_citing": 2,
+      "files": [
+        "references/architectures.md",
+        "references/contribution-catalogue.md"
+      ]
+    },
+    {
+      "id": "P113-utopian-making",
+      "route": "conceptual",
+      "venue": "CHI",
+      "award_verified": false,
+      "skill_files_citing": 0,
+      "files": []
+    },
+    {
+      "id": "P115-dsv-genealogy",
+      "route": "qualitative",
+      "venue": "CSCW",
+      "award_verified": true,
+      "skill_files_citing": 2,
+      "files": [
+        "references/architectures.md",
+        "references/contribution-catalogue.md"
+      ]
+    },
+    {
+      "id": "P116-illusion-depth",
+      "route": "quantitative",
+      "venue": "IUI",
+      "award_verified": false,
+      "skill_files_citing": 1,
+      "files": [
+        "references/routes/empirical-quantitative.md"
+      ]
+    },
+    {
+      "id": "P117-explanations-helpful",
+      "route": "quantitative",
+      "venue": "IUI",
+      "award_verified": false,
+      "skill_files_citing": 1,
+      "files": [
+        "references/routes/empirical-quantitative.md"
+      ]
+    },
+    {
+      "id": "P118-plant-care",
+      "route": "qualitative",
+      "venue": "DIS",
+      "award_verified": true,
+      "skill_files_citing": 3,
+      "files": [
+        "references/paragraphs.md",
+        "references/sociotechnical.md",
+        "references/word-budgets.md"
+      ]
+    },
+    {
+      "id": "P119-social-transparency",
+      "route": "conceptual",
+      "venue": "CHI",
+      "award_verified": false,
+      "skill_files_citing": 3,
+      "files": [
+        "references/architectures.md",
+        "references/paragraphs.md",
+        "references/sociotechnical.md"
+      ]
+    },
+    {
+      "id": "P120-earhover",
+      "route": "artifact",
+      "venue": "UIST",
+      "award_verified": true,
+      "skill_files_citing": 1,
+      "files": [
+        "references/routes/artifact.md"
+      ]
+    },
+    {
+      "id": "P121-ethics-transparency",
+      "route": "method",
+      "venue": "CHI",
+      "award_verified": false,
+      "skill_files_citing": 2,
+      "files": [
+        "references/architectures.md",
+        "references/routes/method.md"
+      ]
+    },
+    {
+      "id": "P122-queer-review",
+      "route": "review",
+      "venue": "CHI",
+      "award_verified": false,
+      "skill_files_citing": 2,
+      "files": [
+        "references/architectures.md",
+        "references/routes/review.md"
+      ]
+    },
+    {
+      "id": "P123-digital-legacy",
+      "route": "review",
+      "venue": "CSCW",
+      "award_verified": false,
+      "skill_files_citing": 3,
+      "files": [
+        "references/architectures.md",
+        "references/routes/review.md",
+        "references/word-budgets.md"
+      ]
+    },
+    {
+      "id": "P125-wheeler",
+      "route": "artifact",
+      "venue": "UIST",
+      "award_verified": true,
+      "skill_files_citing": 1,
+      "files": [
+        "references/architectures.md"
+      ]
+    },
+    {
+      "id": "P126-moderation-review",
+      "route": "review",
+      "venue": "CSCW",
+      "award_verified": false,
+      "skill_files_citing": 1,
+      "files": [
+        "references/routes/review.md"
+      ]
+    },
+    {
+      "id": "P128-design-bookkeeping",
+      "route": "design",
+      "venue": "DIS",
+      "award_verified": true,
+      "skill_files_citing": 2,
+      "files": [
+        "references/architectures.md",
+        "references/routes/design.md"
+      ]
+    },
+    {
+      "id": "P129-porous-design",
+      "route": "qualitative",
+      "venue": "DIS",
+      "award_verified": true,
+      "skill_files_citing": 2,
+      "files": [
+        "references/architectures.md",
+        "references/sociotechnical.md"
+      ]
+    },
+    {
+      "id": "P132-uicrit",
+      "route": "resource",
+      "venue": "UIST",
+      "award_verified": false,
+      "skill_files_citing": 2,
+      "files": [
+        "references/architectures.md",
+        "references/routes/resource.md"
+      ]
+    },
+    {
+      "id": "P133-soundtoons",
+      "route": "artifact",
+      "venue": "IUI",
+      "award_verified": false,
+      "skill_files_citing": 1,
+      "files": [
+        "references/routes/artifact.md"
+      ]
+    },
+    {
+      "id": "P134-chart4blind",
+      "route": "artifact",
+      "venue": "IUI",
+      "award_verified": false,
+      "skill_files_citing": 3,
+      "files": [
+        "references/architectures.md",
+        "references/routes/artifact.md",
+        "references/word-budgets.md"
+      ]
+    },
+    {
+      "id": "P135-invisible-labor",
+      "route": "quantitative",
+      "venue": "CSCW",
+      "award_verified": true,
+      "skill_files_citing": 1,
+      "files": [
+        "references/word-budgets.md"
+      ]
+    }
+  ]
+}

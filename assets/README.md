@@ -51,7 +51,7 @@ python3 scripts/assets/build_workflow_diagram.py
 
 ## Corpus and NLP analysis figures
 
-Nine archival-palette analytical SVGs live alongside the overview diagrams:
+Ten archival-palette analytical SVGs live alongside the overview diagrams:
 
 | Asset | Scope & source | Replay check |
 |---|---|---|
@@ -62,8 +62,9 @@ Nine archival-palette analytical SVGs live alongside the overview diagrams:
 | `paper-structuring-flow-en.svg`, `paper-structuring-flow-ko.svg` | 4-stage schematic structuring blueprint from intake & dependency gate through six `S01–S20` spine archetypes to Swap Test & `latex_audit.py --todos` verification | `python3 scripts/assets/build_analysis_visuals.py --check` |
 | `robustness-checks.svg` | Leave-one-out route recovery with/without route-label words against a permutation baseline, route-size effects on centroid similarity, and label-ablated log-odds retention | `python3 scripts/assets/build_analysis_visuals.py --check` |
 | `structure-spines.svg` | Top-level sections of `S01–S20` coded by functional role, distance to a plain O-L-M-F-D-C spine, nearest maps and a family permutation test (`research/measurements/structure-spines.json`) | `python3 scripts/analyze_structure_spines.py --check research/measurements/structure-spines.json` |
+| `evidence-usage.svg` | Share of the 128 analysis notes cited by the skill files per route, most-cited papers and never-cited notes (`research/measurements/evidence-usage.json`) | `python3 scripts/analyze_evidence_usage.py --check research/measurements/evidence-usage.json` |
 
-All nine figures are deterministic code-authored outputs built by
+All ten figures are deterministic code-authored outputs built by
 `scripts/assets/build_analysis_visuals.py` (reading [nlp-analysis.json](../research/measurements/nlp-analysis.json)
 for data panels), retain explicit sample/archive disclaimers, avoid pooling distinct
 extraction protocols, and were inspected via rendered PNG previews in headless Chrome at

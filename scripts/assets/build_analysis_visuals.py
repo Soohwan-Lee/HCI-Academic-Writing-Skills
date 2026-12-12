@@ -10,6 +10,7 @@ Outputs:
 - assets/paper-structuring-flow-{en,ko}.svg
 - assets/robustness-checks.svg
 - assets/structure-spines.svg (from structure-spines.json)
+- assets/evidence-usage.svg (from evidence-usage.json)
 
 All figures share the repository's `#f7f5ef` archival paper canvas, `#dedad0` border,
 subtle `#dfd9cd` dot grid, accessible `<title>`/`<desc>` elements, and explicit
@@ -29,6 +30,7 @@ import xml.etree.ElementTree as ET
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 NLP_JSON = ROOT / "research" / "measurements" / "nlp-analysis.json"
 SPINES_JSON = ROOT / "research" / "measurements" / "structure-spines.json"
+USAGE_JSON = ROOT / "research" / "measurements" / "evidence-usage.json"
 ASSETS_DIR = ROOT / "assets"
 
 FONT_STACK = "-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif"
@@ -1154,7 +1156,84 @@ def build_structure_spines(sp: dict) -> str:
     return svg_shell(W, H, title, desc, body)
 
 
-def render_all(data: dict, spines: dict) -> dict[str, str]:
+def build_evidence_usage(u: dict) -> str:
+    W, H = 1200, 640
+    title = "Which Analyzed Papers Does the Skill Actually Cite?"
+    desc = "Per-route share of the 128 analysis notes cited by at least one skill file, most-cited papers, and uncited notes."
+    body: list[str] = []
+    body.append('  <rect x="40" y="28" width="410" height="24" rx="12" fill="#fdf2f8" stroke="#f9a8d4" stroke-width="1"/>')
+    body.append(text_el(245, 44, "SKILL-INTERNAL LINKS · NOT A QUALITY RANKING", size=11, weight="700", fill="#9d174d", anchor="middle"))
+    body.append(text_el(40, 80, title, size=22, weight="700"))
+    aw = u["by_award_status"]
+    body.append(text_el(
+        40, 102,
+        f"{u['papers_cited']} of {u['papers_total']} notes cited across {len(u['files_scanned'])} skill files (corpus-index.md excluded) · "
+        f"verified-award {aw['verified_award']['share_cited'] * 100:.0f}% vs unverified {aw['unverified']['share_cited'] * 100:.0f}% cited · "
+        f"top-10 papers hold {u['top10_share_of_file_citations'] * 100:.0f}% of file citations",
+        size=12.5, fill=INK_SEC,
+    ))
+
+    # Left: per-route cited share
+    lx, ly, lw, lh = 40, 120, 600, 470
+    body.append(f'  <rect x="{lx}" y="{ly}" width="{lw}" height="{lh}" rx="14" fill="{CARD_FILL}" stroke="{BORDER_CARD}" stroke-width="1.2"/>')
+    body.append(text_el(lx + 20, ly + 28, "Notes cited by the skill, per primary route", size=14.5, weight="700"))
+    body.append(text_el(lx + 20, ly + 48, "Filled = cited in ≥ 1 skill file; outline = analyzed but never cited", size=11, fill=INK_SEC))
+    bar_x, bar_w = lx + 170, 300
+    routes = list(u["by_route"].keys())
+    max_n = max(v["notes"] for v in u["by_route"].values())
+    for i, r in enumerate(routes):
+        v = u["by_route"][r]
+        y = ly + 74 + i * 48
+        color = ROUTE_COLORS[r]
+        w_total = bar_w * v["notes"] / max_n
+        w_cited = bar_w * v["cited_in_skill"] / max_n
+        body.append(text_el(lx + 20, y + 15, f"{r}", size=12, weight="700"))
+        body.append(text_el(lx + 20, y + 31, f"{v['file_citations']} file citations", size=10.5, fill=INK_MUTED))
+        body.append(f'  <rect x="{bar_x}" y="{y + 4}" width="{w_total:.1f}" height="18" rx="4" fill="none" stroke="{color}" stroke-width="1.2"/>')
+        body.append(f'  <rect x="{bar_x}" y="{y + 4}" width="{w_cited:.1f}" height="18" rx="4" fill="{color}" opacity="0.9"/>')
+        body.append(text_el(bar_x + w_total + 10, y + 18, f"{v['cited_in_skill']}/{v['notes']} ({v['share_cited'] * 100:.0f}%)", size=11.5, weight="700", fill=INK_SEC))
+
+    # Right top: most cited
+    rx, ry, rw = 660, 120, 500
+    body.append(f'  <rect x="{rx}" y="{ry}" width="{rw}" height="250" rx="14" fill="{CARD_FILL}" stroke="{BORDER_CARD}" stroke-width="1.2"/>')
+    body.append(text_el(rx + 20, ry + 28, "Most-cited papers (number of skill files)", size=14.5, weight="700"))
+    for i, item in enumerate(u["most_cited"][:12]):
+        col, row_i = i // 6, i % 6
+        x = rx + 20 + col * 240
+        y = ry + 56 + row_i * 30
+        body.append(f'  <circle cx="{x + 6}" cy="{y + 6}" r="5" fill="{ROUTE_COLORS[item["route"]]}"/>')
+        body.append(text_el(x + 18, y + 10, item["id"], size=11.5, weight="600"))
+        body.append(text_el(x + 222, y + 10, str(item["skill_files_citing"]), size=11.5, weight="700", fill=INK_SEC, anchor="end"))
+
+    # Right bottom: uncited
+    by = ry + 266
+    body.append(f'  <rect x="{rx}" y="{by}" width="{rw}" height="204" rx="14" fill="{CARD_FILL}" stroke="{BORDER_CARD}" stroke-width="1.2"/>')
+    body.append(text_el(rx + 20, by + 28, f"{len(u['papers_never_cited'])} analyzed notes never cited by the skill", size=14.5, weight="700"))
+    unc = collections_counter([p["route"] for p in u["papers"] if not p["skill_files_citing"]])
+    body.append(text_el(rx + 20, by + 50, " · ".join(f"{r} {unc[r]}" for r in routes if unc.get(r)), size=11, weight="600", fill=INK_SEC))
+    ids = [pid.split("-", 1)[0] for pid in u["papers_never_cited"]]
+    per_line = 13
+    for li in range(0, len(ids), per_line):
+        body.append(text_el(rx + 20, by + 76 + (li // per_line) * 20, "  ".join(ids[li:li + per_line]), size=11, fill=INK_DARK))
+    body.append(text_el(rx + 20, by + 186, "Candidates to integrate as contrasts, or to leave as background notes.", size=11, weight="500", fill=INK_MUTED))
+
+    body.append(text_el(
+        40, H - 22,
+        "Larger routes (artifact, qualitative) are cited least in proportion; award status does not change citation rate. Unknown IDs found: "
+        + (", ".join(f"{k}: {v}" for k, v in u["unknown_ids"].items()) or "none") + ".",
+        size=11.5, weight="500", fill=INK_MUTED,
+    ))
+    return svg_shell(W, H, title, desc, body)
+
+
+def collections_counter(items: list[str]) -> dict[str, int]:
+    out: dict[str, int] = {}
+    for it in items:
+        out[it] = out.get(it, 0) + 1
+    return out
+
+
+def render_all(data: dict, spines: dict, usage: dict) -> dict[str, str]:
     return {
         "corpus-landscape-en.svg": build_landscape(data, "en"),
         "corpus-landscape-ko.svg": build_landscape(data, "ko"),
@@ -1165,6 +1244,7 @@ def render_all(data: dict, spines: dict) -> dict[str, str]:
         "paper-structuring-flow-ko.svg": build_structuring_flow("ko"),
         "robustness-checks.svg": build_robustness(data),
         "structure-spines.svg": build_structure_spines(spines),
+        "evidence-usage.svg": build_evidence_usage(usage),
     }
 
 
@@ -1175,7 +1255,8 @@ def main() -> int:
 
     data = json.loads(NLP_JSON.read_text(encoding="utf-8"))
     spines = json.loads(SPINES_JSON.read_text(encoding="utf-8"))
-    rendered = render_all(data, spines)
+    usage = json.loads(USAGE_JSON.read_text(encoding="utf-8"))
+    rendered = render_all(data, spines, usage)
 
     for fname, svg_text in rendered.items():
         ET.fromstring(svg_text)  # Always validate well-formed XML

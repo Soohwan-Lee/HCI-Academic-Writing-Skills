@@ -13,7 +13,8 @@ with byte-identical verification (`--check`):
 
 - Corpus analytics JSON: `python3 scripts/analyze_corpus_nlp.py` (source: [nlp-analysis.json](measurements/nlp-analysis.json))
 - Structure-spine comparison: `python3 scripts/analyze_structure_spines.py` (source: [structure-spines.json](measurements/structure-spines.json))
-- Vector figures (9 SVGs): `python3 scripts/assets/build_analysis_visuals.py`
+- Skill evidence usage: `python3 scripts/analyze_evidence_usage.py` (source: [evidence-usage.json](measurements/evidence-usage.json))
+- Vector figures (10 SVGs): `python3 scripts/assets/build_analysis_visuals.py`
 
 ---
 
@@ -254,6 +255,30 @@ relevant map rather than top-level labels.
 
 ---
 
+## 5c. Which Analyzed Papers the Skill Actually Cites
+
+![Per-route share of analysis notes cited by the skill, most-cited papers and uncited notes](../assets/evidence-usage.svg)
+
+[analyze_evidence_usage.py](../scripts/analyze_evidence_usage.py)
+([evidence-usage.json](measurements/evidence-usage.json)) scans the 19 Markdown files of the
+installed skill for paper IDs, excluding `corpus-index.md`, which lists every paper by design.
+
+- **Coverage.** 89 of 128 analyzed papers are cited by at least one skill file;
+  39 are never cited. No cited ID is missing from `corpus.json`.
+- **Larger routes are used least in proportion.** Artifact notes are cited at
+  57% (17/30) and qualitative notes at
+  56% (14/25), versus 91% for design and
+  100% for resource. The 24 uncited artifact and qualitative notes are the obvious pool for
+  further within-family contrasts.
+- **Awards do not drive selection.** Verified-award papers are cited at
+  69% and unverified papers at 70%, consistent with the contribution rule that awards
+  guide discovery but are not proof.
+- **Citations are spread, not concentrated.** The ten most-cited papers hold
+  19% of 190 file citations (Gini 0.46); the most-cited, `P03` and `P64`,
+  are cited mainly as measured length examples.
+
+---
+
 ## 6. Direct Connection to the Drafting Skill & Reproducibility
 
 The analyses above are descriptive context for the skill; only items 1, 3 and 4 below
@@ -283,6 +308,7 @@ checks; notes/JSON/SVGs verify offline):
 python3 scripts/measure_single_column_sections.py --check research/measurements/single-column-sections.json
 python3 scripts/analyze_corpus_nlp.py --check research/measurements/nlp-analysis.json
 python3 scripts/analyze_structure_spines.py --check research/measurements/structure-spines.json
+python3 scripts/analyze_evidence_usage.py --check research/measurements/evidence-usage.json
 python3 scripts/assets/build_analysis_visuals.py --check
 ```
 
