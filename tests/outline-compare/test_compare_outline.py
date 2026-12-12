@@ -1,0 +1,123 @@
+import contextlib
+import io
+import json
+import pathlib
+import sys
+import tempfile
+import unittest
+
+ROOT = pathlib.Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "scripts"))
+import compare_outline as co  # noqa: E402
+
+
+def write(project: pathlib.Path, name: str, text: str) -> pathlib.Path:
+    path = project / name
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(text, encoding="utf-8")
+    return path
+
+
+def run(argv):
+    out = io.StringIO()
+    with contextlib.redirect_stdout(out):
+        code = co.main(argv)
+    return code, out.getvalue()
+
+
+SYSTEM_PAPER = r"""\documentclass{acmart}
+\begin{document}
+\section{Introduction}
+%\section{Commented Out}
+\input{sections/related}
+\section{Formative Study}
+\section{The \textsc{Foo} System}
+\section[Eval]{User Study}
+\section{Discussion and Limitations}
+\section{Conclusion}
+\section*{Acknowledgments}
+\appendix
+\section{Interview Protocol}
+\end{document}
+"""
+
+
+class CompareOutlineTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.project = pathlib.Path(self.tmp.name)
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def test_reads_inputs_skips_comments_backmatter_and_appendix(self):
+        main = write(self.project, "main.tex", SYSTEM_PAPER)
+        write(self.project, "sections/related.tex", r"\section{Related Work}")
+        sections, warnings = co.read_outline(main)
+        self.assertEqual([s["title"] for s in sections],
+                         ["Introduction", "Related Work", "Formative Study", "The Foo System",
+                          "User Study", "Discussion and Limitations", "Conclusion"])
+        self.assertEqual("".join(s["role"] for s in sections), "OLMAFDC")
+        self.assertEqual(warnings, [])
+
+    def test_formative_system_paper_matches_chart4blind_exactly(self):
+        main = write(self.project, "main.tex", SYSTEM_PAPER)
+        write(self.project, "sections/related.tex", r"\section{Related Work}")
+        code, out = run([str(main), "--json"])
+        result = json.loads(out)
+        self.assertEqual(code, 0)
+        self.assertEqual(result["spine"], "OLMAFDC")
+        self.assertEqual(result["matches"][0]["map"], "S03")
+        self.assertEqual(result["matches"][0]["distance"], 0.0)
+        self.assertTrue(result["matches"][0]["map_file"].startswith("research/structure-maps/S03-"))
+
+    def test_role_inference_order(self):
+        cases = {
+            "Study Design": "M", "Design Implications": "D", "Related Work and Background": "L",
+            "Findings": "F", "Dataset Construction": "A", "Concluding Remarks": "C", "Ruminations": "?",
+        }
+        for title, role in cases.items():
+            self.assertEqual(co.infer_role(title), role, title)
+
+    def test_unknown_titles_left_out_and_reported(self):
+        main = write(self.project, "main.tex",
+                     "\\begin{document}\\section{Introduction}\\section{Ruminations}\\section{Conclusion}\\end{document}")
+        code, out = run([str(main)])
+        self.assertEqual(code, 0)
+        self.assertIn("Collapsed role spine: OC", out)
+        self.assertIn("Unrecognized titles", out)
+        self.assertIn("Ruminations", out)
+
+    def test_roles_override_and_validation(self):
+        main = write(self.project, "main.tex",
+                     "\\begin{document}\\section{Introduction}\\section{Ruminations}\\section{Conclusion}\\end{document}")
+        _, out = run([str(main), "--roles", "oac", "--json"])
+        self.assertEqual(json.loads(out)["spine"], "OAC")
+        with contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):
+            run([str(main), "--roles", "OA"])
+
+    def test_include_cycle_and_missing_file_warn(self):
+        main = write(self.project, "main.tex", "\\begin{document}\\section{Introduction}\\input{a}\\input{missing}\\end{document}")
+        write(self.project, "a.tex", "\\section{Method}\\input{a}")
+        sections, warnings = co.read_outline(main)
+        self.assertEqual([s["role"] for s in sections], ["O", "M"])
+        self.assertTrue(any("repeated" in w for w in warnings))
+        self.assertTrue(any("not found: missing" in w for w in warnings))
+
+    def test_include_outside_project_is_ignored(self):
+        outside = pathlib.Path(self.tmp.name).parent / "outside_compare_outline.tex"
+        main = write(self.project, "main.tex", "\\begin{document}\\section{Introduction}\\input{../outside_compare_outline}\\end{document}")
+        sections, warnings = co.read_outline(main)
+        self.assertEqual(len(sections), 1)
+        self.assertTrue(any("outside project" in w for w in warnings))
+        self.assertFalse(outside.exists())
+
+    def test_alignment_describes_differences(self):
+        dist, ops = co.alignment("OLAFDC", "OLMAFDC")
+        self.assertEqual(dist, 1)
+        self.assertEqual(ops, [("only_map", "", "M")])
+        self.assertIn("method section your outline lacks", co.describe(ops[0], "S03"))
+
+
+if __name__ == "__main__":
+    unittest.main()
