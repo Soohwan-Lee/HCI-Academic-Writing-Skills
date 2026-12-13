@@ -2,6 +2,7 @@
 """Build the self-contained interactive corpus & structure atlas (docs/atlas.html).
 
 Reads committed repository data:
+- skills/hci-academic-writing/references/routes/*.md (9 per-contribution writing guides)
 - research/corpus.json (128 curated paper metadata rows)
 - research/analyses/P*.md (128 full-text analytical notes)
 - research/structure-maps/{spines,flows,intro-moves}.json
@@ -9,8 +10,9 @@ Reads committed repository data:
 
 Outputs:
 - docs/atlas.html (deterministic, zero external network dependencies, bilingual EN/KO,
-  filterable across flows, section spines, introduction moves, and all 128 notes, plus a
-  browser-side LaTeX outline comparator). Verify byte-identically with --check.
+  filterable across 9 contribution guides, 20 flows, section spines, introduction moves,
+  and all 128 notes, plus a browser-side LaTeX outline comparator). Verify byte-identically
+  with --check.
 
 Pure Python 3.9+ stdlib.
 """
@@ -28,7 +30,165 @@ CORPUS_JSON = ROOT / "research" / "corpus.json"
 ANALYSES_DIR = ROOT / "research" / "analyses"
 MAPS_DIR = ROOT / "research" / "structure-maps"
 MEAS_DIR = ROOT / "research" / "measurements"
+ROUTES_DIR = ROOT / "skills" / "hci-academic-writing" / "references" / "routes"
 OUT_HTML = ROOT / "docs" / "atlas.html"
+
+ROUTE_GUIDE_SPECS: list[dict[str, object]] = [
+    {
+        "id": "artifact",
+        "route_key": "artifact",
+        "file": "artifact.md",
+        "ko_title": "아티팩트 · 시스템 · 상호작용 기법",
+        "ko_lead": "새로운 상호작용 기능, 알고리즘·기법, 아키텍처, 구현된 설계 공간이 핵심 기여일 때 사용합니다. 무엇이 새로 가능해지는지와 작동 원리·평가 범위를 분리해 설명합니다.",
+        "en_prog": ["Capability contract", "Design rationale", "Implementation", "Capability-specific evaluation"],
+        "ko_prog": ["기능 계약", "설계 근거", "구현·메커니즘", "기능별 평가"],
+    },
+    {
+        "id": "quantitative",
+        "route_key": "quantitative",
+        "file": "empirical-quantitative.md",
+        "ko_title": "정량 실증 연구",
+        "ko_lead": "통제 실험, 계측, 통계 모델링, 로그 분석으로 행동·성능 차이를 입증할 때 사용합니다. 분석 단위, 추정치·불확실성, 귀무 결과의 정직한 보고를 우선합니다.",
+        "en_prog": ["Inferential contract", "Design & measures", "Estimates & null results", "Warranted discussion"],
+        "ko_prog": ["추론 계약", "실험 설계·측정", "추정치·귀무 결과", "근거 범위 내 논의"],
+    },
+    {
+        "id": "qualitative",
+        "route_key": "qualitative",
+        "file": "empirical-qualitative.md",
+        "ko_title": "정성 · 해석적 실증 연구",
+        "ko_lead": "인터뷰, 현장 관찰, 아카이브·문서 분석으로 경험, 실천, 의미, 사회기술적 관계를 해명할 때 사용합니다. 참여자 진술과 연구자 해석, 시사점을 명확히 구분합니다.",
+        "en_prog": ["Situated accounts", "Relationships & tensions", "Conceptual interpretation", "Scoped implications"],
+        "ko_prog": ["맥락 속 경험", "관계와 긴장", "개념적 해석", "범위 한정 시사점"],
+    },
+    {
+        "id": "design",
+        "route_key": "design",
+        "file": "design.md",
+        "ko_title": "디자인 · Research through Design (RtD)",
+        "ko_lead": "제작, 경험, 기록, 성찰의 과정 자체가 중심 지식을 낳을 때 사용합니다. 의도했던 속성과 나중에 드러난 해석을 구분하고 재료와의 만남을 투명하게 보여 줍니다.",
+        "en_prog": ["Situated practice", "Reflective lens", "Material / visual cases", "Cross-case design knowledge"],
+        "ko_prog": ["실천 맥락", "성찰의 관점", "재료·시각 사례", "사례 간 디자인 지식"],
+    },
+    {
+        "id": "conceptual",
+        "route_key": "conceptual",
+        "file": "conceptual.md",
+        "ko_title": "개념 · 이론 · 비판적 논증",
+        "ko_lead": "개념 재정의, 이론 프레임워크, 가정 비판, 규범적·역사적 의제가 핵심 기여일 때 사용합니다. 문헌과 사례를 논증의 근거로 삼고 독자의 행동·해석 변화를 밝힙니다.",
+        "en_prog": ["Conceptual tension", "Intellectual lineage", "Differentiated argument", "Worked cases & scope"],
+        "ko_prog": ["개념적 긴장", "이론 계보", "단계별 논증", "사례 적용과 범위"],
+    },
+    {
+        "id": "method",
+        "route_key": "method",
+        "file": "method.md",
+        "ko_title": "방법론 · 측정 도구 · 평가 프레임워크",
+        "ko_lead": "연구자나 실무자가 탐구·측정·분석·평가하는 방식 자체를 바꿀 때 사용합니다. 방법의 단순 사용과 방법론적 기여를 구분하고 주장에 맞는 검증을 연결합니다.",
+        "en_prog": ["Prior practice limit", "Methodological advance", "Derivation & assumptions", "Fit-for-purpose warrant"],
+        "ko_prog": ["기존 방식의 한계", "방법론적 진전", "도출과 가정", "주장에 맞는 타당성"],
+    },
+    {
+        "id": "resource",
+        "route_key": "resource",
+        "file": "resource.md",
+        "ko_title": "데이터셋 · 벤치마크 · 연구 자원",
+        "ko_lead": "다른 연구자가 재사용할 데이터셋, 코퍼스, 벤치마크, 주석 체계가 중심 산출물일 때 사용합니다. 규모만이 아니라 출처, 대표성 한계, 과제별 효용과 재사용 조건을 밝힙니다.",
+        "en_prog": ["Resource contract", "Construction & provenance", "Characterization", "Task utility & reuse bounds"],
+        "ko_prog": ["자원 계약", "구축과 출처", "특성·품질 분석", "과제 효용과 재사용 조건"],
+    },
+    {
+        "id": "review",
+        "route_key": "review",
+        "file": "review.md",
+        "ko_title": "문헌 리뷰 · 연구 종합",
+        "ko_lead": "선행 문헌 자체를 체계적 또는 의도적으로 분석해 새 지식을 만들 때 사용합니다. 선정 절차의 투명성을 근거로 삼고 단순 목록을 넘어 종합과 연구 의제를 제시합니다.",
+        "en_prog": ["Review question & form", "Selection warrant", "Thematic synthesis", "Conceptual agenda"],
+        "ko_prog": ["리뷰 질문·형식", "선정 절차 근거", "주제별 종합", "개념적 연구 의제"],
+    },
+    {
+        "id": "hybrids",
+        "route_key": None,
+        "file": "hybrids.md",
+        "ko_title": "복합 기여 (Hybrid)",
+        "ko_lead": "형성적 연구+시스템, 도구+데이터셋, 비판+디자인처럼 두 기여가 맞물릴 때 사용합니다. 주 기여와 보조 기여의 계약을 정리하고 단계 간 의존성을 명시합니다.",
+        "en_prog": ["Joint contribution contract", "Dependency gate", "Integrated stages", "Per-claim warrants"],
+        "ko_prog": ["결합 기여 계약", "단계 간 의존성", "통합 전개 구조", "주장별 분리 검증"],
+    },
+]
+
+
+def _clean_md_inline(text: str) -> str:
+    text = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", text)
+    text = re.sub(r"[*_`]", "", text)
+    return re.sub(r"\s+", " ", text).strip()
+
+
+def parse_route_guide(spec: dict[str, object]) -> dict[str, object]:
+    path = ROUTES_DIR / str(spec["file"])
+    raw = path.read_text(encoding="utf-8")
+    m_h1 = re.search(r"^#\s+(.+)$", raw, flags=re.M)
+    title = _clean_md_inline(m_h1.group(1)) if m_h1 else str(spec["id"])
+
+    # Lead paragraph between H1 and first H2
+    parts = re.split(r"^##\s+", raw, flags=re.M)
+    intro_block = re.sub(r"^#\s+.+\n+", "", parts[0], count=1).strip()
+    lead_paras = [p.strip() for p in re.split(r"\n\s*\n", intro_block) if p.strip()]
+    lead = _clean_md_inline(lead_paras[0])[:360] if lead_paras else ""
+
+    sections: list[dict[str, object]] = []
+    for chunk in parts[1:]:
+        lines = chunk.splitlines()
+        heading = _clean_md_inline(lines[0])
+        body = "\n".join(lines[1:]).strip()
+        # Extract first non-table, non-code prose paragraph and up to 3 bullets
+        prose_blocks = []
+        bullets = []
+        in_code = False
+        buf: list[str] = []
+        for ln in body.splitlines():
+            s = ln.strip()
+            if s.startswith("```"):
+                in_code = not in_code
+                continue
+            if in_code:
+                continue
+            if s.startswith(("- ", "* ")) and len(bullets) < 3:
+                bullets.append(_clean_md_inline(s[2:])[:180])
+                continue
+            if s.startswith("|") or s.startswith("### "):
+                if buf:
+                    prose_blocks.append(" ".join(buf))
+                    buf = []
+                continue
+            if not s:
+                if buf:
+                    prose_blocks.append(" ".join(buf))
+                    buf = []
+            else:
+                buf.append(s)
+        if buf:
+            prose_blocks.append(" ".join(buf))
+        summary = _clean_md_inline(prose_blocks[0])[:280] if prose_blocks else ""
+        sections.append({
+            "heading": heading,
+            "summary": summary,
+            "bullets": bullets,
+        })
+
+    return {
+        "id": spec["id"],
+        "route_key": spec["route_key"],
+        "file": spec["file"],
+        "href": f"../skills/hci-academic-writing/references/routes/{spec['file']}",
+        "title": title,
+        "lead": lead,
+        "ko_title": spec["ko_title"],
+        "ko_lead": spec["ko_lead"],
+        "en_prog": spec["en_prog"],
+        "ko_prog": spec["ko_prog"],
+        "sections": sections,
+    }
 
 sys.path.insert(0, str(ROOT / "scripts"))
 import analyze_corpus_nlp as nlp  # noqa: E402
@@ -200,8 +360,30 @@ def build_payload() -> dict:
             "flow_nodes": fl["nodes"],
         })
 
+    guides_out = []
+    for spec in ROUTE_GUIDE_SPECS:
+        g = parse_route_guide(spec)
+        rkey = g["route_key"]
+        if rkey:
+            rpapers = [p for p in papers_out if p["route"] == rkey]
+            rmaps = [m["id"] for m in maps_out if m["route"] == rkey]
+            venue_counts: dict[str, int] = {}
+            for p in rpapers:
+                venue_counts[p["venue"]] = venue_counts.get(p["venue"], 0) + 1
+            top_venues = [v for v, _ in sorted(venue_counts.items(), key=lambda kv: (-kv[1], kv[0]))[:3]]
+            g["paper_count"] = len(rpapers)
+            g["map_ids"] = rmaps
+            g["top_venues"] = top_venues
+        else:
+            # Hybrid cross-route exemplars (formative+system, artifact+ethnography, resource+utility)
+            g["paper_count"] = None
+            g["map_ids"] = ["S03", "S06", "S10", "S12"]
+            g["top_venues"] = ["CHI", "CSCW", "UIST"]
+        guides_out.append(g)
+
     return {
         "counts": {
+            "guides": len(guides_out),
             "papers": len(papers_out),
             "maps": len(maps_out),
             "intros": intro_meas["papers_coded"],
@@ -213,6 +395,7 @@ def build_payload() -> dict:
         "moves": intro_raw["scheme"]["moves"],
         "motifs": motif_meta,
         "profile_roles": nlp_data["section_profiles_12"]["role_names"],
+        "guides": guides_out,
         "maps": maps_out,
         "papers": papers_out,
     }
@@ -718,6 +901,118 @@ h1 {
 }
 
 /* Notes Grid */
+.guides-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+  gap: 16px;
+}
+.guide-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--teal);
+  border-radius: 13px;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow: 0 4px 14px rgba(28, 33, 40, 0.04);
+  transition: transform 0.14s ease, border-color 0.14s ease;
+}
+.guide-card:hover {
+  transform: translateY(-1px);
+  border-color: var(--line-strong);
+}
+.guide-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.guide-title {
+  font-family: var(--serif);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.25;
+  margin: 0;
+}
+.guide-lead {
+  font-size: 13px;
+  color: var(--ink-sec);
+  margin: 0;
+}
+.guide-prog {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  background: var(--paper-deep);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 7px 9px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.guide-step {
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  padding: 2px 7px;
+}
+.guide-chapters {
+  margin: 0;
+  padding-left: 17px;
+  font-size: 12.2px;
+  color: var(--ink-sec);
+}
+.guide-chapters li { margin-bottom: 3px; }
+.guide-maps {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  font-size: 11.5px;
+  color: var(--ink-muted);
+}
+.guide-actions {
+  margin-top: auto;
+  padding-top: 9px;
+  border-top: 1px dashed var(--line);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 12px;
+}
+.guide-btn-row {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.guide-section-block {
+  border-left: 3px solid var(--teal);
+  padding: 6px 0 6px 12px;
+  margin-bottom: 12px;
+}
+.guide-section-block h3 {
+  font-family: var(--serif);
+  font-size: 15.5px;
+  margin: 0 0 4px;
+}
+.guide-section-block p {
+  margin: 0 0 5px;
+  font-size: 13px;
+  color: var(--ink-sec);
+}
+.guide-section-block ul {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 12.5px;
+  color: var(--ink-sec);
+}
+
 .notes-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
@@ -845,7 +1140,7 @@ h1 {
   .filter-top { grid-template-columns: 1fr 1fr; }
   .flow-row { grid-template-columns: 1fr; gap: 8px; }
   .matcher-grid { grid-template-columns: 1fr; }
-  .notes-grid, .intro-list { grid-template-columns: 1fr; }
+  .notes-grid, .intro-list, .guides-grid { grid-template-columns: 1fr; }
 }
 @media (max-width: 560px) {
   .filter-top { grid-template-columns: 1fr; }
@@ -869,9 +1164,10 @@ h1 {
       </div>
       <nav class="nav-links">
         <a href="../README.md" id="link-readme">README</a>
+        <a href="README.md" id="link-docs">Docs</a>
+        <a href="../skills/hci-academic-writing/references/contribution-catalogue.md" id="link-cat">Contribution Catalogue</a>
         <a href="../research/ANALYSIS-REPORT.md" id="link-report">Analysis Report</a>
         <a href="../research/structure-maps/README.md" id="link-maps">S01–S20 Maps</a>
-        <a href="../skills/hci-academic-writing/references/architectures.md" id="link-arch">Architecture Guide</a>
       </nav>
     </div>
   </header>
@@ -894,7 +1190,8 @@ h1 {
 
   <div class="tabs-row">
     <div class="tabs" role="tablist">
-      <button type="button" class="tab-btn active" data-tab="flows" id="tab-flows"><span class="lbl">Argument Flows</span> <span class="tab-count" id="cnt-flows">20</span></button>
+      <button type="button" class="tab-btn active" data-tab="guides" id="tab-guides"><span class="lbl">Contribution Guides</span> <span class="tab-count" id="cnt-guides">9</span></button>
+      <button type="button" class="tab-btn" data-tab="flows" id="tab-flows"><span class="lbl">Argument Flows</span> <span class="tab-count" id="cnt-flows">20</span></button>
       <button type="button" class="tab-btn" data-tab="spines" id="tab-spines"><span class="lbl">Section Spines &amp; Matcher</span> <span class="tab-count" id="cnt-spines">20</span></button>
       <button type="button" class="tab-btn" data-tab="intros" id="tab-intros"><span class="lbl">Introduction Moves</span> <span class="tab-count" id="cnt-intros">75</span></button>
       <button type="button" class="tab-btn" data-tab="notes" id="tab-notes"><span class="lbl">128 Analysis Notes</span> <span class="tab-count" id="cnt-notes">128</span></button>
@@ -947,7 +1244,7 @@ h1 {
     en: {
       eyebrow: "PURPOSIVE ARCHIVE ATLAS · OFFLINE & REPRODUCIBLE",
       title: "HCI Academic Writing Atlas",
-      subtitle: "Filter across 20 argument flows, coded section spines, 75 introduction move sequences, and 128 full-text rhetorical analysis notes.",
+      subtitle: "Browse 9 per-contribution writing guides alongside 20 argument flows, coded section spines, 75 introduction move sequences, and 128 rhetorical notes.",
       scope: "<strong>Epistemic scope:</strong> Purposive teaching archive analyzed with AI assistance. Use these structures and moves as conditional starting points and questions, never as venue frequencies or mandatory templates.",
       searchPh: "Search ID (P01, S14), title, author, method, flow step, writing decision…",
       reset: "Reset filters",
@@ -966,11 +1263,20 @@ h1 {
         uncited: "Uncited in skill (39)"
       },
       tabs: {
+        guides: "Contribution Guides",
         flows: "Argument Flows",
         spines: "Section Spines & Matcher",
         intros: "Introduction Moves",
-        notes: "128 Analysis Notes"
+        notes: "Analysis Notes"
       },
+      guideMore: (n) => `+${n} more sections in guide…`,
+      guideRead: "Read Guide",
+      guideFlows: "Flows",
+      guideNotes: "Notes",
+      guideFullMd: "Full Markdown",
+      guideMapsLbl: "Exemplar maps:",
+      guideHybridBadge: "Cross-route",
+      guideNotesUnit: "notes",
       routes: {
         artifact: "Artifact", qualitative: "Qualitative", quantitative: "Quantitative",
         conceptual: "Conceptual", review: "Review", design: "Design / RtD",
@@ -1015,7 +1321,7 @@ h1 {
     ko: {
       eyebrow: "의도적 표본 아카이브 아틀라스 · 오프라인 · 재현 가능",
       title: "HCI 학술 글쓰기 인터랙티브 아틀라스",
-      subtitle: "논증 흐름 20편(S01–S20), 최상위 섹션 척추, 도입부 Move 75편, 전문 수사학 분석 노트 128편을 조건별로 교차 탐색합니다.",
+      subtitle: "기여 유형별 집필 가이드 9편을 중심으로 논증 흐름 20편(S01–S20), 구조 척추, 도입부 Move 75편, 분석 노트 128편을 한곳에서 탐색합니다.",
       scope: "<strong>인식론적 범위:</strong> AI 보조로 분석·검토한 의도적 교육용 아카이브입니다. 학회 출판 비율이나 필수 템플릿이 아니라, 기여에 맞는 구조를 고르기 위한 조건부 출발점으로만 활용하십시오.",
       searchPh: "ID(P01, S14), 제목, 저자, 연구 방법, 흐름 단계, 집필 포인트 검색…",
       reset: "필터 초기화",
@@ -1034,11 +1340,20 @@ h1 {
         uncited: "스킬 미인용 노트 (39)"
       },
       tabs: {
-        flows: "논증 흐름 (Flows)",
-        spines: "구조 척추 & 내 원고 비교",
-        intros: "도입부 Move (75)",
-        notes: "분석 노트 (128)"
+        guides: "기여별 가이드",
+        flows: "논증 흐름",
+        spines: "구조 척추 & 원고 비교",
+        intros: "도입부 Move",
+        notes: "분석 노트"
       },
+      guideMore: (n) => `+${n}개 섹션 더 보기…`,
+      guideRead: "가이드 읽기",
+      guideFlows: "흐름 보기",
+      guideNotes: "노트 보기",
+      guideFullMd: "원문 MD",
+      guideMapsLbl: "대표 구조 지도:",
+      guideHybridBadge: "복합 기여",
+      guideNotesUnit: "편",
       routes: {
         artifact: "아티팩트", qualitative: "질적 연구", quantitative: "양적 실험",
         conceptual: "개념 · 이론", review: "문헌 리뷰", design: "디자인 · RtD",
@@ -1082,9 +1397,11 @@ h1 {
     }
   };
 
+  const VALID_TABS = new Set(["guides", "flows", "spines", "intros", "notes"]);
+  const initHash = (window.location.hash || "").replace(/^#/, "");
   const state = {
     lang: "en",
-    tab: "flows",
+    tab: VALID_TABS.has(initHash) ? initHash : "guides",
     q: "",
     route: "all",
     venue: "all",
@@ -1099,6 +1416,7 @@ h1 {
 
   const paperByShort = Object.fromEntries(DATA.papers.map(p => [p.short_id, p]));
   const mapById = Object.fromEntries(DATA.maps.map(m => [m.id, m]));
+  const guideById = Object.fromEntries(DATA.guides.map(g => [g.id, g]));
 
   function esc(s) {
     return String(s ?? "").replace(/[&<>"']/g, ch => (
@@ -1274,16 +1592,31 @@ h1 {
       ).join("");
 
     // Tabs
-    for (const k of ["flows", "spines", "intros", "notes"]) {
+    for (const k of ["guides", "flows", "spines", "intros", "notes"]) {
       const btn = document.getElementById(`tab-${k}`);
       btn.classList.toggle("active", state.tab === k);
       btn.querySelector(".lbl").textContent = t.tabs[k];
     }
   }
 
+  function guideMatches(g) {
+    if (state.route !== "all" && g.route_key !== state.route && g.id !== "hybrids") return false;
+    if (state.q.trim()) {
+      const q = state.q.trim().toLowerCase();
+      const hay = [
+        g.id, g.file, g.title, g.lead, g.ko_title, g.ko_lead,
+        ...g.en_prog, ...g.ko_prog, ...g.map_ids,
+        ...g.sections.flatMap(s => [s.heading, s.summary, ...s.bullets])
+      ].join(" ").toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  }
+
   function render() {
     renderControls();
     const t = I18N[state.lang];
+    const matchedGuides = DATA.guides.filter(guideMatches);
     const matchedPapers = DATA.papers.filter(paperMatches);
     const matchedShorts = new Set(matchedPapers.map(p => p.short_id));
 
@@ -1310,17 +1643,20 @@ h1 {
       return true;
     });
 
+    document.getElementById("cnt-guides").textContent = matchedGuides.length;
     document.getElementById("cnt-flows").textContent = matchedMaps.length;
     document.getElementById("cnt-spines").textContent = matchedMaps.length;
     document.getElementById("cnt-intros").textContent = matchedIntros.length;
     document.getElementById("cnt-notes").textContent = matchedPapers.length;
 
     document.getElementById("status-summary").textContent = state.lang === "ko"
-      ? `논문 ${matchedPapers.length}/128 · 구조 지도 ${matchedMaps.length}/20 · 도입부 ${matchedIntros.length}/75`
-      : `Showing ${matchedPapers.length}/128 notes · ${matchedMaps.length}/20 maps · ${matchedIntros.length}/75 intros`;
+      ? `가이드 ${matchedGuides.length}/9 · 논문 ${matchedPapers.length}/128 · 구조 지도 ${matchedMaps.length}/20 · 도입부 ${matchedIntros.length}/75`
+      : `${matchedGuides.length}/9 guides · ${matchedPapers.length}/128 notes · ${matchedMaps.length}/20 maps · ${matchedIntros.length}/75 intros`;
 
     const root = document.getElementById("view-root");
-    if (state.tab === "flows") {
+    if (state.tab === "guides") {
+      renderGuides(root, matchedGuides, t);
+    } else if (state.tab === "flows") {
       renderFlows(root, matchedMaps, t);
     } else if (state.tab === "spines") {
       renderSpines(root, matchedMaps, t);
@@ -1329,6 +1665,95 @@ h1 {
     } else {
       renderNotes(root, matchedPapers, t);
     }
+  }
+
+  function renderGuides(root, guides, t) {
+    if (!guides.length) {
+      root.innerHTML = `<div class="empty-state">${esc(t.empty)}</div>`;
+      return;
+    }
+    let html = `<div class="guides-grid">`;
+    for (const g of guides) {
+      const color = g.route_key ? ROUTE_COLORS[g.route_key] : "#475569";
+      const title = state.lang === "ko" ? g.ko_title : g.title;
+      const lead = state.lang === "ko" ? g.ko_lead : g.lead;
+      const prog = (state.lang === "ko" ? g.ko_prog : g.en_prog)
+        .map(s => `<span class="guide-step">${esc(s)}</span>`)
+        .join(`<span class="flow-arrow">→</span>`);
+      const chapters = g.sections.slice(0, 5).map(s => `<li>${esc(s.heading)}</li>`).join("");
+      const moreCount = Math.max(0, g.sections.length - 5);
+      const mapPills = g.map_ids.map(sid => {
+        const sm = mapById[sid];
+        if (!sm) return "";
+        return `<button type="button" class="badge badge-smap" style="cursor:pointer" data-inspect="${esc(sm.short_paper_id)}" title="${esc(sm.paper_label)} (${esc(sm.collapsed_spine)})">${esc(sid)}</button>`;
+      }).join("");
+      const countBadge = g.paper_count !== null
+        ? `<span class="badge" style="background:${color};color:#fff">${g.paper_count} ${esc(t.guideNotesUnit)}</span>`
+        : `<span class="badge" style="background:#475569;color:#fff">${esc(t.guideHybridBadge)}</span>`;
+
+      html += `<article class="guide-card" style="border-top-color:${color}">` +
+        `<div class="guide-head">` +
+        `<code class="id-tag">routes/${esc(g.file)}</code>` +
+        `<div style="display:flex;gap:5px;flex-wrap:wrap">${countBadge}` +
+        `<span class="badge badge-uncited">${esc(g.top_venues.join(" · "))}</span></div></div>` +
+        `<h3 class="guide-title">${esc(title)}</h3>` +
+        `<p class="guide-lead">${esc(lead)}</p>` +
+        `<div class="guide-prog">${prog}</div>` +
+        `<ul class="guide-chapters">${chapters}${moreCount ? `<li style="color:var(--ink-muted)">${esc(t.guideMore(moreCount))}</li>` : ""}</ul>` +
+        `<div class="guide-maps"><span>${esc(t.guideMapsLbl)}</span>${mapPills}</div>` +
+        `<div class="guide-actions">` +
+        `<div class="guide-btn-row">` +
+        `<button type="button" class="inspect-btn" data-guide-open="${esc(g.id)}">${esc(t.guideRead)}</button>` +
+        (g.route_key ? `<button type="button" class="btn-reset" style="padding:4px 9px;font-size:11.5px" data-jump-route="${esc(g.route_key)}" data-jump-tab="flows">${esc(t.guideFlows)} →</button>` : "") +
+        (g.route_key ? `<button type="button" class="btn-reset" style="padding:4px 9px;font-size:11.5px" data-jump-route="${esc(g.route_key)}" data-jump-tab="notes">${esc(t.guideNotes)} →</button>` : "") +
+        `</div>` +
+        `<a href="${esc(g.href)}">${esc(t.guideFullMd)} ↗</a>` +
+        `</div></article>`;
+    }
+    html += `</div>`;
+    root.innerHTML = html;
+  }
+
+  function openGuideModal(guideId) {
+    const g = guideById[guideId];
+    if (!g) return;
+    const t = I18N[state.lang];
+    const color = g.route_key ? ROUTE_COLORS[g.route_key] : "#475569";
+    const title = state.lang === "ko" ? g.ko_title : g.title;
+    const lead = state.lang === "ko" ? g.ko_lead : g.lead;
+    const prog = (state.lang === "ko" ? g.ko_prog : g.en_prog)
+      .map(s => `<span class="guide-step">${esc(s)}</span>`)
+      .join(`<span class="flow-arrow">→</span>`);
+
+    let html = `<button type="button" class="modal-close" id="modal-close-btn">✕</button>` +
+      `<div style="font-family:var(--mono);font-size:12px;color:${color};font-weight:700">skills/hci-academic-writing/references/routes/${esc(g.file)}</div>` +
+      `<h2 style="font-family:var(--serif);margin:6px 0 8px">${esc(title)}</h2>` +
+      `<p style="font-size:13.5px;color:var(--ink-sec);margin:0 0 12px">${esc(lead)}</p>` +
+      `<div class="guide-prog" style="margin-bottom:14px">${prog}</div>`;
+
+    if (state.lang === "ko") {
+      html += `<p style="font-size:12px;color:var(--ink-muted);margin:0 0 12px">아래 섹션 요약은 영문 스킬 원문(<code>routes/${esc(g.file)}</code>)에서 자동 추출했습니다.</p>`;
+    }
+
+    for (const sec of g.sections) {
+      const bul = sec.bullets.length
+        ? `<ul>${sec.bullets.map(b => `<li>${esc(b)}</li>`).join("")}</ul>`
+        : "";
+      html += `<div class="guide-section-block" style="border-left-color:${color}">` +
+        `<h3>${esc(sec.heading)}</h3>` +
+        (sec.summary ? `<p>${esc(sec.summary)}</p>` : "") +
+        bul + `</div>`;
+    }
+
+    html += `<div style="margin-top:16px;display:flex;gap:14px;flex-wrap:wrap;font-size:13px;font-weight:700">` +
+      `<a href="${esc(g.href)}">${state.lang === "ko" ? "전체 가이드 Markdown 파일 열기 →" : "Open full Markdown guide →"}</a>` +
+      `<a href="../skills/hci-academic-writing/references/architectures.md">${state.lang === "ko" ? "빠른 구조 선택표 열기 →" : "Open Architecture Selector →"}</a>` +
+      `</div>`;
+
+    const bd = document.getElementById("modal-backdrop");
+    document.getElementById("modal-body").innerHTML = html;
+    bd.classList.add("open");
+    document.getElementById("modal-close-btn").addEventListener("click", () => bd.classList.remove("open"));
   }
 
   function roleFilterStripHtml(t) {
@@ -1639,6 +2064,15 @@ h1 {
       const c = rmBtn.dataset.reqMove;
       state.reqMoves.has(c) ? state.reqMoves.delete(c) : state.reqMoves.add(c);
       render(); return;
+    }
+    const gBtn = e.target.closest("[data-guide-open]");
+    if (gBtn) { openGuideModal(gBtn.dataset.guideOpen); return; }
+    const jBtn = e.target.closest("[data-jump-route]");
+    if (jBtn) {
+      state.route = jBtn.dataset.jumpRoute;
+      state.tab = jBtn.dataset.jumpTab || "flows";
+      render();
+      return;
     }
     const iBtn = e.target.closest("[data-inspect]");
     if (iBtn) { openInspector(iBtn.dataset.inspect); return; }
