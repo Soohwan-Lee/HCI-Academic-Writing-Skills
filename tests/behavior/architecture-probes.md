@@ -1,7 +1,7 @@
 # Architectural drafting probes — specifications, not results
 
 Status: specification, 2026-10-31; subsequently executed once per condition in paired
-Claude Code pilot runs recorded in [AB-REPORT.md](AB-REPORT.md). All material below
+Claude Code pilot runs recorded in [ab-report.md](ab-report.md). All material below
 is fictional test input, including quotations and numeric values. Do not cite it as
 research evidence or place it in a real manuscript. This specification defines the
 probe tasks and review criteria; Codex/Antigravity live runs and human rater studies

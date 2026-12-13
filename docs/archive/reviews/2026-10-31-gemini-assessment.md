@@ -67,7 +67,7 @@ answers also introduced unsupported specifics:
   of formative interviews does not prohibit every standalone design-rationale section.
 
 Root therefore retained the *decisions to test*, not those fixed expected answers.
-[Revised probe specifications](../../../tests/behavior/ARCHITECTURE-PROBES.md) use bounded
+[Revised probe specifications](../../../tests/behavior/architecture-probes.md) use bounded
 fictional inputs, allow defensible alternative outlines and separate supported
 facts from missing technical details. They are specifications, not executed tests.
 

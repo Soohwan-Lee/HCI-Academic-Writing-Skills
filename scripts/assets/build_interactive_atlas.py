@@ -1166,7 +1166,7 @@ h1 {
         <a href="../README.md" id="link-readme">README</a>
         <a href="README.md" id="link-docs">Docs</a>
         <a href="../skills/hci-academic-writing/references/contribution-catalogue.md" id="link-cat">Contribution Catalogue</a>
-        <a href="../research/ANALYSIS-REPORT.md" id="link-report">Analysis Report</a>
+        <a href="../research/analysis-report.md" id="link-report">Analysis Report</a>
         <a href="../research/structure-maps/README.md" id="link-maps">S01–S20 Maps</a>
       </nav>
     </div>

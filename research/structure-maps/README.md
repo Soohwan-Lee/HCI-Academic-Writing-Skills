@@ -3,7 +3,7 @@
 These maps deepen selected corpus analyses. Each distinguishes actual source
 organization from proposed writing guidance. A completed paper note is not
 necessarily a completed map, and a map can cover selected subsections rather than
-every paragraph in a manuscript. See the [active plan](../../docs/STRUCTURE-ANALYSIS-PLAN.md).
+every paragraph in a manuscript. See the [active plan](../../docs/roadmap.md).
 
 Each map opens with a generated **Flow at a glance** diagram (Mermaid, rendered on GitHub). The
 condensed flows live in [flows.json](flows.json) and also feed the atlas below; regenerate both
@@ -16,7 +16,7 @@ spines and their comparison: [structure-spines.svg](../../assets/structure-spine
 Introduction move coding for 75 notes, including fifteen of these maps' Introduction rows, is in
 [intro-moves.json](intro-moves.json) ([figure](../../assets/intro-anatomy-en.svg)). Independent
 blind AI second-coder annotations (without modifying the primary files) live in
-[second-coder.json](second-coder.json) ([Cohen's κ report](../ANALYSIS-REPORT.md#5e-ai-to-ai-inter-coder-reliability-cohens-κ-across-spines-flows-and-introductions);
+[second-coder.json](second-coder.json) ([Cohen's κ report](../analysis-report.md#5e-ai-to-ai-inter-coder-reliability-cohens-κ-across-spines-flows-and-introductions);
 AI-to-AI check, not human validation). Explore flows, spines, introductions and notes interactively
 in [docs/atlas.html](../../docs/atlas.html), or compare a manuscript's own outline from the CLI:
 `python3 scripts/compare_outline.py path/to/main.tex`.
@@ -44,7 +44,7 @@ in [docs/atlas.html](../../docs/atlas.html), or compare a manuscript's own outli
 | [S19 What Is Interaction?](S19-interaction.md) | Comparative multi-concept synthesis & dilemma | Definitional gap → 7 concepts (+ Table 1) → analytical jobs → Bunge determination → blind spots → constructive power & dilemma → revisit | `WHAT WORK DO THE CONCEPTS DO?` and `UNDERSTANDING LIMITS OF CONSTRUCTIVE POWER` | Two paragraphs |
 | [S20 Toolkit Evaluation](S20-toolkit-evaluation.md) | Methodological taxonomy & claim-alignment review | Toolkit goals (G1–G5) → 68-paper prevalence tables → 4 identical-cadence strategies (Why/Tech/Challenges/Opps) → claim-alignment Discussion | `WHAT IS A TOOLKIT?` and `DISCUSSION` | Two paragraphs |
 
-These twenty cases span all 11 structural families in [the structure analysis plan](../../docs/STRUCTURE-ANALYSIS-PLAN.md) and illustrate within-family and cross-family contrasts, not saturation, representativeness, or complete coverage.
+These twenty cases span all 11 structural families in [the structure analysis plan](../../docs/roadmap.md) and illustrate within-family and cross-family contrasts, not saturation, representativeness, or complete coverage.
 No numeric section or paragraph-length sample is enlarged by these maps.
 
-Top-level sections of all twenty maps are coded by functional role in [spines.json](spines.json); the comparison is in [ANALYSIS-REPORT.md §5b](../ANALYSIS-REPORT.md#5b-coded-section-spines-across-the-20-structure-maps).
+Top-level sections of all twenty maps are coded by functional role in [spines.json](spines.json); the comparison is in [analysis-report.md §5b](../analysis-report.md#5b-coded-section-spines-across-the-20-structure-maps).

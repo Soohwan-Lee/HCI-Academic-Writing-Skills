@@ -50,7 +50,7 @@ Do not mechanically relabel all legacy corpus records from titles or methods.
 
 Implement and source-review the selection layer, add focused writing guidance,
 run bounded behavior probes, reconcile bilingual documentation and expand weak
-subtypes through the [second expansion](EXPANSION-200.md). P110 raises the completed
+subtypes through the [second expansion](expansion-200.md). P110 raises the completed
 corpus to 108; other downloaded historical candidates have not yet been counted.
 
 ## Concrete-draft review and behavior gate
@@ -64,6 +64,6 @@ Did not treat the review's every wording preference as a source-derived rule.
 
 Eight bounded behavior cases were reviewed in full. Most intended distinctions
 were preserved, but T1 invented variation and T6 imposed overly broad measurement
-requirements. See [behavior report](../../tests/behavior/TAXONOMY-REPORT.md). The new
+requirements. See [behavior report](../../tests/behavior/taxonomy-report.md). The new
 guidance is available; reliable semantic behavior and full subtype exemplar coverage
 remain unproven. No additional corpus analyses are counted at this gate.

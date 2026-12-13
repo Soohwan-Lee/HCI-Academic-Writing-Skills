@@ -80,7 +80,7 @@ show Glob/Read access to the installed SKILL.md and relevant reference files.
 It does **not** demonstrate automatic discovery or slash-command activation. The
 initialization catalogs omitted this skill under the restricted configuration.
 That observation is recorded without assuming why the host omitted it. A later check traced this to `--restricted`, which hides project skills; see
-[AB-REPORT.md](AB-REPORT.md#discovery-check-2026-11-03).
+[ab-report.md](ab-report.md#discovery-check-2026-11-03).
 
 Two successful edits do not establish performance on whole papers, other research
 traditions, different models, or future CLI versions. No no-skill control was run,
@@ -88,4 +88,4 @@ so the improvement cannot be causally attributed to the package. Host discovery
 should be tested separately in an ordinary user session. Full model transcripts
 and local account/path details are intentionally not published.
 
-Semantic generation failures and iteration history: [report](SEMANTIC-REPORT.md). No independent human evaluation was performed.
+Semantic generation failures and iteration history: [report](semantic-report.md). No independent human evaluation was performed.

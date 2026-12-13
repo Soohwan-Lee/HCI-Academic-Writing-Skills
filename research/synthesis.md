@@ -2,8 +2,8 @@
 
 This original synthesis draws on **128 purposive full-text analytical notes**.
 It is a teaching corpus, not a systematic review, a study of acceptance predictors,
-or a claim that famous labs share an optimal style. [Coverage](COVERAGE-AUDIT.md)
-and [source records](CORPUS.md) make selection and version limitations explicit.
+or a claim that famous labs share an optimal style. [Coverage](methodology/coverage-audit.md)
+and [source records](corpus.md) make selection and version limitations explicit.
 The P-IDs below link through the corpus. Rules are editorial interpretations of
 named examples; only the separately documented length subset is measured.
 
@@ -44,7 +44,7 @@ must reconcile the actual claim, approach, evidence and contribution. Before dat
 exist, future/planned wording and draft result slots preserve that contract.
 Coding the introductions of 75 notes supports this reading: a gap preceded the paper's response
 in all 38 that contained both, yet the 75 followed 59 distinct orders, and systems papers
-rarely previewed a study while most empirical papers did ([§5d](ANALYSIS-REPORT.md#5d-introduction-move-order-across-75-analysis-notes)).
+rarely previewed a study while most empirical papers did ([§5d](analysis-report.md#5d-introduction-move-order-across-75-analysis-notes)).
 
 ## Related work makes a distinction the paper needs
 
@@ -107,7 +107,7 @@ scope. It supplies routes for negative/null results, reviews, pre-results drafti
 compression and reviewer responses. Its LaTeX helper checks lexical dependencies;
 compilation and semantic review remain different tasks. Two real file-edit trials
 succeeded, while evidence-poor generative trials retained unsupported details.
-The [behavior report](../tests/behavior/SEMANTIC-REPORT.md) records those failures;
+The [behavior report](../tests/behavior/semantic-report.md) records those failures;
 the corpus and prompts cannot guarantee factual writing or replace author judgment.
 
 ## Contribution taxonomy correction
@@ -116,7 +116,7 @@ labels. P110's sociotechnical account makes this limitation concrete: a probe an
 qualitative analysis are its access/analytic approach, while the contribution is
 an account of relations among practice, technology, cultural expectations and
 well-being. Its implications are not an evaluated system or necessarily a new
-general theory. See [taxonomy review](../docs/archive/CONTRIBUTION-TAXONOMY-REVIEW.md).
+general theory. See [taxonomy review](../docs/archive/taxonomy-review.md).
 
 ## New contrasts: non-design, activist systems and genealogy
 P111 builds a normative argument from questions and illustrative cases rather than
@@ -188,7 +188,7 @@ section or paragraph-length sample was added in this batch.
 ## Within-family structural contrasts (S01–S20)
 
 Eight deeper 4-level structure maps (`S13–S20`) expand coverage across all eleven manuscript
-families in [the structure analysis plan](../docs/STRUCTURE-ANALYSIS-PLAN.md), turning single-case
+families in [the structure analysis plan](../docs/roadmap.md), turning single-case
 exemplars into explicit structural choices:
 
 - **Research through Design (`S02` vs. `S13` vs. `S14`):** Visual case portfolios (`P128`)
@@ -228,7 +228,7 @@ prevalence claim follows from these twenty qualitative maps. The
 
 ## Quantitative cross-checks of these interpretations
 
-The [analysis report](ANALYSIS-REPORT.md) tests several claims above against the notes and maps
+The [analysis report](analysis-report.md) tests several claims above against the notes and maps
 themselves; each check describes this archive, not source-paper norms.
 
 - **Contribution, not heading, carries the contrast.** Six of the twenty maps collapse to the same

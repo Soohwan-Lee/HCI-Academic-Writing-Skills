@@ -47,7 +47,7 @@ representation inside the archive: **UIST (15/18)** and **IUI (12/21)** dominate
 sampled artifact systems, **CSCW (13/25)** anchors qualitative fieldwork, **DIS (8/21)**
 anchors Research through Design, and **CHI (41)** spans all eight routes. Simultaneously,
 `S01–S20` now cover **all 11 structural families** defined in the
-[structure analysis plan](../docs/STRUCTURE-ANALYSIS-PLAN.md), leaving only participatory
+[structure analysis plan](../docs/roadmap.md), leaving only participatory
 infrastructure (`S09`) and resource construction (`S10`) with single deep maps plus
 non-sequential mixed-methods hybrids open for future expansion.
 
@@ -383,7 +383,7 @@ has been behavior-tested as a drafting aid:
    `S01–S20` maps with their flows and order differences. [docs/atlas.html](../docs/atlas.html)
    exposes the same matcher alongside bilingual filters across flows, spines, introductions and all
    128 notes. Both are repository tools, not part of the installed skill.
-   [Validation on 56 arXiv sources](../docs/OUTLINE-TOOL-VALIDATION.md): 2.5% (3/121 tuning) and
+   [Validation on 56 arXiv sources](../docs/outline-validation.md): 2.5% (3/121 tuning) and
    7.0% (18/258 unseen; 6.8% with `--project-dir` on nested root `2611.39986`) of titles
    unrecognized; 38/38 roles agree with the single-analyst AI spine coding (`spines.json`) for the
    five mapped papers with sources (in-sample after error inspection).

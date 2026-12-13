@@ -349,7 +349,7 @@ Read P110 God-Saeng in full, inspected two rendered paragraph locations and reco
 its sociotechnical interpretation separately from probe method and prospective design
 implications. Two Opus 5.5 consultations exposed mixed routing axes and subtype
 obligations; root corrected an overstatement about probes and rejected automatic
-theory-generation requirements. See CONTRIBUTION-TAXONOMY-REVIEW.md for decisions.
+theory-generation requirements. See taxonomy-review.md for decisions.
 Current corpus: 108. Additional full-text expansion is planned, not yet completed.
 
 ## Gate Y — contribution selection and sociotechnical writing
@@ -667,11 +667,11 @@ probes. Codex/Antigravity live editing remains untested.
 
 ## Comprehensive audit, S13–S20 maps, single-column measurements, and NLP report — 2026-12-12
 
-- **Tooling & metadata reconciliation:** Audited [latex_audit.py](../skills/hci-academic-writing/scripts/latex_audit.py), fixing four concrete bugs (BibTeX `%` truncation inside quoted/braced values, dotted `\input`/`\include` targets, `\iff` false-positive conditional counting, and stripped empty `\label`/`\bibitem` keys plus broader `\cite`/`\ref` variants) covered by 4 new regression tests (`16` LaTeX audit tests + `10` install tests = `26` passing). Fixed stale `107`/`112` counts in `build_corpus_index.py`, `CORPUS.md`, `SYNTHESIS.md` (with `E05a`), and `measurements/README.md`, linked missing `P132`/`P115` DOIs in `architectures.md`, and updated `ARCHITECTURE-PROBES.md` status to reflect single-run paired pilot checks.
-- **Within-family structure maps (`S13–S20`) & skill integration:** Added eight 4-level structure maps verified against `.local/papers/` PDFs (`S13` `P43`, `S14` `P44`, `S15` `P55`, `S16` `P16`, `S17` `P122`, `S18` `P62`, `S19` `P68`, `S20` `P12`) completing initial coverage of all 11 families in [STRUCTURE-ANALYSIS-PLAN.md](STRUCTURE-ANALYSIS-PLAN.md). Added a Quick Architecture Selector table and all eight contrasts into [architectures.md](../skills/hci-academic-writing/references/architectures.md) and synthesized within-family trade-offs in [SYNTHESIS.md](../research/SYNTHESIS.md).
+- **Tooling & metadata reconciliation:** Audited [latex_audit.py](../skills/hci-academic-writing/scripts/latex_audit.py), fixing four concrete bugs (BibTeX `%` truncation inside quoted/braced values, dotted `\input`/`\include` targets, `\iff` false-positive conditional counting, and stripped empty `\label`/`\bibitem` keys plus broader `\cite`/`\ref` variants) covered by 4 new regression tests (`16` LaTeX audit tests + `10` install tests = `26` passing). Fixed stale `107`/`112` counts in `build_corpus_index.py`, `corpus.md`, `synthesis.md` (with `E05a`), and `measurements/README.md`, linked missing `P132`/`P115` DOIs in `architectures.md`, and updated `architecture-probes.md` status to reflect single-run paired pilot checks.
+- **Within-family structure maps (`S13–S20`) & skill integration:** Added eight 4-level structure maps verified against `.local/papers/` PDFs (`S13` `P43`, `S14` `P44`, `S15` `P55`, `S16` `P16`, `S17` `P122`, `S18` `P62`, `S19` `P68`, `S20` `P12`) completing initial coverage of all 11 families in [roadmap.md](roadmap.md). Added a Quick Architecture Selector table and all eight contrasts into [architectures.md](../skills/hci-academic-writing/references/architectures.md) and synthesized within-family trade-offs in [synthesis.md](../research/synthesis.md).
 - **Single-column body/section expansion (7 → 12 papers):** Added [measure_single_column_sections.py](../scripts/measure_single_column_sections.py) and verified disjoint normalized page spans (`P09` 7,438; `P118` 9,802; `P123` 13,029; `P134` 7,003; `P135` 12,419 tokens) against `research/corpus.json` SHA-256 digests (`--check`: 5 pass), updating `word-budgets.md`, `measurements/README.md`, and `build_corpus_index.py`/`corpus-index.md`.
-- **Reproducible stdlib NLP & bilingual/analytical SVGs:** Built [analyze_corpus_nlp.py](../scripts/analyze_corpus_nlp.py) (`nlp-analysis.json`) and [build_analysis_visuals.py](../scripts/assets/build_analysis_visuals.py) (`corpus-landscape-en.svg`, `corpus-landscape-ko.svg`, `rhetorical-map.svg`, `route-distinctive-terms.svg`, `section-profiles.svg`). All five SVGs were rendered to `.local/visual-preview/*.png` with headless Google Chrome, visually inspected, adjusted to remove text/pill collisions and heatmap border overflow, re-rendered, and re-verified (`--check`: 5 SVGs pass). Authored [ANALYSIS-REPORT.md](../research/ANALYSIS-REPORT.md) and updated bilingual READMEs, explicitly keeping purposive-sample notes distinct from SIGCHI population norms and never pooling across Protocols A–D.
-- **Visual paper-structuring schematic & optional skill blueprint:** Extended [build_analysis_visuals.py](../scripts/assets/build_analysis_visuals.py) with bilingual 4-stage structuring diagrams (`paper-structuring-flow-en.svg`, `paper-structuring-flow-ko.svg`, `--check`: 7 SVGs pass, Chrome-inspected), added `Optional schematic blueprint (visual spine before prose)` under outline planning in [architectures.md](../skills/hci-academic-writing/references/architectures.md), documented a conceptual visual-tool architecture (without adding runtime UI bloat) in [ANALYSIS-REPORT.md §7](../research/ANALYSIS-REPORT.md#7-visual-paper-structuring-blueprint--conceptual-system-design), and embedded the schematic diagrams in `README.md` and `README.ko.md`.
+- **Reproducible stdlib NLP & bilingual/analytical SVGs:** Built [analyze_corpus_nlp.py](../scripts/analyze_corpus_nlp.py) (`nlp-analysis.json`) and [build_analysis_visuals.py](../scripts/assets/build_analysis_visuals.py) (`corpus-landscape-en.svg`, `corpus-landscape-ko.svg`, `rhetorical-map.svg`, `route-distinctive-terms.svg`, `section-profiles.svg`). All five SVGs were rendered to `.local/visual-preview/*.png` with headless Google Chrome, visually inspected, adjusted to remove text/pill collisions and heatmap border overflow, re-rendered, and re-verified (`--check`: 5 SVGs pass). Authored [analysis-report.md](../research/analysis-report.md) and updated bilingual READMEs, explicitly keeping purposive-sample notes distinct from SIGCHI population norms and never pooling across Protocols A–D.
+- **Visual paper-structuring schematic & optional skill blueprint:** Extended [build_analysis_visuals.py](../scripts/assets/build_analysis_visuals.py) with bilingual 4-stage structuring diagrams (`paper-structuring-flow-en.svg`, `paper-structuring-flow-ko.svg`, `--check`: 7 SVGs pass, Chrome-inspected), added `Optional schematic blueprint (visual spine before prose)` under outline planning in [architectures.md](../skills/hci-academic-writing/references/architectures.md), documented a conceptual visual-tool architecture (without adding runtime UI bloat) in [analysis-report.md §7](../research/analysis-report.md#7-visual-paper-structuring-blueprint--conceptual-system-design), and embedded the schematic diagrams in `README.md` and `README.ko.md`.
 
 ## Independent review of `3d755be..b287625` — 2026-12-12
 
@@ -685,7 +685,7 @@ inspected and match real headings. Fixes from the review:
   fields no longer swallows later entries. Two regression tests added (28 local tests).
 - `analyze_corpus_nlp.py` / `measure_single_column_sections.py`: `--out` outside the repository no
   longer raises after writing.
-- `ANALYSIS-REPORT.md`: corrected the TF-IDF vocabulary description (3,722 terms at `min_df = 2`;
+- `analysis-report.md`: corrected the TF-IDF vocabulary description (3,722 terms at `min_df = 2`;
   2,670 is the log-odds vocabulary), replaced the unsupported "41%–71%" Methods+Findings range with
   the computed 54.6%–81.1% (adding the omitted P64), and narrowed claims: log-odds terms partly
   restate route labels and paper topics; the ethics motif measures notes, not source papers
@@ -696,7 +696,7 @@ inspected and match real headings. Fixes from the review:
   the dependency gate and claim–evidence ledger.
 - `architectures.md` and `S19`: removed "CHI 2017 Best Paper" for P68, which `corpus.json` records
   as unverified.
-- `STRUCTURE-ANALYSIS-PLAN.md`: restored a sentence split by the inserted checkpoint section.
+- `roadmap.md`: restored a sentence split by the inserted checkpoint section.
 
 Open (not changed): the new selector and eight architecture contrasts have no behavior test;
 motif regexes and the log-odds stoplist still need a label/topic ablation before further use.
@@ -738,7 +738,7 @@ motif regexes and the log-odds stoplist still need a label/topic ablation before
 ## Outline tool validation on arXiv sources — 2026-12-12
 
 - Ran `compare_outline.py` on 17 corpus arXiv sources and 38 unseen recent `cs.HC` manuscripts
-  ([record](OUTLINE-TOOL-VALIDATION.md)). Before revision: 37/38 roles agreed with the single-analyst AI spine coding for
+  ([record](outline-validation.md)). Before revision: 37/38 roles agreed with the single-analyst AI spine coding for
   five mapped papers (one unrecognized), 6.6% and 17.3% of titles unrecognized.
 - Revisions: added generic keywords found in the tuning set; from the unseen set, skipped
   back-matter statements (AI-use disclosures, ethics statements, funding, data availability) and
@@ -750,10 +750,10 @@ motif regexes and the log-odds stoplist still need a label/topic ablation before
 ## Outline parser fixes, blind AI second-coder κ, Antigravity A/B probes, and interactive atlas — 2026-12-12
 
 - **Pre-existing markdown defects fixed:** Replaced uninterpolated Python placeholders (`{gb[...]}`,
-  `{d[...]}`) left in `docs/REVIEW-LOG.md` and `research/SYNTHESIS.md`, updated stale `7` body-section
-  counts in `research/SYNTHESIS.md` and `research/COVERAGE-AUDIT.md` to `12`, added `build_analysis_visuals.py --check`
+  `{d[...]}`) left in `docs/review-log.md` and `research/synthesis.md`, updated stale `7` body-section
+  counts in `research/synthesis.md` and `research/coverage-audit.md` to `12`, added `build_analysis_visuals.py --check`
   to the SVG replay rows in `assets/README.md`, and replaced misleading "hand coding" wording across
-  `README.md`, `README.ko.md` and `docs/OUTLINE-TOOL-VALIDATION.md` with "single-analyst AI spine coding".
+  `README.md`, `README.ko.md` and `docs/outline-validation.md` with "single-analyst AI spine coding".
 - **`compare_outline.py` fixes & 56-source arXiv replay (+4 tests → 43 total):** Added IEEE VGTC
   `\firstsection` parsing (recovering omitted `Introduction` headings in `2611.37505`, `2611.40717`
   and `2612.00309`, two of which were in the 10-paper spot check), `\backmatter` /
@@ -763,7 +763,7 @@ motif regexes and the log-odds stoplist still need a label/topic ablation before
   for nested root files (`2611.39986`). Re-measured outside `/tmp` without executing any downloaded
   files: tuning `2.5%` (`3/121`, `38/38` mapped role agreement), unseen `7.0%` (`18/258`; `6.8%`
   `18/264` with `--project-dir`), 0 missing introductions and 0 wrong recognized roles in the
-  10-manuscript spot check ([OUTLINE-TOOL-VALIDATION.md](OUTLINE-TOOL-VALIDATION.md)).
+  10-manuscript spot check ([outline-validation.md](outline-validation.md)).
 - **Independent blind AI second-coder check (`Cohen's κ`, NOT human validation):** Coded stripped raw
   `S01–S20` maps and all 128 `P01–P135` notes in isolated blind subagents audited via
   `transcript.jsonl` (`0` reads of `spines.json`, `flows.json`, `intro-moves.json`, measurements or
@@ -784,7 +784,7 @@ motif regexes and the log-odds stoplist still need a label/topic ablation before
   projects (`0` path escapes, `0` `latex_audit.py` errors, `architectures.md` and `sections.md`
   loaded in `4/4` skill runs). Blinded X/Y rating preferred `skill` on `4/4` cases (`0–1` vs. `0–4`
   unsupported details; same-model-family rater and residual `TODO(...)` cue caveats disclosed in
-  [AB-REPORT.md](../tests/behavior/AB-REPORT.md)). Not verified: Claude Code and Codex execution on
+  [ab-report.md](../tests/behavior/ab-report.md)). Not verified: Claude Code and Codex execution on
   probes C–F, and human rater evaluation.
 - **Offline bilingual interactive atlas:** Built [build_interactive_atlas.py](../scripts/assets/build_interactive_atlas.py)
   generating zero-dependency [docs/atlas.html](atlas.html) (`--check`), inspected in headless Chrome

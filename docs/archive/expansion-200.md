@@ -4,7 +4,7 @@ Status: **count target superseded by user instruction, 2026-10-31**.
 The former 100-addition / 208-total target below is retained as historical planning.
 Current accepted corpus: **128 papers**. There is no outstanding 80-paper quota.
 Further acquisition is conditional on missing structural contrasts. Active completion
-criteria are in [the structure-analysis plan](../STRUCTURE-ANALYSIS-PLAN.md): contribution
+criteria are in [the structure-analysis plan](../roadmap.md): contribution
 coverage, hierarchical argument maps, usable drafting guidance and manuscript tests.
 
 ## Selection design

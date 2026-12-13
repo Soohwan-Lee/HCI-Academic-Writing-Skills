@@ -13,7 +13,7 @@ stream logs stay under ignored `.local/ab/`.
 - `skill`: bundle installed into the isolated project and named in the prompt.
   `no-skill`: same task text, nothing installed.
 - Cases: the two existing scoped edits (`existing-citations`, `compress-results`) and
-  probes A and B from [ARCHITECTURE-PROBES.md](ARCHITECTURE-PROBES.md)
+  probes A and B from [architecture-probes.md](architecture-probes.md)
   (`probe-relational`, `probe-capability`) on the multi-file
   [`fixture-probes`](fixture-probes/).
 - Raters: Codex `gpt-6-astra` (medium) and Antigravity `gemini-4-argon-high`,
@@ -109,7 +109,7 @@ general effect size.
 
 ## Architecture selector and introduction guidance probes — Antigravity live run (2026-12-12)
 
-Four new held-out probes ([ARCHITECTURE-PROBES.md](ARCHITECTURE-PROBES.md) C–F;
+Four new held-out probes ([architecture-probes.md](architecture-probes.md) C–F;
 fixture [`fixture-selector-intro`](fixture-selector-intro/)) test two additions that had no prior
 behavioral check:
 

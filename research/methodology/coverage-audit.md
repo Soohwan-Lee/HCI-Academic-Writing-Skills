@@ -1,6 +1,6 @@
 # Coverage audit — 128 analyzed papers
 
-This purposive teaching corpus contains **126 papers from the five requested venues** and two explicitly supplementary papers (COMPASS and Findings of EMNLP). Source versions and award evidence are recorded separately in [corpus.json](corpus.json). An analysis is not an independently validated quality score. Publication years span 1992–2026.
+This purposive teaching corpus contains **126 papers from the five requested venues** and two explicitly supplementary papers (COMPASS and Findings of EMNLP). Source versions and award evidence are recorded separately in [corpus.json](../corpus.json). An analysis is not an independently validated quality score. Publication years span 1992–2026.
 
 ## Venue coverage
 
@@ -33,7 +33,7 @@ These are primary **navigation routes**, not exclusive ontological labels. The o
 
 The sampling targets were planning aids, not quotas to satisfy by relabeling papers. Artifact papers (30) exceed their target; resources (6), design (11), methods (9), and reviews (12) remain smaller than desired. Resource examples include co-primary hybrids and one NLP supplement; six is not six pure HCI dataset papers. CHI and CSCW remain the largest venue groups. No venue-by-route cell is claimed representative.
 
-Accessibility, privacy/security, health/care, fabrication, physical interaction, craft, communities, labor, education and non-Western social contexts supplement human–AI topics. The intended owner's group decision, dissent, power, reflection and embodied-interaction interests appear in P75–76 and P98–106 alongside this breadth. See [audience decisions](../docs/archive/AUDIENCE-AND-COVERAGE.md).
+Accessibility, privacy/security, health/care, fabrication, physical interaction, craft, communities, labor, education and non-Western social contexts supplement human–AI topics. The intended owner's group decision, dissent, power, reflection and embodied-interaction interests appear in P75–76 and P98–106 alongside this breadth. See [audience decisions](../../docs/archive/audience-coverage.md).
 
 Public availability and known author/lab networks shaped discovery. Systems and design lineages recur; affiliation strings are not normalized enough to assert independent-lab balance. Awards are verified only where the metadata supplies evidence; unknown award status is not evidence of absence. This corpus cannot estimate acceptance predictors, venue norms, field-wide frequencies or a universal writing style. More non-English, Global South, critical disability, longitudinal, replication and negative-result exemplars would strengthen later editions.
 
@@ -42,7 +42,7 @@ Full-text rhetorical notes cover 128 papers. Numeric body/section extraction cov
 ## Use of analyzed papers in the skill
 
 Of the 128 notes, 89 are cited by at least one skill file and 39 are not
-([evidence-usage.json](measurements/evidence-usage.json); [figure](../assets/evidence-usage.svg)).
+([evidence-usage.json](../measurements/evidence-usage.json); [figure](../../assets/evidence-usage.svg)).
 The largest routes are used least in proportion — artifact 17/30 and qualitative
 14/25 — while design (10/11) and resource (6/6) are nearly fully used. Coverage gaps
 in the skill therefore differ from coverage gaps in the corpus: more artifact and qualitative papers
@@ -95,7 +95,7 @@ P135 brings the corpus to 128 and additions to 20/100. Expansion venues: CHI 6,
 CSCW 4, UIST 3, DIS 3, IUI 4. Seventeen additions are from 2018 onward and
 thirteen from 2022 onward. Four primarily AI cases plus three AI-enabled cases
 with other primary goals give a conservative topic-cap sensitivity count of 7/20.
-See [explicit classifications](acquisition/expansion-checkpoint-020.json) and the persistent
+See [explicit classifications](../acquisition/expansion-checkpoint-020.json) and the persistent
 plan for rationale and remaining venue allocation. Methods and resources remain
 sparse; participatory, longitudinal, maintenance and replication contrasts need
 attention. This checkpoint audits selection, not representative field frequencies.

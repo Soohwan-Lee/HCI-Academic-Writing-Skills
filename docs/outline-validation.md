@@ -93,7 +93,7 @@ The 18 remaining unrecognized titles in the unseen set are paper-specific system
   journal templates once `\firstsection` and `\backmatter`/bibliography boundaries are respected. It
   remains weakest on descriptive, narrative or system-named headings, where `--roles` is needed.
 - Matching against the maps inherits the spine limitation reported in
-  [ANALYSIS-REPORT §5b](../research/ANALYSIS-REPORT.md#5b-coded-section-spines-across-the-20-structure-maps):
+  [ANALYSIS-REPORT §5b](../research/analysis-report.md#5b-coded-section-spines-across-the-20-structure-maps):
   six maps share O-L-M-F-D-C, so for such manuscripts the nearest map is a tie and the useful
   comparison is the subsection and paragraph work inside each tied map.
 - The 38/38 agreement figure rests on five papers whose reference spines in `spines.json` were coded

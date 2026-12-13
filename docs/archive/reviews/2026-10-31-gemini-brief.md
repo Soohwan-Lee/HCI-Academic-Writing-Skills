@@ -38,8 +38,8 @@ Be candid, specific and proportionate. Do not praise for its own sake. No score 
 - `skills/hci-academic-writing/references/routes/design.md`
 - `skills/hci-academic-writing/references/routes/review.md`
 - `research/structure-maps/S12-social-transparency.md`
-- `docs/COMPATIBILITY.md`
-- `docs/STRUCTURE-ANALYSIS-PLAN.md`
-- `tests/behavior/SEMANTIC-REPORT.md`
+- `docs/installation.md`
+- `docs/roadmap.md`
+- `tests/behavior/semantic-report.md`
 
 The private request appended the complete text of these files at repository commit `3ef7d0d`. The brief is public; local runtime logs, account information and raw model output remain excluded from version control.

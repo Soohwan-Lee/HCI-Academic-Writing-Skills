@@ -13,7 +13,7 @@ The latest request supersedes the completed first-release checkpoint below.
 Analyze **100 additional distinct full papers beyond the current 108**, targeting
 208 total, while completing the reopened contribution-taxonomy review. Downloads,
 abstract screening, model suggestions and duplicates do not count as analyses.
-Follow [EXPANSION-200.md](EXPANSION-200.md) for batch gates and current progress.
+Follow [expansion-200.md](expansion-200.md) for batch gates and current progress.
 Review HCAI and other Zotero collections alongside independent conference searches;
 keep private collection membership and raw library records out of the public repo.
 Claude Opus 5.5 at medium effort, through the existing Pro subscription, may assist
@@ -110,7 +110,7 @@ The first ten papers are a completed pilot, not the final coverage claim.
 ## Binding expansion (latest user direction)
 The release target is now **at least 100 analyzed full papers**, broadly sampled
 across HCI rather than centered on current human–AI interests. Follow
-[SAMPLING-PLAN.md](SAMPLING-PLAN.md). The original ten remain the pilot. Track
+[sampling-plan.md](sampling-plan.md). The original ten remain the pilot. Track
 coverage and unfinished work explicitly; do not present pilot skills as the final
 requested product. Keep progress updates short; spend effort on analysis and review.
 
@@ -146,7 +146,7 @@ Do not freeze the synthesis or call the release complete below the new minimum.
 ## Audience clarification — personal relevance and public usefulness
 The user's own interests must be included, without dominating the public toolkit.
 Public homepage/publications/projects were reviewed. See
-[AUDIENCE-AND-COVERAGE.md](AUDIENCE-AND-COVERAGE.md) for source-linked topic and
+[audience-coverage.md](audience-coverage.md) for source-linked topic and
 workflow decisions. Track contribution, method, form and venue separately; retain
 collaboration/social-influence/reflective and embodied-interface examples alongside
 broader HCI domains. Public page review does not count toward full-text analysis.
@@ -171,7 +171,7 @@ instructions and sources before adding categories.
    validate bundle links and commit/push reviewable stages.
 
 ## Active expansion checkpoint — 020
-See [EXPANSION-200.md](EXPANSION-200.md) for the 100-addition plan and completed
+See [expansion-200.md](expansion-200.md) for the 100-addition plan and completed
 20-addition breadth audit. Twenty additions were accepted (128 total). The user subsequently removed the
 100-addition quota; no remaining 80-paper commitment applies.
 The next block prioritizes CSCW maintenance, mutual aid, interdependence and
@@ -181,7 +181,7 @@ pending after the subscription quota response. Zotero collection membership rema
 unverified; use independent public sources while item retrieval is unavailable.
 
 ## Structural-analysis correction — 2026-10-31
-The [four-level structure plan](../STRUCTURE-ANALYSIS-PLAN.md) is now a separate active
+The [four-level structure plan](../roadmap.md) is now a separate active
 workstream: actual sections, subsections, paragraph jobs and sentence flow, across
 all contribution families. Existing paper counts do not measure completion of this
 workstream. User examples are illustrative, not a restriction to systems/RtD/HCAI.

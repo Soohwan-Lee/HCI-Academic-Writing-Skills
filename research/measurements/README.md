@@ -157,7 +157,7 @@ four extraction protocols (`counts.json`, `empirical-sections.json`,
 `additional-sections.json`, `single-column-sections.json`) without accounting for included
 tables, captions, and footnotes. For normalized 6-role visual comparisons alongside
 128-note NLP analytics, see [nlp-analysis.json](nlp-analysis.json) and the
-[NLP analysis report](../ANALYSIS-REPORT.md).
+[NLP analysis report](../analysis-report.md).
 
 ## Derived analyses (not measurements of source papers)
 

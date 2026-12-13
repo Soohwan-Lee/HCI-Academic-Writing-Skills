@@ -10,7 +10,7 @@ claimed. These candidates are distinct by normalized title from the 108-paper ba
 The queue currently covers four venues and emphasizes recent decorated work.
 IUI, 2018–2023 influential papers, non-awarded contrasts, resources, replication,
 measurement and other Zotero collections still require dedicated screening.
-This initial queue is not yet balanced against the [allocation](../../docs/archive/EXPANSION-200.md).
+This initial queue is not yet balanced against the [allocation](../../docs/archive/expansion-200.md).
 It must not become the entire sample merely because awards are easy to locate.
 
 See [machine-readable queue](expansion-candidates.json) for per-paper source,

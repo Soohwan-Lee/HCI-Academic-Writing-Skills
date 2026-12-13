@@ -3,7 +3,7 @@
 128 full papers integrated across the requested venues and explicitly labeled supplementary venues. Metadata, analyzed versions,
 checksums, sources and award evidence: [corpus.json](corpus.json).
 The initial ten-paper human–AI pilot was expanded to broad HCI coverage under
-[the sampling plan](../docs/archive/SAMPLING-PLAN.md). This is a purposive teaching corpus,
+[the sampling plan](../docs/archive/sampling-plan.md). This is a purposive teaching corpus,
 not a representative survey or evidence that awards reward a particular style.
 Counts refer to reviewed analytical notes, not downloads or assigned candidates.
 
@@ -140,12 +140,12 @@ Counts refer to reviewed analytical notes, not downloads or assigned candidates.
 
 ## Coverage and exclusions
 CHI 41, COMPASS 1, CSCW 25, DIS 21, Findings of EMNLP 1, IUI 21, UIST 18.
-Coverage remains uneven; see [the audit](COVERAGE-AUDIT.md). Do not infer typical
+Coverage remains uneven; see [the audit](methodology/coverage-audit.md). Do not infer typical
 venue styles or statistical norms. “Unverified” does not mean non-awarded.
 A visual overview of routes, venues and structural families is in
 [corpus-landscape-en.svg](../assets/corpus-landscape-en.svg) /
 [corpus-landscape-ko.svg](../assets/corpus-landscape-ko.svg); quantitative checks of the notes are in
-the [analysis report](ANALYSIS-REPORT.md).
+the [analysis report](analysis-report.md).
 
 Candidate P10 (arXiv:2310.19778) was obtained while looking for a synthesis
 example but not analyzed or included: its eventual venue is outside the requested
@@ -165,4 +165,4 @@ used, and its limits. Paragraph examples are selected cases, not frequency data.
 Award records and lab affiliations are discovery/provenance metadata, not an
 instruction to imitate particular authors or assert their endorsement.
 
-Award verification method and follow-up: [AWARD-VERIFICATION.md](AWARD-VERIFICATION.md). Retrospective impact awards are separate metadata and are not counted as original-year Best Paper awards.
+Award verification method and follow-up: [award-verification.md](methodology/award-verification.md). Retrospective impact awards are separate metadata and are not counted as original-year Best Paper awards.
