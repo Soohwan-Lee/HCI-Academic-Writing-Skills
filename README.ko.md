@@ -20,10 +20,11 @@
 <p align="center">
   <a href="README.md">English</a> ·
   <a href="#빠른-시작">빠른 시작</a> ·
+  <a href="#기여-유형별-가이드">기여별 가이드</a> ·
   <a href="#이렇게-요청하세요">요청 예시</a> ·
-  <a href="#기여에-따라-논문의-구조가-달라집니다">작동 원리</a> ·
   <a href="#어디까지-검증했나요">검증</a> ·
-  <a href="#자주-묻는-질문">FAQ</a>
+  <a href="#저장소-구조">저장소 구조</a> ·
+  <a href="docs/atlas.html">인터랙티브 아틀라스</a>
 </p>
 
 <p align="center">
@@ -185,20 +186,23 @@ sections/evaluation.tex:17 [hci_todo] [evidence] state whether cross-day recogni
   <img src="assets/writing-levels-ko.svg" width="1000" alt="기여를 방법·주제·학회·형식과 구분한 뒤 섹션의 역할, 하위섹션의 질문, 문단의 주장과 근거, 문장 간 연결을 함께 계획합니다.">
 </picture>
 
-실제 논문 분석에서 나온 대안적 전개 방식의 예시입니다.
+### 기여 유형별 가이드
 
-| 논증 유형 | 가능한 전개 방식 |
-|---|---|
-| **새로운 상호작용 기능** | 기능 개요 → 설계 근거 → 구현 → 기능별 평가 |
-| **형성적 연구에 기반한 시스템** | 형성적 연구 결과 → 설계 방향 → 시스템 → 서로 다른 평가 질문 |
-| **성찰적 디자인 / 픽토리얼** | 실천 맥락 → 성찰의 관점 → 재료·시각 사례 → 사례 간 해석 |
-| **사회기술적 이해** | 맥락 속 경험 → 관계와 긴장 → 개념적 해석 → 시사점 |
-| **역사적 탐구** | 시기별 사례 → 시기를 가로지르는 분석 차원 → 시사점과 방법론적 성찰 |
-| **개념 개발** | 개념의 계보 → 예시 디자인 → 참여자의 해석 → 개념적 설명 |
-| **데이터셋·연구 자원** | 구축 → 특성 분석 → 과제별 활용 검증 → 재사용 조건 |
-| **해석적 문헌 리뷰** | 선정과 분석 → 주제별 결과 → 개념적 종합 → 연구 의제 |
+기여 유형마다 독립된 상세 집필 가이드가 [`skills/hci-academic-writing/references/routes/`](skills/hci-academic-writing/references/routes/)에 정리되어 있습니다. 9개 가이드를 논증 흐름·구조 척추·분석 노트와 함께 한 화면에서 보려면 오프라인 [인터랙티브 아틀라스 (`docs/atlas.html`)](docs/atlas.html)를 열면 됩니다.
 
-학회별 필수 템플릿이 아니라 선택지입니다. [구조 가이드](skills/hci-academic-writing/references/architectures.md)는 각 방식이 언제 유용한지(집필 전 선택적 Mermaid·화살표 의존성 도식 포함) 설명하고, [기여 카탈로그](skills/hci-academic-writing/references/contribution-catalogue.md)는 참여적 변화, 비판, 방법론, 재현 연구, 복합 기여도 다룹니다.
+| 기여 유형 및 개별 가이드 | 가능한 논증 전개 | 대표 구조 지도 |
+|---|---|---|
+| [**아티팩트 · 시스템 · 기법**](skills/hci-academic-writing/references/routes/artifact.md) | 기능 계약 → 설계 근거 → 구현·메커니즘 → 기능별 평가 | [`S01`](research/structure-maps/S01-wheeler.md), [`S03`](research/structure-maps/S03-chart4blind.md) |
+| [**정량 실증 연구**](skills/hci-academic-writing/references/routes/empirical-quantitative.md) | 추론 계약 → 실험 설계·측정 → 추정치·귀무 결과 → 근거 범위 내 논의 | [`S04`](research/structure-maps/S04-group-experiment.md), [`S15`](research/structure-maps/S15-understanding-touch.md) |
+| [**정성 · 해석적 실증 연구**](skills/hci-academic-writing/references/routes/empirical-qualitative.md) | 맥락 속 경험 → 관계와 긴장 → 개념적 해석 → 범위 한정 시사점 | [`S05`](research/structure-maps/S05-porous-design.md), [`S11`](research/structure-maps/S11-genealogy.md), [`S16`](research/structure-maps/S16-dataset-politics.md) |
+| [**디자인 · Research through Design**](skills/hci-academic-writing/references/routes/design.md) | 실천 맥락 → 성찰의 관점 → 재료·시각 사례 → 사례 간 디자인 지식 | [`S02`](research/structure-maps/S02-design-bookkeeping.md), [`S09`](research/structure-maps/S09-turkopticon.md), [`S13`](research/structure-maps/S13-mechanical-sympathy.md), [`S14`](research/structure-maps/S14-morse-things.md) |
+| [**개념 · 이론 · 비판적 논증**](skills/hci-academic-writing/references/routes/conceptual.md) | 이론 계보 → 예시 디자인·시기별 사례 → 단계별 논증 → 범위와 한계 | [`S08`](research/structure-maps/S08-nondesign.md), [`S12`](research/structure-maps/S12-social-transparency.md), [`S19`](research/structure-maps/S19-interaction.md) |
+| [**방법론 · 측정 · 평가 프레임워크**](skills/hci-academic-writing/references/routes/method.md) | 기존 방식의 한계 → 방법론적 진전 → 도출과 가정 → 주장에 맞는 타당성 | [`S07`](research/structure-maps/S07-criteria-audit.md), [`S20`](research/structure-maps/S20-toolkit-evaluation.md) |
+| [**데이터셋 · 연구 자원**](skills/hci-academic-writing/references/routes/resource.md) | 자원 계약 → 구축과 출처 → 특성 분석 → 과제 효용과 재사용 조건 | [`S10`](research/structure-maps/S10-uicrit.md) |
+| [**문헌 리뷰 · 연구 종합**](skills/hci-academic-writing/references/routes/review.md) | 리뷰 질문·형식 → 선정 절차 근거 → 주제별 종합 → 개념적 연구 의제 | [`S06`](research/structure-maps/S06-digital-legacy.md), [`S17`](research/structure-maps/S17-queer-review.md), [`S18`](research/structure-maps/S18-fitts-review.md) |
+| [**복합 기여 (Hybrid)**](skills/hci-academic-writing/references/routes/hybrids.md) | 결합 기여 계약 → 단계 간 의존성 → 통합 전개 구조 → 주장별 분리 검증 | [`S03`](research/structure-maps/S03-chart4blind.md), [`S06`](research/structure-maps/S06-digital-legacy.md), [`S10`](research/structure-maps/S10-uicrit.md), [`S12`](research/structure-maps/S12-social-transparency.md) |
+
+학회별 필수 템플릿이 아니라 선택지입니다. 각 구조가 언제 유용한지(집필 전 선택적 Mermaid·화살표 의존성 도식 포함)는 [빠른 구조 선택표 (`architectures.md`)](skills/hci-academic-writing/references/architectures.md)에서, 참여적 변화·비판·재현 연구·경계 사례는 [기여 카탈로그 (`contribution-catalogue.md`)](skills/hci-academic-writing/references/contribution-catalogue.md)에서 확인할 수 있습니다.
 
 구조 지도 20편 전체를 구조 패밀리별로 묶어 보면, 같은 기여 유형 안에서도 논증 경로가 어떻게 다른지 보입니다([구조 지도](research/structure-maps/README.md). 각 지도 첫머리에도 흐름 도식이 있습니다).
 
@@ -261,12 +265,12 @@ python3 scripts/compare_outline.py path/to/main.tex
 | 위계, 문단 역할, 문장 흐름 | [구조 지도 (`S01–S20`)](research/structure-maps/README.md) |
 | 논문 간 해석 | [종합](research/SYNTHESIS.md) · [코퍼스 색인](skills/hci-academic-writing/references/corpus-index.md) |
 | NLP · 시각화 코퍼스 분석 | [분석 보고서](research/ANALYSIS-REPORT.md) · [nlp-analysis.json](research/measurements/nlp-analysis.json): 원 논문의 규범이 아니라 분석 노트가 무엇을 강조하는지 기술 |
-| 인터랙티브 탐색기 (오프라인 HTML) | [인터랙티브 아틀라스 (`docs/atlas.html`)](docs/atlas.html): 흐름·구조 척추·도입부 Move·노트 128편 한·영 교차 필터 및 브라우저 로컬 목차 비교 |
+| 인터랙티브 탐색기 (오프라인 HTML) | [인터랙티브 아틀라스 (`docs/atlas.html`)](docs/atlas.html): 기여별 가이드 9편·논증 흐름 20편·구조 척추·도입부 Move 75편·노트 128편 한·영 탐색 및 브라우저 로컬 목차 비교 |
 | 도입부 Move 순서 | [Move 코딩](research/structure-maps/intro-moves.json) · [Move 분석](research/measurements/intro-moves.json): 노트 75편, 단일 AI 분석자 코딩 |
 | 구조 척추와 스킬의 근거 활용 | [척추 코딩](research/structure-maps/spines.json) · [척추 비교](research/measurements/structure-spines.json) · [스킬이 인용하는 논문](research/measurements/evidence-usage.json) |
 | AI 간 2차 코딩 일치도 (Cohen's κ) | [블라인드 2차 코딩](research/structure-maps/second-coder.json) · [일치도 분석](research/measurements/intercoder-reliability.json): 섹션 척추 κ = 0.961, 고정 흐름 노드 κ = 0.940(독립 요약 역할 포함 κ = 0.574), 도입부 Move 존재 κ = 0.668(AI 간 일치도이며 사람 검증 아님) |
 | 분량 관찰 | [측정](research/measurements/README.md): 본문·섹션 예시 12편(4개 프로토콜), 14편의 문단 32개 |
-| 결정과 리뷰 기록 | [현재 계획](docs/STRUCTURE-ANALYSIS-PLAN.md) · [리뷰 로그](docs/REVIEW-LOG.md) |
+| 문서 색인, 계획, 리뷰 기록 | [문서 색인 (`docs/README.md`)](docs/README.md) · [현재 계획](docs/STRUCTURE-ANALYSIS-PLAN.md) · [리뷰 로그](docs/REVIEW-LOG.md) |
 
 교육용으로 의도적으로 고른 사례 모음이며, AI의 도움을 받아 분석하고 통합 과정에서 검토했습니다. 대표 표본이 아니며, 문단 길이나 섹션 비율을 규범으로 제시하지 않습니다.
 
@@ -340,6 +344,19 @@ CHI, CSCW, UIST, DIS, IUI 논문에서 나온 지침과 사례로, 시스템, �
 6. 구조 척추·흐름·도입부 Move 코딩에 대해 사람 코더 간 일치도 검증을 수행합니다(현재는 두 AI 코더 간 일치도만 점검).
 
 진행 기준은 [현재 계획](docs/STRUCTURE-ANALYSIS-PLAN.md)에 기록합니다.
+
+## 저장소 구조
+
+스킬을 원고 폴더에 설치할 때는 `skills/hci-academic-writing/`만 복사됩니다. 나머지 폴더는 연구 코퍼스, 재현 가능한 분석 파이프라인, 검증 기록을 담고 있습니다.
+
+| 폴더 | 역할 | 바로가기 |
+|---|---|---|
+| `skills/hci-academic-writing/` | 독립 실행 에이전트 스킬 (`SKILL.md`, 기여별 가이드 9편 `routes/*.md`, 집필 지침, `latex_audit.py`) | [`SKILL.md`](skills/hci-academic-writing/SKILL.md) · [`routes/`](skills/hci-academic-writing/references/routes/) |
+| `docs/` | 활성 문서, 오프라인 인터랙티브 아틀라스, 호환성·검증 기록 (`archive/`에 초기 기획 문서 보관) | [`docs/README.md`](docs/README.md) · [`atlas.html`](docs/atlas.html) |
+| `research/` | 분석 노트 128편(`analyses/`), 구조 지도 20편(`structure-maps/`), 재현 JSON 계측(`measurements/`), 초기 수집 기록(`acquisition/`) | [`research/README.md`](research/README.md) · [`ANALYSIS-REPORT.md`](research/ANALYSIS-REPORT.md) |
+| `scripts/` | Python 3.9+ 표준 라이브러리 설치기, `compare_outline.py`, NLP·일치도 분석기, 도표·아틀라스 생성기 | [`scripts/install_skill.py`](scripts/install_skill.py) · [`scripts/compare_outline.py`](scripts/compare_outline.py) |
+| `tests/` | 자동 단위 테스트 43개(`install/`, `latex-audit/`, `outline-compare/`) 및 동작 A/B·자동 발견 검증(`behavior/`) | [`tests/behavior/AB-REPORT.md`](tests/behavior/AB-REPORT.md) |
+| `assets/` | 한·영 SVG 다이어그램, 표지 일러스트, 시각 자료 출처 | [`assets/README.md`](assets/README.md) |
 
 ## 기여와 라이선스
 

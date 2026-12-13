@@ -20,10 +20,11 @@
 <p align="center">
   <a href="README.ko.md">한국어</a> ·
   <a href="#quick-start">Quick start</a> ·
+  <a href="#guides-by-contribution">Guides by contribution</a> ·
   <a href="#what-you-can-ask">Examples</a> ·
-  <a href="#the-structure-follows-the-contribution">How it works</a> ·
   <a href="#what-has-been-tested">Testing</a> ·
-  <a href="#faq">FAQ</a>
+  <a href="#repository-layout">Repo map</a> ·
+  <a href="docs/atlas.html">Interactive atlas</a>
 </p>
 
 <p align="center">
@@ -185,20 +186,23 @@ An interview study can inform a system, support a sociotechnical interpretation 
   <img src="assets/writing-levels-en.svg" width="1000" alt="Separate contribution from method, topic, venue and format, then plan section purpose, subsection questions, paragraph claims and evidence, and sentence connections together.">
 </picture>
 
-Source-backed examples illustrate alternative progressions:
+### Guides by contribution
 
-| Kind of argument | One possible progression |
-|---|---|
-| **New interaction capability** | Capability overview → design rationale → implementation → capability-specific evaluation |
-| **System informed by formative inquiry** | Formative findings → design commitments → system → distinct evaluation questions |
-| **Reflective design / pictorial** | Situated practice → reflective lens → material or visual cases → cross-case interpretation |
-| **Sociotechnical understanding** | Situated accounts → relationships or tensions → conceptual interpretation → implications |
-| **Historical inquiry** | Period-specific accounts → cross-period analytical dimensions → implications and methodological reflection |
-| **Concept development** | Conceptual lineage → illustrative design → participant interpretations → conceptual account |
-| **Dataset or research resource** | Construction → characterization → task-specific utility → reuse conditions |
-| **Interpretive literature review** | Selection and analysis → thematic findings → conceptual synthesis → research agenda |
+Each contribution type has its own standalone guide in [`skills/hci-academic-writing/references/routes/`](skills/hci-academic-writing/references/routes/) — or browse all nine side by side with flows, spines and notes in the offline [interactive atlas (`docs/atlas.html`)](docs/atlas.html):
 
-These are choices, not venue templates. The [architecture guide](skills/hci-academic-writing/references/architectures.md) explains when each helps (including optional Mermaid/arrow dependency schematics before drafting); the [contribution catalogue](skills/hci-academic-writing/references/contribution-catalogue.md) also covers participatory change, critique, methods, replication and hybrids.
+| Contribution & guide | One possible progression | Mapped exemplars |
+|---|---|---|
+| [**Artifact / System / Technique**](skills/hci-academic-writing/references/routes/artifact.md) | Capability contract → design rationale → implementation → capability-specific evaluation | [`S01`](research/structure-maps/S01-wheeler.md), [`S03`](research/structure-maps/S03-chart4blind.md) |
+| [**Empirical — Quantitative**](skills/hci-academic-writing/references/routes/empirical-quantitative.md) | Inferential contract → design & measures → estimates & null results → warranted discussion | [`S04`](research/structure-maps/S04-group-experiment.md), [`S15`](research/structure-maps/S15-understanding-touch.md) |
+| [**Empirical — Qualitative**](skills/hci-academic-writing/references/routes/empirical-qualitative.md) | Situated accounts → relationships & tensions → conceptual interpretation → scoped implications | [`S05`](research/structure-maps/S05-porous-design.md), [`S11`](research/structure-maps/S11-genealogy.md), [`S16`](research/structure-maps/S16-dataset-politics.md) |
+| [**Design / Research through Design**](skills/hci-academic-writing/references/routes/design.md) | Situated practice → reflective lens → material or visual cases → cross-case interpretation | [`S02`](research/structure-maps/S02-design-bookkeeping.md), [`S09`](research/structure-maps/S09-turkopticon.md), [`S13`](research/structure-maps/S13-mechanical-sympathy.md), [`S14`](research/structure-maps/S14-morse-things.md) |
+| [**Conceptual / Theoretical / Critical**](skills/hci-academic-writing/references/routes/conceptual.md) | Conceptual lineage → illustrative design or historical periods → differentiated argument → scope | [`S08`](research/structure-maps/S08-nondesign.md), [`S12`](research/structure-maps/S12-social-transparency.md), [`S19`](research/structure-maps/S19-interaction.md) |
+| [**Method / Evaluation Framework**](skills/hci-academic-writing/references/routes/method.md) | Prior practice limit → methodological advance → derivation & assumptions → fit-for-purpose warrant | [`S07`](research/structure-maps/S07-criteria-audit.md), [`S20`](research/structure-maps/S20-toolkit-evaluation.md) |
+| [**Dataset / Research Resource**](skills/hci-academic-writing/references/routes/resource.md) | Resource contract → construction & provenance → characterization → task utility & reuse bounds | [`S10`](research/structure-maps/S10-uicrit.md) |
+| [**Literature Review / Synthesis**](skills/hci-academic-writing/references/routes/review.md) | Review question & form → selection warrant → thematic synthesis → conceptual agenda | [`S06`](research/structure-maps/S06-digital-legacy.md), [`S17`](research/structure-maps/S17-queer-review.md), [`S18`](research/structure-maps/S18-fitts-review.md) |
+| [**Hybrid Contributions**](skills/hci-academic-writing/references/routes/hybrids.md) | Joint contribution contract → dependency gate → integrated stages → per-claim warrants | [`S03`](research/structure-maps/S03-chart4blind.md), [`S06`](research/structure-maps/S06-digital-legacy.md), [`S10`](research/structure-maps/S10-uicrit.md), [`S12`](research/structure-maps/S12-social-transparency.md) |
+
+These are choices, not venue templates. See the [architecture selector](skills/hci-academic-writing/references/architectures.md) for when each spine helps (including optional Mermaid/arrow dependency schematics before drafting) and the [contribution catalogue](skills/hci-academic-writing/references/contribution-catalogue.md) for participatory change, critique, replication and boundary cases.
 
 All twenty mapped papers, grouped by structural family, show how argument paths differ even within one kind of contribution ([structure maps](research/structure-maps/README.md); each map also opens with a rendered flow):
 
@@ -261,12 +265,12 @@ The repository contains **128 full-text analytical notes**: CHI 41, CSCW 25, UIS
 | Hierarchy, paragraph roles and sentence flow | [Structure maps (`S01–S20`)](research/structure-maps/README.md) |
 | Cross-paper interpretation | [Synthesis](research/SYNTHESIS.md) · [corpus index](skills/hci-academic-writing/references/corpus-index.md) |
 | NLP & visual corpus analysis | [Analysis report](research/ANALYSIS-REPORT.md) · [nlp-analysis.json](research/measurements/nlp-analysis.json): describes what the analysis notes emphasize, not norms of the source papers |
-| Interactive explorer (offline HTML) | [Interactive atlas (`docs/atlas.html`)](docs/atlas.html): bilingual filtering across flows, section spines, introduction moves and 128 notes, plus a browser-local outline matcher |
+| Interactive explorer (offline HTML) | [Interactive atlas (`docs/atlas.html`)](docs/atlas.html): bilingual view of all 9 contribution guides, 20 flows, section spines, 75 introductions and 128 notes, plus a browser-local outline matcher |
 | Introduction move order | [Move coding](research/structure-maps/intro-moves.json) · [move analysis](research/measurements/intro-moves.json): 75 notes, single-AI-analyst coding |
 | Structure spines and skill evidence use | [Coded spines](research/structure-maps/spines.json) · [spine comparison](research/measurements/structure-spines.json) · [papers cited by the skill](research/measurements/evidence-usage.json) |
 | AI-to-AI second-coder check (Cohen's κ) | [Blind second coder](research/structure-maps/second-coder.json) · [reliability report](research/measurements/intercoder-reliability.json): spines κ = 0.961, fixed flow nodes κ = 0.940 (end-to-end flow role presence κ = 0.574), intro move presence κ = 0.668 (AI-to-AI consistency, not human validation) |
 | Length observations | [Measurements](research/measurements/README.md): 12 body/section examples across 4 protocols, 32 paragraphs in 14 papers |
-| Decisions and reviews | [Active plan](docs/STRUCTURE-ANALYSIS-PLAN.md) · [review log](docs/REVIEW-LOG.md) |
+| Decisions, docs and reviews | [Docs index](docs/README.md) · [active plan](docs/STRUCTURE-ANALYSIS-PLAN.md) · [review log](docs/REVIEW-LOG.md) |
 
 This is a purposive teaching collection analyzed with AI assistance and reviewed during integration. It is not a representative sample, and it does not establish paragraph lengths or section ratios as norms.
 
@@ -340,6 +344,19 @@ You can write requests and notes in Korean. The agent drafts the manuscript text
 6. Obtain human inter-rater validation for the spine, flow and introduction-move coding (currently checked only between two AI coders).
 
 The [active plan](docs/STRUCTURE-ANALYSIS-PLAN.md) tracks these gates.
+
+## Repository layout
+
+Only `skills/hci-academic-writing/` is copied into your paper folder when you install the skill. Everything else documents the research corpus, reproducible analyses and test suite:
+
+| Directory | Contents | Start here |
+|---|---|---|
+| `skills/hci-academic-writing/` | Self-contained agent skill (`SKILL.md`, 9 per-contribution `routes/*.md`, writing references, `latex_audit.py`) | [`SKILL.md`](skills/hci-academic-writing/SKILL.md) · [`routes/`](skills/hci-academic-writing/references/routes/) |
+| `docs/` | Active documentation, offline interactive atlas, compatibility & validation records (`archive/` holds early Oct 2026 planning notes) | [`docs/README.md`](docs/README.md) · [`atlas.html`](docs/atlas.html) |
+| `research/` | 128 analysis notes (`analyses/`), 20 structure maps (`structure-maps/`), reproducible JSON metrics (`measurements/`), historical queues (`acquisition/`) | [`research/README.md`](research/README.md) · [`ANALYSIS-REPORT.md`](research/ANALYSIS-REPORT.md) |
+| `scripts/` | Pure-stdlib Python 3.9+ installer, `compare_outline.py`, NLP/reliability analyzers and figure/atlas generators | [`scripts/install_skill.py`](scripts/install_skill.py) · [`scripts/compare_outline.py`](scripts/compare_outline.py) |
+| `tests/` | 43 automated unit tests (`install/`, `latex-audit/`, `outline-compare/`) plus behavioral A/B & discovery probes (`behavior/`) | [`tests/behavior/AB-REPORT.md`](tests/behavior/AB-REPORT.md) |
+| `assets/` | Bilingual SVG diagrams, cover illustration and visual provenance | [`assets/README.md`](assets/README.md) |
 
 ## Contributing and license
 
