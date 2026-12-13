@@ -181,7 +181,7 @@ pending after the subscription quota response. Zotero collection membership rema
 unverified; use independent public sources while item retrieval is unavailable.
 
 ## Structural-analysis correction — 2026-10-31
-The [four-level structure plan](STRUCTURE-ANALYSIS-PLAN.md) is now a separate active
+The [four-level structure plan](../STRUCTURE-ANALYSIS-PLAN.md) is now a separate active
 workstream: actual sections, subsections, paragraph jobs and sentence flow, across
 all contribution families. Existing paper counts do not measure completion of this
 workstream. User examples are illustrative, not a restriction to systems/RtD/HCAI.

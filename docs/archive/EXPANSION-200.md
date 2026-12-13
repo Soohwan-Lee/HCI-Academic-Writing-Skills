@@ -4,7 +4,7 @@ Status: **count target superseded by user instruction, 2026-10-31**.
 The former 100-addition / 208-total target below is retained as historical planning.
 Current accepted corpus: **128 papers**. There is no outstanding 80-paper quota.
 Further acquisition is conditional on missing structural contrasts. Active completion
-criteria are in [the structure-analysis plan](STRUCTURE-ANALYSIS-PLAN.md): contribution
+criteria are in [the structure-analysis plan](../STRUCTURE-ANALYSIS-PLAN.md): contribution
 coverage, hierarchical argument maps, usable drafting guidance and manuscript tests.
 
 ## Selection design
@@ -176,7 +176,7 @@ review; Claude critique remains unavailable under the subscription quota. Its
 Impact Recognition is independently verified. The Crossref count is a dated
 database-specific snapshot, not a writing-quality rank.
 
-The [machine-readable audit](../research/expansion-checkpoint-020.json) records:
+The [machine-readable audit](../../research/acquisition/expansion-checkpoint-020.json) records:
 CHI 6, CSCW 4, UIST 3, DIS 3, IUI 4; 17/20 since 2018, 13/20 since 2022.
 Primary routes: artifact 4, conceptual 3, qualitative 3, quantitative 3, review 3,
 design 2, method 1, resource 1. These routing categories do not erase hybrids.

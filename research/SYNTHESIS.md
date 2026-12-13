@@ -116,7 +116,7 @@ labels. P110's sociotechnical account makes this limitation concrete: a probe an
 qualitative analysis are its access/analytic approach, while the contribution is
 an account of relations among practice, technology, cultural expectations and
 well-being. Its implications are not an evaluated system or necessarily a new
-general theory. See [taxonomy review](../docs/CONTRIBUTION-TAXONOMY-REVIEW.md).
+general theory. See [taxonomy review](../docs/archive/CONTRIBUTION-TAXONOMY-REVIEW.md).
 
 ## New contrasts: non-design, activist systems and genealogy
 P111 builds a normative argument from questions and illustrative cases rather than

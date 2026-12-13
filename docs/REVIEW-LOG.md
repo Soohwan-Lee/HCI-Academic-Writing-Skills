@@ -580,8 +580,8 @@ Ran one agy request with the existing OAuth login and selected
 `gemini-4-argon-high` / high effort. Runtime reported successful silent auth,
 selected Gemini 4 Argon (High), SUCCESS and one turn. The reviewer read a supplied
 14-file packet; this was not an installed-skill behavior test. See the public
-[brief](reviews/2026-10-31-gemini-brief.md) and
-[root assessment](reviews/2026-10-31-gemini-assessment.md).
+[brief](archive/reviews/2026-10-31-gemini-brief.md) and
+[root assessment](archive/reviews/2026-10-31-gemini-assessment.md).
 
 Root checked all eight findings. Fixed the stale eight-versus-twelve coverage note,
 scoped review count audits, added positive contribution framing and an explicit
@@ -635,7 +635,7 @@ Accepted: compact header, Frame/Draft/Revise overview, visible core install guid
 folded project layout, structure navigation and a contribution-first connected diagram.
 The raster cover is unchanged. Diagram replay, XML, links, disclosures, mobile layout,
 image loading, corpus-index consistency and whitespace checks passed. Detailed
-[delegation and review record](reviews/2026-10-31-gemini-visual.md) distinguishes source
+[delegation and review record](archive/reviews/2026-10-31-gemini-visual.md) distinguishes source
 critique, actual Gemini edits and root's final visual/semantic checks.
 
 ## Plan review, paired A/B and README rewrite — 2026-11-03

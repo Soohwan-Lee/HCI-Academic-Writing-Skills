@@ -66,4 +66,4 @@ Length coverage may be smaller than rhetorical coverage and must be stated.
 Prefer official SIGCHI program award pages and annual conference records when
 verifying recognition. Keep original-year paper/student-paper awards separate from
 later impact, demo and talk awards. Record the access method and unresolved cases;
-see [award verification](../research/AWARD-VERIFICATION.md).
+see [award verification](../../research/AWARD-VERIFICATION.md).

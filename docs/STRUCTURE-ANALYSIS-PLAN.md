@@ -147,7 +147,7 @@ as these gates advance. Paper acquisition is conditional on those gaps, not a qu
 ## Gemini review integration — 2026-10-31
 
 A single user-requested Gemini 4 Argon (High) critique was completed and adjudicated
-by root. [Assessment and dispositions](reviews/2026-10-31-gemini-assessment.md)
+by root. [Assessment and dispositions](archive/reviews/2026-10-31-gemini-assessment.md)
 separate verified instruction defects from proposed validation and unsupported
 reviewer inferences. Immediate consistency/usability fixes are integrated.
 

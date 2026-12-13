@@ -3,7 +3,7 @@
 128 full papers integrated across the requested venues and explicitly labeled supplementary venues. Metadata, analyzed versions,
 checksums, sources and award evidence: [corpus.json](corpus.json).
 The initial ten-paper human–AI pilot was expanded to broad HCI coverage under
-[the sampling plan](../docs/SAMPLING-PLAN.md). This is a purposive teaching corpus,
+[the sampling plan](../docs/archive/SAMPLING-PLAN.md). This is a purposive teaching corpus,
 not a representative survey or evidence that awards reward a particular style.
 Counts refer to reviewed analytical notes, not downloads or assigned candidates.
 

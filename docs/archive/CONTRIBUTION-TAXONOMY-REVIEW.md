@@ -6,7 +6,7 @@ package, not a claim to have validated a complete HCI taxonomy.
 ## Review material and procedure
 
 Read the full CHI 2026 God-Saeng preprint and inspect its paragraph examples
-([P110 analysis](../research/analyses/P110-godsaeng.md)). Conducted two no-tool
+([P110 analysis](../../research/analyses/P110-godsaeng.md)). Conducted two no-tool
 Claude Code consultations through `claude.ai` Pro authentication. Both returned
 `claude-opus-5-5`; the second explicitly requested medium effort and that model.
 The first received the core router, qualitative/conceptual modules, coverage and
@@ -64,6 +64,6 @@ Did not treat the review's every wording preference as a source-derived rule.
 
 Eight bounded behavior cases were reviewed in full. Most intended distinctions
 were preserved, but T1 invented variation and T6 imposed overly broad measurement
-requirements. See [behavior report](../tests/behavior/TAXONOMY-REPORT.md). The new
+requirements. See [behavior report](../../tests/behavior/TAXONOMY-REPORT.md). The new
 guidance is available; reliable semantic behavior and full subtype exemplar coverage
 remain unproven. No additional corpus analyses are counted at this gate.
