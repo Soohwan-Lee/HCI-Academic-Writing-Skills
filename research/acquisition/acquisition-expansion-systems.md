@@ -1,3 +1,5 @@
+<sub>**English** · [한국어](acquisition-expansion-systems.ko.md)</sub>
+
 # Expansion systems/resource acquisition log
 
 2026-10-30. Only papers with completed full-text reading and visually checked paragraphs enter metadata fragments. Awards remain unverified unless independently sourced; selection reasons identify concrete writing/evidence contrasts.

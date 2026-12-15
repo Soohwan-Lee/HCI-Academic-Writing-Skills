@@ -1,3 +1,5 @@
+<sub>**English** · [한국어](expansion-200.ko.md)</sub>
+
 # Second corpus expansion
 
 Status: **count target superseded by user instruction, 2026-10-31**.

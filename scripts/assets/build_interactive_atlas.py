@@ -124,9 +124,14 @@ def _clean_md_inline(text: str) -> str:
     return re.sub(r"\s+", " ", text).strip()
 
 
-def parse_route_guide(spec: dict[str, object]) -> dict[str, object]:
-    path = ROUTES_DIR / str(spec["file"])
-    raw = path.read_text(encoding="utf-8")
+def _guide_text(path: Path) -> str:
+    """Guide Markdown without the language switcher and figure lines."""
+    lines = path.read_text(encoding="utf-8").splitlines()
+    keep = [ln for ln in lines if not ln.startswith("<sub>") and not ln.startswith("![")]
+    return re.sub(r"\n{3,}", "\n\n", "\n".join(keep)).strip() + "\n"
+
+
+def parse_guide_sections(raw: str) -> tuple[str, str, list[dict[str, object]]]:
     m_h1 = re.search(r"^#\s+(.+)$", raw, flags=re.M)
     title = _clean_md_inline(m_h1.group(1)) if m_h1 else str(spec["id"])
 
@@ -175,7 +180,15 @@ def parse_route_guide(spec: dict[str, object]) -> dict[str, object]:
             "summary": summary,
             "bullets": bullets,
         })
+    return title, lead, sections
 
+
+def parse_route_guide(spec: dict[str, object]) -> dict[str, object]:
+    path = ROUTES_DIR / str(spec["file"])
+    title, lead, sections = parse_guide_sections(_guide_text(path))
+    ko_path = path.with_name(path.stem + ".ko.md")
+    ko_sections = parse_guide_sections(_guide_text(ko_path))[2] if ko_path.exists() else sections
+    fig = "../skills/hci-academic-writing/references/figures/" + str(spec["id"])
     return {
         "id": spec["id"],
         "route_key": spec["route_key"],
@@ -188,6 +201,9 @@ def parse_route_guide(spec: dict[str, object]) -> dict[str, object]:
         "en_prog": spec["en_prog"],
         "ko_prog": spec["ko_prog"],
         "sections": sections,
+        "ko_sections": ko_sections,
+        "ko_href": f"../skills/hci-academic-writing/references/routes/{ko_path.name}" if ko_path.exists() else None,
+        "figs": {lang: [f"{fig}-arc-{lang}.svg", f"{fig}-ledger-{lang}.svg"] for lang in ("en", "ko")},
     }
 
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -258,7 +274,7 @@ def build_payload() -> dict:
     map_files: dict[str, str] = {}
     s_to_p: dict[str, str] = {}
     p_to_s: dict[str, str] = {}
-    for p in sorted(MAPS_DIR.glob("S[0-9][0-9]-*.md")):
+    for p in sorted(p for p in MAPS_DIR.glob("S[0-9][0-9]-*.md") if len(p.suffixes) == 1):
         sid = p.name.split("-", 1)[0]
         map_files[sid] = f"../research/structure-maps/{p.name}"
         txt = p.read_text(encoding="utf-8")
@@ -991,6 +1007,8 @@ h1 {
   gap: 6px;
   flex-wrap: wrap;
 }
+.guide-figs { display: grid; gap: 12px; margin: 0 0 16px; }
+.guide-figs img { width: 100%; height: auto; display: block; border-radius: 14px; }
 .guide-section-block {
   border-left: 3px solid var(--teal);
   padding: 6px 0 6px 12px;
@@ -1212,25 +1230,25 @@ h1 {
   const DATA = JSON.parse(document.getElementById("atlas-data").textContent);
 
   const ROUTE_COLORS = {
-    artifact: "#1d4ed8", qualitative: "#0f766e", quantitative: "#b45309",
-    conceptual: "#6d28d9", review: "#be185d", design: "#15803d",
-    method: "#0369a1", resource: "#7c5238"
+    artifact: "#4f46e5", qualitative: "#0d9488", quantitative: "#0284c7",
+    conceptual: "#7c3aed", review: "#db2777", design: "#ea580c",
+    method: "#059669", resource: "#ca8a04"
   };
   const ROLE_COLORS = {
-    O: "#64748b", L: "#0369a1", M: "#0f766e", A: "#1d4ed8",
-    F: "#b45309", D: "#6d28d9", C: "#78716c"
+    O: "#64748b", L: "#0284c7", M: "#0d9488", A: "#4f46e5",
+    F: "#d97706", D: "#db2777", C: "#94a3b8"
   };
   const MOVE_COLORS = {
-    H: "#64748b", P: "#0369a1", G: "#b91c1c", Q: "#a16207", R: "#1d4ed8",
-    S: "#0f766e", M: "#15803d", F: "#c2410c", C: "#7e22ce", O: "#9d174d"
+    H: "#64748b", P: "#0284c7", G: "#e11d48", Q: "#ea580c", R: "#4f46e5",
+    S: "#65a30d", M: "#0d9488", F: "#d97706", C: "#7c3aed", O: "#db2777"
   };
   const PROFILE_ROLE_COLORS = {
     "Opening / Framing": "#64748b",
-    "Literature / Background": "#0369a1",
-    "Methods / Formative": "#0f766e",
-    "Artifact / Concept Development": "#1d4ed8",
-    "Findings / Evaluation": "#b45309",
-    "Discussion / Closing": "#6d28d9"
+    "Literature / Background": "#0284c7",
+    "Methods / Formative": "#0d9488",
+    "Artifact / Concept Development": "#4f46e5",
+    "Findings / Evaluation": "#d97706",
+    "Discussion / Closing": "#db2777"
   };
 
   const FAMILY_ORDER = [
@@ -1680,8 +1698,9 @@ h1 {
       const prog = (state.lang === "ko" ? g.ko_prog : g.en_prog)
         .map(s => `<span class="guide-step">${esc(s)}</span>`)
         .join(`<span class="flow-arrow">→</span>`);
-      const chapters = g.sections.slice(0, 5).map(s => `<li>${esc(s.heading)}</li>`).join("");
-      const moreCount = Math.max(0, g.sections.length - 5);
+      const gsecs = state.lang === "ko" ? g.ko_sections : g.sections;
+      const chapters = gsecs.slice(0, 5).map(s => `<li>${esc(s.heading)}</li>`).join("");
+      const moreCount = Math.max(0, gsecs.length - 5);
       const mapPills = g.map_ids.map(sid => {
         const sm = mapById[sid];
         if (!sm) return "";
@@ -1707,7 +1726,7 @@ h1 {
         (g.route_key ? `<button type="button" class="btn-reset" style="padding:4px 9px;font-size:11.5px" data-jump-route="${esc(g.route_key)}" data-jump-tab="flows">${esc(t.guideFlows)} →</button>` : "") +
         (g.route_key ? `<button type="button" class="btn-reset" style="padding:4px 9px;font-size:11.5px" data-jump-route="${esc(g.route_key)}" data-jump-tab="notes">${esc(t.guideNotes)} →</button>` : "") +
         `</div>` +
-        `<a href="${esc(g.href)}">${esc(t.guideFullMd)} ↗</a>` +
+        `<a href="${esc(state.lang === "ko" && g.ko_href ? g.ko_href : g.href)}">${esc(t.guideFullMd)} ↗</a>` +
         `</div></article>`;
     }
     html += `</div>`;
@@ -1726,16 +1745,16 @@ h1 {
       .join(`<span class="flow-arrow">→</span>`);
 
     let html = `<button type="button" class="modal-close" id="modal-close-btn">✕</button>` +
-      `<div style="font-family:var(--mono);font-size:12px;color:${color};font-weight:700">skills/hci-academic-writing/references/routes/${esc(g.file)}</div>` +
+      `<div style="font-family:var(--mono);font-size:12px;color:${color};font-weight:700">skills/hci-academic-writing/references/routes/${esc(state.lang === "ko" && g.ko_href ? g.file.replace(/\.md$/, ".ko.md") : g.file)}</div>` +
       `<h2 style="font-family:var(--serif);margin:6px 0 8px">${esc(title)}</h2>` +
       `<p style="font-size:13.5px;color:var(--ink-sec);margin:0 0 12px">${esc(lead)}</p>` +
       `<div class="guide-prog" style="margin-bottom:14px">${prog}</div>`;
 
-    if (state.lang === "ko") {
-      html += `<p style="font-size:12px;color:var(--ink-muted);margin:0 0 12px">아래 섹션 요약은 영문 스킬 원문(<code>routes/${esc(g.file)}</code>)에서 자동 추출했습니다.</p>`;
-    }
+    const figs = g.figs[state.lang] || g.figs.en;
+    html += `<div class="guide-figs">` + figs.map(src =>
+      `<a href="${esc(src)}" target="_blank" rel="noopener"><img src="${esc(src)}" alt="" loading="lazy"></a>`).join("") + `</div>`;
 
-    for (const sec of g.sections) {
+    for (const sec of (state.lang === "ko" ? g.ko_sections : g.sections)) {
       const bul = sec.bullets.length
         ? `<ul>${sec.bullets.map(b => `<li>${esc(b)}</li>`).join("")}</ul>`
         : "";
@@ -1746,8 +1765,8 @@ h1 {
     }
 
     html += `<div style="margin-top:16px;display:flex;gap:14px;flex-wrap:wrap;font-size:13px;font-weight:700">` +
-      `<a href="${esc(g.href)}">${state.lang === "ko" ? "전체 가이드 Markdown 파일 열기 →" : "Open full Markdown guide →"}</a>` +
-      `<a href="../skills/hci-academic-writing/references/architectures.md">${state.lang === "ko" ? "빠른 구조 선택표 열기 →" : "Open Architecture Selector →"}</a>` +
+      `<a href="${esc(state.lang === "ko" && g.ko_href ? g.ko_href : g.href)}">${state.lang === "ko" ? "전체 가이드 Markdown 파일 열기 →" : "Open full Markdown guide →"}</a>` +
+      `<a href="../skills/hci-academic-writing/references/${state.lang === "ko" ? "architectures.ko.md" : "architectures.md"}">${state.lang === "ko" ? "빠른 구조 선택표 열기 →" : "Open Architecture Selector →"}</a>` +
       `</div>`;
 
     const bd = document.getElementById("modal-backdrop");

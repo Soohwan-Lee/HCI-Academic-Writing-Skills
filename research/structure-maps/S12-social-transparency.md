@@ -1,3 +1,5 @@
+<sub>**English** · [한국어](S12-social-transparency.ko.md)</sub>
+
 # S12 — Concept development through an illustrative design
 
 Source: [P119 Social Transparency](../analyses/P119-social-transparency.md), CHI

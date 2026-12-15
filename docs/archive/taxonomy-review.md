@@ -1,3 +1,5 @@
+<sub>**English** · [한국어](taxonomy-review.ko.md)</sub>
+
 # Contribution taxonomy review
 
 Status: first implementation reviewed; corpus expansion in progress, 2026-10-30. This records an audit of the first

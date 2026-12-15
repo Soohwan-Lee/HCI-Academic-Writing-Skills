@@ -1,3 +1,5 @@
+<sub>**English** · [한국어](README.ko.md)</sub>
+
 # Documentation Index
 
 Active user documentation, validation records, and historical project planning notes for **HCI Academic Writing Skills**.

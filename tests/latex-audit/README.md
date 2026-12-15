@@ -1,3 +1,5 @@
+<sub>**English** · [한국어](README.ko.md)</sub>
+
 # Read-only LaTeX audit verification
 
 Run from the repository root:

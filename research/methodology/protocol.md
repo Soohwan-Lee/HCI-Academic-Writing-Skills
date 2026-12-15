@@ -1,3 +1,5 @@
+<sub>**English** · [한국어](protocol.ko.md)</sub>
+
 # Corpus and analysis protocol v1
 
 ## Axes

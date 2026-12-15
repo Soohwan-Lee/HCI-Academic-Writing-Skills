@@ -1,3 +1,5 @@
+<sub>**English** · [한국어](acquisition-expansion-conceptual.ko.md)</sub>
+
 # Conceptual/design expansion acquisition record
 
 Single-analyst acquisition and reading completed 2026-10-30. P65–P78 are fourteen distinct main-text analyses, delivered as metadata fragments part1 (65–69), part2 (70–74), and part3 (75–78). Each note records two rendered complete-paragraph analyses. Private PDF/text/render caches remain under ignored `.local/`; public metadata carries source URLs and SHA-256. No paragraph-length measurements were collected in this batch.

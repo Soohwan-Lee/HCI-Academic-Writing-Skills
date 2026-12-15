@@ -1,3 +1,5 @@
+<sub>**English** · [한국어](award-verification.ko.md)</sub>
+
 # Award verification — official programs first
 
 Updated 2026-10-30 following the user's clarification. Use `programs.sigchi.org`

@@ -1,3 +1,5 @@
+<sub>**English** · [한국어](semantic-report.ko.md)</sub>
+
 # Evidence-sensitive generation trials
 
 Observed 2026-10-30 with Claude Code subscription authentication (`claude.ai`, Pro),

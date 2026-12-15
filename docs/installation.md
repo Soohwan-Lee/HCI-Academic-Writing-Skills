@@ -1,3 +1,5 @@
+<sub>**English** · [한국어](installation.ko.md)</sub>
+
 # Installation and host compatibility
 
 This package uses a `SKILL.md` file with `name` and `description` frontmatter,

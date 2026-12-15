@@ -1,3 +1,5 @@
+<sub>**English** · [한국어](synthesis.ko.md)</sub>
+
 # From paper observations to writing decisions
 
 This original synthesis draws on **128 purposive full-text analytical notes**.

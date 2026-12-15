@@ -1,3 +1,5 @@
+<sub>**English** · [한국어](taxonomy-report.ko.md)</sub>
+
 # Contribution-routing behavior review
 
 2026-10-30. One eight-case, no-tool generation trial using Claude Code through

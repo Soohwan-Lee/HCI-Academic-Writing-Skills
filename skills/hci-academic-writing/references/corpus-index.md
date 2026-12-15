@@ -1,3 +1,5 @@
+<sub>**English** · [한국어](corpus-index.ko.md)</sub>
+
 # Evidence lookup by contribution
 
 128 purposively selected full-text rhetorical analyses, not 128 quantitative style measurements. Choose one or two cases matching the knowledge claim and writing problem. These links lead to public analytical notes; loading this index does not mean those notes or the papers have been read. The installed core skill works offline; linked evidence requires repository access or a network. Primary routes are navigation aids; the knowledge objects below preserve hybrids.

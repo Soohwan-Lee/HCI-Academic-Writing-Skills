@@ -1,3 +1,5 @@
+<sub>**English** · [한국어](S10-uicrit.ko.md)</sub>
+
 # S10 — Resource construction, characterization and task-specific utility
 
 Source: [P132 UICrit](../analyses/P132-uicrit.md), UIST 2024, author PDF.

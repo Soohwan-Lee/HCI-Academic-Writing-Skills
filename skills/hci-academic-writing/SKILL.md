@@ -3,6 +3,8 @@ name: hci-academic-writing
 description: Draft and revise HCI research papers (CHI, CSCW, UIST, DIS, IUI) in ACM LaTeX/Overleaf projects or pasted drafts and notes. Use for contribution framing, abstracts, introductions, related-work synthesis, paragraph flow, discussion, compression, rebuttals and camera-ready revision, including Korean requests about an HCI paper (HCI 논문 초록, 서론, 관련 연구, 리뷰 답변). Routes by knowledge contribution and keeps claims tied to supplied evidence.
 ---
 
+<sub>**English** · [한국어](SKILL.ko.md)</sub>
+
 # HCI academic writing
 
 Help the researcher produce useful manuscript text, not only an editorial report.

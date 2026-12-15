@@ -1,3 +1,5 @@
+<sub>**English** · [한국어](2026-10-31-gemini-visual.ko.md)</sub>
+
 # Gemini-led README visual refinement
 
 Reviewed baseline: `e73c868`. Date: 2026-10-31.

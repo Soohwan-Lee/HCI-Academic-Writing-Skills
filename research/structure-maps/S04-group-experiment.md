@@ -1,3 +1,5 @@
+<sub>**English** · [한국어](S04-group-experiment.ko.md)</sub>
+
 # S04 — Group experiment with designed conditions and exploratory interaction analysis
 
 Source: [P103 LLM-powered Devil's Advocate](../analyses/P103-devils-advocate.md),

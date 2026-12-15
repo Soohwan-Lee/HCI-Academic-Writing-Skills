@@ -1004,7 +1004,7 @@ def analyze_corpus() -> dict:
         df_counts.update(set(toks))
 
     # Verify structure maps directory has S01..S20
-    s_files = sorted(STRUCTURE_MAPS_DIR.glob("S[0-9][0-9]-*.md"))
+    s_files = sorted(p for p in STRUCTURE_MAPS_DIR.glob("S[0-9][0-9]-*.md") if len(p.suffixes) == 1)  # skip translations (*.ko.md)
     if len(s_files) != 20:
         raise ValueError(f"Expected 20 structure maps S01-S20, found {len(s_files)}")
 

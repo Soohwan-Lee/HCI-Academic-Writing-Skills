@@ -1,3 +1,5 @@
+<sub>**English** · [한국어](sociotechnical.ko.md)</sub>
+
 # Write sociotechnical understanding
 
 Use when the contribution concerns how people, technologies, practices, norms and

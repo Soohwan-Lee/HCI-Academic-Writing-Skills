@@ -204,7 +204,7 @@ def compare(spine: str, top: int = 3) -> list[dict]:
             "distance": round(norm, 4),
             "flow": [node[0] for node in flow.get("nodes", [])],
             "differences": [describe(op, entry["id"]) for op in ops],
-            "map_file": next((str(f.relative_to(ROOT)) for f in sorted(SPINES_JSON.parent.glob(f"{entry['id']}-*.md"))), ""),
+            "map_file": next((f.relative_to(ROOT).as_posix() for f in sorted(p for p in SPINES_JSON.parent.glob(f"{entry['id']}-*.md") if len(p.suffixes) == 1)), ""),
         })
     ranked.sort(key=lambda r: (r["distance"], r["map"]))
     return ranked[:top]

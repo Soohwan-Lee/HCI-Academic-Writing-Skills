@@ -1,3 +1,5 @@
+<sub>**English** · [한국어](README.ko.md)</sub>
+
 # Length measurements: deliberately small, explicitly bounded
 
 [counts.json](counts.json) contains reproducible measurements for **two** PDFs.

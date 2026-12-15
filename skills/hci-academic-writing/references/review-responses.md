@@ -1,3 +1,5 @@
+<sub>**English** · [한국어](review-responses.ko.md)</sub>
+
 # Rebuttal and reviewer-driven revision
 
 Read the decision, meta-review and relevant comments alongside the actual manuscript.

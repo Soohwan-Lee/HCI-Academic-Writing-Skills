@@ -1,3 +1,5 @@
+<sub>**English** · [한국어](S05-porous-design.ko.md)</sub>
+
 # S05 — Sociotechnical interpretation with conceptual extension
 
 Source: [P129 Porous by Design](../analyses/P129-porous-design.md), DIS 2024,

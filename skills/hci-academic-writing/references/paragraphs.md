@@ -1,3 +1,5 @@
+<sub>**English** · [한국어](paragraphs.ko.md)</sub>
+
 # Paragraph and sentence flow
 
 Revise a paragraph by its intellectual job and its connection to neighbors. Smooth

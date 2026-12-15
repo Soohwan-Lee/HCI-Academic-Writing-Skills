@@ -1,3 +1,5 @@
+<sub>**English** · [한국어](architectures.ko.md)</sub>
+
 # Choose and develop a manuscript architecture
 
 Use for a whole-paper outline, a substantial section draft, or structural revision.

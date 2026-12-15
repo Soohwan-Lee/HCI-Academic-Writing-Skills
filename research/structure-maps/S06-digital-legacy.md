@@ -1,3 +1,5 @@
+<sub>**English** · [한국어](S06-digital-legacy.ko.md)</sub>
+
 # S06 — Literature synthesis that develops a relational model
 
 Source: [P123 Digital Legacy](../analyses/P123-digital-legacy.md), CSCW 2023,

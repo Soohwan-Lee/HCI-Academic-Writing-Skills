@@ -1,3 +1,5 @@
+<sub>**English** · [한국어](plan.ko.md)</sub>
+
 # Development plan
 
 Started 2026-10-30. Working language: English skills, English and Korean project guides.

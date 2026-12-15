@@ -1,3 +1,5 @@
+<sub>**English** · [한국어](roadmap.ko.md)</sub>
+
 # Contribution-dependent manuscript architecture
 
 Status: active, 2026-12-12. The user superseded the 208-paper count target. This work is

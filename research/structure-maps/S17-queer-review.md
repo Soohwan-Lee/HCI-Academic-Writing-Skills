@@ -1,3 +1,5 @@
+<sub>**English** · [한국어](S17-queer-review.ko.md)</sub>
+
 # S17 — Politically situated critical review with audience-split closing sections
 
 Source: [P122 Cruising Queer HCI on the DL](../analyses/P122-queer-review.md), CHI 2024,

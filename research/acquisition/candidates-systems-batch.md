@@ -1,3 +1,5 @@
+<sub>**English** · [한국어](candidates-systems-batch.ko.md)</sub>
+
 # Systems/resource batch access log
 
 Access checked 2026-10-30. All P18–P29 selected papers ultimately have complete, parseable public full texts and metadata checksums. Failures below describe retrieval, not paper quality.

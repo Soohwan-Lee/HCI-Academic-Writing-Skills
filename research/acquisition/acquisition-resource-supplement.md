@@ -1,3 +1,5 @@
+<sub>**English** · [한국어](acquisition-resource-supplement.ko.md)</sub>
+
 # Resource supplement acquisition and reading log
 
 Access date: 2026-10-30. Scope: P107–P109 only. PDFs, extracted text, and rendered images stay in ignored `.local`; public records contain original analysis and source locators. Single analyst; neither awards nor lab reputation substitute for evidence quality. No new length measurements were collected.

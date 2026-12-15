@@ -1,3 +1,5 @@
+<sub>**English** · [한국어](coverage-audit.ko.md)</sub>
+
 # Coverage audit — 128 analyzed papers
 
 This purposive teaching corpus contains **126 papers from the five requested venues** and two explicitly supplementary papers (COMPASS and Findings of EMNLP). Source versions and award evidence are recorded separately in [corpus.json](../corpus.json). An analysis is not an independently validated quality score. Publication years span 1992–2026.

@@ -1,3 +1,5 @@
+<sub>**English** · [한국어](architecture-probes.ko.md)</sub>
+
 # Architectural drafting probes — specifications, not results
 
 Status: specification, 2026-10-31; subsequently executed once per condition in paired

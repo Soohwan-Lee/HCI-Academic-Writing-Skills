@@ -1,3 +1,5 @@
+<sub>**English** · [한국어](corpus.ko.md)</sub>
+
 # Exploratory corpus — 128 reviewed analyses
 
 128 full papers integrated across the requested venues and explicitly labeled supplementary venues. Metadata, analyzed versions,

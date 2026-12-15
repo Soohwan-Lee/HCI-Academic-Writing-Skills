@@ -1,3 +1,5 @@
+<sub>**English** · [한국어](S13-mechanical-sympathy.ko.md)</sub>
+
 # S13 — Prose RtD articulating qualities and horizontal grounding
 
 Source: [P43 Mechanical Sympathy](../analyses/P43-mechanical-sympathy.md), DIS 2024

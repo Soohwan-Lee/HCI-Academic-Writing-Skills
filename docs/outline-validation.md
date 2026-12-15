@@ -1,3 +1,5 @@
+<sub>**English** · [한국어](outline-validation.ko.md)</sub>
+
 # Validation of `scripts/compare_outline.py` on real manuscripts
 
 Run on 2026-12-12 against public arXiv LaTeX sources. Sources were downloaded to an outside-repository

@@ -1,3 +1,5 @@
+<sub>**English** · [한국어](S11-genealogy.ko.md)</sub>
+
 # S11 — Sociotechnical genealogy: eras, cross-era dimensions and methodological reflection
 
 Source: [P115 digital sexual violence genealogy](../analyses/P115-dsv-genealogy.md),

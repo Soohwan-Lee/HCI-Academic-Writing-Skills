@@ -1,3 +1,5 @@
+<sub>**English** · [한국어](ab-report.ko.md)</sub>
+
 # Paired with/without-skill comparison and discovery check
 
 Small, synthetic pilot comparisons. One run per cell; not a benchmark, not

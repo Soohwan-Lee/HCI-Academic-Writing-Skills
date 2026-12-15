@@ -1,3 +1,5 @@
+<sub>**English** · [한국어](analysis-report.ko.md)</sub>
+
 # Quantitative NLP & Visual Analysis of the 128-Paper Archive
 
 **Scope & Epistemic Boundary.** This report analyzes committed repository artifacts rather

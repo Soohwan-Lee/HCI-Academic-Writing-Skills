@@ -1,3 +1,5 @@
+<sub>**English** · [한국어](2026-10-31-gemini-assessment.ko.md)</sub>
+
 # Gemini review and integration assessment
 
 Date: 2026-10-31. Reviewed revision: `3ef7d0d`.

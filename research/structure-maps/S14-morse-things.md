@@ -1,3 +1,5 @@
+<sub>**English** · [한국어](S14-morse-things.ko.md)</sub>
+
 # S14 — Material speculation with priming deployment and workshop co-speculation
 
 Source: [P44 Morse Things](../analyses/P44-morse-things.md), DIS 2017, author/studio-hosted

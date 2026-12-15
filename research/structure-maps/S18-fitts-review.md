@@ -1,3 +1,5 @@
+<sub>**English** · [한국어](S18-fitts-review.ko.md)</sub>
+
 # S18 — Construct-harmonizing methodological review and reporting framework
 
 Source: [P62 Fitts' Law in 3D Extended Reality](../analyses/P62-fitts-review.md), CHI 2025,

@@ -1,3 +1,5 @@
+<sub>**English** · [한국어](word-budgets.ko.md)</sub>
+
 # Word budgets and compression
 
 Use an explicit budget as a planning tool, then adapt it to the argument and the

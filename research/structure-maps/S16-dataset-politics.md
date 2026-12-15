@@ -1,3 +1,5 @@
+<sub>**English** · [한국어](S16-dataset-politics.ko.md)</sub>
+
 # S16 — Documentary analysis scaling to sociotechnical value tensions
 
 Source: [P16 Do Datasets Have Politics?](../analyses/P16-dataset-politics.md), CSCW 2021

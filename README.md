@@ -11,10 +11,10 @@
 </p>
 
 <p align="center">
-  <a href="skills/hci-academic-writing/SKILL.md"><img src="https://img.shields.io/badge/Agent_Skill-HCI_Writing-173f3c?style=flat-square" alt="Agent skill for HCI writing"></a>
-  <a href="#what-has-been-tested"><img src="https://img.shields.io/badge/Local_tests-43_passing-65736d?style=flat-square" alt="43 local installer, audit and outline tests pass"></a>
-  <a href="docs/installation.md"><img src="https://img.shields.io/badge/Python-3.9%2B-65736d?style=flat-square" alt="Installer requires Python 3.9 or later"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-b75b3e?style=flat-square" alt="MIT license"></a>
+  <a href="skills/hci-academic-writing/SKILL.md"><img src="https://img.shields.io/badge/Agent_Skill-HCI_Writing-4f46e5?style=flat-square" alt="Agent skill for HCI writing"></a>
+  <a href="#what-has-been-tested"><img src="https://img.shields.io/badge/Local_tests-43_passing-0d9488?style=flat-square" alt="43 local installer, audit and outline tests pass"></a>
+  <a href="docs/installation.md"><img src="https://img.shields.io/badge/Python-3.9%2B-64748b?style=flat-square" alt="Installer requires Python 3.9 or later"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-db2777?style=flat-square" alt="MIT license"></a>
 </p>
 
 <p align="center">
@@ -189,6 +189,17 @@ An interview study can inform a system, support a sociotechnical interpretation 
 ### Guides by contribution
 
 Each contribution type has its own standalone guide in [`skills/hci-academic-writing/references/routes/`](skills/hci-academic-writing/references/routes/) — or browse all nine side by side with flows, spines and notes in the offline [interactive atlas (`docs/atlas.html`)](docs/atlas.html):
+
+<p align="center">
+  <a href="skills/hci-academic-writing/references/contribution-catalogue.md"><img src="skills/hci-academic-writing/references/figures/route-chooser-en.svg" width="1000" alt="Route chooser: ask what becomes newly possible, known or usable for readers, then open one of nine contribution guides — artifact, quantitative, qualitative, design, conceptual, method, resource, review or hybrid — each with its typical argument arc and example structure maps."></a>
+</p>
+
+Every guide opens with an **argument arc** (the sections a reader moves through and the question each must answer) and carries a **claim–evidence ledger** (which claims each kind of evidence can carry, and the trap to avoid). For example, the artifact guide:
+
+<p align="center">
+  <a href="skills/hci-academic-writing/references/routes/artifact.md"><img src="skills/hci-academic-writing/references/figures/artifact-arc-en.svg" width="49%" alt="Artifact argument arc: consequential limitation, positioning on capability dimensions, concept and walkthrough, mechanism and implementation, evaluation per claimed property, trade-offs and operating scope."></a>
+  <a href="skills/hci-academic-writing/references/routes/artifact.md"><img src="skills/hci-academic-writing/references/figures/artifact-ledger-en.svg" width="49%" alt="Artifact claim–evidence ledger: implementation shows feasibility, benchmarks show technical performance, user comparisons show task outcomes, deployments show situated use, demos show expressive range — each with its typical overclaim."></a>
+</p>
 
 | Contribution & guide | One possible progression | Mapped exemplars |
 |---|---|---|

@@ -1,3 +1,5 @@
+<sub>**English** · [한국어](S09-turkopticon.ko.md)</sub>
+
 # S09 — Activist infrastructure, maintenance and ambivalent success
 
 Source: [P112 Turkopticon](../analyses/P112-turkopticon.md), CHI 2013,

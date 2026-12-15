@@ -1,3 +1,5 @@
+<sub>**English** · [한국어](expansion-candidates.ko.md)</sub>
+
 # Second-expansion candidate queue
 
 This is a **screening queue, not the analyzed corpus**. The first 30 candidates

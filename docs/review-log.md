@@ -1,3 +1,5 @@
+<sub>**English** · [한국어](review-log.ko.md)</sub>
+
 # Review log
 
 ## Gate 1 — protocol (2026-10-30)
@@ -789,3 +791,30 @@ motif regexes and the log-odds stoplist still need a label/topic ablation before
 - **Offline bilingual interactive atlas:** Built [build_interactive_atlas.py](../scripts/assets/build_interactive_atlas.py)
   generating zero-dependency [docs/atlas.html](atlas.html) (`--check`), inspected in headless Chrome
   at desktop (`1360px`) and mobile (`390px`) widths with automated E2E DOM filter/tab/modal checks.
+
+## Modern figure system, contribution-guide figures and Korean documentation — 2026-12-15
+
+- **Shared design system:** Added [design.py](../scripts/assets/design.py) (palette, six functional-role
+  and nine route colours, type scale, text wrapping, card/pill/badge/arrow/icon primitives,
+  per-locale string tables). Rebuilt the workflow and writing-levels README diagrams (desktop + mobile)
+  and restyled every analysis figure ([build_analysis_visuals.py](../scripts/assets/build_analysis_visuals.py),
+  [build_flow_atlas.py](../scripts/assets/build_flow_atlas.py), [build_intro_anatomy.py](../scripts/assets/build_intro_anatomy.py))
+  without changing any number, scale, ordering, statistic or caveat; all `--check` modes pass.
+  The six English-only analysis figures were renamed `-en.svg` and gained `-ko.svg` versions.
+- **Contribution-guide figures:** [build_route_figures.py](../scripts/assets/build_route_figures.py) renders an
+  argument arc and a claim–evidence ledger for each of the nine route guides, plus a route chooser for
+  the contribution catalogue (38 SVGs, EN/KO), from JSON specs distilled from the guides. They ship in
+  `skills/hci-academic-writing/references/figures/` so installed guide links stay self-contained.
+  Every render was inspected as a PNG in headless Chrome in both languages and iterated until no
+  text overflowed or collided.
+- **Korean documentation:** Added `.ko.md` siblings with an EN/KO switcher for 75 human-readable
+  documents (skill, references, nine guides, docs, research reports, methodology, structure maps,
+  test reports, archive); per-paper analysis notes remain English. A consistency pass harmonized
+  terminology, structure-map headings and anchors. `SKILL.ko.md` has no frontmatter, so hosts still
+  load only `SKILL.md`. Markdown globs in `analyze_corpus_nlp.py`, `analyze_evidence_usage.py`,
+  `build_flow_atlas.py`, `build_interactive_atlas.py` and `compare_outline.py` skip `*.ko.md`;
+  `nlp-analysis.json`, `structure-spines.json` and `evidence-usage.json` checks still pass unchanged.
+- **Atlas:** [atlas.html](atlas.html) uses the shared colours, shows each guide's arc and ledger in the
+  reader, and in Korean mode reads the Korean guides.
+- **Not verified:** rendering in every GitHub theme and font environment (figures use system-font
+  fallbacks); one pre-existing Windows path-separator assertion in the LaTeX-audit test remains (it passes on POSIX).

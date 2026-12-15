@@ -1,3 +1,5 @@
+<sub>**English** · [한국어](audience-coverage.ko.md)</sub>
+
 # Audience and coverage decisions
 
 Updated 2026-10-30. The user requested both personal relevance and a public toolkit

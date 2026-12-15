@@ -1,3 +1,5 @@
+<sub>**English** · [한국어](korean-drafting.ko.md)</sub>
+
 # Drafting English manuscripts from Korean material
 
 Load only when the author supplies Korean notes, transcripts or drafts, or asks in

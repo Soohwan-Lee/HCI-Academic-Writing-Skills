@@ -1,3 +1,5 @@
+<sub>**English** · [한국어](sampling-plan.ko.md)</sub>
+
 # Expanded sampling and analysis plan
 
 Updated 2026-10-30 after explicit user direction. Supersedes the 10–15 paper

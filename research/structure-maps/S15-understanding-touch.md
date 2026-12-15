@@ -1,3 +1,5 @@
+<sub>**English** · [한국어](S15-understanding-touch.ko.md)</sub>
+
 # S15 — Sequential elimination funnel across four empirical steps
 
 Source: [P55 Understanding Touch](../analyses/P55-understanding-touch.md), CHI 2011,

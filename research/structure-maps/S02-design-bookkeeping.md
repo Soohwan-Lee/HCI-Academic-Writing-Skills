@@ -1,3 +1,5 @@
+<sub>**English** · [한국어](S02-design-bookkeeping.ko.md)</sub>
+
 # S02 — Reflective pictorial with repeated cases and cross-case interpretation
 
 Source: [P128 Design Bookkeeping](../analyses/P128-design-bookkeeping.md), DIS 2024

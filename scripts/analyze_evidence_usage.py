@@ -41,7 +41,7 @@ def analyze() -> dict:
     rows = json.loads(CORPUS_JSON.read_text(encoding="utf-8"))
     by_short = {r["id"].split("-", 1)[0]: r for r in rows}
 
-    files = sorted(p for p in SKILL_DIR.rglob("*.md") if p.relative_to(SKILL_DIR).as_posix() not in EXCLUDED)
+    files = sorted(p for p in SKILL_DIR.rglob("*.md") if len(p.suffixes) == 1 and p.relative_to(SKILL_DIR).as_posix() not in EXCLUDED)  # translations (*.ko.md) mirror the English files
     file_ids: dict[str, set[str]] = {}
     unknown: dict[str, list[str]] = collections.defaultdict(list)
     for path in files:

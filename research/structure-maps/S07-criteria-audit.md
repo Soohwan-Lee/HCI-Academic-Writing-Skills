@@ -1,3 +1,5 @@
+<sub>**English** · [한국어](S07-criteria-audit.ko.md)</sub>
+
 # S07 — Methodological criteria, empirical audit and secondary screening artifact
 
 Source: [P121 ethics/openness/transparency audit](../analyses/P121-ethics-transparency.md),

@@ -1,3 +1,5 @@
+<sub>**English** · [한국어](README.ko.md)</sub>
+
 # Research Corpus & Evidence Base
 
 This directory contains the purposive teaching archive behind **HCI Academic Writing Skills**: **128 full-text rhetorical analysis notes**, **20 four-level structure maps (`S01–S20`)**, reproducible stdlib measurements, and cross-paper syntheses.

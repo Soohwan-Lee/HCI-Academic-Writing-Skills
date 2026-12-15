@@ -1,3 +1,5 @@
+<sub>**English** · [한국어](S08-nondesign.ko.md)</sub>
+
 # S08 — Critical position developed through evaluative questions
 
 Source: [P111 When the Implication Is Not to Design](../analyses/P111-nondesign.md),

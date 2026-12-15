@@ -1,3 +1,5 @@
+<sub>**English** · [한국어](S19-interaction.ko.md)</sub>
+
 # S19 — Comparative multi-concept synthesis and constructive-power critique
 
 Source: [P68 Interaction](../analyses/P68-interaction.md), CHI 2017 (award status unverified in `corpus.json`),

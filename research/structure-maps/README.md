@@ -1,3 +1,5 @@
+<sub>**English** · [한국어](README.ko.md)</sub>
+
 # Hierarchical structure maps
 
 These maps deepen selected corpus analyses. Each distinguishes actual source
