@@ -1,0 +1,124 @@
+{
+  "route": "artifact",
+  "arc": {
+    "title": {
+      "en": "Make the invention legible before you prove it",
+      "ko": "증명하기 전에, 발명을 먼저 읽히게 하세요"
+    },
+    "subtitle": {
+      "en": "Readers should leave knowing what becomes possible, why existing approaches fall short, how it works, and what evidence sets its operating scope.",
+      "ko": "독자는 무엇이 가능해지는지, 기존 접근이 왜 부족한지, 어떻게 작동하는지, 어떤 근거가 작동 범위를 정하는지 알고 떠나야 합니다."
+    },
+    "contract": {
+      "en": "The artifact enables [action or capability] under [conditions] through [a distinctive mechanism], compared with [the nearest alternatives].",
+      "ko": "이 아티팩트는 [가장 가까운 대안]과 달리 [고유한 메커니즘]을 통해 [특정 조건]에서 [행위·기능]을 가능하게 합니다."
+    },
+    "stages": [
+      {
+        "role": "opening",
+        "title": {"en": "Consequential limitation", "ko": "결과가 따르는 한계"},
+        "ask": {"en": "What can't people do today, and why does it matter?", "ko": "지금 무엇을 할 수 없고, 왜 중요한가?"},
+        "deliver": {
+          "en": ["The limitation, stated concretely", "The enabling idea in one line", "Preview of evidence and contributions"],
+          "ko": ["한계를 구체적으로 서술", "가능하게 하는 아이디어 한 줄", "근거와 기여 미리보기"]
+        }
+      },
+      {
+        "role": "literature",
+        "title": {"en": "Positioning on capability dimensions", "ko": "기능 차원으로 위치 잡기"},
+        "ask": {"en": "Why don't existing systems already provide this?", "ko": "기존 시스템은 왜 이미 이것을 제공하지 못하는가?"},
+        "deliver": {
+          "en": ["Compare input, latency, precision, effort…", "Credit borrowed components", "A matrix only if cells are verified"],
+          "ko": ["입력·지연·정밀도·구축 노력 등으로 비교", "빌려온 구성 요소의 출처 명시", "셀이 검증된 경우에만 비교표"]
+        }
+      },
+      {
+        "role": "artifact",
+        "title": {"en": "Concept & walkthrough", "ko": "개념과 사용 흐름"},
+        "ask": {"en": "What does using it look like?", "ko": "사용하는 모습은 어떤가?"},
+        "deliver": {
+          "en": ["Interaction sequence or vocabulary", "Requirements and design rationale", "Figures with one clear job each"],
+          "ko": ["상호작용 순서 또는 어휘", "요구 사항과 설계 근거", "역할이 분명한 그림"]
+        }
+      },
+      {
+        "role": "method",
+        "title": {"en": "Mechanism & implementation", "ko": "메커니즘과 구현"},
+        "ask": {"en": "How does it actually work?", "ko": "실제로 어떻게 작동하는가?"},
+        "deliver": {
+          "en": ["Requirement → choice → mechanism → trade-off", "Manual steps stated near the workflow", "Construction detail readers need"],
+          "ko": ["요구 → 선택 → 메커니즘 → 트레이드오프", "수작업 단계는 작업 흐름 옆에 명시", "이해에 필요한 구축 세부"]
+        }
+      },
+      {
+        "role": "findings",
+        "title": {"en": "Evaluation per claimed property", "ko": "주장한 속성별 평가"},
+        "ask": {"en": "Under which conditions does it hold, and how well?", "ko": "어떤 조건에서, 얼마나 잘 성립하는가?"},
+        "deliver": {
+          "en": ["Comparison, workload, conditions, measure", "Stress tests apart from representative cases", "Failures that explain constraints"],
+          "ko": ["비교 대상·작업량·조건·측정치", "대표 사례와 스트레스 테스트 구분", "제약을 설명하는 실패 사례"]
+        }
+      },
+      {
+        "role": "discussion",
+        "title": {"en": "Trade-offs & operating scope", "ko": "트레이드오프와 작동 범위"},
+        "ask": {"en": "What can readers now conclude, and what is still a prospect?", "ko": "이제 무엇을 결론 낼 수 있고, 무엇은 아직 전망인가?"},
+        "deliver": {
+          "en": ["Transferable capability", "Implemented vs measured vs envisioned", "Untested applications kept as prospects"],
+          "ko": ["옮겨 쓸 수 있는 기능", "구현·측정·구상의 구분", "검증되지 않은 응용은 전망으로"]
+        }
+      }
+    ],
+    "variants": [
+      {"label": {"en": "Concept-led hardware", "ko": "개념 주도 하드웨어"}, "text": {"en": "introduce the vocabulary and demo its categories before implementation (P80 inFORM).", "ko": "구현 전에 어휘를 소개하고 범주를 시연합니다 (P80 inFORM)."}},
+      {"label": {"en": "Fabrication technique", "ko": "제작 기법"}, "text": {"en": "organize by layers, processes and primitives tied to behavior (P81 PneUI).", "ko": "층·공정·프리미티브로 구성하고 각각을 동작과 연결합니다 (P81 PneUI)."}},
+      {"label": {"en": "Optimization", "ko": "최적화"}, "text": {"en": "objective, representation and constraints come before results (P24 SUPPLE).", "ko": "결과보다 목적 함수·표현·제약을 먼저 정의합니다 (P24 SUPPLE)."}},
+      {"label": {"en": "Late related work", "ko": "늦은 관련 연구"}, "text": {"en": "fine when the mechanism must come first, never to delay credit (P29 Prefab).", "ko": "메커니즘이 먼저여야 할 때는 괜찮지만, 출처 표기를 미루는 용도는 안 됩니다 (P29 Prefab)."}}
+    ],
+    "caution": {
+      "en": "A teaser illustrates the contribution; it is not evidence of effectiveness. A user study is one possible warrant, not a substitute for explaining the invention.",
+      "ko": "티저 그림은 기여를 보여 줄 뿐 효과의 근거가 아닙니다. 사용자 연구는 가능한 논거 중 하나일 뿐, 발명을 설명하는 일을 대신하지 않습니다."
+    }
+  },
+  "ledger": {
+    "title": {
+      "en": "Let each kind of evidence carry only its own claim",
+      "ko": "근거마다 자기 몫의 주장만 지게 하세요"
+    },
+    "subtitle": {
+      "en": "Map every claimed property to the evidence that warrants it. One evidence type must not silently stand in for the others.",
+      "ko": "주장하는 속성마다 그것을 뒷받침하는 근거를 짝지으세요. 한 종류의 근거가 다른 근거를 슬그머니 대신해서는 안 됩니다."
+    },
+    "rows": [
+      {
+        "evidence": {"en": "Working implementation", "ko": "작동하는 구현"},
+        "claim": {"en": "Feasibility: the mechanism can be built and run as described.", "ko": "실현 가능성: 메커니즘을 서술한 대로 만들고 실행할 수 있다."},
+        "trap": {"en": "“Works on commodity devices” when the prototype adds hardware.", "ko": "프로토타입에 하드웨어를 추가했는데 “일반 기기에서 작동”이라고 쓰기."}
+      },
+      {
+        "evidence": {"en": "Benchmark or technical test", "ko": "벤치마크·기술 테스트"},
+        "claim": {"en": "Measured technical performance under the tested workload and conditions.", "ko": "시험한 작업량과 조건에서 측정된 기술 성능."},
+        "trap": {"en": "Pooled accuracy reported as if it held for new, held-out users (P79).", "ko": "통합 정확도를 새로운 미학습 사용자에게도 성립하는 것처럼 보고하기 (P79)."}
+      },
+      {
+        "evidence": {"en": "Controlled user comparison", "ko": "통제된 사용자 비교"},
+        "claim": {"en": "Measured task outcome against a named baseline.", "ko": "명시한 기준 조건 대비 측정된 과업 결과."},
+        "trap": {"en": "A timing test standing in for “seamless collaboration”.", "ko": "지연 시간 측정을 “매끄러운 협업”의 근거로 쓰기."}
+      },
+      {
+        "evidence": {"en": "Deployment or field use", "ko": "배포·현장 사용"},
+        "claim": {"en": "Situated use: how the artifact is taken up in practice.", "ko": "맥락 속 사용: 실제 실천에서 아티팩트가 쓰이는 방식."},
+        "trap": {"en": "Informal enthusiasm presented as learnability or adoption.", "ko": "비공식적인 호응을 학습 용이성이나 채택의 근거로 제시하기."}
+      },
+      {
+        "evidence": {"en": "Design examples or demos", "ko": "디자인 예시·시연"},
+        "claim": {"en": "The range of what the artifact can express.", "ko": "아티팩트로 표현할 수 있는 가능성의 범위."},
+        "trap": {"en": "Best-case picks read as average performance (P92); researcher operation read as usability.", "ko": "최선의 사례를 평균 성능처럼 읽기 (P92), 연구자가 조작한 결과를 사용성으로 읽기."}
+      }
+    ],
+    "rule": {
+      "en": "Ask of every benefit: is it [implemented], [measured], [inferred] or merely [envisioned]? Unreported is not unperformed: leave a % HCI-TODO instead of inventing what was or wasn't done.",
+      "ko": "모든 이점에 대해 물으세요. [구현]했는가, [측정]했는가, [추론]했는가, 아니면 [구상]일 뿐인가? 보고되지 않았다고 수행하지 않은 것은 아닙니다. 지어내지 말고 % HCI-TODO로 남기세요."
+    }
+  }
+}

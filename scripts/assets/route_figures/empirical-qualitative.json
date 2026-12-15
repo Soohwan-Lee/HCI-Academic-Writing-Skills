@@ -1,0 +1,120 @@
+{
+  "route": "empirical-qualitative",
+  "arc": {
+    "title": {
+      "en": "Earn every interpretation from situated evidence",
+      "ko": "모든 해석은 맥락 속 근거로 얻어 내세요"
+    },
+    "subtitle": {
+      "en": "Readers should leave knowing what became understandable, what the materials gave access to, how that reading is warranted, and where it may not transfer.",
+      "ko": "독자는 무엇이 새로 이해되었는지, 자료가 무엇에 접근하게 했는지, 해석의 논거가 무엇인지, 어디서 전이되지 않을 수 있는지 알고 떠나야 합니다."
+    },
+    "contract": {
+      "en": "Studying [this setting] through [these materials] reveals [a relationship or tension] that reframes [an accepted assumption].",
+      "ko": "[이 현장]을 [이 자료]로 연구하면 [특정 관계나 긴장]이 드러나며, 이는 [통용되는 가정]을 다시 보게 합니다."
+    },
+    "stages": [
+      {
+        "role": "opening",
+        "title": {"en": "An interpretive need", "ko": "해석이 필요한 지점"},
+        "ask": {"en": "What do current accounts fail to capture?", "ko": "기존 설명은 무엇을 놓치고 있는가?"},
+        "deliver": {
+          "en": ["An assumption that misses an experience", "The contribution named by its content", "No promise of a validated intervention"],
+          "ko": ["경험을 놓치는 기존 가정", "내용으로 이름 붙인 기여", "검증된 개입은 약속하지 않기"]
+        }
+      },
+      {
+        "role": "literature",
+        "title": {"en": "Conversations that shape the question", "ko": "질문을 빚는 대화들"},
+        "ask": {"en": "What does each strand supply to this inquiry?", "ko": "각 연구 흐름은 이 탐구에 무엇을 보태는가?"},
+        "deliver": {
+          "en": ["Context, vocabulary, disagreement, precedent", "What the paper extends, stated fairly", "Novelty bounded to the literature read"],
+          "ko": ["맥락·어휘·쟁점·선례", "확장하는 지점을 공정하게", "새로움은 검토한 문헌 범위로"]
+        }
+      },
+      {
+        "role": "method",
+        "title": {"en": "Setting, access & analysis", "ko": "현장, 접근, 분석"},
+        "ask": {"en": "Why does this site give access to the problem?", "ko": "왜 이 현장이 문제에 접근하게 해 주는가?"},
+        "deliver": {
+          "en": ["Sampling logic and researcher relationship", "The theory's role named honestly", "Rigor fitting the stated approach"],
+          "ko": ["표집 논리와 연구자의 관계", "이론의 역할을 정직하게 명시", "밝힌 접근법에 맞는 엄밀성"]
+        }
+      },
+      {
+        "role": "findings",
+        "title": {"en": "Findings that earn interpretation", "ko": "해석을 낳는 연구 결과"},
+        "ask": {"en": "What supports this reading, and whose voice is it?", "ko": "이 해석의 근거는 무엇이고, 누구의 목소리인가?"},
+        "deliver": {
+          "en": ["Analytic proposition, then situated evidence", "Quotations interpreted, not left as proof", "Variation and counterexamples kept"],
+          "ko": ["분석적 명제, 이어서 맥락 속 근거", "인용은 증거로 두지 말고 해석", "변이와 반례 유지"]
+        }
+      },
+      {
+        "role": "discussion",
+        "title": {"en": "What becomes understandable", "ko": "새로 이해되는 것"},
+        "ask": {"en": "What changes now, and where might it not transfer?", "ko": "이제 무엇이 달라지며, 어디서는 전이되지 않을까?"},
+        "deliver": {
+          "en": ["A new job, not themes plus “implications”", "Relation to prior accounts", "Design ideas linked and labelled untested"],
+          "ko": ["주제 반복이 아닌 새로운 역할", "기존 설명과의 관계", "디자인 제안은 결과와 연결하고 미검증 명시"]
+        }
+      }
+    ],
+    "variants": [
+      {"label": {"en": "Context-heavy practice", "ko": "맥락이 무거운 실천"}, "text": {"en": "explain the activity first when later findings depend on it (P38 Weaving by Touch).", "ko": "이후 연구 결과가 기대는 경우, 활동 자체를 먼저 설명합니다 (P38 Weaving by Touch)."}},
+      {"label": {"en": "Linked phases", "ko": "연결된 단계"}, "text": {"en": "show what phase one changed in phase two (P40 DIY Empowerment).", "ko": "1단계가 2단계를 어떻게 바꿨는지 보여 주는 절을 둡니다 (P40 DIY Empowerment)."}},
+      {"label": {"en": "Interpretive case", "ko": "해석적 사례"}, "text": {"en": "a narrative of the case's work instead of uniform themes (P34 Wikipedia Order).", "ko": "획일적인 주제 대신 사례가 하는 일을 서사로 따라갑니다 (P34 Wikipedia Order)."}},
+      {"label": {"en": "Integrated discussion", "ko": "통합된 논의"}, "text": {"en": "merge findings and discussion when the epistemology and argument require it.", "ko": "인식론과 논증이 요구하면 연구 결과와 논의를 합칩니다."}}
+    ],
+    "caution": {
+      "en": "Interviews support accounts of experience, not directly observed behavior. Don't impose saturation, reliability statistics or a grand theory the approach did not use.",
+      "ko": "인터뷰는 경험에 대한 설명을 뒷받침할 뿐, 직접 관찰한 행동을 입증하지는 않습니다. 접근법이 쓰지 않은 포화, 신뢰도 통계, 거대 이론을 덧씌우지 마세요."
+    }
+  },
+  "ledger": {
+    "title": {
+      "en": "Name what your materials give access to",
+      "ko": "자료가 무엇에 접근하게 하는지 밝히세요"
+    },
+    "subtitle": {
+      "en": "Align each claim as question → access → analytic warrant → claimed understanding → boundary. Unreported is not proven absent.",
+      "ko": "주장마다 질문 → 접근 → 분석적 논거 → 주장하는 이해 → 경계를 맞추세요. 보고되지 않았다고 해서 없다는 것이 입증되지는 않습니다."
+    },
+    "rows": [
+      {
+        "evidence": {"en": "Interviews", "ko": "인터뷰"},
+        "claim": {"en": "Accounts of experience and participants' own interpretations.", "ko": "경험에 대한 설명과 참여자 자신의 해석."},
+        "trap": {"en": "Reported practice read as directly observed behavior.", "ko": "보고된 실천을 직접 관찰한 행동처럼 읽기."}
+      },
+      {
+        "evidence": {"en": "Documents and records", "ko": "문서와 기록"},
+        "claim": {"en": "Recorded priorities and representations (P16).", "ko": "기록에 드러난 우선순위와 재현 방식 (P16)."},
+        "trap": {"en": "Practices missing from the record treated as proven absent.", "ko": "기록에 없는 실천을 없다고 입증된 것처럼 다루기."}
+      },
+      {
+        "evidence": {"en": "Fieldnotes and sustained episodes", "ko": "현장 노트와 긴 에피소드"},
+        "claim": {"en": "Situated activity and coordination as it unfolds.", "ko": "펼쳐지는 그대로의 맥락 속 활동과 협응."},
+        "trap": {"en": "Cutting an episode into fragments that lose the coordination.", "ko": "에피소드를 조각내 협응이 보이지 않게 만들기."}
+      },
+      {
+        "evidence": {"en": "Counts in a purposive sample", "ko": "목적 표집 안의 빈도"},
+        "claim": {"en": "Where a pattern sits within the material.", "ko": "패턴이 자료 안 어디에 놓이는지."},
+        "trap": {"en": "Counts turned into population prevalence.", "ko": "빈도를 모집단 내 비율처럼 제시하기."}
+      },
+      {
+        "evidence": {"en": "Unusual or negative case", "ko": "이례적 사례·반례"},
+        "claim": {"en": "A boundary on the interpretation.", "ko": "해석에 그어지는 경계."},
+        "trap": {"en": "Dropped so that a theme reads as exceptionless.", "ko": "주제가 예외 없어 보이도록 빼 버리기."}
+      },
+      {
+        "evidence": {"en": "Participant aspirations", "ko": "참여자의 지향"},
+        "claim": {"en": "What participants value or aim for, in their terms.", "ko": "참여자가 자기 언어로 말하는 가치와 목표."},
+        "trap": {"en": "Aspiration blurred with the authors' own critique (P33).", "ko": "참여자의 지향과 저자의 비판을 뒤섞기 (P33)."}
+      }
+    ],
+    "rule": {
+      "en": "Tell readers whose voice they hear: a [participant account], a [fieldnote], a [documentary observation] or the [researchers' interpretation]. Never invent quotations, negative cases or saturation.",
+      "ko": "누구의 목소리인지 밝히세요. [참여자의 설명]인가, [현장 노트]인가, [문서 관찰]인가, [연구자의 해석]인가. 인용·반례·포화를 지어내지 마세요."
+    }
+  }
+}

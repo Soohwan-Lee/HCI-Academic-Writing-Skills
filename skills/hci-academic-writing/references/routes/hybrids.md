@@ -1,6 +1,10 @@
+<sub>**English** · [한국어](hybrids.ko.md)</sub>
+
 # Hybrid contribution and evidence routes
 
 Use this module when a manuscript combines claims, methods, or outputs that a single route does not adequately explain. First distinguish **multiple methods supporting one claim** from **multiple independently substantive contributions**. An interface used as experimental material, a workshop creating research access, or a publicly released codebook is not automatically a second contribution. Start with [quantitative empirical](empirical-quantitative.md) or [qualitative empirical](empirical-qualitative.md) when one clearly dominates.
+
+![Argument arc for this route: the sections a reader moves through and the question each must answer](../figures/hybrids-arc-en.svg)
 
 ## Negotiate the contribution contract
 
@@ -13,6 +17,8 @@ Write one row per proposed contribution: knowledge/output → intended reader us
 For an inference chain, give each study an output and unresolved issue that motivates the next. For complementary evidence, organize around common questions, with distinct method accounts and an explicit synthesis. For genuinely distinct outputs, introduce a shared problem, develop each contribution with its own warrant, and explain their relationship in discussion. Avoid two disconnected miniature papers joined only by a generic introduction.
 
 Use a working integration table: question → quantitative observation → qualitative interpretation → convergence/disagreement → justified combined inference. Qualitative accounts can illuminate what a rating meant without proving its cause. Quantitative prevalence within a sample can locate a theme without invalidating rare, consequential experiences. [P60, Explaining Models](https://doi.org/10.1145/3301275.3302310) separates the two results strands and combines them in discussion. [P04, Proxy Tasks](https://doi.org/10.1145/3377325.3377498) uses a follow-up that complicates the proposed explanation; integration need not manufacture agreement.
+
+![Claim–evidence ledger for this route: which claims each kind of evidence can carry, and the trap to avoid](../figures/hybrids-ledger-en.svg)
 
 ## Resolve common boundary cases
 

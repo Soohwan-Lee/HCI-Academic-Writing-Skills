@@ -1,0 +1,120 @@
+{
+  "route": "hybrids",
+  "arc": {
+    "title": {
+      "en": "Integrate the strands; don't staple two papers together",
+      "ko": "두 논문을 이어 붙이지 말고, 갈래를 하나로 엮으세요"
+    },
+    "subtitle": {
+      "en": "Readers should leave knowing what is claimed, why one evidence source falls short, what each strand adds, and what the strands support only together.",
+      "ko": "독자는 무엇을 주장하는지, 왜 한 가지 근거로는 부족한지, 각 갈래가 무엇을 더하는지, 그리고 갈래들이 함께일 때만 뒷받침하는 것이 무엇인지 알고 떠나야 합니다."
+    },
+    "contract": {
+      "en": "This paper claims [a primary knowledge claim], supported by [complementary evidence], and offers [any independently usable output] within [each design's validation boundary].",
+      "ko": "이 논문은 [보완적 근거]로 뒷받침되는 [핵심 지식 주장]을 제시하고, [각 설계의 검증 범위] 안에서 [독립적으로 쓸 수 있는 산출물]을 제공합니다."
+    },
+    "stages": [
+      {
+        "role": "opening",
+        "title": {"en": "Contribution contract", "ko": "기여 계약"},
+        "ask": {"en": "Which parts are contributions, and which only support one?", "ko": "어느 것이 기여이고, 어느 것이 뒷받침일 뿐인가?"},
+        "deliver": {
+          "en": ["Output → reader use → evidence → boundary", "Independence test: remove the other output", "Why one evidence source falls short"],
+          "ko": ["산출물 → 쓰임 → 근거 → 경계", "독립성 검증: 다른 산출물 제외", "한 가지 근거로 부족한 이유"]
+        }
+      },
+      {
+        "role": "literature",
+        "title": {"en": "Related work by intellectual need", "ko": "지적 필요별 관련 연구"},
+        "ask": {"en": "What does each strand need to stand on?", "ko": "각 갈래는 무엇을 딛고 서야 하는가?"},
+        "deliver": {
+          "en": ["Grouped by distinct intellectual needs", "Then connected to one another", "No generic gap repeated per method"],
+          "ko": ["서로 다른 지적 필요별로 묶기", "그다음 서로 연결하기", "방법마다 같은 공백을 되풀이하지 않기"]
+        }
+      },
+      {
+        "role": "method",
+        "title": {"en": "Integration architecture", "ko": "통합 구조"},
+        "ask": {"en": "How do the strands fit together?", "ko": "갈래들은 어떻게 맞물리는가?"},
+        "deliver": {
+          "en": ["Chain: each output motivates the next", "Complement: shared questions, separate accounts", "Distinct: shared problem, related later"],
+          "ko": ["연쇄형: 각 결과가 다음 연구를 이끔", "보완형: 공통 질문, 분리된 방법 서술", "병렬형: 공통 문제, 관계는 논의에서"]
+        }
+      },
+      {
+        "role": "findings",
+        "title": {"en": "Each strand, its own warrant", "ko": "갈래마다 고유한 논거"},
+        "ask": {"en": "What does each method actually show?", "ko": "각 방법은 실제로 무엇을 보여 주는가?"},
+        "deliver": {
+          "en": ["Samples, measures, timelines kept apart", "Result → open issue → next purpose → limit", "A proposed resource is not yet evaluated"],
+          "ko": ["표본·측정·일정을 섞지 않음", "결과 → 남은 문제 → 다음 목적 → 한계", "제안한 자원은 아직 평가 전"]
+        }
+      },
+      {
+        "role": "discussion",
+        "title": {"en": "Joint inference", "ko": "결합 추론"},
+        "ask": {"en": "What do they support together, and no further?", "ko": "함께 무엇을 뒷받침하고, 어디까지인가?"},
+        "deliver": {
+          "en": ["Convergence or discrepancy → interpretation", "Alternative accounts, disagreements kept", "No inference beyond either design"],
+          "ko": ["수렴 또는 불일치 → 해석", "대안적 설명과 불일치 유지", "어느 설계도 넘지 않는 추론"]
+        }
+      }
+    ],
+    "variants": [
+      {"label": {"en": "Results strands apart", "ko": "결과 갈래 분리"}, "text": {"en": "report each strand separately and combine them only in discussion (P60).", "ko": "각 갈래를 따로 보고하고 논의에서만 결합합니다 (P60)."}},
+      {"label": {"en": "Complicating follow-up", "ko": "설명을 흔드는 후속 연구"}, "text": {"en": "a follow-up may complicate the account; don't manufacture agreement (P04).", "ko": "후속 연구가 설명을 복잡하게 해도 됩니다. 합의를 꾸며내지 마세요 (P04)."}},
+      {"label": {"en": "Observations to output", "ko": "관찰에서 산출물로"}, "text": {"en": "show how findings become the vocabulary; leave untested use as future work (P57).", "ko": "관찰이 어휘가 되는 과정을 보이고, 검증하지 않은 쓰임은 향후 과제로 둡니다 (P57)."}},
+      {"label": {"en": "Making as warrant", "ko": "논거로서의 만들기"}, "text": {"en": "episode → interpretation → design orientation; building is not a new artifact (P39).", "ko": "에피소드 → 해석 → 디자인 지향. 만들기 자체가 새 아티팩트는 아닙니다 (P39)."}}
+    ],
+    "caution": {
+      "en": "An interface used as study material, a workshop that creates access, or a released codebook is not automatically a second contribution (P03). Start from a single route when one clearly dominates.",
+      "ko": "연구 재료로 쓴 인터페이스, 접근을 열어 준 워크숍, 공개한 코드북이 저절로 두 번째 기여가 되지는 않습니다 (P03). 한 갈래가 분명히 주도한다면 단일 경로에서 시작하세요."
+    }
+  },
+  "ledger": {
+    "title": {
+      "en": "Know whether you have one claim or two before you combine",
+      "ko": "결합하기 전에, 주장이 하나인지 둘인지부터 가리세요"
+    },
+    "subtitle": {
+      "en": "Multiple methods supporting one claim and independently substantive contributions need different architectures and different evidence.",
+      "ko": "하나의 주장을 뒷받침하는 여러 방법과, 각각 독립적으로 실질적인 여러 기여는 서로 다른 구조와 근거가 필요합니다."
+    },
+    "rows": [
+      {
+        "evidence": {"en": "Several methods, one question", "ko": "여러 방법, 하나의 질문"},
+        "claim": {"en": "One primary claim, with each method adding a distinct view.", "ko": "하나의 핵심 주장, 방법마다 다른 시각을 더함."},
+        "trap": {"en": "Counting each method as its own contribution.", "ko": "방법 하나하나를 별개의 기여로 세기."}
+      },
+      {
+        "evidence": {"en": "Independently substantive outputs", "ko": "독립적으로 실질적인 산출물"},
+        "claim": {"en": "Distinct advances, each with its own warrant, related in discussion.", "ko": "각자의 논거를 갖춘 별개의 진전, 그 관계는 논의에서."},
+        "trap": {"en": "Two disconnected mini-papers joined by a generic introduction.", "ko": "일반적인 서론 하나로 묶인 서로 무관한 소논문 두 편."}
+      },
+      {
+        "evidence": {"en": "Interface built as study material", "ko": "연구 재료로 만든 인터페이스"},
+        "claim": {"en": "Support for the behavioral comparison it enables (P03).", "ko": "그것이 가능하게 한 행동 비교에 대한 뒷받침 (P03)."},
+        "trap": {"en": "Implementation alone claimed as an artifact contribution.", "ko": "구현만으로 아티팩트 기여를 주장하기."}
+      },
+      {
+        "evidence": {"en": "Output constructed from a study", "ko": "연구를 통해 구축한 산출물"},
+        "claim": {"en": "A reusable resource and how it was derived (P57, P06).", "ko": "재사용 가능한 자원과 그 도출 과정 (P57, P06)."},
+        "trap": {"en": "Elicitation agreement read as demonstrated usability; resource treated as evaluated.", "ko": "도출 합의를 입증된 사용성으로 읽기, 자원을 평가된 것으로 다루기."}
+      },
+      {
+        "evidence": {"en": "Qualitative accounts beside ratings", "ko": "평정과 함께 본 질적 서술"},
+        "claim": {"en": "What a rating meant; sample prevalence locates a theme.", "ko": "평정이 무엇을 뜻했는지. 표본 내 빈도는 주제의 위치를 알려 줌."},
+        "trap": {"en": "Accounts as proof of cause; low prevalence used to dismiss rare, consequential experience.", "ko": "서술을 원인의 증거로 쓰기, 낮은 빈도로 드물지만 중대한 경험을 무시하기."}
+      },
+      {
+        "evidence": {"en": "Survey plus interviews", "ko": "설문과 인터뷰"},
+        "claim": {"en": "Reported adoption and described use in this setting.", "ko": "이 맥락에서 보고된 채택과 서술된 사용 방식."},
+        "trap": {"en": "“The survey and interviews validate our tool”, implying better performance.", "ko": "“설문과 인터뷰가 도구를 검증했다”며 성능 향상을 암시하기."}
+      }
+    ],
+    "rule": {
+      "en": "Test each contribution: if [the other output] were removed, would this still be a distinct, evidenced advance? Keep [disagreements], and never let the combined inference exceed [either design].",
+      "ko": "기여마다 확인하세요. [다른 산출물]을 빼도 여전히 근거를 갖춘 별개의 진전인가? [불일치]는 남기고, 결합 추론이 [어느 한 설계]도 넘지 않게 하세요."
+    }
+  }
+}

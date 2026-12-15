@@ -1,3 +1,5 @@
+<sub>**English** · [한국어](artifact.ko.md)</sub>
+
 # Artifact, system and interaction-technique writing
 
 Use when the contribution is a new capability, algorithmic/interaction technique,
@@ -5,6 +7,8 @@ architecture or implemented design space. The manuscript should make readers
 understand **what becomes possible, why existing approaches do not already provide
 it, how it works, and what evidence establishes its operating scope**. User studies
 are one possible warrant, not a replacement for explaining the invention.
+
+![Argument arc for this route: the sections a reader moves through and the question each must answer](../figures/artifact-arc-en.svg)
 
 ## Establish the capability contract
 
@@ -58,6 +62,8 @@ Late related work can work when the new mechanism must be understood first; prov
 enough early positioning to make the contribution assessable. [P29, Prefab](https://doi.org/10.1145/1753326.1753554)
 is a useful contrast to a mandatory early literature block. Never delay credit in
 order to imply that borrowed ideas are new.
+
+![Claim–evidence ledger for this route: which claims each kind of evidence can carry, and the trap to avoid](../figures/artifact-ledger-en.svg)
 
 ## Evaluation as an argument
 

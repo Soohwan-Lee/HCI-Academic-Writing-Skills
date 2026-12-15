@@ -1,8 +1,12 @@
+<sub>**English** · [한국어](empirical-qualitative.ko.md)</sub>
+
 # Qualitative and interpretive empirical writing
 
 Use this module when the paper contributes an account of experience, practice, meaning, organization, or social relations through interpreted empirical material. Counts, document analysis and workshops can also belong here. Route by what readers learn, not by whether a method is called an interview, ethnography, or co-design. Consult [hybrids](hybrids.md) when a conceptual framework, design resource, or artifact has an independently substantive contribution.
 
 Examples are selected observations, not universal conventions or award-proven strategies.
+
+![Argument arc for this route: the sections a reader moves through and the question each must answer](../figures/empirical-qualitative-arc-en.svg)
 
 ## Align question, access, interpretation and contribution
 
@@ -29,6 +33,8 @@ Build the introduction around a specific interpretive need: an accepted assumpti
 Explicit RQs are useful when they clarify scope, but are not compulsory. A vignette, positional opening, or conceptual tension can also work if it leads to a clear inquiry. Distinguish present contribution from a longer program's ambition: [P35, Coping with Interpersonal Racism](https://doi.org/10.1145/3392828) separates understanding support practices from future intervention development.
 
 Related work should connect conversations through the question they help answer. Identify what each strand supplies: context, conceptual vocabulary, an unresolved disagreement, methodological precedent, or comparison case. State what the paper extends without treating predecessors as uniformly deficient. P38 connects disability-making, materiality, and ability-diverse collaboration; these intersections return in its findings and discussion. The gap may be a limited explanation or standpoint rather than an untouched population. Keep novelty claims bounded to the literature actually examined.
+
+![Claim–evidence ledger for this route: which claims each kind of evidence can carry, and the trap to avoid](../figures/empirical-qualitative-ledger-en.svg)
 
 ## Write findings that earn interpretation
 

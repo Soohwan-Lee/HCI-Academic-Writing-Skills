@@ -1,0 +1,129 @@
+{
+  "route": "method",
+  "arc": {
+    "title": {
+      "en": "Keep derivation, specification and validation apart",
+      "ko": "도출, 명세, 검증을 따로 보여 주세요"
+    },
+    "subtitle": {
+      "en": "Readers should leave knowing what they can now do differently, where each step comes from, how to apply it, and what evidence supports which claim.",
+      "ko": "독자는 이제 무엇을 다르게 할 수 있는지, 각 단계가 어디서 왔는지, 어떻게 적용하는지, 어떤 근거가 어떤 주장을 뒷받침하는지 알고 떠나야 합니다."
+    },
+    "contract": {
+      "en": "The method lets [researchers or practitioners] [do or learn something] that [prior practice] prevents, assuming [stated conditions], supported by [evidence matched to the claim].",
+      "ko": "이 방법은 [기존 실천]이 막고 있던 [행위·앎]을 [연구자·실무자]가 할 수 있게 하며, [명시한 조건]을 전제로 [주장에 맞는 근거]가 이를 뒷받침합니다."
+    },
+    "stages": [
+      {
+        "role": "opening",
+        "title": {"en": "Limitation in current practice", "ko": "현재 실천의 한계"},
+        "ask": {"en": "What can't readers learn or do with today's methods?", "ko": "지금의 방법으로는 무엇을 알거나 할 수 없는가?"},
+        "deliver": {
+          "en": ["Prior practice and its consequence", "The proposed change in one line", "Output: procedure, scale, framework…"],
+          "ko": ["기존 실천과 그 결과", "제안하는 변화 한 줄", "산출물 유형: 절차·척도 등"]
+        }
+      },
+      {
+        "role": "literature",
+        "title": {"en": "Nearest approaches", "ko": "가장 가까운 접근"},
+        "ask": {"en": "How do existing methods differ in assumptions and outputs?", "ko": "기존 방법은 가정과 산출물이 어떻게 다른가?"},
+        "deliver": {
+          "en": ["Assumptions, outputs, evidence needs", "Like-for-like comparison", "Origin credited, modification named"],
+          "ko": ["가정·산출물·필요한 근거 비교", "같은 목표끼리 비교", "출처 명시와 변경점 서술"]
+        }
+      },
+      {
+        "role": "method",
+        "title": {"en": "Derivation & assumptions", "ko": "도출과 전제"},
+        "ask": {"en": "Where does each step or rule come from?", "ko": "각 단계나 규칙은 어디서 왔는가?"},
+        "deliver": {
+          "en": ["Requirements the method must meet", "Source of each rule or step", "Assumptions under which it works"],
+          "ko": ["방법이 충족해야 할 요구 사항", "규칙·단계마다의 출처", "방법이 작동하는 전제 조건"]
+        }
+      },
+      {
+        "role": "artifact",
+        "title": {"en": "Procedure & worked example", "ko": "절차와 적용 예시"},
+        "ask": {"en": "Could I apply it from this description alone?", "ko": "이 서술만으로 적용할 수 있는가?"},
+        "deliver": {
+          "en": ["Inputs → decisions → outputs", "Failure conditions, ambiguous cases", "A reason beside odd-looking steps"],
+          "ko": ["입력 → 결정 → 산출", "실패 조건과 모호한 사례", "자의적으로 보이는 단계에 이유"]
+        }
+      },
+      {
+        "role": "findings",
+        "title": {"en": "Claim-matched validation", "ko": "주장에 맞춘 검증"},
+        "ask": {"en": "What exactly was examined, and what remains uncertain?", "ko": "정확히 무엇을 검토했고, 무엇이 아직 불확실한가?"},
+        "deliver": {
+          "en": ["Reproduction ≠ comparison ≠ transfer", "Property → evidence → scope", "Illustrations labeled as such"],
+          "ko": ["재현 ≠ 비교 ≠ 전이", "속성 → 근거 → 범위", "예시는 예시라고 밝히기"]
+        }
+      },
+      {
+        "role": "discussion",
+        "title": {"en": "Application guidance & limits", "ko": "적용 지침과 한계"},
+        "ask": {"en": "When should I use it, and when not?", "ko": "언제 쓰고, 언제 쓰지 말아야 하는가?"},
+        "deliver": {
+          "en": ["Conditions for appropriate use", "Limits that say when not to apply", "What remains unvalidated"],
+          "ko": ["적절한 사용 조건", "적용하지 말아야 할 때를 알리는 한계", "아직 검증되지 않은 부분"]
+        }
+      }
+    ],
+    "variants": [
+      {"label": {"en": "Synthesis-derived framework", "ko": "종합으로 도출한 프레임워크"}, "text": {"en": "scope and derivation before the framework; iteration is part of the account (P08).", "ko": "프레임워크보다 범위와 도출을 먼저, 반복 개선도 설명에 포함합니다 (P08)."}},
+      {"label": {"en": "Practice-refined method", "ko": "실천으로 다듬은 방법"}, "text": {"en": "applications, then cross-case lessons; refinement is the advance (P77).", "ko": "적용 사례 먼저, 교훈은 나중에. 개선 자체가 기여입니다 (P77)."}},
+      {"label": {"en": "Methodological invitation", "ko": "방법론적 제안"}, "text": {"en": "argument and objections throughout, no Results section (P09 Historicism).", "ko": "실증 결과 섹션 없이 논증과 반론으로 전개합니다 (P09 Historicism)."}},
+      {"label": {"en": "Reporting audit", "ko": "보고 실태 감사"}, "text": {"en": "keep reusable criteria apart from findings about the sampled community (P121).", "ko": "재사용 가능한 기준과 표집한 연구 공동체에 대한 결과를 분리합니다 (P121)."}}
+    ],
+    "caution": {
+      "en": "The warrant depends on the claim: do not attach a generic “user study” to every method, and never write “validated” without naming what was examined.",
+      "ko": "논거는 주장에 따라 달라집니다. 모든 방법에 일반적인 “사용자 연구”를 붙이지 말고, 무엇을 검토했는지 밝히지 않은 채 “검증했다”고 쓰지 마세요."
+    }
+  },
+  "ledger": {
+    "title": {
+      "en": "Validate the claim you make, not a neighboring one",
+      "ko": "옆의 주장이 아니라, 내세운 주장을 검증하세요"
+    },
+    "subtitle": {
+      "en": "Reproducing known cases, beating a comparator, transferring across contexts and enabling novices are different claims needing different evidence.",
+      "ko": "알려진 사례 재현, 비교 대상보다 나은 성능, 맥락 간 전이, 초보자의 적용은 서로 다른 주장이며 서로 다른 근거가 필요합니다."
+    },
+    "rows": [
+      {
+        "evidence": {"en": "Worked example", "ko": "적용 예시"},
+        "claim": {"en": "The procedure can be followed and yields the stated outputs.", "ko": "절차를 따라 할 수 있고, 서술한 산출물을 낸다."},
+        "trap": {"en": "Historical choices in an example read as current blanket advice (P58).", "ko": "예시 속 과거의 선택을 현재의 일반 지침으로 읽기 (P58)."}
+      },
+      {
+        "evidence": {"en": "Illustrative applications", "ko": "예시적 적용"},
+        "claim": {"en": "How the categories or steps can be applied.", "ko": "범주나 단계를 어떻게 적용할 수 있는가."},
+        "trap": {"en": "Examples offered as proof of coding consistency or prediction.", "ko": "예시를 코딩 일관성이나 예측력의 증거로 내세우기."}
+      },
+      {
+        "evidence": {"en": "Reproduced known cases", "ko": "알려진 사례 재현"},
+        "claim": {"en": "The method recovers results that are already established.", "ko": "방법이 이미 확립된 결과를 다시 얻어 낸다."},
+        "trap": {"en": "Reproduction reported as outperforming a comparator.", "ko": "재현을 비교 대상보다 뛰어나다는 근거로 보고하기."}
+      },
+      {
+        "evidence": {"en": "Comparison with alternatives", "ko": "대안과의 비교"},
+        "claim": {"en": "An advantage over a named method for the same goal.", "ko": "같은 목표를 가진 명시된 방법 대비 이점."},
+        "trap": {"en": "Faulting an interpretive method for not estimating prevalence.", "ko": "경험을 해석하는 방법이 유병률을 추정하지 않는다고 탓하기."}
+      },
+      {
+        "evidence": {"en": "Construct evidence", "ko": "구성 개념 근거"},
+        "claim": {"en": "What an instrument actually measures.", "ko": "측정 도구가 실제로 측정하는 것."},
+        "trap": {"en": "A generic user study standing in for measurement evidence.", "ko": "일반적인 사용자 연구로 측정 근거를 대신하기."}
+      },
+      {
+        "evidence": {"en": "Tool vs manual labels", "ko": "도구 대 수작업 레이블"},
+        "claim": {"en": "Agreement with the manual audit, inheriting its limits.", "ko": "수작업 감사와의 일치도(그 한계도 함께 물려받음)."},
+        "trap": {"en": "Read as validating the audit or as usefulness in real workflows (P121).", "ko": "감사의 타당성이나 실제 작업 흐름에서의 유용성으로 읽기 (P121)."}
+      }
+    ],
+    "rule": {
+      "en": "Write validation as [property tested] → [evidence] → [interpretation] → [scope]. If the method is a proposal with illustrative applications, say so and explain why they are informative.",
+      "ko": "검증은 [검증한 속성] → [근거] → [해석] → [범위] 순으로 쓰세요. 예시적 적용을 곁들인 제안이라면 그렇다고 밝히고, 그 예시가 왜 유익한지 설명하세요."
+    }
+  }
+}

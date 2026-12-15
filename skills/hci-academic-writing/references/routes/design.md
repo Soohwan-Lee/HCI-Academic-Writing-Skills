@@ -1,3 +1,5 @@
+<sub>**English** · [한국어](design.ko.md)</sub>
+
 # Design knowledge and research through design
 
 Use when making, experiencing, documenting and reflecting on designs produces the
@@ -5,6 +7,8 @@ paper's central knowledge. The contribution may be a concept, sensitizing qualit
 annotated portfolio, design tension or account of practice. It is not automatically
 a claim that the artifact outperforms alternatives. Identify what the designs help
 readers understand and how the inquiry makes that understanding inspectable.
+
+![Argument arc for this route: the sections a reader moves through and the question each must answer](../figures/design-arc-en.svg)
 
 ## Establish the design inquiry
 
@@ -50,6 +54,8 @@ to decisions or readings of the designs. If a concept emerges during reflection,
 report that role instead of pretending it dictated the whole process. [P15, Crip
 Reflections on Designing with Plants](https://doi.org/10.1145/3643834.3661509) is a
 contrast to a detached universal user voice: situated embodied knowledge matters.
+
+![Claim–evidence ledger for this route: which claims each kind of evidence can carry, and the trap to avoid](../figures/design-ledger-en.svg)
 
 ## Make process and interpretation inspectable
 

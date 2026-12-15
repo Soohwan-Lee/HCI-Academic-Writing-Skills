@@ -1,8 +1,12 @@
+<sub>**English** · [한국어](contribution-catalogue.ko.md)</sub>
+
 # Select the knowledge contribution
 
 Use this guide for framing, outlines and edits that change claim scope. Skip it
 for grammar-only or local flow requests. The categories are composable editorial
 choices, not an exhaustive ontology or a ranking of research traditions.
+
+![Route chooser: start from what is new for readers, then open the matching contribution guide](figures/route-chooser-en.svg)
 
 ## Find the relevant guidance
 

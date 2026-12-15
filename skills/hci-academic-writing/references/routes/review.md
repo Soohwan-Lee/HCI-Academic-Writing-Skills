@@ -1,3 +1,5 @@
+<sub>**English** · [한국어](review.ko.md)</sub>
+
 # Literature reviews and research synthesis
 
 Use when the literature itself is systematically or purposively examined to produce
@@ -5,6 +7,8 @@ new knowledge. A paper containing many citations is not necessarily a review.
 Document analysis can instead investigate publication practices as social evidence.
 Clarify the review question, intended synthesis and coverage claim before selecting
 a reporting structure.
+
+![Argument arc for this route: the sections a reader moves through and the question each must answer](../figures/review-arc-en.svg)
 
 ## Match the form to the question
 
@@ -55,6 +59,8 @@ distinct. In the introduction, explain what previous syntheses cover and what th
 new question adds; “there is no review of exactly these keywords” is insufficient.
 Related work supplies concepts, neighboring reviews and analytical commitments;
 make it distinguishable from the included corpus used as evidence.
+
+![Claim–evidence ledger for this route: which claims each kind of evidence can carry, and the trap to avoid](../figures/review-ledger-en.svg)
 
 ## Method as a warrant for the synthesis
 

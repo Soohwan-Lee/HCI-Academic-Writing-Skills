@@ -1,3 +1,5 @@
+<sub>**English** · [한국어](resource.ko.md)</sub>
+
 # Dataset, benchmark and reusable-resource writing
 
 Use when the central knowledge product is something other researchers can reuse:
@@ -5,6 +7,8 @@ a dataset, benchmark, corpus, annotation scheme, design repository or comparable
 resource. Public release alone does not establish a contribution. Explain **what
 research becomes possible, how the resource was constructed, what it represents,
 and what its evidence and use conditions permit**.
+
+![Argument arc for this route: the sections a reader moves through and the question each must answer](../figures/resource-arc-en.svg)
 
 ## Decide whether the resource is primary
 
@@ -50,6 +54,8 @@ A statement that a resource is “open” needs the actual access/license condit
 Do not invent permission, perpetual hosting or future maintenance. Report what the
 authors supplied, including restrictions and versioning. Current availability may
 need verification separately from what the paper reported at publication.
+
+![Claim–evidence ledger for this route: which claims each kind of evidence can carry, and the trap to avoid](../figures/resource-ledger-en.svg)
 
 ## Construction and evidence
 

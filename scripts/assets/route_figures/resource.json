@@ -1,0 +1,129 @@
+{
+  "route": "resource",
+  "arc": {
+    "title": {
+      "en": "Release is not the result: show what research becomes possible",
+      "ko": "공개가 결과는 아닙니다. 무엇을 연구할 수 있게 되는지 보여 주세요"
+    },
+    "subtitle": {
+      "en": "Readers should leave knowing what research becomes possible, how the resource was built, what it represents, and what its evidence and use conditions permit.",
+      "ko": "독자는 어떤 연구가 가능해지는지, 리소스가 어떻게 구축되었는지, 무엇을 대표하는지, 근거와 사용 조건이 무엇을 허용하는지 알고 떠나야 합니다."
+    },
+    "contract": {
+      "en": "The resource gives [intended users] access to [units of data] from [a collection boundary], annotated with [a representation], supporting [specific uses] but not [known gaps].",
+      "ko": "이 리소스는 [수집 경계]에서 모은 [데이터 단위]를 [표현·주석]과 함께 [대상 사용자]에게 제공하며, [특정 용도]는 지원하지만 [알려진 공백]은 지원하지 않습니다."
+    },
+    "stages": [
+      {
+        "role": "opening",
+        "title": {"en": "Research bottleneck", "ko": "연구의 병목"},
+        "ask": {"en": "Which questions can't existing resources answer?", "ko": "기존 리소스로는 어떤 질문에 답할 수 없는가?"},
+        "deliver": {
+          "en": ["The bottleneck, not just the scale", "Contents, scope and access status", "Most informative quality evidence"],
+          "ko": ["규모가 아닌 병목 자체", "내용·범위·접근 상태", "가장 유익한 품질 근거"]
+        }
+      },
+      {
+        "role": "literature",
+        "title": {"en": "Prior resources compared", "ko": "기존 리소스와 비교"},
+        "ask": {"en": "How does this differ from what already exists?", "ko": "이미 있는 것과 무엇이 다른가?"},
+        "deliver": {
+          "en": ["Source domain, unit, collection method", "Annotation, licensing, supported tasks", "A table only if attributes are verified"],
+          "ko": ["원천 영역·단위·수집 방법", "주석·라이선스·지원 과업", "속성을 검증한 경우에만 비교표"]
+        }
+      },
+      {
+        "role": "method",
+        "title": {"en": "Collection & construction", "ko": "수집과 구축"},
+        "ask": {"en": "How was it built, and what was left out?", "ko": "어떻게 만들었고, 무엇을 뺐는가?"},
+        "deliver": {
+          "en": ["Selection, exclusions, duplicates", "Annotation provenance", "Units defined: people, screens, records…"],
+          "ko": ["선정·제외·중복 처리", "주석의 출처", "단위 정의: 사람·화면·기록 등"]
+        }
+      },
+      {
+        "role": "artifact",
+        "title": {"en": "Representation & quality", "ko": "표현과 품질"},
+        "ask": {"en": "What does each item contain, and can I trust it?", "ko": "각 항목에는 무엇이 담겼고, 믿을 만한가?"},
+        "deliver": {
+          "en": ["Schema and annotation semantics", "Checks with subset and denominator", "Missingness and skew kept visible"],
+          "ko": ["스키마와 주석의 의미", "부분 집합과 분모를 밝힌 품질 점검", "결측과 편향을 드러낸 특성 기술"]
+        }
+      },
+      {
+        "role": "findings",
+        "title": {"en": "Example tasks & baselines", "ko": "예시 과업과 기준선"},
+        "ask": {"en": "What research does it actually enable?", "ko": "실제로 어떤 연구를 가능하게 하는가?"},
+        "deliver": {
+          "en": ["Tasks, splits, metrics, protocol", "The independence each split tests", "Gains attributed to the tested factor"],
+          "ko": ["과업·분할·지표·평가 절차", "각 분할이 검증하는 독립성", "이득을 실제 검증한 요인에 귀속"]
+        }
+      },
+      {
+        "role": "discussion",
+        "title": {"en": "Access & use limits", "ko": "접근과 사용 한계"},
+        "ask": {"en": "Can I use it, and for what not?", "ko": "쓸 수 있는가, 어디엔 쓰면 안 되는가?"},
+        "deliver": {
+          "en": ["Actual license and access terms", "Versioning, no invented upkeep", "Known gaps and use boundaries"],
+          "ko": ["실제 라이선스와 접근 조건", "버전 관리, 지어낸 유지 약속 금지", "알려진 공백과 사용 경계"]
+        }
+      }
+    ],
+    "variants": [
+      {"label": {"en": "Benchmark", "ko": "벤치마크"}, "text": {"en": "add task definitions, splits, metrics and an evaluation protocol.", "ko": "과업 정의, 데이터 분할, 지표, 평가 절차를 추가합니다."}},
+      {"label": {"en": "Design repository", "ko": "디자인 저장소"}, "text": {"en": "foreground search and reuse workflows rather than model scores.", "ko": "모델 점수보다 검색과 재사용 작업 흐름을 앞세웁니다."}},
+      {"label": {"en": "Secondary output", "ko": "부차적 산출물"}, "text": {"en": "a dataset released with an empirical paper need not carry the paper (P64 Typing).", "ko": "실증 논문과 함께 공개한 데이터셋은 논문의 중심이 아닐 수 있습니다 (P64 Typing)."}},
+      {"label": {"en": "Pictorial resource", "ko": "픽토리얼 리소스"}, "text": {"en": "use a visual evidence map and caption-to-image references (P109).", "ko": "시각적 근거 지도와 캡션-이미지 참조를 사용합니다 (P109)."}}
+    ],
+    "caution": {
+      "en": "Large counts do not substitute for provenance or sampling. Illustrative applications show what is possible; they do not prove productivity or cover every intended use.",
+      "ko": "많은 개수가 출처나 표집을 대신하지 않습니다. 예시적 응용은 가능성을 보여 줄 뿐, 연구 생산성이나 모든 의도된 용도를 증명하지 않습니다."
+    }
+  },
+  "ledger": {
+    "title": {
+      "en": "Coverage, quality and usefulness each need their own proof",
+      "ko": "포괄 범위, 품질, 유용성은 따로 증명하세요"
+    },
+    "subtitle": {
+      "en": "Coverage, scale, quality, representativeness and usefulness are different claims. Each needs its own evidence, unit and denominator.",
+      "ko": "포괄 범위, 규모, 품질, 대표성, 유용성은 서로 다른 주장입니다. 각각 고유한 근거와 단위, 분모가 필요합니다."
+    },
+    "rows": [
+      {
+        "evidence": {"en": "Scale and counts", "ko": "규모와 개수"},
+        "claim": {"en": "How much was collected, in a stated unit.", "ko": "명시한 단위로 얼마나 수집했는가."},
+        "trap": {"en": "A large crawl read as a representative sample of all web design (P27).", "ko": "대규모 수집을 모든 웹 디자인의 대표 표본으로 읽기 (P27)."}
+      },
+      {
+        "evidence": {"en": "Checks on a subset", "ko": "부분 집합 품질 점검"},
+        "claim": {"en": "Quality of the checked subset, with its selection and denominator.", "ko": "선정 방식과 분모를 밝힌 점검 대상의 품질."},
+        "trap": {"en": "Subset quality reported as if it held for the whole resource.", "ko": "부분 집합의 품질을 리소스 전체의 품질처럼 보고하기."}
+      },
+      {
+        "evidence": {"en": "Benchmark on a split", "ko": "분할 기반 벤치마크"},
+        "claim": {"en": "Performance under the independence that split tests.", "ko": "해당 분할이 검증하는 독립성 아래에서의 성능."},
+        "trap": {"en": "Random-record splits read as transfer to held-out identities or domains.", "ko": "무작위 기록 분할을 미학습 개인이나 다른 영역으로의 전이로 읽기."}
+      },
+      {
+        "evidence": {"en": "Utility experiment", "ko": "유용성 실험"},
+        "claim": {"en": "A gain from the components that changed together.", "ko": "함께 바뀐 구성 요소들로 인한 이득."},
+        "trap": {"en": "A bundled gain credited to data alone (P132).", "ko": "묶인 이득을 데이터 효과로만 보기 (P132)."}
+      },
+      {
+        "evidence": {"en": "Mixed-origin annotations", "ko": "출처가 섞인 주석"},
+        "claim": {"en": "Provenance by origin-specific subset and overlap rule.", "ko": "출처별 부분 집합과 중복 규칙에 따른 출처 정보."},
+        "trap": {"en": "Shared instructions taken as independent label agreement (P132).", "ko": "같은 지침을 따랐다는 것을 독립적 레이블 일치로 받아들이기 (P132)."}
+      },
+      {
+        "evidence": {"en": "Illustrative applications", "ko": "예시적 응용"},
+        "claim": {"en": "That a particular use is possible.", "ko": "특정 용도가 가능하다는 것."},
+        "trap": {"en": "Read as researcher productivity or coverage of every use case.", "ko": "연구 생산성이나 모든 사용 사례를 포괄한다는 근거로 읽기."}
+      }
+    ],
+    "rule": {
+      "en": "Revise every summary count against its [unit] and [subset]. Report the [access and license] the authors actually supplied, and never invent [permission or maintenance].",
+      "ko": "모든 요약 수치는 [단위]와 [부분 집합]으로 확인하세요. [접근·라이선스 조건]은 저자가 밝힌 대로만 쓰고, [허가나 유지 관리]를 지어내지 마세요."
+    }
+  }
+}

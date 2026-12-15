@@ -1,0 +1,129 @@
+{
+  "route": "review",
+  "arc": {
+    "title": {
+      "en": "A review earns its place by what the synthesis makes newly understandable",
+      "ko": "리뷰의 가치는 수집이 아니라, 종합이 새로 밝혀 주는 것에 있습니다"
+    },
+    "subtitle": {
+      "en": "Readers should leave knowing the question, what the corpus can and cannot cover, how papers became categories, and what follows from the patterns.",
+      "ko": "독자는 연구 질문, 코퍼스가 포괄하는 범위와 그 한계, 논문이 범주가 된 과정, 그리고 패턴에서 무엇이 따라 나오는지 알고 떠나야 합니다."
+    },
+    "contract": {
+      "en": "Synthesizing [a bounded corpus] through [an explicit synthesis operation] makes [a pattern, tension or relation] newly understandable, within [the stated coverage].",
+      "ko": "[명시한 종합 방식]으로 [경계가 정해진 코퍼스]를 종합하면, [밝힌 포괄 범위] 안에서 [패턴·긴장·관계]를 새롭게 이해할 수 있습니다."
+    },
+    "stages": [
+      {
+        "role": "opening",
+        "title": {"en": "Question & synthesis form", "ko": "질문과 종합 형태"},
+        "ask": {"en": "What will this synthesis make newly understandable?", "ko": "이 종합은 무엇을 새롭게 이해하게 하는가?"},
+        "deliver": {
+          "en": ["Question, scope and corpus units", "The form chosen, and why it fits", "Central insight and consequence"],
+          "ko": ["질문과 범위, 코퍼스 단위", "택한 형태와 그것이 맞는 이유", "핵심 통찰과 그 의미"]
+        }
+      },
+      {
+        "role": "literature",
+        "title": {"en": "Prior reviews & analytical lens", "ko": "기존 리뷰와 관점"},
+        "ask": {"en": "What do earlier syntheses already cover?", "ko": "기존 종합은 이미 무엇을 다루는가?"},
+        "deliver": {
+          "en": ["Differ by object, question or insight", "Concepts and analytical commitments", "Kept apart from the included corpus"],
+          "ko": ["대상·질문·통찰로 차별화", "개념과 분석상의 전제", "포함된 코퍼스와 구분"]
+        }
+      },
+      {
+        "role": "method",
+        "title": {"en": "Selection as warrant", "ko": "논거가 되는 선정"},
+        "ask": {"en": "Can I trust the coverage claim?", "ko": "포괄 범위 주장을 믿을 수 있는가?"},
+        "deliver": {
+          "en": ["Sources, dates, queries, eligibility", "Restrictions and what they omit", "Counts that agree across sections"],
+          "ko": ["출처·검색일·검색어·선정 기준", "제한 조건과 그로 인해 빠진 것", "모든 절에서 일치하는 수치"]
+        }
+      },
+      {
+        "role": "method",
+        "title": {"en": "Extraction & analysis", "ko": "추출과 분석"},
+        "ask": {"en": "How did papers become categories?", "ko": "논문은 어떻게 범주가 되었는가?"},
+        "deliver": {
+          "en": ["Units, lenses, category development", "Reviewer roles and disagreements", "Appraisal matched to the claim"],
+          "ko": ["추출 단위·관점·범주 개발", "검토자 역할과 의견 불일치", "주장에 맞춘 질 평가"]
+        }
+      },
+      {
+        "role": "findings",
+        "title": {"en": "Map & synthesis", "ko": "지도화와 종합"},
+        "ask": {"en": "What patterns hold across the corpus?", "ko": "코퍼스 전반에 어떤 패턴이 있는가?"},
+        "deliver": {
+          "en": ["Organized by question, not by column", "Categories defined, overlap shown", "Counts paired with their meaning"],
+          "ko": ["표의 열이 아닌 질문 순서로 구성", "범주 정의와 중복 표시", "수치와 그 의미를 함께 제시"]
+        }
+      },
+      {
+        "role": "discussion",
+        "title": {"en": "Interpretation & agenda", "ko": "해석과 연구 의제"},
+        "ask": {"en": "What follows, and how far does it reach?", "ko": "무엇이 따라 나오고, 어디까지 유효한가?"},
+        "deliver": {
+          "en": ["Pattern → why it matters → opportunity", "Evidence that would address it", "Corpus absence ≠ absence in HCI"],
+          "ko": ["패턴 → 중요성 → 연구 기회", "그 기회를 다룰 근거 제시", "코퍼스 부재 ≠ HCI 전체 부재"]
+        }
+      }
+    ],
+    "variants": [
+      {"label": {"en": "Interpretive review", "ko": "해석적 리뷰"}, "text": {"en": "crucial limitations may come before findings, since they set what a frequency means.", "ko": "빈도의 의미를 좌우하는 핵심 한계를 연구 결과보다 먼저 제시할 수 있습니다."}},
+      {"label": {"en": "Conceptual review", "ko": "개념적 리뷰"}, "text": {"en": "weave scholarship through the argument and move from themes to relations (P123).", "ko": "관련 연구를 논증 곳곳에 엮고, 주제에서 관계로 나아갑니다 (P123)."}},
+      {"label": {"en": "Critical review", "ko": "비판적 리뷰"}, "text": {"en": "state the theoretical or political commitment, then argue its consequences (P122).", "ko": "이론적·정치적 입장을 밝힌 뒤 그 결과를 논증합니다 (P122)."}},
+      {"label": {"en": "Meta-analysis", "ko": "메타분석"}, "text": {"en": "explain comparability, effect metrics and uncertainty; aggregation is not pooling (P62).", "ko": "비교 가능성·효과 지표·의존성·불확실성을 설명합니다. 단순 집계는 통합 추정이 아닙니다 (P62)."}}
+    ],
+    "caution": {
+      "en": "Counts and a search flow are supporting work, not the intellectual gain. A low count only shows rarity in the selected corpus; explain separately why the gap matters.",
+      "ko": "수치와 검색 흐름도는 뒷받침하는 작업일 뿐 지적 기여 자체가 아닙니다. 적은 수치는 선정된 코퍼스 안에서 드물다는 뜻일 뿐이니, 그 공백이 왜 중요한지는 따로 설명하세요."
+    }
+  },
+  "ledger": {
+    "title": {
+      "en": "Say which level of the synthesis each claim is about",
+      "ko": "주장마다 종합의 어느 층위를 말하는지 밝히세요"
+    },
+    "subtitle": {
+      "en": "Publications, the phenomena they report, scholarly framings and the review's own interpretation each warrant different claims.",
+      "ko": "출판물, 그것이 보고하는 현상, 학계의 관점, 리뷰 자체의 해석은 서로 다른 주장을 뒷받침합니다."
+    },
+    "rows": [
+      {
+        "evidence": {"en": "Search and selection record", "ko": "검색·선정 기록"},
+        "claim": {"en": "Coverage of the stated sources, dates and criteria.", "ko": "밝힌 출처·기간·기준에 대한 포괄 범위."},
+        "trap": {"en": "“Not found in this search” written as “does not exist”.", "ko": "“이번 검색에서 찾지 못함”을 “존재하지 않음”으로 쓰기."}
+      },
+      {
+        "evidence": {"en": "Category counts", "ko": "범주별 빈도"},
+        "claim": {"en": "Prevalence or rarity within the selected corpus.", "ko": "선정된 코퍼스 안에서의 빈도나 희소성."},
+        "trap": {"en": "A low count as proof that HCI neglects a topic; overlapping counts summed as unique papers.", "ko": "적은 수치로 HCI의 소홀함을 증명하기, 중복 범주 수치를 고유 논문 수로 합산하기."}
+      },
+      {
+        "evidence": {"en": "Reporting audit", "ko": "보고 관행 감사"},
+        "claim": {"en": "What authors disclose under explicit criteria.", "ko": "명시한 기준에 따라 저자들이 공개한 내용."},
+        "trap": {"en": "“Not reported” rewritten as “not performed”.", "ko": "“보고되지 않음”을 “수행되지 않음”으로 바꿔 쓰기."}
+      },
+      {
+        "evidence": {"en": "Extracted primary findings", "ko": "1차 연구에서 추출한 결과"},
+        "claim": {"en": "Phenomena reported by those studies, with attribution.", "ko": "해당 연구들이 보고한 현상, 출처를 유지한 채로."},
+        "trap": {"en": "A category of research perspectives treated as a category of participants.", "ko": "연구 관점의 범주를 참여자의 범주로 다루기."}
+      },
+      {
+        "evidence": {"en": "Cross-study interpretation", "ko": "연구 간 비교 해석"},
+        "claim": {"en": "New relations, models or agendas, if the step is shown.", "ko": "해석 단계를 드러낸 새로운 관계·모델·비판·의제."},
+        "trap": {"en": "Model arrows read as a verified causal sequence (P126); confounded differences read as effects.", "ko": "모델의 화살표를 검증된 인과 순서로 읽기 (P126), 교란된 차이를 효과로 읽기."}
+      },
+      {
+        "evidence": {"en": "Pooled effect estimate", "ko": "통합 효과 추정"},
+        "claim": {"en": "Joint effects of comparable studies, with uncertainty.", "ko": "비교 가능한 연구들에 걸친 결합 추정치와 그 불확실성."},
+        "trap": {"en": "Descriptive aggregation relabeled as pooled-effect meta-analysis (P62).", "ko": "출처가 그렇게 불렀다는 이유로 기술적 집계를 메타분석이라 부르기 (P62)."}
+      }
+    ],
+    "rule": {
+      "en": "Keep [corpus description], [synthesis] and [author recommendation] distinct. Not reported is not unperformed, and absent from [this corpus] is not absent from HCI.",
+      "ko": "[코퍼스 기술], [종합], [저자 권고]를 구분하세요. 보고되지 않았다고 수행하지 않은 것은 아니며, [이 코퍼스]에 없다고 HCI 전체에 없는 것도 아닙니다."
+    }
+  }
+}

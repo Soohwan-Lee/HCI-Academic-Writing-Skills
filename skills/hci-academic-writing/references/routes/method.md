@@ -1,9 +1,13 @@
+<sub>**English** · [한국어](method.ko.md)</sub>
+
 # Method, instrument and evaluation-framework writing
 
 Use when the contribution changes **how researchers or practitioners conduct an
 inquiry, measurement, analysis or design activity**. Distinguish using a method from
 contributing one. A novel application, a toolkit implementation and a validated
 measurement instrument have different knowledge claims even when all include code.
+
+![Argument arc for this route: the sections a reader moves through and the question each must answer](../figures/method-arc-en.svg)
 
 ## Define the methodological advance
 
@@ -62,6 +66,8 @@ interpret experience is not deficient because it does not estimate a population
 prevalence. When adapting a method from another field, credit its origin and state
 the substantive modification. Specify what is inherited, generalized, operationalized
 or newly supported rather than claiming the entire procedure is invented here.
+
+![Claim–evidence ledger for this route: which claims each kind of evidence can carry, and the trap to avoid](../figures/method-ledger-en.svg)
 
 ## Explain and evaluate the method
 

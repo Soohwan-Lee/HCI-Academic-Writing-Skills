@@ -1,8 +1,12 @@
+<sub>**English** · [한국어](empirical-quantitative.ko.md)</sub>
+
 # Quantitative empirical writing
 
 Use this module when the central contribution is a measured relationship, comparison, distribution, explanatory model, or critique of what an evaluation can establish. Route by the knowledge claim, not by the presence of numbers. An experiment evaluating a novel artifact may primarily support an artifact claim; interviews generating candidate models may belong inside a quantitative explanatory argument. For multiple independently substantive outputs, consult [hybrids](hybrids.md).
 
 The source examples below are selected, version-specific observations. They are neither universal venue conventions nor evidence that an award proves a writing strategy effective.
+
+![Argument arc for this route: the sections a reader moves through and the question each must answer](../figures/empirical-quantitative-arc-en.svg)
 
 ## Establish the inferential contract
 
@@ -32,6 +36,8 @@ An abstract can state the phenomenon or question directly, identify the unresolv
 For the introduction, build a sequence of reasons rather than filling mandatory slots: why the phenomenon matters → what current explanations or interventions establish → what remains uncertain → why the chosen comparison can resolve part of it → what was learned → what knowledge is contributed. Use an explicit RQ when it sharpens this sequence. A study can instead center motivated hypotheses or competing explanatory accounts. State the actual comparator; “improves decision making” is incomplete without an outcome, baseline, and setting.
 
 Organize related work around premises needed for the study: competing mechanisms, operational definitions, prior outcome patterns, and evaluation choices. Each cluster should explain a design or inferential decision. [P04, Proxy Tasks](https://doi.org/10.1145/3377325.3377498) distinguishes what proxy and decision tasks require people to do, making the literature a validity argument. [P54, Interrupted Work](https://doi.org/10.1145/1357054.1357072) uses conflicting accounts of interruption context rather than a generic absence-of-research gap. Credit the nearest predecessor and state the specific unresolved comparison.
+
+![Claim–evidence ledger for this route: which claims each kind of evidence can carry, and the trap to avoid](../figures/empirical-quantitative-ledger-en.svg)
 
 ## Turn results into warranted discussion
 

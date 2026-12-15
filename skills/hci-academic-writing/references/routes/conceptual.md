@@ -1,9 +1,13 @@
+<sub>**English** · [한국어](conceptual.ko.md)</sub>
+
 # Conceptual, theoretical and critical arguments
 
 Use when the central contribution is a concept, framework, distinction, explanation,
 critique or research agenda. Literature, cases and historical materials can be the
 argument's evidence. An empirical study is not compulsory, but the argument still
 needs clear premises, accountable interpretation, substantive support and scope.
+
+![Argument arc for this route: the sections a reader moves through and the question each must answer](../figures/conceptual-arc-en.svg)
 
 ## Identify the intellectual operation
 
@@ -56,6 +60,8 @@ An integrative agenda may repeat local motivation → related work → research
 proposal units, then reconnect them in a synthesis section. [P74, The Future of
 Crowd Work](https://doi.org/10.1145/2441776.2441923) uses this architecture; worker
 comments enrich and contest the agenda without validating its proposed future.
+
+![Claim–evidence ledger for this route: which claims each kind of evidence can carry, and the trap to avoid](../figures/conceptual-ledger-en.svg)
 
 ## Warrants and counterarguments
 

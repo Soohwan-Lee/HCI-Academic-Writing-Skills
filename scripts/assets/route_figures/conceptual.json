@@ -1,0 +1,120 @@
+{
+  "route": "conceptual",
+  "arc": {
+    "title": {
+      "en": "A new label is not a contribution: show the work the concept does",
+      "ko": "새 이름이 아니라, 개념이 하는 일을 보여 주세요"
+    },
+    "subtitle": {
+      "en": "Readers should leave knowing what the argument changes, where its ideas come from, how it reaches its distinction, and what it can and cannot explain.",
+      "ko": "독자는 논증이 무엇을 바꾸는지, 그 생각이 어디서 왔는지, 어떻게 구분에 이르렀는지, 무엇을 설명하고 무엇은 설명하지 못하는지 알고 떠나야 합니다."
+    },
+    "contract": {
+      "en": "By [distinguishing, redefining or challenging] [a concept or assumption], the paper lets readers [explain, question or design] [a phenomenon] differently, within [a stated scope].",
+      "ko": "이 논문은 [개념이나 가정]을 [구분·재정의·비판]하여, 독자가 [명시한 범위]에서 [현상]을 달리 [설명·질문·설계]하게 합니다."
+    },
+    "stages": [
+      {
+        "role": "opening",
+        "title": {"en": "Consequential tension", "ko": "결과가 따르는 긴장"},
+        "ask": {"en": "What is confused or taken for granted, and why does it matter?", "ko": "무엇이 혼동되거나 당연시되며, 왜 중요한가?"},
+        "deliver": {
+          "en": ["The conceptual problem, stated plainly", "The operation: redefine, distinguish, challenge…", "Consensus not overstated for effect"],
+          "ko": ["개념적 문제를 분명하게 서술", "수행할 작업: 재정의·구분·비판 등", "비판을 돋보이려 합의를 과장하지 않기"]
+        }
+      },
+      {
+        "role": "literature",
+        "title": {"en": "Lineage & positions", "ko": "지적 계보와 입장"},
+        "ask": {"en": "Where do these ideas come from, and who holds the view in question?", "ko": "이 생각은 어디서 왔고, 비판 대상은 누구의 입장인가?"},
+        "deliver": {
+          "en": ["Strongest version of the criticized view", "What the selection includes and excludes", "Inherited ideas and their transformation"],
+          "ko": ["비판하는 입장의 가장 강한 형태", "선별 범위에 포함·제외한 것", "물려받은 생각과 그 변형"]
+        }
+      },
+      {
+        "role": "artifact",
+        "title": {"en": "Building the distinction", "ko": "단계적으로 세운 구분"},
+        "ask": {"en": "How does the argument get from premises to the new concept?", "ko": "논증은 전제에서 새 개념까지 어떻게 가는가?"},
+        "deliver": {
+          "en": ["Headings that reveal dependencies", "Definitions derived, not announced", "Each claim tied to its kind of support"],
+          "ko": ["의존 관계가 드러나는 제목", "선언보다 분석으로 도출한 정의", "주장마다 알맞은 뒷받침 연결"]
+        }
+      },
+      {
+        "role": "findings",
+        "title": {"en": "Worked cases & counterexamples", "ko": "적용 사례와 반례"},
+        "ask": {"en": "What does the distinction let us see in a real case?", "ko": "이 구분으로 실제 사례에서 무엇이 보이는가?"},
+        "deliver": {
+          "en": ["Cases that show how the distinction works", "Counterexamples that sharpen its edges", "Competing readings kept when telling (P76)"],
+          "ko": ["구분이 작동하는 방식을 보여 주는 사례", "경계를 날카롭게 하는 반례", "경계를 드러내는 상반된 해석은 유지 (P76)"]
+        }
+      },
+      {
+        "role": "discussion",
+        "title": {"en": "Objections & bounded stance", "ko": "반론과 한정된 입장"},
+        "ask": {"en": "What would a skeptic say, and what changes for readers now?", "ko": "회의적인 독자는 무엇을 말하고, 이제 무엇이 달라지는가?"},
+        "deliver": {
+          "en": ["Objection → reply → retained concession", "What can now be explained or designed", "“Draws attention to”, not “improves”"],
+          "ko": ["반론 → 응답 → 남겨 둔 양보", "이제 설명·설계할 수 있는 것", "“성과 향상”이 아닌 “주목하게 함”"]
+        }
+      }
+    ],
+    "variants": [
+      {"label": {"en": "Tradition → qualities", "ko": "전통 → 특질"}, "text": {"en": "a tradition, adjacent fields and HCI examples, then qualities (P49 Feminist HCI).", "ko": "전통을 소개하고 인접 분야와 HCI 사례를 살핀 뒤 특질을 제안합니다 (P49 Feminist HCI)."}},
+      {"label": {"en": "Historical cases", "ko": "역사적 사례"}, "text": {"en": "historical cases come first, then cross-case provocations (P53 Recollecting Craft).", "ko": "역사적 사례를 먼저 다루고, 이어서 사례를 가로지르는 문제 제기를 합니다 (P53 Recollecting Craft)."}},
+      {"label": {"en": "Critique of a convention", "ko": "관행 비판"}, "text": {"en": "the gap is a convention that misconstrues knowledge, not an unmapped area (P48).", "ko": "공백은 미개척 영역이 아니라 지식을 잘못 해석하는 관행입니다 (P48)."}},
+      {"label": {"en": "Integrative agenda", "ko": "통합 연구 의제"}, "text": {"en": "repeat motivation → related work → proposal, then synthesize (P74).", "ko": "동기 → 관련 연구 → 제안 단위를 반복한 뒤 종합합니다 (P74 Crowd Work)."}}
+    ],
+    "caution": {
+      "en": "An example shows how a distinction works; it does not prove its general usefulness. Purposive selection is fine, but it must not masquerade as exhaustive review.",
+      "ko": "예시는 구분이 어떻게 작동하는지 보여 줄 뿐, 일반적인 유용성을 증명하지 않습니다. 목적 표집은 괜찮지만, 망라적 검토인 것처럼 보여서는 안 됩니다."
+    }
+  },
+  "ledger": {
+    "title": {
+      "en": "Match each claim to the support it actually needs",
+      "ko": "주장마다 실제로 필요한 뒷받침을 짝지으세요"
+    },
+    "subtitle": {
+      "en": "Conceptual papers need no compulsory study, but every claim still needs premises, accountable interpretation and a clear scope.",
+      "ko": "개념 논문에 실증 연구가 필수는 아니지만, 모든 주장에는 여전히 전제와 책임 있는 해석, 분명한 범위가 필요합니다."
+    },
+    "rows": [
+      {
+        "evidence": {"en": "Conceptual analysis", "ko": "개념 분석"},
+        "claim": {"en": "The distinction is coherent and does intellectual work.", "ko": "구분이 일관되고 실질적인 지적 작업을 한다."},
+        "trap": {"en": "A new label offered as a contribution while no reading changes.", "ko": "어떤 해석도 바꾸지 않는 새 이름을 기여로 내세우기."}
+      },
+      {
+        "evidence": {"en": "Curated literature sample", "ko": "선별한 문헌 표본"},
+        "claim": {"en": "A comparative reading of positions and their assumptions.", "ko": "입장과 그 가정에 대한 비교적 읽기."},
+        "trap": {"en": "A curated sample read as field-wide prevalence or as validation (P69).", "ko": "선별 표본을 분야 전체의 경향이나 타당성 입증으로 읽기 (P69)."}
+      },
+      {
+        "evidence": {"en": "Worked case", "ko": "적용 사례"},
+        "claim": {"en": "What the framework draws attention to in a concrete case.", "ko": "프레임워크가 구체적 사례에서 무엇에 주목하게 하는가."},
+        "trap": {"en": "“Improves outcomes”, which would require a different warrant.", "ko": "다른 논거가 필요한 “성과를 높인다”는 주장으로 넘어가기."}
+      },
+      {
+        "evidence": {"en": "Stakeholder comments", "ko": "이해관계자 의견"},
+        "claim": {"en": "Material that enriches and contests a proposed agenda.", "ko": "제안한 의제를 풍부하게 하고 반박하는 자료."},
+        "trap": {"en": "Comments treated as validating the proposed future (P74).", "ko": "의견을 제안한 미래의 입증으로 다루기 (P74)."}
+      },
+      {
+        "evidence": {"en": "Objections answered", "ko": "반론과 응답"},
+        "claim": {"en": "Scope: what the account explains and what it leaves open.", "ko": "범위: 설명이 다루는 것과 열어 두는 것."},
+        "trap": {"en": "Rebutting a weak version of the position being criticized.", "ko": "비판 대상 입장의 약한 형태만 반박하기."}
+      },
+      {
+        "evidence": {"en": "Normative commitment", "ko": "규범적 입장"},
+        "claim": {"en": "An explicit stance on what ought to be valued or done.", "ko": "무엇을 중시하고 해야 하는지에 대한 명시적 입장."},
+        "trap": {"en": "A normative commitment presented as an empirical fact.", "ko": "규범적 입장을 경험적 사실처럼 제시하기."}
+      }
+    ],
+    "rule": {
+      "en": "For each main claim, name its support: [conceptual coherence], [historical grounding], a [comparative reading], [empirical evidence] or an explicit [normative commitment]. Keep the concessions you cannot answer.",
+      "ko": "주요 주장마다 뒷받침을 밝히세요. [개념적 일관성], [역사적 근거], [비교적 읽기], [경험적 근거], 명시적 [규범적 입장] 중 무엇인가? 답할 수 없는 양보는 그대로 남기세요."
+    }
+  }
+}
