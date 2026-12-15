@@ -42,11 +42,11 @@ UI = {
         "chooser": "WHICH CONTRIBUTION GUIDE?",
     },
     "ko": {
-        "arc": "논증 아크", "ledger": "주장–근거 대장", "contract": "작업용 기여 계약",
-        "asks": "독자의 질문", "deliver": "채울 내용", "variants": "아크 변형", "caution": "주의",
-        "evidence": "가진 근거", "claim": "뒷받침할 수 있는 주장", "trap": "피해야 할 함정",
-        "rule": "경험칙",
-        "source": "references/routes/{route}.ko.md를 요약한 그림입니다. 학회 템플릿이나 필수 섹션 목록이 아닌 조건부 출발점입니다.",
+        "arc": "논증 흐름", "ledger": "주장–근거 대응표", "contract": "핵심 기여 문장",
+        "asks": "독자의 질문", "deliver": "채울 내용", "variants": "구조 변형 예시", "caution": "주의",
+        "evidence": "확보한 근거", "claim": "뒷받침할 수 있는 주장", "trap": "피해야 할 과잉 주장",
+        "rule": "핵심 원칙",
+        "source": "references/routes/{route}.ko.md의 핵심을 정리한 그림입니다. 학회 고정 양식이나 필수 목차가 아닌 조건부 출발점입니다.",
         "chooser": "어떤 기여 가이드를 열까요?",
     },
 }

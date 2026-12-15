@@ -1,47 +1,47 @@
 {
   "title": {
     "en": "Start from what is new for readers, then open one guide",
-    "ko": "독자에게 새로운 것에서 출발해, 가이드 하나를 여세요"
+    "ko": "독자가 새로 얻는 지식에서 출발해, 맞는 가이드를 여세요"
   },
   "subtitle": {
     "en": "A topic, venue, method or form does not decide the route. The strongest supported claim does: what can a reader now understand, make, do or reconsider?",
-    "ko": "주제·학회·방법·형식은 경로를 정하지 않습니다. 근거가 가장 탄탄한 주장이 정합니다. 독자가 이제 무엇을 이해하고, 만들고, 하고, 다시 생각할 수 있습니까?"
+    "ko": "주제·학회·방법·형식이 아니라, 근거가 가장 탄탄한 핵심 주장이 경로를 정합니다. 독자가 이 논문을 읽고 무엇을 새로 이해하고, 만들고, 실천하거나 다시 보게 되나요?"
   },
   "question": {
     "en": "What becomes newly possible, known or usable?",
-    "ko": "무엇이 새로 가능해지고, 알려지고, 쓸 수 있게 되나요?"
+    "ko": "독자에게 무엇이 새로 가능해지고, 알려지고, 쓸 수 있게 되나요?"
   },
   "tiles": [
     {"route": "artifact", "maps": "S01 · S03",
-     "if": {"en": "A new capability, interaction technique, architecture or implemented design space.", "ko": "새로운 기능, 상호작용 기법, 아키텍처, 구현된 디자인 공간."},
+     "if": {"en": "A new capability, interaction technique, architecture or implemented design space.", "ko": "새로운 기능, 상호작용 기법, 시스템 아키텍처, 구현된 디자인 공간."},
      "arc": {"en": "capability contract → rationale → mechanism → evaluation per property", "ko": "기능 계약 → 설계 근거 → 메커니즘 → 속성별 평가"}},
     {"route": "empirical-quantitative", "maps": "S04 · S15",
-     "if": {"en": "A measured comparison, effect, model or prediction with an inferential contract.", "ko": "추론 계약을 갖춘 측정된 비교·효과·모델·예측."},
-     "arc": {"en": "inferential contract → design & measures → estimates and nulls → bounded discussion", "ko": "추론 계약 → 설계·측정 → 추정치와 귀무 결과 → 범위 안의 논의"}},
+     "if": {"en": "A measured comparison, effect, model or prediction with an inferential contract.", "ko": "명확한 비교·추론 조건 아래 측정한 효과, 관계, 모델, 예측."},
+     "arc": {"en": "inferential contract → design & measures → estimates and nulls → bounded discussion", "ko": "추론 조건 → 설계·측정 → 추정치·비유의 결과 → 범위 내 논의"}},
     {"route": "empirical-qualitative", "maps": "S05 · S11 · S16",
-     "if": {"en": "An interpretive account of situated practices, relationships and tensions.", "ko": "맥락 속 실천·관계·긴장에 대한 해석적 설명."},
-     "arc": {"en": "situated experience → relations and tensions → interpretation → scoped implications", "ko": "맥락 속 경험 → 관계와 긴장 → 해석 → 범위가 한정된 시사점"}},
+     "if": {"en": "An interpretive account of situated practices, relationships and tensions.", "ko": "현장 맥락 속 실천·관계·긴장에 대한 해석적 설명."},
+     "arc": {"en": "situated experience → relations and tensions → interpretation → scoped implications", "ko": "현장 경험 → 관계와 긴장 → 개념적 해석 → 범위 한정 시사점"}},
     {"route": "design", "maps": "S02 · S09 · S13 · S14",
-     "if": {"en": "Design knowledge produced through making, reflection and material inquiry.", "ko": "만들기·성찰·재료 탐구로 생산한 디자인 지식."},
-     "arc": {"en": "practice context → reflective lens → material cases → cross-case knowledge", "ko": "실천 맥락 → 성찰의 관점 → 재료 사례 → 사례를 가로지르는 지식"}},
+     "if": {"en": "Design knowledge produced through making, reflection and material inquiry.", "ko": "만들기·성찰·물성 탐구로 이끌어 낸 디자인 지식."},
+     "arc": {"en": "practice context → reflective lens → material cases → cross-case knowledge", "ko": "실천 맥락 → 성찰 관점 → 재료 사례 → 사례 간 디자인 지식"}},
     {"route": "conceptual", "maps": "S08 · S12 · S19",
-     "if": {"en": "A concept, framework, distinction, critique or agenda as the main advance.", "ko": "개념·프레임워크·구분·비판·연구 의제가 핵심 진전."},
-     "arc": {"en": "intellectual operation → stepwise argument → warrants and counterarguments → scope", "ko": "지적 작업 → 단계적 논증 → 논거와 반론 → 범위"}},
+     "if": {"en": "A concept, framework, distinction, critique or agenda as the main advance.", "ko": "개념, 프레임워크, 이론적 구분, 비판, 연구 의제가 핵심 기여."},
+     "arc": {"en": "intellectual operation → stepwise argument → warrants and counterarguments → scope", "ko": "개념적 전환 → 단계별 논증 → 논거와 반론 → 적용 범위"}},
     {"route": "method", "maps": "S07 · S20",
-     "if": {"en": "A method, instrument, metric or evaluation framework others can apply.", "ko": "다른 연구자가 적용할 수 있는 방법·도구·지표·평가 프레임워크."},
-     "arc": {"en": "limit of current practice → advance → derivation and assumptions → fitting validity", "ko": "기존 방식의 한계 → 방법론적 진전 → 도출과 가정 → 주장에 맞는 타당성"}},
+     "if": {"en": "A method, instrument, metric or evaluation framework others can apply.", "ko": "다른 연구자가 가져다 쓸 수 있는 방법·측정 도구·평가 틀."},
+     "arc": {"en": "limit of current practice → advance → derivation and assumptions → fitting validity", "ko": "기존 방식의 한계 → 방법론적 진전 → 도출·전제 → 주장에 맞는 검증"}},
     {"route": "resource", "maps": "S10",
-     "if": {"en": "A dataset, benchmark, corpus or reusable resource as the primary output.", "ko": "데이터셋·벤치마크·코퍼스·재사용 자원이 주된 산출물."},
-     "arc": {"en": "resource contract → construction and provenance → characterization → task utility", "ko": "자원 계약 → 구축과 출처 → 특성 분석 → 과제 효용"}},
+     "if": {"en": "A dataset, benchmark, corpus or reusable resource as the primary output.", "ko": "데이터셋, 벤치마크, 코퍼스 등 재사용 연구 자원이 주된 산출물."},
+     "arc": {"en": "resource contract → construction and provenance → characterization → task utility", "ko": "자원 계약 → 구축·출처 → 특성 분석 → 과제 효용"}},
     {"route": "review", "maps": "S06 · S17 · S18",
-     "if": {"en": "A synthesis of a literature that changes how the field sees it.", "ko": "분야가 문헌을 보는 방식을 바꾸는 연구 종합."},
-     "arc": {"en": "review question → selection as warrant → synthesis → agenda", "ko": "리뷰 질문 → 근거가 되는 선정 절차 → 종합 → 연구 의제"}},
+     "if": {"en": "A synthesis of a literature that changes how the field sees it.", "ko": "분야가 기존 문헌을 바라보는 방식을 바꾸는 체계적·해석적 종합."},
+     "arc": {"en": "review question → selection as warrant → synthesis → agenda", "ko": "리뷰 질문 → 근거가 되는 선정 절차 → 문헌 종합 → 연구 의제"}},
     {"route": "hybrids", "maps": "S03 · S06 · S10 · S12",
-     "if": {"en": "Two or more independently substantive contributions, each with its own warrant.", "ko": "각자 논거를 갖춘, 독립적으로 실질적인 기여가 둘 이상."},
-     "arc": {"en": "joint contract → integration architecture → separate warrants → joint inference", "ko": "결합 계약 → 통합 구조 → 주장별 논거 → 결합 추론"}}
+     "if": {"en": "Two or more independently substantive contributions, each with its own warrant.", "ko": "서로 다른 근거가 필요한 독립적 핵심 기여가 둘 이상일 때."},
+     "arc": {"en": "joint contract → integration architecture → separate warrants → joint inference", "ko": "결합 기여 계약 → 통합 구조 → 주장별 검증 → 통합 해석"}}
   ],
   "note": {
     "en": "Composable editorial choices, not an exhaustive ontology or a ranking of traditions. Start with one guide and add only the support needed for distinct obligations. S-numbers are example structure maps.",
-    "ko": "조합할 수 있는 편집상의 선택지일 뿐, 빠짐없는 분류나 연구 전통의 서열이 아닙니다. 가이드 하나로 시작하고, 별도의 의무가 있을 때만 보조 가이드를 더하세요. S 번호는 예시 구조 지도입니다."
+    "ko": "조합해 쓰는 집필 선택지일 뿐, 빠짐없는 분류나 연구 전통의 서열이 아닙니다. 주된 가이드 하나로 시작하고, 별도의 검증 의무가 있을 때만 보조 가이드를 더하세요. S 번호는 예시 구조 지도입니다."
   }
 }

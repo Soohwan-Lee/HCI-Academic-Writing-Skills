@@ -3,118 +3,118 @@
   "arc": {
     "title": {
       "en": "Build a chain of reasons, not a row of slots",
-      "ko": "빈칸을 채우지 말고, 이유의 사슬을 만드세요"
+      "ko": "형식적인 칸 채우기가 아니라, 논리적 연결로 전개하세요"
     },
     "subtitle": {
       "en": "Readers should leave knowing what was compared, what was measured, what the estimate shows with its uncertainty, and how far that answer reaches.",
-      "ko": "독자는 무엇을 비교했는지, 무엇을 측정했는지, 추정치가 불확실성과 함께 무엇을 보여 주는지, 그 답이 어디까지 닿는지 알고 떠나야 합니다."
+      "ko": "독자가 무엇을 비교했고 무엇을 측정했는지, 추정치와 불확실성이 무엇을 보여 주는지, 그 결론이 어디까지 유효한지 명확히 파악할 수 있어야 합니다."
     },
     "contract": {
       "en": "Compared with [a named baseline], [the manipulated factor] changed [the measured outcome] for [this population and task], with [this uncertainty].",
-      "ko": "[명시한 기준 조건] 대비 [조작한 요인]은 [이 모집단과 과업]에서 [측정한 결과]를 [이만한 불확실성]과 함께 바꾸었습니다."
+      "ko": "[명시한 기준 조건] 대비 [조작한 요인]은 [이 모집단과 과업]에서 [측정한 결과]를 [이 수준의 불확실성]과 함께 변화시켰습니다."
     },
     "stages": [
       {
         "role": "opening",
-        "title": {"en": "A consequential uncertainty", "ko": "중요한 불확실성"},
-        "ask": {"en": "What remains unresolved, and why does it matter?", "ko": "무엇이 아직 풀리지 않았고, 왜 중요한가?"},
+        "title": {"en": "A consequential uncertainty", "ko": "풀어야 할 불확실성"},
+        "ask": {"en": "What remains unresolved, and why does it matter?", "ko": "아직 확인되지 않은 것은 무엇이고 왜 중요한가?"},
         "deliver": {
           "en": ["What current accounts establish", "Why this comparison can resolve part of it", "The actual comparator, not just “improves”"],
-          "ko": ["기존 설명이 밝혀 둔 것", "이 비교가 그중 일부를 풀 수 있는 이유", "“개선한다” 대신 실제 비교 대상"]
+          "ko": ["기존 연구가 밝혀 둔 범위", "이 비교가 공백을 풀 수 있는 이유", "“개선한다” 대신 실제 비교 조건 명시"]
         }
       },
       {
         "role": "literature",
-        "title": {"en": "Premises the study needs", "ko": "연구에 필요한 전제"},
-        "ask": {"en": "Which mechanisms and definitions shape the design?", "ko": "어떤 메커니즘과 정의가 설계를 좌우하는가?"},
+        "title": {"en": "Premises the study needs", "ko": "연구 설계의 전제"},
+        "ask": {"en": "Which mechanisms and definitions shape the design?", "ko": "어떤 메커니즘과 정의가 설계를 결정하는가?"},
         "deliver": {
           "en": ["Competing mechanisms, operational definitions", "Each cluster justifies a decision", "Credit the nearest predecessor"],
-          "ko": ["경쟁하는 메커니즘과 조작적 정의", "묶음마다 설계 결정 하나를 정당화", "가장 가까운 선행 연구 인정"]
+          "ko": ["경쟁 메커니즘과 조작적 정의", "문헌 묶음마다 설계 결정을 뒷받침", "가장 가까운 선행 연구 공정하게 인용"]
         }
       },
       {
         "role": "method",
-        "title": {"en": "Rationale, design & measures", "ko": "근거, 설계, 측정"},
-        "ask": {"en": "What varied, what was measured, and in whom?", "ko": "무엇을 바꾸고, 무엇을, 누구에게서 측정했는가?"},
+        "title": {"en": "Rationale, design & measures", "ko": "설계 근거와 측정"},
+        "ask": {"en": "What varied, what was measured, and in whom?", "ko": "무엇을 바꾸고, 누구에게 무엇을 측정했는가?"},
         "deliver": {
           "en": ["Hypotheses where their rationale is clear", "Assignment, procedure, outcome measure", "Planned vs exploratory analyses"],
-          "ko": ["가설은 근거를 밝힌 뒤에", "배정·절차·결과 측정치", "계획된 분석과 탐색적 분석 구분"]
+          "ko": ["가설은 이론적 근거가 선 뒤에", "조건 배정, 절차, 결과 지표", "사전 계획 분석과 탐색적 분석 구분"]
         }
       },
       {
         "role": "findings",
-        "title": {"en": "Results by question", "ko": "질문별 연구 결과"},
-        "ask": {"en": "What did the comparison show, and how certain is it?", "ko": "비교는 무엇을 보여 주었고, 얼마나 확실한가?"},
+        "title": {"en": "Results by question", "ko": "질문별 분석 결과"},
+        "ask": {"en": "What did the comparison show, and how certain is it?", "ko": "비교 결과는 어떠하며 얼마나 확실한가?"},
         "deliver": {
           "en": ["Pattern or estimate with uncertainty", "Nulls and costs beside benefits", "An answer at the supported level"],
-          "ko": ["불확실성과 함께 제시한 패턴·추정치", "이점 옆에 영 결과와 비용", "근거가 허락하는 수준의 답"]
+          "ko": ["불확실성과 함께 제시한 추정치", "이점 옆에 비유의 결과와 비용도 보고", "데이터가 지지하는 수준까지만 서술"]
         }
       },
       {
         "role": "discussion",
-        "title": {"en": "Warranted, bounded answer", "ko": "논거를 갖춘 한정된 답"},
-        "ask": {"en": "Which explanation does the evidence favour, and where does it stop?", "ko": "근거는 어떤 설명을 지지하며, 어디서 멈추는가?"},
+        "title": {"en": "Warranted, bounded answer", "ko": "근거 범위 안의 해석"},
+        "ask": {"en": "Which explanation does the evidence favour, and where does it stop?", "ko": "어떤 설명이 가장 타당하며 어디서 멈춰야 하는가?"},
         "deliver": {
           "en": ["Answer within the outcome's scope", "Competing explanations weighed", "Mechanisms and implications kept tentative"],
-          "ko": ["측정 결과의 범위 안에서 답하기", "경쟁하는 설명 따져 보기", "메커니즘과 시사점은 잠정적으로"]
+          "ko": ["실제 측정 지표 범위 안에서 결론", "대안 설명들과 나란히 비교", "미검증 메커니즘·시사점은 잠정적으로"]
         }
       }
     ],
     "variants": [
-      {"label": {"en": "Dependent studies", "ko": "의존적인 연속 연구"}, "text": {"en": "each study resolves an uncertainty that earns the next (P55 Understanding Touch).", "ko": "각 연구가 남긴 불확실성이 다음 연구의 이유가 되게 합니다 (P55 Understanding Touch)."}},
-      {"label": {"en": "Independent replications", "ko": "독립적인 반복 연구"}, "text": {"en": "a shared method, parallel study sections, then a synthesis.", "ko": "방법을 공유하고, 연구별 절을 나란히 둔 뒤 종합합니다."}},
-      {"label": {"en": "Complex stimuli", "ko": "복잡한 자극물"}, "text": {"en": "separate construct rationale, system and procedure (P60 Explaining Models).", "ko": "구성 개념의 근거, 시스템, 절차를 나눠 서술합니다 (P60 Explaining Models)."}},
-      {"label": {"en": "Late hypotheses", "ko": "뒤에 오는 가설"}, "text": {"en": "develop them in the experiment section after motivating mechanisms (P03).", "ko": "메커니즘을 먼저 설명하고 실험 절에서 가설을 세웁니다 (P03)."}}
+      {"label": {"en": "Dependent studies", "ko": "순차적 연속 연구"}, "text": {"en": "each study resolves an uncertainty that earns the next (P55 Understanding Touch).", "ko": "앞선 연구가 남긴 의문이 다음 연구의 출발점이 되게 연결합니다 (P55 Understanding Touch)."}},
+      {"label": {"en": "Independent replications", "ko": "독립 반복 연구"}, "text": {"en": "a shared method, parallel study sections, then a synthesis.", "ko": "공통 방법을 먼저 설명하고 각 연구를 나란히 보고한 뒤 종합합니다."}},
+      {"label": {"en": "Complex stimuli", "ko": "복잡한 실험 자극"}, "text": {"en": "separate construct rationale, system and procedure (P60 Explaining Models).", "ko": "구성 개념의 근거, 실험 시스템 구현, 참여자 절차를 분리해 설명합니다 (P60 Explaining Models)."}},
+      {"label": {"en": "Late hypotheses", "ko": "실험 절에서 제시하는 가설"}, "text": {"en": "develop them in the experiment section after motivating mechanisms (P03).", "ko": "인지 메커니즘을 먼저 동기화한 뒤 실험 섹션에서 가설을 세웁니다 (P03)."}}
     ],
     "caution": {
       "en": "Avoid a positive headline that only the limitations paragraph repairs. Nonsignificance alone does not establish equivalence or absence.",
-      "ko": "제한점 단락에서야 수습되는 긍정적인 헤드라인은 피하세요. 유의하지 않다는 결과만으로는 동등함이나 효과 없음을 입증할 수 없습니다."
+      "ko": "한계 문단에서야 수습해야 하는 과장된 헤드라인을 피하세요. 통계적으로 유의하지 않다는 결과만으로는 동등성이나 효과 없음을 입증할 수 없습니다."
     }
   },
   "ledger": {
     "title": {
       "en": "Claim no more than the comparison can carry",
-      "ko": "비교가 감당할 수 있는 만큼만 주장하세요"
+      "ko": "비교 설계가 감당할 수 있는 범위까지만 주장하세요"
     },
     "subtitle": {
       "en": "Write the contribution at the strongest level the evidence supports, and no stronger. Each kind of evidence licenses a different statement.",
-      "ko": "기여는 근거가 뒷받침하는 가장 강한 수준으로 쓰되, 그 이상은 쓰지 마세요. 근거의 종류마다 허락하는 진술이 다릅니다."
+      "ko": "근거가 뒷받침하는 가장 분명한 수준으로 기여를 쓰되, 그 선을 넘지 마세요. 근거 유형마다 허용되는 진술의 범위가 다릅니다."
     },
     "rows": [
       {
-        "evidence": {"en": "Controlled comparison", "ko": "통제된 비교"},
-        "claim": {"en": "A change in the measured outcome against a named baseline, for this task and population.", "ko": "이 과업과 모집단에서, 명시한 기준 조건 대비 측정 결과의 변화."},
-        "trap": {"en": "“Improves decision making” with no outcome, baseline or setting.", "ko": "결과·기준 조건·맥락 없이 “의사 결정을 개선한다”고 쓰기."}
+        "evidence": {"en": "Controlled comparison", "ko": "통제된 비교 실험"},
+        "claim": {"en": "A change in the measured outcome against a named baseline, for this task and population.", "ko": "명시한 기준 조건 대비 이 과업·모집단에서 측정된 결과 변화."},
+        "trap": {"en": "“Improves decision making” with no outcome, baseline or setting.", "ko": "지표·기준 조건·맥락 없이 “의사결정을 개선한다”고 단정하기."}
       },
       {
-        "evidence": {"en": "Observational measurement", "ko": "관찰 측정"},
-        "claim": {"en": "An association between characteristics, under the model's assumptions.", "ko": "모델의 가정 아래에서 특성 사이의 연관성."},
-        "trap": {"en": "Writing an association causally despite confounding, selection or timing.", "ko": "교란·선택·시간 순서를 무시하고 연관성을 인과로 쓰기."}
+        "evidence": {"en": "Observational measurement", "ko": "관찰 데이터 측정"},
+        "claim": {"en": "An association between characteristics, under the model's assumptions.", "ko": "모델 가정 아래에서 두 변수 사이의 통계적 연관성."},
+        "trap": {"en": "Writing an association causally despite confounding, selection or timing.", "ko": "교란 변수·선택 편향·시간 순서를 무시하고 인과관계처럼 쓰기."}
       },
       {
-        "evidence": {"en": "Self-report ratings", "ko": "자기 보고 평정"},
-        "claim": {"en": "What participants reported about a construct.", "ko": "참여자가 어떤 구성 개념에 대해 보고한 내용."},
-        "trap": {"en": "Perceived fairness read as demonstrated institutional fairness.", "ko": "지각된 공정성을 입증된 제도적 공정성으로 읽기."}
+        "evidence": {"en": "Self-report ratings", "ko": "자기 보고 설문 평정"},
+        "claim": {"en": "What participants reported about a construct.", "ko": "참여자가 특정 개념에 대해 스스로 보고한 인식."},
+        "trap": {"en": "Perceived fairness read as demonstrated institutional fairness.", "ko": "지각된 공정성을 실제 제도적 공정성이 입증된 것처럼 쓰기."}
       },
       {
         "evidence": {"en": "Model fit and selection", "ko": "모델 적합과 선택"},
-        "claim": {"en": "A candidate account of behavior, pending independent evaluation.", "ko": "독립적인 평가를 기다리는, 행동에 대한 후보 설명."},
-        "trap": {"en": "Fit mistaken for explanation; selection data reused as assessment (P55).", "ko": "적합도를 설명으로 착각하기, 선택에 쓴 데이터를 평가에 재사용하기 (P55)."}
+        "claim": {"en": "A candidate account of behavior, pending independent evaluation.", "ko": "독립 검증이 필요한 행동 설명 후보 모델."},
+        "trap": {"en": "Fit mistaken for explanation; selection data reused as assessment (P55).", "ko": "적합도를 인과 설명으로 착각하거나, 모델 선택 데이터를 평가에 재사용하기 (P55)."}
       },
       {
-        "evidence": {"en": "Null or inconclusive result", "ko": "영 결과·결론 없는 결과"},
-        "claim": {"en": "What the analysis can and cannot distinguish.", "ko": "분석이 구별할 수 있는 것과 없는 것."},
-        "trap": {"en": "Nonsignificance read as equivalence or absence of effect.", "ko": "유의하지 않음을 동등함이나 효과 없음으로 읽기."}
+        "evidence": {"en": "Null or inconclusive result", "ko": "비유의·불확실한 결과"},
+        "claim": {"en": "What the analysis can and cannot distinguish.", "ko": "현재 분석으로 구별할 수 있는 차이와 구별 못 하는 범위."},
+        "trap": {"en": "Nonsignificance read as equivalence or absence of effect.", "ko": "유의하지 않음을 조건 간 동등성이나 효과 없음으로 단정하기."}
       },
       {
         "evidence": {"en": "Subgroup or exploratory analysis", "ko": "하위 집단·탐색적 분석"},
-        "claim": {"en": "A pattern worth testing, labelled as exploratory.", "ko": "탐색적임을 밝힌, 검증해 볼 만한 패턴."},
-        "trap": {"en": "A group difference inferred because one test passes a threshold and another does not.", "ko": "한 집단의 검정만 기준을 넘었다고 집단 간 차이를 추론하기."}
+        "claim": {"en": "A pattern worth testing, labelled as exploratory.", "ko": "탐색적 분석임을 밝히고 후속 검증이 필요한 패턴 제시."},
+        "trap": {"en": "A group difference inferred because one test passes a threshold and another does not.", "ko": "한 집단에서만 유의했다고 집단 간 유의한 차이가 있다고 추론하기."}
       }
     ],
     "rule": {
       "en": "When compressing, keep the chain intact: what [varied], what was [measured], which [analysis] supports it, and what stays [unresolved]. Never silently upgrade a rating into the construct it stands for.",
-      "ko": "압축할 때도 사슬을 지키세요. 무엇이 [달라졌고], 무엇을 [측정했고], 어떤 [분석]이 뒷받침하며, 무엇이 [미해결]인가. 평정 점수를 그것이 가리키는 구성 개념으로 슬그머니 격상하지 마세요."
+      "ko": "분량을 줄여도 핵심 연결고리는 유지하세요. 무엇이 [달라졌고], 무엇을 [측정했고], 어떤 [분석]이 뒷받침하며, 무엇이 [미해결]인가. 설문 평정을 그 개념 자체의 입증으로 격상하지 마세요."
     }
   }
 }

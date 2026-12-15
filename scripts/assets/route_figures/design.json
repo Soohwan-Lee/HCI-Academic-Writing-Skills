@@ -3,118 +3,118 @@
   "arc": {
     "title": {
       "en": "Show how making produced the knowledge",
-      "ko": "만드는 과정이 어떻게 앎을 낳았는지 보여 주세요"
+      "ko": "만들고 성찰한 과정이 어떤 지식으로 이어졌는지 보여 주세요"
     },
     "subtitle": {
       "en": "Readers should leave knowing the concern, what the designs help them understand, how the inquiry made that inspectable, and where it might transfer.",
-      "ko": "독자는 관심사가 무엇인지, 디자인이 무엇을 이해하게 돕는지, 탐구가 그 앎을 어떻게 들여다볼 수 있게 했는지, 어디로 옮겨 갈 수 있는지 알고 떠나야 합니다."
+      "ko": "독자가 연구의 문제의식, 디자인을 통해 새로 알게 된 점, 탐구 과정이 이를 어떻게 드러냈는지, 어떤 조건에서 다른 디자인으로 옮겨 갈 수 있는지 분명히 파악할 수 있어야 합니다."
     },
     "contract": {
       "en": "Through [designing and encountering these artifacts], we articulate [a concept, quality or tension] that sensitizes designers to [a concern], within [these situated conditions].",
-      "ko": "[이 아티팩트를 디자인하고 마주한 경험]을 통해 [특정 조건] 안에서 디자이너가 [관심사]에 민감해지도록 하는 [개념·특질·긴장]을 정리합니다."
+      "ko": "[이 아티팩트를 만들고 경험한 과정]을 통해 [특정 상황 조건]에서 디자이너가 [핵심 문제의식]을 새롭게 포착하도록 돕는 [개념·특질·긴장]을 도출합니다."
     },
     "stages": [
       {
         "role": "opening",
-        "title": {"en": "A concern worth designing into", "ko": "디자인으로 파고들 관심사"},
-        "ask": {"en": "What framing or possibility is missing today?", "ko": "지금 어떤 관점이나 가능성이 빠져 있는가?"},
+        "title": {"en": "A concern worth designing into", "ko": "디자인으로 탐구할 문제의식"},
+        "ask": {"en": "What framing or possibility is missing today?", "ko": "기존 관점에서 어떤 경험이나 가능성이 빠져 있는가?"},
         "deliver": {
           "en": ["The concern made consequential", "Why a design approach fits", "The knowledge, not “three prototypes”"],
-          "ko": ["관심사가 왜 중요한지", "디자인 접근이 적합한 이유", "“시제품 세 개”가 아닌 앎"]
+          "ko": ["이 문제의식이 왜 중요한지 설명", "디자인 탐구가 적합한 이유", "“시제품 세 개”가 아닌 디자인 지식"]
         }
       },
       {
         "role": "literature",
         "title": {"en": "Inheritance & reinterpretation", "ko": "계승과 재해석"},
-        "ask": {"en": "Which traditions, concepts and artifacts does it build on?", "ko": "어떤 전통·개념·아티팩트 위에 서 있는가?"},
+        "ask": {"en": "Which traditions, concepts and artifacts does it build on?", "ko": "어떤 디자인 전통·개념·선행 작업 위에 서 있는가?"},
         "deliver": {
           "en": ["What it inherits and what it reinterprets", "Theory tied to decisions or readings", "Emergent concepts reported as emergent"],
-          "ko": ["물려받은 것과 재해석한 것", "결정이나 해석과 연결된 이론", "나중에 생긴 개념은 그렇다고 밝히기"]
+          "ko": ["이어받은 점과 재해석한 지점", "설계 결정·해석과 연결된 이론", "사후에 도출한 개념은 솔직히 명시"]
         }
       },
       {
         "role": "method",
-        "title": {"en": "Stance & design process", "ko": "연구 입장과 디자인 과정"},
-        "ask": {"en": "Where does the inquiry stand, and how did it unfold?", "ko": "탐구는 어떤 입장에 서 있고, 어떻게 전개되었는가?"},
+        "title": {"en": "Stance & design process", "ko": "연구 입장과 제작 과정"},
+        "ask": {"en": "Where does the inquiry stand, and how did it unfold?", "ko": "탐구는 어떤 관점에 서 있고 어떻게 전개되었는가?"},
         "deliver": {
           "en": ["Commitments stated, not a universal checklist", "Positionality as evidence where it matters", "Intended vs later-found qualities"],
-          "ko": ["보편 체크리스트가 아닌 자기 입장 명시", "필요한 곳에서 연구자 위치성도 근거로", "의도한 특질과 나중에 발견한 특질 구분"]
+          "ko": ["획일적 체크리스트 대신 연구 입장 명시", "필요한 곳에서 연구자 위치성도 근거로", "애초 의도와 나중에 발견한 특질 구분"]
         }
       },
       {
         "role": "artifact",
-        "title": {"en": "Artifacts & encounters", "ko": "아티팩트와 마주침"},
-        "ask": {"en": "What did making and encountering reveal?", "ko": "만들고 마주하면서 무엇이 드러났는가?"},
+        "title": {"en": "Artifacts & encounters", "ko": "아티팩트와 현장 경험"},
+        "ask": {"en": "What did making and encountering reveal?", "ko": "만들고 실제로 부딪히며 무엇이 드러났는가?"},
         "deliver": {
           "en": ["Episodes that change the inquiry", "Images annotated with choices and readings", "Built vs encountered vs imagined"],
-          "ko": ["탐구의 방향을 바꾼 에피소드", "선택과 해석을 단 이미지 주석", "만든 것·마주한 것·상상한 것 구분"]
+          "ko": ["탐구 방향을 바꾼 핵심 에피소드", "선택과 해석을 함께 담은 이미지 주석", "제작·경험·상상 요소를 분명히 구분"]
         }
       },
       {
         "role": "discussion",
-        "title": {"en": "Relations, sensitivities, transfer", "ko": "관계, 감수성, 전이"},
-        "ask": {"en": "What can readers now work with, and under what conditions?", "ko": "독자는 이제 무엇을, 어떤 조건에서 활용할 수 있는가?"},
+        "title": {"en": "Relations, sensitivities, transfer", "ko": "관계, 감수성, 확장 조건"},
+        "ask": {"en": "What can readers now work with, and under what conditions?", "ko": "독자는 이제 무엇을 어떤 조건에서 활용할 수 있는가?"},
         "deliver": {
           "en": ["Relations across artifacts or encounters", "Transferable questions or tensions", "Ambiguity kept where it is the subject"],
-          "ko": ["아티팩트·마주침 사이의 관계", "옮겨 쓸 수 있는 질문과 긴장", "탐구 대상인 모호함은 그대로"]
+          "ko": ["아티팩트·경험들을 가로지르는 관계", "다른 프로젝트로 옮길 질문과 긴장", "탐구 대상인 모호함은 억지로 없애지 않기"]
         }
       }
     ],
     "variants": [
-      {"label": {"en": "Material inquiry", "ko": "물성 탐구"}, "text": {"en": "tie material and temporal choices to the concern (P42 Photobox).", "ko": "물성과 시간에 관한 선택을 관심사와 연결합니다 (P42 Photobox)."}},
-      {"label": {"en": "Retrospective qualities", "ko": "회고적 특질"}, "text": {"en": "articulate qualities after the making, and say so (P43 Mechanical Sympathy).", "ko": "만든 뒤에 특질을 정리하고, 그 사실을 밝힙니다 (P43 Mechanical Sympathy)."}},
-      {"label": {"en": "Annotated portfolio", "ko": "주석 포트폴리오"}, "text": {"en": "cases first, then relations and cross-case dimensions (P46).", "ko": "사례를 먼저 두고, 이어서 사례 간 관계와 차원을 정리합니다 (P46)."}},
-      {"label": {"en": "Pictorial", "ko": "픽토리얼"}, "text": {"en": "images carry the argument; related work can be spread through cases (P128).", "ko": "이미지가 논증을 이끌고, 관련 연구는 사례 곳곳에 나눠 둘 수 있습니다 (P128)."}}
+      {"label": {"en": "Material inquiry", "ko": "물성 탐구"}, "text": {"en": "tie material and temporal choices to the concern (P42 Photobox).", "ko": "재료와 시간에 관한 설계 선택을 문제의식과 직접 연결합니다 (P42 Photobox)."}},
+      {"label": {"en": "Retrospective qualities", "ko": "회고적 특질 도출"}, "text": {"en": "articulate qualities after the making, and say so (P43 Mechanical Sympathy).", "ko": "제작 이후 성찰 과정에서 특질을 정리하고, 그 시점을 명시합니다 (P43 Mechanical Sympathy)."}},
+      {"label": {"en": "Annotated portfolio", "ko": "주석 포트폴리오"}, "text": {"en": "cases first, then relations and cross-case dimensions (P46).", "ko": "디자인 사례를 먼저 제시한 뒤 사례 간 관계와 차원을 엮습니다 (P46)."}},
+      {"label": {"en": "Pictorial", "ko": "픽토리얼"}, "text": {"en": "images carry the argument; related work can be spread through cases (P128).", "ko": "시각 자료가 논증을 이끌고, 관련 연구는 각 사례 안에 녹여 배치할 수 있습니다 (P128)."}}
     ],
     "caution": {
       "en": "Don't convert the inquiry into “design → user study → guidelines”, and don't mistake an intended design quality for a demonstrated effect.",
-      "ko": "탐구를 “디자인 → 사용자 연구 → 가이드라인”으로 바꾸지 마세요. 의도한 특질을 입증된 효과로 착각하지도 마세요."
+      "ko": "RtD 탐구를 억지로 “디자인 → 사용자 평가 → 가이드라인” 틀에 끼워 맞추지 마세요. 의도한 디자인 특질을 검증된 효과와 혼동해서도 안 됩니다."
     }
   },
   "ledger": {
     "title": {
       "en": "Let the designs sensitize, not prove",
-      "ko": "디자인으로 증명하려 하지 말고, 보는 눈을 길러 주세요"
+      "ko": "디자인으로 효과를 입증하려 하지 말고, 새로운 관점을 열어 주세요"
     },
     "subtitle": {
       "en": "Each kind of design material supports a different interpretation. Concrete performance claims still need evidence fit for those claims.",
-      "ko": "디자인 자료마다 뒷받침하는 해석이 다릅니다. 구체적인 성능 주장에는 여전히 그 주장에 맞는 근거가 필요합니다."
+      "ko": "디자인 자료마다 뒷받침할 수 있는 해석이 다릅니다. 구체적 성능이나 효과를 주장하려면 그에 맞는 별도 근거가 필요합니다."
     },
     "rows": [
       {
         "evidence": {"en": "Annotated artifacts and images", "ko": "주석을 단 아티팩트·이미지"},
-        "claim": {"en": "How material choices relate to the concern and its interpretation.", "ko": "물성에 관한 선택이 관심사와 해석에 어떻게 이어지는지."},
-        "trap": {"en": "Captions that only identify the object.", "ko": "대상의 이름만 적은 캡션."}
+        "claim": {"en": "How material choices relate to the concern and its interpretation.", "ko": "물성·형태 선택이 문제의식과 해석으로 이어지는 방식."},
+        "trap": {"en": "Captions that only identify the object.", "ko": "해석 없이 사물 이름만 적는 캡션."}
       },
       {
-        "evidence": {"en": "Documented encounters", "ko": "기록된 마주침"},
-        "claim": {"en": "An interpretation of experience within those encounters.", "ko": "그 마주침 안에서의 경험에 대한 해석."},
-        "trap": {"en": "“Our prototype proves slow feedback increases mindfulness.”", "ko": "“우리 시제품은 느린 피드백이 마음챙김을 높인다는 것을 증명한다.”"}
+        "evidence": {"en": "Documented encounters", "ko": "기록된 현장 경험"},
+        "claim": {"en": "An interpretation of experience within those encounters.", "ko": "기록된 사용·관찰 상황 안에서의 경험 해석."},
+        "trap": {"en": "“Our prototype proves slow feedback increases mindfulness.”", "ko": "“우리 시제품이 느린 피드백의 마음챙김 효과를 증명했다”고 쓰기."}
       },
       {
-        "evidence": {"en": "Expert co-speculation", "ko": "전문가 공동 사변"},
-        "claim": {"en": "Imagined possibilities and readings of the designs (P44).", "ko": "디자인에 대한 상상된 가능성과 해석 (P44)."},
-        "trap": {"en": "Presented as ordinary adoption evidence.", "ko": "일반적인 채택 근거처럼 제시하기."}
+        "evidence": {"en": "Expert co-speculation", "ko": "전문가 사변 워크숍"},
+        "claim": {"en": "Imagined possibilities and readings of the designs (P44).", "ko": "디자인을 매개로 끌어낸 상상적 가능성과 해석 (P44)."},
+        "trap": {"en": "Presented as ordinary adoption evidence.", "ko": "일반 사용자의 실제 도입·사용 근거처럼 제시하기."}
       },
       {
-        "evidence": {"en": "Process episodes and reflection", "ko": "과정 에피소드와 성찰"},
-        "claim": {"en": "How an insight emerged, including paths abandoned.", "ko": "버린 경로까지 포함해, 통찰이 생겨난 과정."},
-        "trap": {"en": "A chronological diary as argument; every choice claimed as planned.", "ko": "연대기식 일지를 논증으로 삼기, 모든 선택을 계획된 것처럼 말하기."}
+        "evidence": {"en": "Process episodes and reflection", "ko": "제작 에피소드와 성찰"},
+        "claim": {"en": "How an insight emerged, including paths abandoned.", "ko": "폐기한 시도를 포함해 통찰이 형성된 과정."},
+        "trap": {"en": "A chronological diary as argument; every choice claimed as planned.", "ko": "단순 작업 일지를 논증으로 삼거나, 모든 결정을 처음부터 계획한 듯 쓰기."}
       },
       {
         "evidence": {"en": "Portfolio across cases", "ko": "사례를 아우르는 포트폴리오"},
-        "claim": {"en": "Relations, qualities and tensions across designs (P46).", "ko": "디자인들 사이의 관계·특질·긴장 (P46)."},
-        "trap": {"en": "Flattened into prescriptive guidelines with universal outcomes.", "ko": "보편적 결과를 약속하는 처방형 가이드라인으로 납작하게 만들기."}
+        "claim": {"en": "Relations, qualities and tensions across designs (P46).", "ko": "여러 디자인 사이의 관계, 공통 특질, 긴장 (P46)."},
+        "trap": {"en": "Flattened into prescriptive guidelines with universal outcomes.", "ko": "보편적 효과를 보장하는 처방형 가이드라인으로 납작하게 만들기."}
       },
       {
         "evidence": {"en": "Records of specialized practice", "ko": "전문 실천의 기록"},
-        "claim": {"en": "A lens for noticing practice (P128).", "ko": "실천을 알아차리는 렌즈 (P128)."},
-        "trap": {"en": "An invitation to adapt read as proof that novices can replicate it.", "ko": "응용해 보라는 제안을 초보자도 재현할 수 있다는 증거로 읽기."}
+        "claim": {"en": "A lens for noticing practice (P128).", "ko": "실천의 숨은 양상을 포착하게 해 주는 관점 (P128)."},
+        "trap": {"en": "An invitation to adapt read as proof that novices can replicate it.", "ko": "응용해 보라는 제안을 초보자도 그대로 재현할 수 있다는 증거로 읽기."}
       }
     ],
     "rule": {
       "en": "Label every element as [built], [encountered], [imagined] or [proposed]. Cut routine chronology before the encounter that earns an interpretation.",
-      "ko": "모든 요소에 [만든 것], [마주한 것], [상상한 것], [제안한 것] 중 무엇인지 표시하세요. 해석을 낳은 마주침보다 일상적 연대기를 먼저 줄이세요."
+      "ko": "모든 요소가 [직접 만든 것], [실제 경험한 것], [상상한 것], [제안한 것] 중 무엇인지 구분하세요. 분량을 줄일 때는 해석을 낳은 결정적 경험보다 일상적 작업 일지부터 덜어내세요."
     }
   }
 }

@@ -24,7 +24,7 @@
       ["Six visual cases", "시각 사례 6개", "A"], ["Cross-case themes", "사례 횡단 주제", "D"]]},
     {"id": "S13", "paper": "P43 Mechanical Sympathy", "family": "design_rtd", "nodes": [
       ["Stance & literature", "입장 · 문헌", "L"], ["First-person method", "1인칭 방법", "M"], ["Design case", "디자인 사례", "A"],
-      ["Qualities + extensions", "성질 · 확장", "A"], ["Horizontal grounding", "수평적 근거화", "D"]]},
+      ["Qualities + extensions", "특질 · 확장", "A"], ["Horizontal grounding", "수평적 맥락화", "D"]]},
     {"id": "S14", "paper": "P44 Morse Things", "family": "design_rtd", "nodes": [
       ["Counterfactual framing", "반사실적 문제 설정", "O"], ["Morse Things artifact", "Morse Things 사물", "A"], ["Home priming", "가정 내 프라이밍", "M"],
       ["Group workshop", "그룹 워크숍", "M"], ["Dialectical themes", "변증법적 주제", "F"], ["Philosophical discussion", "철학적 논의", "D"]]},
@@ -57,7 +57,7 @@
       ["Multi-actor & time", "다주체 · 시간성", "D"], ["Research agenda", "연구 의제", "D"]]},
     {"id": "S17", "paper": "P122 Queer HCI", "family": "literature_synthesis", "nodes": [
       ["Language policy", "용어 정책", "L"], ["Corpus & positionality", "코퍼스 · 위치성", "M"], ["Timeline", "시기별 추이", "F"],
-      ["Peripheral discourse", "주변적 담론", "F"], ["Focal genres", "핵심 장르", "F"], ["Provocations & recs", "도발 · 권고", "D"]]},
+      ["Peripheral discourse", "주변적 담론", "F"], ["Focal genres", "핵심 장르", "F"], ["Provocations & recs", "문제 제기 · 권고", "D"]]},
     {"id": "S18", "paper": "P62 Fitts' XR Review", "family": "literature_synthesis", "nodes": [
       ["Formal equations", "수식 정의", "L"], ["PRISMA & merge rules", "PRISMA · 병합 규칙", "M"], ["Risk of bias", "편향 위험", "M"],
       ["Facet distributions", "요인별 분포", "F"], ["Comparability recs", "비교 가능성 권고", "D"], ["Checklist", "체크리스트", "D"]]}
