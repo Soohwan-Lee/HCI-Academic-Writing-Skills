@@ -1,0 +1,17 @@
+\documentclass[sigconf,nonacm]{acmart}
+\newcommand{\PreserveSentinel}{UNCHANGED-PROSE-SENTINEL-417}
+\newcommand{\alertsys}{BunchGuard}
+\newcommand{\wavegrid}{PauseSnap}
+\title{Synthetic Prose-Style Revision Fixture}
+\author{Fixture Author}
+\affiliation{\institution{Test Institution}\city{Test City}\country{Test Country}}
+\begin{document}
+\maketitle
+\input{sections/discussion}
+\input{sections/mechanism}
+\input{sections/results}
+\section{Scope Sentinel}\label{sec:sentinel}
+\PreserveSentinel. See Section~\ref{sec:discussion}, Section~\ref{sec:mechanism}, and Section~\ref{sec:results}.
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{references}
+\end{document}

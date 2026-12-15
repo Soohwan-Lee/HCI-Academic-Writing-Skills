@@ -90,4 +90,4 @@ so the improvement cannot be causally attributed to the package. Host discovery
 should be tested separately in an ordinary user session. Full model transcripts
 and local account/path details are intentionally not published.
 
-Semantic generation failures and iteration history: [report](semantic-report.md). No independent human evaluation was performed.
+Semantic generation failures and iteration history: [report](semantic-report.md). Additional probe specifications: [architecture probes](architecture-probes.md) and [prose-style probes](prose-style-probes.md) (`fixture-prose-style/`). No independent human evaluation was performed.

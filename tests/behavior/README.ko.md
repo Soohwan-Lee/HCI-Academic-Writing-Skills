@@ -85,4 +85,4 @@ Claude Code **2.1.312**는 런타임 모델을 **claude-opus-5-5**로 보고했�
 귀속할 수 없다. 호스트 발견은 일반 사용자 세션에서 따로 테스트해야 한다. 전체 모델 전사본과
 로컬 계정·경로 정보는 의도적으로 공개하지 않는다.
 
-의미 생성 실패와 반복 개선 이력: [보고서](semantic-report.ko.md). 독립적인 인간 평가는 수행하지 않았다.
+의미 생성 실패와 반복 개선 이력: [보고서](semantic-report.ko.md). 추가 프로브 명세: [아키텍처 프로브](architecture-probes.ko.md) 및 [문체 수정 프로브](prose-style-probes.ko.md)(`fixture-prose-style/`). 독립적인 인간 평가는 수행하지 않았다.
