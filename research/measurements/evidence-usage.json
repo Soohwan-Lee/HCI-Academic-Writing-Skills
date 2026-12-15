@@ -7,6 +7,7 @@
     "references/korean-drafting.md",
     "references/latex-workflow.md",
     "references/paragraphs.md",
+    "references/prose-style.md",
     "references/review-responses.md",
     "references/routes/artifact.md",
     "references/routes/conceptual.md",
@@ -22,7 +23,7 @@
     "references/word-budgets.md"
   ],
   "papers_total": 128,
-  "papers_cited": 89,
+  "papers_cited": 90,
   "papers_never_cited": [
     "P02-soylent",
     "P05-ryelands",
@@ -31,7 +32,6 @@
     "P20-omnitouch",
     "P21-lightspace",
     "P23-sauron",
-    "P25-ui-xray",
     "P26-bingo",
     "P30-privacy-evil",
     "P31-impaired-cyborg",
@@ -64,9 +64,9 @@
     "P106-embodied-probes",
     "P113-utopian-making"
   ],
-  "file_citations_total": 190,
-  "top10_share_of_file_citations": 0.1947,
-  "gini_file_citations": 0.4648,
+  "file_citations_total": 191,
+  "top10_share_of_file_citations": 0.1937,
+  "gini_file_citations": 0.4603,
   "most_cited": [
     {
       "id": "P03-trust-think",
@@ -132,9 +132,9 @@
   "by_route": {
     "artifact": {
       "notes": 30,
-      "cited_in_skill": 17,
-      "share_cited": 0.5667,
-      "file_citations": 29
+      "cited_in_skill": 18,
+      "share_cited": 0.6,
+      "file_citations": 30
     },
     "qualitative": {
       "notes": 25,
@@ -182,8 +182,8 @@
   "by_award_status": {
     "verified_award": {
       "notes": 42,
-      "cited": 29,
-      "share_cited": 0.6905
+      "cited": 30,
+      "share_cited": 0.7143
     },
     "unverified": {
       "notes": 86,
@@ -198,6 +198,7 @@
     "references/korean-drafting.md": 0,
     "references/latex-workflow.md": 0,
     "references/paragraphs.md": 7,
+    "references/prose-style.md": 1,
     "references/review-responses.md": 0,
     "references/routes/artifact.md": 12,
     "references/routes/conceptual.md": 8,
@@ -455,8 +456,10 @@
       "route": "artifact",
       "venue": "IUI",
       "award_verified": true,
-      "skill_files_citing": 0,
-      "files": []
+      "skill_files_citing": 1,
+      "files": [
+        "references/prose-style.md"
+      ]
     },
     {
       "id": "P26-bingo",

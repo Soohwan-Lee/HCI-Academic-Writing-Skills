@@ -818,3 +818,36 @@ motif regexes and the log-odds stoplist still need a label/topic ablation before
   reader, and in Korean mode reads the Korean guides.
 - **Not verified:** rendering in every GitHub theme and font environment (figures use system-font
   fallbacks); one pre-existing Windows path-separator assertion in the LaTeX-audit test remains (it passes on POSIX).
+
+## Plain academic prose and anti-AI/Claude style guidance — 2026-12-15
+
+- **New bilingual style reference:** Added
+  [prose-style.md](../skills/hci-academic-writing/references/prose-style.md) and
+  [prose-style.ko.md](../skills/hci-academic-writing/references/prose-style.ko.md), distinguishing
+  peer-reviewed corpus studies of LLM academic writing (Kobak et al. *Science Advances* 2025;
+  Liang et al. *Nature Human Behaviour* 2025; Reinhart et al. *PNAS* 2025; Juzek & Ward 2025)
+  from practitioner/editorial heuristics (`WP:AISIGNS`, Claude-specific "Claudespeak" habits,
+  plain-academic-English principles, and corpus negative style example `P25`). Covers side-by-side
+  AI/Claude vs. well-written HCI prose comparisons, syntactic tics, inflated lexicon replacements,
+  plain-English unpacking of nominalizations, HCI rhetorical-move phrasings, three hypothetical
+  Before/After rewrites (AI/Claude hype, dense academese, and defensive disclaimer soup), and a
+  five-step pre-delivery pass without turning guidance into a mechanical word blacklist.
+- **Skill integration:** Connected `prose-style.md` / `prose-style.ko.md` into
+  [SKILL.md](../skills/hci-academic-writing/SKILL.md) /
+  [SKILL.ko.md](../skills/hci-academic-writing/SKILL.ko.md) for drafting and local polish,
+  [paragraphs.md](../skills/hci-academic-writing/references/paragraphs.md) / `.ko.md`, and
+  [korean-drafting.md](../skills/hci-academic-writing/references/korean-drafting.md) / `.ko.md`
+  (guarding against AI-polishing inflation during Korean-to-English drafting).
+- **Prose-style revision probes (specification only):** Added bilingual
+  [prose-style-probes.md](../tests/behavior/prose-style-probes.md) / `.ko.md` and leak-free ACM
+  fixture `tests/behavior/fixture-prose-style/` (`scrub-claudespeak`, `unpack-academese`,
+  `de-defensify-results`). Verified `latex_audit.py` returns `0` errors on the fixture.
+- **Synchronized artifacts & checks:** Regenerated `evidence-usage.json` (`20` scanned files,
+  `90/128` cited notes, `38` uncited, `191` file citations), `assets/evidence-usage-{en,ko}.svg`,
+  and `docs/atlas.html`, and reconciled counts across `README.md`, `README.ko.md`,
+  `research/analysis-report.md` and `research/analysis-report.ko.md`. Installer (`10/10`) and
+  outline-compare (`15/15`) tests plus all reproducibility `--check` scripts pass (the same
+  pre-existing Windows separator failure in `test_latex_audit.py` and the `.ko.md` switcher diff in
+  `build_corpus_index.py --check` remain unchanged and outside scope).
+- **Not verified:** Live paired with/without-skill runs of `prose-style-probes` on Claude Code,
+  Codex or Antigravity, and human blind evaluation of prose quality remain open.

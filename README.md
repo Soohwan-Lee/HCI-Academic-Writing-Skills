@@ -37,13 +37,14 @@ You keep your manuscript where it is. The agent works in that folder and edits t
 
 ## Why use a skill instead of just asking an AI?
 
-General-purpose models write fluent academic prose. The skill adds explicit guidance for three risks that matter in HCI papers:
+General-purpose models produce fluent text, yet default to generic structures, plausible-sounding fabrications and recognizable AI/Claude phrasing. The skill adds explicit guidance for four risks that matter in HCI papers:
 
 | | Writing risk | What the skill asks the agent to do |
 |---|---|---|
 | **Structure** | Defaulting to Introduction → Method → Results for every paper | Choose the structure from the **knowledge contribution**: a system, an interpretive account, a design inquiry, a concept or a review each argue differently |
 | **Evidence** | Turning "results are not available" into "no evaluation was performed", or adding "semi-structured" to interviews (both seen in our tests) | Keep **unknowns as unknowns**: say only what the material supports and leave the rest as `% HCI-TODO[evidence]: …` |
 | **Claims** | Listing activities as contributions ("we interviewed, we built, we evaluated") | State **what readers learn**, with the boundaries that change how it should be read |
+| **Prose** | Falling into verbose AI/Claude phrasing (*"not merely X; it is Y"*, *"It is worth noting"*, trailing `-ing` significance tags, hollow buzzwords) or defensive disclaimer stacks | Write **plain, concrete academic prose** ([`prose-style.md`](skills/hci-academic-writing/references/prose-style.md)): recognizable actors, specific verbs, direct contrasts and clean scope boundaries |
 
 A small request stays small: polishing one paragraph does not trigger a whole-paper plan.
 
@@ -138,6 +139,13 @@ Tell the agent the root file, what it may edit, what evidence it has and any wor
 <summary><strong>Develop a research-through-design argument</strong></summary>
 
 > Read the design diary and annotated artifact images. Organize the RtD argument around what making and reflection taught us. Propose subsections and paragraph roles that connect material encounters to design understanding, including unresolved tensions.
+
+</details>
+
+<details>
+<summary><strong>Rewrite AI-sounding or dense prose into plain academic English</strong></summary>
+
+> Revise sections/discussion.tex into plain, direct HCI prose. Cut inflated AI/Claude phrasing (contrastive binaries, empty significance wind-ups, trailing `-ing` clauses and hollow buzzwords) and unpack stacked abstract nouns, while keeping every claim, citation key and boundary intact.
 
 </details>
 
@@ -254,7 +262,7 @@ See the [visual blueprint and conceptual tool design](research/analysis-report.m
 | [`SKILL.md`](skills/hci-academic-writing/SKILL.md) | Always: task routing and the evidence contract |
 | [`routes/*.md`](skills/hci-academic-writing/references/routes/) | The paper's main claim is quantitative, qualitative, artifact, design, conceptual, method, resource, review or hybrid |
 | [`architectures.md`](skills/hci-academic-writing/references/architectures.md) | Choosing or revising section and subsection order |
-| [`sections.md`](skills/hci-academic-writing/references/sections.md), [`paragraphs.md`](skills/hci-academic-writing/references/paragraphs.md) | Abstract, introduction, related work, discussion; paragraph and sentence flow |
+| [`sections.md`](skills/hci-academic-writing/references/sections.md), [`paragraphs.md`](skills/hci-academic-writing/references/paragraphs.md), [`prose-style.md`](skills/hci-academic-writing/references/prose-style.md) | Abstract, introduction, related work, discussion; paragraph flow; plain academic prose and anti-AI/Claude style |
 | [`contribution-catalogue.md`](skills/hci-academic-writing/references/contribution-catalogue.md), [`sociotechnical.md`](skills/hci-academic-writing/references/sociotechnical.md) | Framing or changing what the paper claims |
 | [`review-responses.md`](skills/hci-academic-writing/references/review-responses.md), [`word-budgets.md`](skills/hci-academic-writing/references/word-budgets.md) | Rebuttals and revisions; length planning and compression |
 | [`korean-drafting.md`](skills/hci-academic-writing/references/korean-drafting.md) | Korean notes or Korean requests for English text |
@@ -292,7 +300,7 @@ What the corpus analyses add, with their limits ([report](research/analysis-repo
 - **Top-level headings hide the contrasts.** Six of the 20 maps collapse to the same Opening–Literature–Method–Findings–Discussion–Conclusion spine across different families; family does not predict the top-level spine (p = 0.33). The differences that matter sit at subsection and paragraph level ([coded spines](assets/structure-spines-en.svg)).
 - **Introductions share a grammar, not an order.** The gap precedes the response in 38/38 primary-coded introductions (and >93% under a blind second AI coder across 75 shared and 125 eligible notes), while 75 introductions follow 59 orders; what varies with contribution type is whether method or findings are previewed ([introduction anatomy](assets/intro-anatomy-en.svg)).
 - **AI-to-AI coding agrees on roles, less on condensation and screening.** An independent blind AI coder matched top-level section roles at κ = 0.961 (145/150; 4 of 5 differences in RtD) and fixed flow-step roles at κ = 0.940 (101/106), versus κ = 0.668 on introduction move presence and κ = 0.574 on end-to-end flow condensation; human inter-rater validation has not been performed ([§5e](research/analysis-report.md#5e-ai-to-ai-inter-coder-reliability-cohens-κ-across-spines-flows-and-introductions)).
-- **The skill draws on 89 of 128 notes.** Artifact and qualitative notes are used least in proportion; verified-award and unverified papers are cited at the same rate ([evidence use](assets/evidence-usage-en.svg)).
+- **The skill draws on 90 of 128 notes.** Artifact and qualitative notes are used least in proportion; verified-award and unverified papers are cited at nearly the same rate ([evidence use](assets/evidence-usage-en.svg)).
 
 ## What has been tested
 
@@ -304,7 +312,7 @@ What the corpus analyses add, with their limits ([report](research/analysis-repo
 | **Selector & introduction probes (Antigravity live editing)** | On four new held-out probes testing `architectures.md` (`selector-rtd`, `selector-audit`) and `sections.md` (`intro-system`, `intro-empirical`), all 8 isolated Antigravity file edits passed `latex_audit.py` and scope checks; a blinded read-only rater preferred the skill on 4/4 cases (0–1 vs. 0–4 unsupported details; same-model-family rater caveat; [report](tests/behavior/ab-report.md#architecture-selector-and-introduction-guidance-probes--antigravity-live-run-2026-12-12)) |
 | **Codex live editing & cross-host C–F reruns** | Codex live editing remains untested (used as blinded rater on the earlier round; 5-hour subscription limits prevented Claude Code and Codex execution on probes C–F) |
 
-Details: [A/B and discovery report](tests/behavior/ab-report.md) · [file-edit checks](tests/behavior/README.md) · [semantic failure log](tests/behavior/semantic-report.md).
+Details: [A/B and discovery report](tests/behavior/ab-report.md) · [file-edit checks](tests/behavior/README.md) · [prose-style probes](tests/behavior/prose-style-probes.md) · [semantic failure log](tests/behavior/semantic-report.md).
 
 **Honest summary:** the skill does not make an agent infallible. In generative drafting, agents with and without the skill still introduced unsupported details. Read every change as the author before you submit.
 
@@ -351,7 +359,7 @@ You can write requests and notes in Korean. The agent drafts the manuscript text
 2. Repeat the with/without comparison across hosts (including Claude Code and Codex reruns of probes C–F) with more cases and a human rater.
 3. Test live file editing in Codex.
 4. Harmonize across formats and expand beyond the 12 non-pooled body/section examples before giving stronger quantitative guidance.
-5. Draw further contrasts from the 24 uncited artifact and qualitative notes.
+5. Draw further contrasts from the 23 uncited artifact and qualitative notes.
 6. Obtain human inter-rater validation for the spine, flow and introduction-move coding (currently checked only between two AI coders).
 
 The [active plan](docs/roadmap.md) tracks these gates.

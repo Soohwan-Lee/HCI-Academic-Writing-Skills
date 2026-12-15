@@ -694,3 +694,30 @@ README는 Codex가 초안한 작업 흐름 다이어그램과 함께 처음 읽�
   한국어 모드에서는 한국어 가이드를 읽는다.
 - **검증하지 않은 것:** 모든 GitHub 테마·글꼴 환경에서의 렌더링(피규어는 시스템 글꼴 대체를 씀). LaTeX 점검
   테스트의 기존 Windows 경로 구분자 단언 1건은 그대로 남아 있다(POSIX에서는 통과).
+
+## 담백한 학술 문장과 AI·Claude 말투 교정 지침 추가 — 2026-12-15
+
+- **신규 이중 언어 문체 참고 문서:** [prose-style.md](../skills/hci-academic-writing/references/prose-style.md)와
+  [prose-style.ko.md](../skills/hci-academic-writing/references/prose-style.ko.md)를 추가했다. LLM 학술 문체에 관한
+  동료 심사 코퍼스 연구(Kobak et al. *Science Advances* 2025; Liang et al. *Nature Human Behaviour* 2025;
+  Reinhart et al. *PNAS* 2025; Juzek & Ward 2025)와 실무·편집 휴리스틱(`WP:AISIGNS`, Claude 특유 "Claudespeak"
+  습관, 평이한 학술 영어 원칙, 코퍼스 부정 문체 사례 `P25`)을 명확히 구분해 정리했다. AI·Claude 기본 말투 대
+  잘 쓰인 HCI 산문 비교표, 구문 습관과 과잉 어휘 대안표, 명사화 풀어쓰기, HCI 논증 기능별 담백한 표현 모음,
+  세 가지 가상 수정 전/후 대조 예시(AI·Claude 과장체, 난해한 명사화 문체, 방어적 면책조항 나열체), 5단계
+  사전 점검을 담았으며, 기계적 금지어 목록(blacklist)으로 흐르지 않도록 경계를 유지했다.
+- **스킬 통합:** [SKILL.md](../skills/hci-academic-writing/SKILL.md) /
+  [SKILL.ko.md](../skills/hci-academic-writing/SKILL.ko.md)의 초안 작성 및 문장 다듬기 로딩 규칙,
+  [paragraphs.md](../skills/hci-academic-writing/references/paragraphs.md) / `.ko.md`,
+  [korean-drafting.md](../skills/hci-academic-writing/references/korean-drafting.md) / `.ko.md`(한→영 초안 시
+  AI식 과장 다듬기 방지)에 `prose-style` 가이드를 연결했다.
+- **문체 수정 프로브(명세 단계):** 이중 언어
+  [prose-style-probes.md](../tests/behavior/prose-style-probes.md) / `.ko.md`와 예시 누출이 없는 ACM 픽스처
+  `tests/behavior/fixture-prose-style/`(`scrub-claudespeak`, `unpack-academese`, `de-defensify-results`)를
+  추가했다. 픽스처에 대한 `latex_audit.py` 오류 `0`건을 확인했다.
+- **파생 산출물과 점검 동기화:** `evidence-usage.json`(스캔 파일 `20`개, 인용 노트 `90/128`편, 미인용 `38`편,
+  파일 인용 `191`건), `assets/evidence-usage-{en,ko}.svg`, `docs/atlas.html`을 재생성하고 `README.md`,
+  `README.ko.md`, `research/analysis-report.md`, `research/analysis-report.ko.md`의 수치를 맞췄다. 설치(`10/10`)와
+  개요 비교(`15/15`) 단위 테스트 및 재현성 `--check` 스크립트가 모두 통과한다(기존 `test_latex_audit.py`의
+  Windows 경로 구분자 1건과 `build_corpus_index.py --check`의 `.ko.md` 전환 줄 차이는 범위 밖 기존 항목으로 유지).
+- **검증하지 않은 것:** Claude Code, Codex, Antigravity에서 `prose-style-probes`를 스킬 있음/없음으로 실제
+  실행하는 A/B 점검과 사람 블라인드 문체 품질 평가는 아직 열려 있다.

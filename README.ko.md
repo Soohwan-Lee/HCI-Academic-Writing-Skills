@@ -37,13 +37,14 @@
 
 ## 그냥 AI에게 부탁하면 안 되나요?
 
-범용 모델도 매끄러운 학술 문장은 잘 씁니다. 이 스킬은 HCI 논문에서 중요한 세 가지 위험에 대한 지침을 더합니다.
+범용 모델도 매끄러운 글은 잘 쓰지만, 뻔한 구조, 그럴싸한 지어내기, 티 나는 AI·Claude 특유 말투로 흐르기 쉽습니다. 이 스킬은 HCI 논문에서 중요한 네 가지 위험에 대한 지침을 더합니다.
 
 | | 집필 시 주의할 문제 | 스킬이 에이전트에게 요구하는 것 |
 |---|---|---|
 | **구조** | 모든 논문을 습관적으로 서론 → 방법 → 결과로 구성 | **지식 기여**에 맞춰 구조를 고릅니다. 시스템, 해석적 설명, 디자인 탐구, 개념, 리뷰는 논증 방식이 다릅니다 |
 | **근거** | "결과가 제공되지 않음"을 "평가를 수행하지 않음"으로 바꾸거나, 인터뷰를 임의로 "semi-structured"로 서술(두 가지 모두 테스트에서 관찰됨) | **모르는 것은 모르는 채로** 둡니다. 자료가 뒷받침하는 만큼만 쓰고 나머지는 `% HCI-TODO[evidence]: …`로 남깁니다 |
 | **주장** | "인터뷰했다, 만들었다, 평가했다"처럼 한 일을 기여로 나열 | **독자가 새로 알게 되는 것**을 쓰고, 해석을 바꾸는 범위 조건만 함께 밝힙니다 |
+| **문장** | 장황하고 그럴싸한 AI·Claude 특유 말투(*"not merely X; it is Y"*, *"It is worth noting"*, 분사구문 의미 꼬리, 빈 유행어)나 방어적 단서 나열로 흐름 | **담백하고 쉽게 풀어쓴 학술 문장**([`prose-style.ko.md`](skills/hci-academic-writing/references/prose-style.ko.md))을 씁니다. 구체적 주체와 정확한 동사, 직접적 대조, 깔끔한 범위 한정으로 논증을 또렷하게 전달합니다 |
 
 작은 요청은 작게 처리합니다. 문단 하나를 다듬는 데 논문 전체 계획을 요구하지 않습니다.
 
@@ -138,6 +139,13 @@ my-paper/
 <summary><strong>Research-through-Design 논증 구성하기</strong></summary>
 
 > 디자인 일지와 주석을 단 결과물 이미지를 읽고, 만들고 성찰하면서 배운 것을 중심으로 RtD 논증을 구성해 주세요. 재료와의 만남이 디자인 이해로 이어지도록 하위섹션과 문단 역할을 제안하고, 해결되지 않은 긴장도 포함해 주세요.
+
+</details>
+
+<details>
+<summary><strong>AI 티 나는 문장이나 난해한 초안을 담백한 학술 영어로 다듬기</strong></summary>
+
+> sections/discussion.tex를 담백하고 읽기 쉬운 HCI 학술 영어로 고쳐 주세요. 과장된 AI·Claude 특유 표현(이분법적 부정 대구, 빈 중요성 앞머리, 분사구문 의미 꼬리, 빈 유행어)을 덜어내고 겹친 추상명사를 풀어 쓰되, 모든 주장과 인용 키, 범위 경계는 그대로 유지해 주세요.
 
 </details>
 
@@ -254,7 +262,7 @@ python3 scripts/compare_outline.py path/to/main.tex
 | [`SKILL.md`](skills/hci-academic-writing/SKILL.ko.md) | 항상: 작업 분기와 근거 규칙 |
 | [`routes/*.md`](skills/hci-academic-writing/references/routes/) | 핵심 주장이 정량, 정성, 시스템, 디자인, 개념, 방법론, 연구 자원, 리뷰, 복합 중 무엇인지에 따라 |
 | [`architectures.md`](skills/hci-academic-writing/references/architectures.ko.md) | 섹션·하위섹션 순서를 정하거나 바꿀 때 |
-| [`sections.md`](skills/hci-academic-writing/references/sections.ko.md), [`paragraphs.md`](skills/hci-academic-writing/references/paragraphs.ko.md) | 초록, 서론, 관련 연구, discussion, 문단·문장 흐름 |
+| [`sections.md`](skills/hci-academic-writing/references/sections.ko.md), [`paragraphs.md`](skills/hci-academic-writing/references/paragraphs.ko.md), [`prose-style.md`](skills/hci-academic-writing/references/prose-style.ko.md) | 초록, 서론, 관련 연구, discussion, 문단 흐름, 담백한 학술 문장과 AI·Claude 말투 교정 |
 | [`contribution-catalogue.md`](skills/hci-academic-writing/references/contribution-catalogue.ko.md), [`sociotechnical.md`](skills/hci-academic-writing/references/sociotechnical.ko.md) | 논문의 주장을 정하거나 바꿀 때 |
 | [`review-responses.md`](skills/hci-academic-writing/references/review-responses.ko.md), [`word-budgets.md`](skills/hci-academic-writing/references/word-budgets.ko.md) | 리뷰 답변과 수정, 분량 계획과 압축 |
 | [`korean-drafting.md`](skills/hci-academic-writing/references/korean-drafting.ko.md) | 한국어 노트나 한국어 요청으로 영어 원고를 쓸 때 |
@@ -292,7 +300,7 @@ python3 scripts/compare_outline.py path/to/main.tex
 - **최상위 헤딩만 보면 차이가 가려집니다.** 구조 지도 20편 중 6편은 패밀리가 달라도 똑같이 도입–문헌–방법–결과–논의–결론 골격으로 접힙니다. 패밀리로 최상위 골격을 예측할 수 없고(p = 0.33), 집필에 중요한 차이는 하위 섹션과 문단 수준에 있습니다([골격 코딩](assets/structure-spines-ko.svg)).
 - **도입부는 순서가 아니라 문법을 공유합니다.** 1차 코딩한 도입부 38/38편(블라인드 2차 AI 코더 기준 75편 및 적격 125편에서 93% 이상)에서 공백이 응답보다 먼저 오지만, 75편의 순서는 59가지입니다. 기여 유형에 따라 달라지는 것은 방법이나 결과를 미리 보여 주느냐입니다([도입부 해부도](assets/intro-anatomy-ko.svg)).
 - **AI 간 2차 코딩은 섹션 역할에서는 높고, 편집 요약·노트 선별에서는 낮습니다.** 원본만 본 독립 AI 코더와의 일치도는 최상위 섹션 역할 κ = 0.961(145/150; 불일치 5건 중 4건이 RtD), 고정 흐름 단계 역할 κ = 0.940(101/106), 도입부 Move 존재 κ = 0.668, 독립 4–6단계 흐름 요약 역할 포함 κ = 0.574였습니다. 사람 코더 검증은 아직 수행하지 않았습니다([§5e](research/analysis-report.ko.md#5e-골격-흐름-서론에-대한-ai-간-코더-간-신뢰도cohens-κ)).
-- **스킬은 128편 중 89편을 인용합니다.** 아티팩트와 질적 연구 노트의 활용 비율이 가장 낮고, 수상이 확인된 논문과 미확인 논문의 인용 비율은 같습니다([근거 활용](assets/evidence-usage-ko.svg)).
+- **스킬은 128편 중 90편을 인용합니다.** 아티팩트와 질적 연구 노트의 활용 비율이 가장 낮고, 수상이 확인된 논문과 미확인 논문의 인용 비율은 거의 같습니다([근거 활용](assets/evidence-usage-ko.svg)).
 
 ## 어디까지 검증했나요?
 
@@ -304,7 +312,7 @@ python3 scripts/compare_outline.py path/to/main.tex
 | **빠른 구조 선택표·도입부 지침 점검 (Antigravity 실제 편집)** | `architectures.md`(`selector-rtd`, `selector-audit`)와 `sections.md`(`intro-system`, `intro-empirical`)를 검증하는 신규 홀드아웃 과제 4개(격리 실행 8건) 모두 `latex_audit.py` 오류 0건·범위 보존 통과. 블라인드 채점자가 4/4건 모두 스킬 출력을 선호(근거 없는 세부사항 0–1개 vs 0–4개. 동일 모델군 채점 한계 명시; [보고서](tests/behavior/ab-report.ko.md#구조-선택표와-서론-가이드-프로브--antigravity-실제-실행-2026-12-12)) |
 | **Codex 실제 편집 및 C–F 교차 호스트 재실행** | Codex 실제 편집은 아직 미검증(이전 라운드 블라인드 채점자로만 사용. 이번 C–F 실행 시점에는 Claude Code·Codex 모두 5시간 구독 한도에 걸려 유료 API 폴백 없이 미실행) |
 
-자세한 내용: [A/B·자동 발견 보고서](tests/behavior/ab-report.ko.md) · [파일 편집 점검](tests/behavior/README.ko.md) · [의미 실패 기록](tests/behavior/semantic-report.ko.md)
+자세한 내용: [A/B·자동 발견 보고서](tests/behavior/ab-report.ko.md) · [파일 편집 점검](tests/behavior/README.ko.md) · [문체 수정 프로브](tests/behavior/prose-style-probes.ko.md) · [의미 실패 기록](tests/behavior/semantic-report.ko.md)
 
 **솔직한 요약:** 스킬이 에이전트를 완벽하게 만들지는 않습니다. 생성형 초안 작성에서는 스킬 유무와 관계없이 근거 없는 세부사항이 나타났습니다. 제출 전에 모든 변경을 저자로서 직접 읽어 보세요.
 
@@ -351,7 +359,7 @@ CHI, CSCW, UIST, DIS, IUI 논문에서 나온 지침과 사례로, 시스템, �
 2. 호스트 간(Claude Code·Codex의 C–F 재실행 포함) 더 많은 과제와 사람 채점자로 스킬 있음/없음 비교를 반복합니다.
 3. Codex에서 실제 파일 편집을 검증합니다.
 4. 현재 비통합 본문·섹션 예시 12편을 넘어 형식 간 비교 가능 측정을 보강한 뒤 정량 지침을 강화합니다.
-5. 아직 인용하지 않은 아티팩트·질적 연구 노트 24편에서 대조 사례를 더 끌어옵니다.
+5. 아직 인용하지 않은 아티팩트·질적 연구 노트 23편에서 대조 사례를 더 끌어옵니다.
 6. 구조 골격·흐름·도입부 Move 코딩에 대해 사람 코더 간 일치도 검증을 수행합니다(현재는 두 AI 코더 간 일치도만 점검).
 
 진행 기준은 [현재 계획](docs/roadmap.ko.md)에 기록합니다.

@@ -1278,7 +1278,7 @@ h1 {
         intro: "Coded intros (75)",
         measured: "Body-measured (12)",
         award: "Verified award (42)",
-        uncited: "Uncited in skill (39)"
+        uncited: "Uncited in skill (38)"
       },
       tabs: {
         guides: "Contribution Guides",
@@ -1355,7 +1355,7 @@ h1 {
         intro: "도입부 코딩 (75)",
         measured: "본문 분량 계측 (12)",
         award: "수상 확인 (42)",
-        uncited: "스킬 미인용 노트 (39)"
+        uncited: "스킬 미인용 노트 (38)"
       },
       tabs: {
         guides: "기여별 가이드",
