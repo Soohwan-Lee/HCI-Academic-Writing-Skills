@@ -12,6 +12,8 @@ manuscript prose. It targets two opposite failures: **verbose, plausible-soundin
 AI/LLM prose** (including habits especially common in Claude outputs) and **overly
 dense or defensive academese**.
 
+![Plain academic prose versus AI/Claude default style: five recurring patterns to catch, direct academic rewrites, and a five-step pre-delivery prose check](figures/prose-craft-en.svg)
+
 ## Evidence vs. editorial craft
 
 Keep empirical findings distinct from editorial heuristics:

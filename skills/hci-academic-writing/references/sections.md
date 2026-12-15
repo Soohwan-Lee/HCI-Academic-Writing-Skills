@@ -12,6 +12,8 @@ For contribution-dependent hierarchies and complete local planning, use
 [architecture choices](architectures.md). The headings below describe common
 argumentative jobs; they are not a mandatory manuscript table of contents.
 
+![What belongs in each section and what to leave out: abstract, introduction, related work, method or system, findings or evaluation, and discussion and limitations](figures/section-essentials-en.svg)
+
 ## Abstract: compressed contribution, with its warrant
 
 A practical default is problem or phenomenon → unresolved issue → approach and

@@ -8,6 +8,8 @@ Do not substitute an Introduction/Methods/Results list for an argument plan. Rea
 the relevant contribution route as well; these alternatives are conditional aids,
 not venue templates or an exhaustive taxonomy.
 
+![How sections shift across eight HCI contributions: opening, related work, core development, evidence and discussion, with common structural departures](figures/section-matrix-en.svg)
+
 ## Choose the spine from dependencies
 
 Ask what must become intelligible first: a practice/problem, a new capability,
