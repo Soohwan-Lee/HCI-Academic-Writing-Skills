@@ -1,143 +1,106 @@
-"""Build bilingual session workflow SVGs with Python 3.9+ standard library."""
-from html import escape
+"""Build the session-workflow SVGs (desktop + mobile, every locale). Python 3.9+, stdlib only."""
+from __future__ import annotations
+
 from pathlib import Path
-from unicodedata import east_asian_width
+import sys
 import xml.etree.ElementTree as ET
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from design import (INK, MUTED, TEXT, LINE, SURFACE, arrow, badge, card, document,  # noqa: E402
+                    gradient, header, icon, marker, t, tblock, text_width, wrap)
+
 ROOT = Path(__file__).resolve().parents[2]
-FONT_STACK = (
-    "-apple-system,BlinkMacSystemFont,Segoe UI,Arial,"
-    "Apple SD Gothic Neo,Malgun Gothic,sans-serif"
-)
-PAPER, TEAL, GREY, VERMILION = "#f7f5ef", "#173f3c", "#65736d", "#b75b3e"
+
+# step colour, icon; text per locale
+STEPS = (("#64748b", "user"), ("#4f46e5", "bot"), ("#0d9488", "edit"), ("#d97706", "search"), ("#db2777", "check"))
 SPEC = {
     "en": {
-        "kicker": "HOW A SESSION WORKS",
+        "eyebrow": "HOW A SESSION WORKS",
         "title": "Your evidence in, a reviewed .tex edit out",
         "steps": (
-            ("You supply", "notes, draft, scope"),
-            ("Agent + skill", "routes by contribution"),
-            ("Edits .tex", "unknowns stay %\u00a0HCI-TODO"),
-            ("Check", "latex_audit.py --todos"),
-            ("You review", "every claim, as author"),
+            ("You supply", "notes, draft, scope", "AUTHOR"),
+            ("Agent + skill", "routes by contribution, loads only the guides it needs", "AGENT"),
+            ("Edits .tex", "unknown facts stay as % HCI-TODO", "AGENT"),
+            ("Check", "latex_audit.py --todos lists what remains", "SCRIPT"),
+            ("You review", "every claim, as the author", "AUTHOR"),
         ),
     },
     "ko": {
-        "kicker": "작업 흐름",
+        "eyebrow": "작업 흐름",
         "title": "근거를 넣으면, 검토할 수 있는 .tex 수정이 나옵니다",
         "steps": (
-            ("내가 제공", "연구 노트·초안·작업 범위"),
-            ("에이전트 + 스킬", "기여 유형에 맞는 지침"),
-            (".tex 수정", "모르는 사실은 %\u00a0HCI-TODO"),
-            ("점검", "latex_audit.py --todos"),
-            ("저자 검토", "모든 주장을 직접 확인"),
+            ("저자가 제공", "연구 노트·초안·작업 범위", "저자"),
+            ("에이전트 + 스킬", "기여 유형을 판단하고 필요한 가이드만 불러옴", "에이전트"),
+            (".tex 수정", "모르는 사실은 % HCI-TODO로 남김", "에이전트"),
+            ("점검", "latex_audit.py --todos로 남은 항목 확인", "스크립트"),
+            ("저자 검토", "모든 주장을 저자가 직접 확인", "저자"),
         ),
     },
 }
 
 
-def estimated_width(value: str, size: float, spacing: float = 0) -> float:
-    """Allow 1em for Korean/wide glyphs and 0.6em for Latin glyphs."""
-    return sum(1.0 if east_asian_width(c) in "WF" else 0.6 for c in value) * size + max(0, len(value) - 1) * spacing
-
-
-def text(value: str, x: float, y: float, width: float, size: float,
-         color: str = TEAL, weight: int = 400, spacing: float = 0) -> str:
-    # Reserve a little extra room beyond the requested glyph estimate.
-    available = width - 2
-    while estimated_width(value, size, spacing) > available:
-        size = round(size - 0.1, 1)
-        if size <= 0:
-            raise ValueError("Text cannot fit its allocated width")
-    return (
-        f'<text x="{x}" y="{y}" font-size="{size}" font-weight="{weight}" '
-        f'letter-spacing="{spacing}" fill="{color}">{escape(value)}</text>'
-    )
-
-
-def wrap(value: str, width: float, size: float) -> list[str]:
-    lines: list[str] = []
-    for word in value.split(" "):  # keep non-breaking spaces together
-        candidate = f"{lines[-1]} {word}" if lines else word
-        if lines and estimated_width(candidate, size) <= width - 2:
-            lines[-1] = candidate
-        else:
-            lines.append(word)
-    return lines
-
-
-def build(cfg: dict, mobile: bool) -> str:
-    width, height = (390, 706) if mobile else (1000, 260)
-    margin = 20 if mobile else 28
-    title_lines = wrap(cfg["title"], width - 2 * margin, 22) if mobile else [cfg["title"]]
-    desc = " → ".join(f"{i + 1}. {label}: {caption}" for i, (label, caption) in enumerate(cfg["steps"]))
-    out = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" '
-        f'viewBox="0 0 {width} {height}" role="img" aria-labelledby="title desc">',
-        f'<title id="title">{escape(cfg["title"])}</title>',
-        f'<desc id="desc">{escape(desc)}</desc>',
-        '<defs><pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse">'
-        '<circle cx="1" cy="1" r="0.65" fill="#dfd9cd"/></pattern></defs>',
-        f'<rect x="0.75" y="0.75" width="{width - 1.5}" height="{height - 1.5}" '
-        f'rx="20" fill="{PAPER}" stroke="#dedad0" stroke-width="1.5"/>',
-        f'<rect x="1.5" y="1.5" width="{width - 3}" height="{height - 3}" '
-        'rx="19" fill="url(#dots)"/>',
-        f'<g font-family="{FONT_STACK}">',
-        text(cfg["kicker"], margin, 34, width - 2 * margin, 11, GREY, 700, 1.8),
-    ]
-    for i, line in enumerate(title_lines):
-        out.append(text(line, margin, 66 + 28 * i, width - 2 * margin, 22 if mobile else 25, weight=700))
-
-    card_w, card_h, gap = (350, 92, 22) if mobile else (176, 132, 16)
-    start_y = 138 if mobile else 100
-    assert 66 + 28 * (len(title_lines) - 1) + 12 < start_y
-    for i, (label, caption) in enumerate(cfg["steps"]):
-        x = margin if mobile else margin + i * (card_w + gap)
-        y = start_y + i * (card_h + gap) if mobile else start_y
-        accent = VERMILION if i == 4 else TEAL
-        if i:
-            if mobile:
-                cx = x + card_w / 2
-                out.append(f'<path d="M{cx} {y - gap} V{y - 5}" stroke="{accent}" stroke-width="1.8"/>')
-                points = f"{cx},{y} {cx - 4},{y - 7} {cx + 4},{y - 7}"
-            else:
-                cy = y + card_h / 2
-                out.append(f'<path d="M{x - gap} {cy} H{x - 5}" stroke="{accent}" stroke-width="1.8"/>')
-                points = f"{x},{cy} {x - 6},{cy - 4} {x - 6},{cy + 4}"
-            out.append(f'<polygon points="{points}" fill="{accent}"/>')
-        out += [
-            f'<g transform="translate({x},{y})">',
-            f'<rect width="{card_w}" height="{card_h}" rx="10" fill="#ffffff" '
-            f'stroke="{VERMILION if i == 4 else "#dcd9cf"}" stroke-width="{2 if i == 4 else 1}"/>',
-            f'<rect x="14" y="16" width="30" height="24" rx="6" fill="{accent}"/>',
-            text(f"0{i + 1}", 21, 32, 19, 11.5, "#ffffff", 700),
-        ]
-        if mobile:
-            out.append(text(label, 56, 34, card_w - 70, 19, accent, 700))
-            out.append(text(caption, 14, 69, card_w - 28, 14, GREY))
-        else:
-            out.append(text(label, 14, 72, card_w - 28, 18, accent, 700))
-            # Wrap at a readable size; the README scales this 1000px SVG down.
-            lines = wrap(caption, card_w - 28, 14)
+def build(cfg: dict, lang: str, mobile: bool) -> str:
+    W = 400 if mobile else 1120
+    m = 24 if mobile else 36
+    head, y = header(m, m, W - 2 * m, cfg["eyebrow"], cfg["title"], title_size=22 if mobile else 26)
+    body = [head]
+    steps = cfg["steps"]
+    defs = gradient("flow", [(0, STEPS[0][0]), (0.5, STEPS[2][0]), (1, STEPS[4][0])])
+    defs += "".join(marker(f"a{i}", c) for i, (c, _) in enumerate(STEPS))
+    if not mobile:
+        top = y + 34
+        gap = 18
+        cw = (W - 2 * m - gap * 4) / 5
+        # rail behind the badges
+        body.append(f'<rect x="{m + cw / 2:.1f}" y="{top + 21:.1f}" width="{W - 2 * m - cw:.1f}" height="3" rx="1.5" fill="url(#flow)" opacity="0.35"/>')
+        ch = 150
+        for i, ((color, ic), (label, caption, actor)) in enumerate(zip(STEPS, steps)):
+            x = m + i * (cw + gap)
+            cy = top + 22
+            body.append(badge(x + cw / 2, cy, f"{i + 1}", color, 17, 14))
+            cardy = top + 58
+            last = i == 4
+            body.append(card(x, cardy, cw, ch, stroke=color if last else LINE, sw=1.6 if last else 1))
+            body.append(f'<rect x="{x + 16:.1f}" y="{cardy + 18:.1f}" width="30" height="30" rx="9" fill="{color}" fill-opacity="0.1"/>')
+            body.append(icon(ic, x + 23, cardy + 25, color))
+            body.append(t(x + cw - 16, cardy + 37, actor, 10.5, color, 700, "end", 1.0))
+            body.append(t(x + 16, cardy + 80, label, 18, INK, 720))
+            lines = wrap(caption, cw - 32, 13.5)
+            assert len(lines) <= 3, caption
+            svg, _ = tblock(x + 16, cardy + 106, lines, 13.5, fill=MUTED)
+            body.append(svg)
+            if i < 4:
+                body.append(arrow(x + cw + 3, cardy + ch / 2, x + cw + gap - 3, cardy + ch / 2, color, 2, f"a{i}"))
+        H = top + 58 + ch + m
+    else:
+        y += 22
+        ch = 92
+        gap = 22
+        for i, ((color, ic), (label, caption, actor)) in enumerate(zip(STEPS, steps)):
+            last = i == 4
+            body.append(card(m, y, W - 2 * m, ch, stroke=color if last else LINE, sw=1.6 if last else 1))
+            body.append(badge(m + 30, y + ch / 2, f"{i + 1}", color, 14, 13))
+            body.append(t(m + 62, y + 34, label, 17, INK, 720))
+            body.append(t(W - m - 16, y + 32, actor, 10, color, 700, "end", 1.0))
+            lines = wrap(caption, W - 2 * m - 80, 13)
             assert len(lines) <= 2, caption
-            for j, line in enumerate(lines):
-                out.append(text(line, 14, 100 + 18 * j, card_w - 28, 14, GREY))
-        out.append("</g>")
-        assert x + card_w <= width - margin
-        assert y + card_h <= height - 20
-    out.append("</g></svg>")
-    return "\n".join(out) + "\n"
+            svg, _ = tblock(m + 62, y + 57, lines, 13, fill=MUTED)
+            body.append(svg)
+            if i < 4:
+                body.append(arrow(m + 30, y + ch + 3, m + 30, y + ch + gap - 3, color, 2, f"a{i}"))
+            y += ch + gap
+        H = y - gap + m
+    desc = " → ".join(f"{i + 1}. {a}: {b}" for i, (a, b, _) in enumerate(steps))
+    return document(W, H, cfg["title"], desc, "".join(body), lang, defs)
 
 
 def main() -> None:
     for lang, cfg in SPEC.items():
         for mobile in (False, True):
-            suffix = "-mobile" if mobile else ""
-            path = ROOT / f"assets/workflow-{lang}{suffix}.svg"
-            svg = build(cfg, mobile)
+            path = ROOT / f"assets/workflow-{lang}{'-mobile' if mobile else ''}.svg"
+            svg = build(cfg, lang, mobile)
             ET.fromstring(svg)
-            path.write_text(svg, encoding="utf-8")
-            ET.parse(path)
+            path.write_text(svg, encoding="utf-8", newline="\n")
             print(path.relative_to(ROOT))
 
 
