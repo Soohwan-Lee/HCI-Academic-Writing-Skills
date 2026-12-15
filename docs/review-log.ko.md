@@ -721,3 +721,22 @@ README는 Codex가 초안한 작업 흐름 다이어그램과 함께 처음 읽�
   Windows 경로 구분자 1건과 `build_corpus_index.py --check`의 `.ko.md` 전환 줄 차이는 범위 밖 기존 항목으로 유지).
 - **검증하지 않은 것:** Claude Code, Codex, Antigravity에서 `prose-style-probes`를 스킬 있음/없음으로 실제
   실행하는 A/B 점검과 사람 블라인드 문체 품질 평가는 아직 열려 있다.
+
+## 한국어 피규어 번역 개선 및 횡단 가이드 피규어 3종 추가 — 2026-12-15
+
+- **한국어 피규어 번역 다듬기:** 기여별 가이드 피규어 38개(`build_route_figures.py`,
+  `route_figures/*.json`)와 `build_analysis_visuals.py`(`paper-structuring-flow-ko.svg`의 오기
+  `"생태 · 설계 근거"` 수정 및 `논증 흐름`, `주장–근거 대응표`, `핵심 원칙`, `논거` 용어 통일),
+  `build_intro_anatomy.py`, `build_workflow_diagram.py`, `build_readme_diagrams.py`, `flows.json`의
+  한국어 문구를 직역투에서 자연스러운 학술 한국어로 다듬었다. 영어 피규어는 바이트 단위로 동일하게 유지했다.
+- **신규 횡단 가이드 피규어(`design.py` 기반):** [build_guide_figures.py](../scripts/assets/build_guide_figures.py)
+  (`--check`)를 추가해 `skills/hci-academic-writing/references/figures/`에 6개 SVG를 생성했다:
+  `section-matrix-{en,ko}.svg`(기여 유형 × 섹션 구성 지도), `section-essentials-{en,ko}.svg`(섹션별
+  핵심 구성 요소와 피해야 할 습관), `prose-craft-{en,ko}.svg`(담백한 학술 문장 대 AI·Claude 기본 말투
+  및 5단계 점검). 이를 `architectures.{md,ko.md}`, `sections.{md,ko.md}`, `prose-style.{md,ko.md}`,
+  `README.{md,ko.md}`, `assets/README.{md,ko.md}`에 삽입하고 9개 `routes/*.ko.md`의 한국어 대체 텍스트를
+  통일했다.
+- **시각·자동 검증:** 신규 SVG 6개와 주요 개편 한국어 피규어를 헤드리스 Chrome(`--headless=new`)에서
+  원래 viewBox 크기의 PNG로 렌더링해 육안 검수하고, 열 헤더 대비·행별 질문 상자 높이 정렬·줄바꿈을
+  조정했다. `docs/atlas.html`을 재생성했으며, 단위 테스트(`tests/install` 10/10, `tests/outline-compare`
+  15/15), 로컬 링크 점검, 모든 `--check` 스크립트가 통과한다.

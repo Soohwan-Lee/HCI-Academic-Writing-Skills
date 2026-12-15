@@ -851,3 +851,25 @@ motif regexes and the log-odds stoplist still need a label/topic ablation before
   `build_corpus_index.py --check` remain unchanged and outside scope).
 - **Not verified:** Live paired with/without-skill runs of `prose-style-probes` on Claude Code,
   Codex or Antigravity, and human blind evaluation of prose quality remain open.
+
+## Korean figure translation polish and cross-cutting guide figures — 2026-12-15
+
+- **Natural Korean figure translations:** Audited and refined Korean labels across all 38 route
+  figures (`build_route_figures.py`, `route_figures/*.json`), `build_analysis_visuals.py` (fixing
+  a garbled `"생태 · 설계 근거"` label in `paper-structuring-flow-ko.svg` and aligning terms such
+  as `논증 흐름`, `주장–근거 대응표`, `핵심 원칙`, `논거`), `build_intro_anatomy.py`,
+  `build_workflow_diagram.py`, `build_readme_diagrams.py`, and `flows.json`. English figures
+  remained byte-identical.
+- **New cross-cutting guide figures (`design.py`):** Added
+  [build_guide_figures.py](../scripts/assets/build_guide_figures.py) (`--check`) generating six
+  self-contained SVGs in `skills/hci-academic-writing/references/figures/`:
+  `section-matrix-{en,ko}.svg` (contribution × section map), `section-essentials-{en,ko}.svg`
+  (what belongs in each section and traps to avoid), and `prose-craft-{en,ko}.svg` (plain
+  academic prose vs. AI/Claude default style + five-step prose pass). Embedded them into
+  `architectures.{md,ko.md}`, `sections.{md,ko.md}`, `prose-style.{md,ko.md}`, `README.{md,ko.md}`
+  and `assets/README.{md,ko.md}`, and harmonized Korean alt text across all nine `routes/*.ko.md`.
+- **Visual and automated verification:** Rendered all six new SVGs plus representative refreshed
+  Korean figures to native-viewBox PNGs in headless Chrome (`--headless=new`) and inspected them
+  visually, refining column header contrast, row-aligned question boxes, and non-breaking spaces.
+  Rebuilt `docs/atlas.html`; all unit tests (`tests/install` 10/10, `tests/outline-compare` 15/15),
+  local link checks, and `--check` scripts pass.

@@ -21,9 +21,10 @@
   <a href="README.md">English</a> ·
   <a href="#빠른-시작">빠른 시작</a> ·
   <a href="#기여-유형별-가이드">기여별 가이드</a> ·
+  <a href="#기여별로-달라지는-섹션-구성과-섹션별-핵심-요소">섹션 구성</a> ·
+  <a href="#ai와-claude-말투-없는-담백한-학술-문장">문장 스타일</a> ·
   <a href="#이렇게-요청하세요">요청 예시</a> ·
   <a href="#어디까지-검증했나요">검증</a> ·
-  <a href="#저장소-구조">저장소 구조</a> ·
   <a href="docs/atlas.html">인터랙티브 아틀라스</a>
 </p>
 
@@ -202,11 +203,11 @@ sections/evaluation.tex:17 [hci_todo] [evidence] state whether cross-day recogni
   <a href="skills/hci-academic-writing/references/contribution-catalogue.ko.md"><img src="skills/hci-academic-writing/references/figures/route-chooser-ko.svg" width="1000" alt="기여 경로 선택도: 독자에게 무엇이 새로 가능해지고, 알려지고, 쓸 수 있게 되는지 묻고, 아티팩트·정량·정성·디자인·개념·방법론·자원·리뷰·복합 기여 중 하나의 가이드를 엽니다. 각 타일에는 대표 논증 흐름과 예시 구조 지도가 있습니다."></a>
 </p>
 
-모든 가이드는 **논증 아크**(독자가 거쳐 가는 섹션과 각 섹션이 답해야 할 질문)로 시작하고, **주장–근거 대장**(근거 종류마다 뒷받침할 수 있는 주장과 피해야 할 함정)을 담고 있습니다. 예를 들어 아티팩트 가이드는 다음과 같습니다.
+모든 가이드는 **논증 흐름**(독자가 거쳐 가는 섹션과 각 섹션이 답해야 할 질문)으로 시작하고, **주장–근거 대응표**(근거 종류마다 뒷받침할 수 있는 주장과 피해야 할 과잉 주장)를 담고 있습니다. 예를 들어 아티팩트 가이드는 다음과 같습니다.
 
 <p align="center">
-  <a href="skills/hci-academic-writing/references/routes/artifact.ko.md"><img src="skills/hci-academic-writing/references/figures/artifact-arc-ko.svg" width="49%" alt="아티팩트 논증 아크: 결과가 따르는 한계, 기능 차원으로 위치 잡기, 개념과 사용 흐름, 메커니즘과 구현, 주장한 속성별 평가, 트레이드오프와 작동 범위."></a>
-  <a href="skills/hci-academic-writing/references/routes/artifact.ko.md"><img src="skills/hci-academic-writing/references/figures/artifact-ledger-ko.svg" width="49%" alt="아티팩트 주장–근거 대장: 구현은 실현 가능성, 벤치마크는 기술 성능, 사용자 비교는 과업 결과, 배포는 맥락 속 사용, 시연은 표현 범위를 뒷받침하며, 각각 흔한 과잉 주장이 있습니다."></a>
+  <a href="skills/hci-academic-writing/references/routes/artifact.ko.md"><img src="skills/hci-academic-writing/references/figures/artifact-arc-ko.svg" width="49%" alt="아티팩트 논증 흐름: 해결할 핵심 한계, 기능 기준 비교, 개념과 사용 흐름, 메커니즘과 구현, 주장한 속성별 평가, 트레이드오프와 범위."></a>
+  <a href="skills/hci-academic-writing/references/routes/artifact.ko.md"><img src="skills/hci-academic-writing/references/figures/artifact-ledger-ko.svg" width="49%" alt="아티팩트 주장–근거 대응표: 구현은 실현 가능성, 벤치마크는 기술 성능, 사용자 비교는 과업 결과, 현장 배포는 맥락 속 사용, 시연은 표현 범위를 뒷받침하며, 각각 흔한 과잉 주장이 있습니다."></a>
 </p>
 
 | 기여 유형 및 개별 가이드 | 가능한 논증 전개 | 대표 구조 지도 |
@@ -222,6 +223,20 @@ sections/evaluation.tex:17 [hci_todo] [evidence] state whether cross-day recogni
 | [**복합 기여 (Hybrid)**](skills/hci-academic-writing/references/routes/hybrids.ko.md) | 결합 기여 계약 → 단계 간 의존성 → 통합 전개 구조 → 주장별 분리 검증 | [`S03`](research/structure-maps/S03-chart4blind.ko.md), [`S06`](research/structure-maps/S06-digital-legacy.ko.md), [`S10`](research/structure-maps/S10-uicrit.ko.md), [`S12`](research/structure-maps/S12-social-transparency.ko.md) |
 
 학회별 필수 템플릿이 아니라 선택지입니다. 각 구조가 언제 유용한지(집필 전 선택적 Mermaid·화살표 의존성 도식 포함)는 [빠른 구조 선택표 (`architectures.md`)](skills/hci-academic-writing/references/architectures.ko.md)에서, 참여적 변화·비판·재현 연구·경계 사례는 [기여 카탈로그 (`contribution-catalogue.md`)](skills/hci-academic-writing/references/contribution-catalogue.ko.md)에서 확인할 수 있습니다.
+
+### 기여별로 달라지는 섹션 구성과 섹션별 핵심 요소
+
+같은 학회라도 핵심 기여에 따라 섹션 구성이 크게 달라집니다. 개념 논문은 독립 방법 섹션을 생략할 수 있고, 디자인·RtD 논문은 제작과 현장 경험을 교차 전개하며, 시스템 논문은 관련 연구를 뒤로 미루기도 합니다([원고 아키텍처 가이드](skills/hci-academic-writing/references/architectures.ko.md)).
+
+<p align="center">
+  <a href="skills/hci-academic-writing/references/architectures.ko.md"><img src="skills/hci-academic-writing/references/figures/section-matrix-ko.svg" width="1000" alt="기여 유형별 섹션 구성 지도: 8개 HCI 기여 유형에 따라 도입, 관련 연구, 핵심 전개, 근거·평가, 논의가 어떻게 달라지고 합쳐지거나 생략되는지 비교한 그림."></a>
+</p>
+
+각 섹션 본문을 쓰기 전에는 독자가 품는 질문, 꼭 담아야 할 핵심 요소, 그리고 가장 자주 논증을 약화시키는 습관을 함께 점검하세요([섹션별 논증 가이드](skills/hci-academic-writing/references/sections.ko.md)).
+
+<p align="center">
+  <a href="skills/hci-academic-writing/references/sections.ko.md"><img src="skills/hci-academic-writing/references/figures/section-essentials-ko.svg" width="1000" alt="섹션별 핵심 구성 요소: 초록, 서론, 관련 연구, 방법·시스템·과정, 결과·평가, 논의·한계마다 독자의 질문, 꼭 넣을 내용, 피해야 할 습관을 정리한 그림."></a>
+</p>
 
 구조 지도 20편 전체를 구조 패밀리별로 묶어 보면, 같은 기여 유형 안에서도 논증 경로가 어떻게 다른지 보입니다([구조 지도](research/structure-maps/README.ko.md). 각 지도 첫머리에도 흐름 도식이 있습니다).
 
@@ -269,6 +284,14 @@ python3 scripts/compare_outline.py path/to/main.tex
 | [`latex-workflow.md`](skills/hci-academic-writing/references/latex-workflow.ko.md), [`scripts/latex_audit.py`](skills/hci-academic-writing/scripts/latex_audit.py) | 파일 수정 전후 |
 
 </details>
+
+### AI와 Claude 말투 없는 담백한 학술 문장
+
+매끄러워 보이는 AI 초안도 과장된 어휘, Claude 특유의 구문 습관(*"not merely X; it is Y"*, *"It is worth noting"*, *"The takeaway:"*, 분사구문 `-ing` 의미 꼬리), 겹겹이 쌓인 추상명사가 반복되면 심사자의 신뢰를 떨어뜨립니다. [`prose-style.ko.md`](skills/hci-academic-writing/references/prose-style.ko.md)는 LLM 학술 문체 연구와 평이한 학술 영어 원칙을 바탕으로, 기계적 금지어 목록 없이 문장을 담백하게 다듬는 기준과 예시를 정리합니다.
+
+<p align="center">
+  <a href="skills/hci-academic-writing/references/prose-style.ko.md"><img src="skills/hci-academic-writing/references/figures/prose-craft-ko.svg" width="1000" alt="담백한 학술 문장 대 AI·Claude 기본 말투: 피해야 할 5가지 문체 패턴, 담백한 학술 문장 대안, 제출 전 5단계 문체 점검."></a>
+</p>
 
 ## 어떤 분석을 바탕으로 만들었나요?
 
@@ -397,6 +420,8 @@ python3 scripts/analyze_corpus_nlp.py --check research/measurements/nlp-analysis
 python3 scripts/analyze_structure_spines.py --check research/measurements/structure-spines.json
 python3 scripts/analyze_evidence_usage.py --check research/measurements/evidence-usage.json
 python3 scripts/assets/build_analysis_visuals.py --check
+python3 scripts/assets/build_route_figures.py --check
+python3 scripts/assets/build_guide_figures.py --check
 python3 scripts/analyze_intro_moves.py --check research/measurements/intro-moves.json
 python3 scripts/assets/build_flow_atlas.py --check
 python3 scripts/assets/build_intro_anatomy.py --check

@@ -48,8 +48,11 @@
 | `workflow` (+ `-mobile`) | 한 세션의 흐름: 자료 제공 → 에이전트와 스킬이 기여 유형 판단 → `% HCI-TODO`를 남기며 `.tex` 수정 → `latex_audit.py --todos` → 저자 검토 | `build_workflow_diagram.py` |
 | `writing-levels` (+ `-mobile`) | 기여를 방법·주제·학회·형식과 분리한 뒤 섹션·하위섹션·문단·문장을 함께 설계 | `build_readme_diagrams.py` |
 | `skills/…/references/figures/route-chooser` | 독자에게 무엇이 새로운지에서 출발해 9개 기여별 가이드 중 하나를 고르는 선택도 | `build_route_figures.py` |
-| `skills/…/references/figures/<route>-arc` | 가이드별 논증 아크: 작업용 기여 계약, 독자의 질문과 채울 내용을 담은 4–6단계, 아크 변형, 주의 사항 | `build_route_figures.py` |
-| `skills/…/references/figures/<route>-ledger` | 가이드별 주장–근거 대장: 근거 유형 → 뒷받침할 수 있는 주장 → 피해야 할 함정, 그리고 경험칙 | `build_route_figures.py` |
+| `skills/…/references/figures/<route>-arc` | 가이드별 논증 흐름: 핵심 기여 문장, 독자의 질문과 채울 내용을 담은 4–6단계, 구조 변형 예시, 주의 사항 | `build_route_figures.py` |
+| `skills/…/references/figures/<route>-ledger` | 가이드별 주장–근거 대응표: 확보한 근거 → 뒷받침할 수 있는 주장 → 피해야 할 과잉 주장, 핵심 원칙 | `build_route_figures.py` |
+| `skills/…/references/figures/section-matrix` | 기여 유형 × 섹션 구성 지도: 8개 HCI 기여 유형별로 도입, 관련 연구, 핵심 전개, 근거·평가, 논의가 어떻게 달라지는지 비교 | `build_guide_figures.py` |
+| `skills/…/references/figures/section-essentials` | 섹션별 핵심 구성 요소: 초록부터 논의까지 각 섹션의 독자 질문, 꼭 넣을 내용, 피해야 할 습관 | `build_guide_figures.py` |
+| `skills/…/references/figures/prose-craft` | 담백한 학술 문장 대 AI·Claude 기본 말투: 피해야 할 5가지 패턴, 직접적 학술 표현 대안, 5단계 문체 점검 | `build_guide_figures.py` |
 | `contribution-flows` | `S01–S20` 각 지도의 논증 경로를 역할 색 4–6단계로 압축해 구조 패밀리별로 묶은 그림(`research/structure-maps/flows.json`; 각 지도의 Mermaid 블록도 생성) | `build_flow_atlas.py` |
 | `intro-anatomy` | 분석 노트 75편의 서론 무브 순서: 평균 위치에 따른 전이, 기여 그룹별 빈도와 순열 검정 표시, 코딩된 서론 5편(`research/measurements/intro-moves.json`) | `build_intro_anatomy.py` |
 | `corpus-landscape` | 128편의 기여 경로 × 학회 구성, 11개 패밀리의 `S01–S20` 커버리지, 주요 가드레일 모티프 | `build_analysis_visuals.py` |
@@ -73,6 +76,7 @@
 python3 scripts/assets/build_workflow_diagram.py
 python3 scripts/assets/build_readme_diagrams.py
 python3 scripts/assets/build_route_figures.py      # --check로 최신 여부 확인
+python3 scripts/assets/build_guide_figures.py      # --check로 최신 여부 확인
 python3 scripts/assets/build_flow_atlas.py         # --check로 최신 여부 확인
 python3 scripts/assets/build_intro_anatomy.py      # --check로 최신 여부 확인
 python3 scripts/assets/build_analysis_visuals.py   # --check로 최신 여부 확인

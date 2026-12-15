@@ -52,6 +52,9 @@ Each SVG carries a localized `<title>` and `<desc>`; README images also have alt
 | `skills/…/references/figures/route-chooser` | Start from what becomes new for readers, then open one of nine contribution guides | `build_route_figures.py` |
 | `skills/…/references/figures/<route>-arc` | Argument arc for each guide: working contract, 4–6 stages with the reader's question and what to deliver, arc variants, a caution | `build_route_figures.py` |
 | `skills/…/references/figures/<route>-ledger` | Claim–evidence ledger for each guide: evidence type → claim it can carry → trap to avoid, plus a rule of thumb | `build_route_figures.py` |
+| `skills/…/references/figures/section-matrix` | Contribution × section map: how opening, literature, core development, evidence and discussion shift across eight HCI contributions | `build_guide_figures.py` |
+| `skills/…/references/figures/section-essentials` | Section-by-section essentials: reader question, must-deliver ingredients and common traps for abstract through discussion | `build_guide_figures.py` |
+| `skills/…/references/figures/prose-craft` | Plain academic prose vs. AI/Claude default style: five patterns to catch, direct academic rewrites and a five-step prose pass | `build_guide_figures.py` |
 | `contribution-flows` | Argument path of each `S01–S20` map in 4–6 role-coloured steps, grouped by structural family (`research/structure-maps/flows.json`; also writes each map's Mermaid block) | `build_flow_atlas.py` |
 | `intro-anatomy` | Introduction move order in 75 analysis notes: transitions by mean position, prevalence by contribution group with permutation flags, five coded introductions (`research/measurements/intro-moves.json`) | `build_intro_anatomy.py` |
 | `corpus-landscape` | 128-paper route × venue composition, 11-family `S01–S20` coverage, top guardrail motifs | `build_analysis_visuals.py` |
@@ -76,6 +79,7 @@ the guides (`scripts/assets/route_figures/<route>.json`), not measured results.
 python3 scripts/assets/build_workflow_diagram.py
 python3 scripts/assets/build_readme_diagrams.py
 python3 scripts/assets/build_route_figures.py      # --check to verify
+python3 scripts/assets/build_guide_figures.py      # --check to verify
 python3 scripts/assets/build_flow_atlas.py         # --check to verify
 python3 scripts/assets/build_intro_anatomy.py      # --check to verify
 python3 scripts/assets/build_analysis_visuals.py   # --check to verify

@@ -21,9 +21,10 @@
   <a href="README.ko.md">한국어</a> ·
   <a href="#quick-start">Quick start</a> ·
   <a href="#guides-by-contribution">Guides by contribution</a> ·
+  <a href="#how-sections-shift-and-what-each-needs">Sections</a> ·
+  <a href="#plain-academic-prose-without-aiclaude-padding">Prose style</a> ·
   <a href="#what-you-can-ask">Examples</a> ·
   <a href="#what-has-been-tested">Testing</a> ·
-  <a href="#repository-layout">Repo map</a> ·
   <a href="docs/atlas.html">Interactive atlas</a>
 </p>
 
@@ -223,6 +224,20 @@ Every guide opens with an **argument arc** (the sections a reader moves through 
 
 These are choices, not venue templates. See the [architecture selector](skills/hci-academic-writing/references/architectures.md) for when each spine helps (including optional Mermaid/arrow dependency schematics before drafting) and the [contribution catalogue](skills/hci-academic-writing/references/contribution-catalogue.md) for participatory change, critique, replication and boundary cases.
 
+### How sections shift, and what each needs
+
+The same conference publishes very different section spines: conceptual essays often drop standalone Methods, design/RtD papers interleave making and encounters, and system papers sometimes place Related Work late. Compare what each manuscript zone delivers across contributions ([architecture guide](skills/hci-academic-writing/references/architectures.md)):
+
+<p align="center">
+  <a href="skills/hci-academic-writing/references/architectures.md"><img src="skills/hci-academic-writing/references/figures/section-matrix-en.svg" width="1000" alt="Contribution by section matrix: compares opening, related work, core development, evidence or evaluation, and discussion across eight HCI contribution types, flagging where sections merge, distribute or drop."></a>
+</p>
+
+Inside each section, check the core reader question, essential ingredients and most common failure mode before expanding prose ([section guide](skills/hci-academic-writing/references/sections.md)):
+
+<p align="center">
+  <a href="skills/hci-academic-writing/references/sections.md"><img src="skills/hci-academic-writing/references/figures/section-essentials-en.svg" width="1000" alt="Section-by-section essentials: abstract, introduction, related work, method or system, findings or evaluation, and discussion and limitations, each with its reader question, must-deliver items and trap to avoid."></a>
+</p>
+
 All twenty mapped papers, grouped by structural family, show how argument paths differ even within one kind of contribution ([structure maps](research/structure-maps/README.md); each map also opens with a rendered flow):
 
 <p align="center">
@@ -269,6 +284,14 @@ See the [visual blueprint and conceptual tool design](research/analysis-report.m
 | [`latex-workflow.md`](skills/hci-academic-writing/references/latex-workflow.md), [`scripts/latex_audit.py`](skills/hci-academic-writing/scripts/latex_audit.py) | Before and after editing files |
 
 </details>
+
+### Plain academic prose, without AI/Claude padding
+
+Fluent AI drafts still trigger reviewer skepticism when padded with inflated vocabulary, Claude's essayistic tics (*"not merely X; it is Y"*, *"It is worth noting"*, *"The takeaway:"*, trailing `-ing` significance clauses) or dense nominalizations. [`prose-style.md`](skills/hci-academic-writing/references/prose-style.md) pairs empirical LLM-writing findings with plain-prose rewrites and move-by-move HCI phrasings, without turning style into a brittle word blacklist:
+
+<p align="center">
+  <a href="skills/hci-academic-writing/references/prose-style.md"><img src="skills/hci-academic-writing/references/figures/prose-craft-en.svg" width="1000" alt="Plain academic prose versus AI/Claude default style: five recurring patterns to catch, plain academic rewrites, and a five-step pre-delivery prose check."></a>
+</p>
 
 ## What the guidance is based on
 
@@ -397,6 +420,8 @@ python3 scripts/analyze_corpus_nlp.py --check research/measurements/nlp-analysis
 python3 scripts/analyze_structure_spines.py --check research/measurements/structure-spines.json
 python3 scripts/analyze_evidence_usage.py --check research/measurements/evidence-usage.json
 python3 scripts/assets/build_analysis_visuals.py --check
+python3 scripts/assets/build_route_figures.py --check
+python3 scripts/assets/build_guide_figures.py --check
 python3 scripts/analyze_intro_moves.py --check research/measurements/intro-moves.json
 python3 scripts/assets/build_flow_atlas.py --check
 python3 scripts/assets/build_intro_anatomy.py --check
