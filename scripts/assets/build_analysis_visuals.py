@@ -1,20 +1,20 @@
 #!/usr/bin/env python3
-"""Render archival-palette editorial SVG visualizations from nlp-analysis.json.
+"""Render the corpus-analysis SVG figures (EN + KO) with the shared design system.
 
-Outputs:
-- assets/corpus-landscape-en.svg
-- assets/corpus-landscape-ko.svg
-- assets/rhetorical-map-en.svg
-- assets/route-distinctive-terms-en.svg
-- assets/section-profiles-en.svg
-- assets/paper-structuring-flow-{en,ko}.svg
-- assets/robustness-checks-en.svg
-- assets/structure-spines-en.svg (from structure-spines.json)
-- assets/evidence-usage-en.svg (from evidence-usage.json)
+Outputs (all in assets/, every figure in both locales):
+- corpus-landscape-{en,ko}.svg          archive composition, families, guardrail motifs
+- rhetorical-map-{en,ko}.svg            TF-IDF route centroids: classical MDS + cosine matrix
+- route-distinctive-terms-{en,ko}.svg   Monroe log-odds terms per route
+- section-profiles-{en,ko}.svg          12 measured body allocations, grouped by protocol
+- paper-structuring-flow-{en,ko}.svg    schematic structuring blueprint
+- robustness-checks-{en,ko}.svg         recall, permutation, size effects, label ablation
+- structure-spines-{en,ko}.svg          coded spines of S01-S20 (from structure-spines.json)
+- evidence-usage-{en,ko}.svg            which analyzed papers the skill cites (from evidence-usage.json)
 
-All figures share the repository's `#f7f5ef` archival paper canvas, `#dedad0` border,
-subtle `#dfd9cd` dot grid, accessible `<title>`/`<desc>` elements, and explicit
-epistemic scope disclaimers. Supports `--check` for CI/reproducibility verification.
+Data come from research/measurements/*.json; this script only changes presentation.
+Figure text lives in per-locale tables (``{"en": ..., "ko": ...}``); adding a locale
+means adding one entry to each table and to LOCALES. ``--check`` verifies that the
+committed SVGs equal freshly generated output and parse as XML.
 """
 
 from __future__ import annotations
@@ -27,1039 +27,21 @@ import pathlib
 import sys
 import xml.etree.ElementTree as ET
 
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from design import (ACCENT, FAINT, INK, LINE, MONO, MUTED, ROLES, ROUTES, SURFACE, TEXT,  # noqa: E402
+                    WARN, WARN_TINT, WASH, arrow, badge, card, document, fit, footer, header,
+                    icon, marker, t, text_width, wrap)
+
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 NLP_JSON = ROOT / "research" / "measurements" / "nlp-analysis.json"
 SPINES_JSON = ROOT / "research" / "measurements" / "structure-spines.json"
 USAGE_JSON = ROOT / "research" / "measurements" / "evidence-usage.json"
 ASSETS_DIR = ROOT / "assets"
-
-FONT_STACK = "-apple-system,BlinkMacSystemFont,Segoe UI,Arial,Apple SD Gothic Neo,Malgun Gothic,sans-serif"
-
-INK_DARK = "#1c2128"
-INK_SEC = "#4d5562"
-INK_MUTED = "#68707d"
-BG_OUTER = "#f7f5ef"
-BORDER_OUTER = "#dedad0"
-CARD_FILL = "#fcfbf7"
-CARD_ALT = "#f2eee4"
-BORDER_CARD = "#dfd9cd"
-
-ROUTE_COLORS = {
-    "artifact": "#1d4ed8",
-    "qualitative": "#0f766e",
-    "quantitative": "#b45309",
-    "conceptual": "#6d28d9",
-    "review": "#be185d",
-    "design": "#15803d",
-    "method": "#0369a1",
-    "resource": "#7c5238",
-}
-
-VENUE_COLORS = {
-    "CHI": "#1d4ed8",
-    "CSCW": "#0f766e",
-    "DIS": "#15803d",
-    "IUI": "#b45309",
-    "UIST": "#6d28d9",
-    "Other": "#64748b",
-}
-
-ROLE_COLORS = {
-    "Opening / Framing": "#64748b",
-    "Literature / Background": "#0369a1",
-    "Methods / Formative": "#0f766e",
-    "Artifact / Concept Development": "#1d4ed8",
-    "Findings / Evaluation": "#b45309",
-    "Discussion / Closing": "#6d28d9",
-}
-
-ROUTE_LABELS_EN = {
-    "artifact": "Artifact & System",
-    "qualitative": "Qualitative & Field",
-    "quantitative": "Quantitative & Exp.",
-    "conceptual": "Conceptual & Essay",
-    "review": "Literature Review",
-    "design": "Design / RtD",
-    "method": "Method & Metric",
-    "resource": "Dataset & Resource",
-}
-
-ROUTE_LABELS_KO = {
-    "artifact": "아티팩트 · 시스템 (Artifact)",
-    "qualitative": "질적 · 현장 연구 (Qualitative)",
-    "quantitative": "양적 · 실험 연구 (Quantitative)",
-    "conceptual": "개념 · 이론 에세이 (Conceptual)",
-    "review": "문헌 종합 · 리뷰 (Review)",
-    "design": "디자인 · RtD (Design)",
-    "method": "방법 · 측정 도구 (Method)",
-    "resource": "데이터셋 · 자원 (Resource)",
-}
-
-
-def esc(s: str) -> str:
-    return html.escape(str(s), quote=True)
-
-
-def svg_shell(width: int, height: int, title: str, desc: str, body: list[str]) -> str:
-    header = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="{width}" height="{height}" role="img" aria-labelledby="title desc">',
-        f"  <title id=\"title\">{esc(title)}</title>",
-        f"  <desc id=\"desc\">{esc(desc)}</desc>",
-        "  <defs>",
-        '    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">',
-        '      <circle cx="12" cy="12" r="1.1" fill="#dfd9cd"/>',
-        "    </pattern>",
-        "  </defs>",
-        f'  <rect x="0" y="0" width="{width}" height="{height}" rx="20" fill="{BG_OUTER}" stroke="{BORDER_OUTER}" stroke-width="1.5"/>',
-        f'  <rect x="16" y="16" width="{width - 32}" height="{height - 32}" rx="14" fill="url(#dots)" opacity="0.55"/>',
-    ]
-    return "\n".join(header + body + ["</svg>", ""])
-
-
-def text_el(
-    x: float,
-    y: float,
-    txt: str,
-    size: int = 13,
-    weight: str = "400",
-    fill: str = INK_DARK,
-    anchor: str = "start",
-    extra: str = "",
-) -> str:
-    ex = f" {extra}" if extra else ""
-    return (
-        f'  <text x="{x:.1f}" y="{y:.1f}" font-family="{FONT_STACK}" '
-        f'font-size="{size}" font-weight="{weight}" fill="{fill}" text-anchor="{anchor}"{ex}>{esc(txt)}</text>'
-    )
-
-
-def build_landscape(data: dict, lang: str) -> str:
-    is_ko = lang == "ko"
-    W, H = 1200, 680
-    comp = data["corpus_composition"]
-    routes = list(comp["routes"].keys())
-    route_totals = comp["routes"]
-    vbr = comp["venue_by_route"]
-    venues_main = ["CHI", "CSCW", "DIS", "IUI", "UIST"]
-    motifs = data["guardrail_motifs"]["motifs"]
-
-    if is_ko:
-        eyebrow = "의도적 표본 근거 아카이브 · 학회 전체 분포 아님"
-        title = "HCI 논문 작성 지식 맵: 128편 분석, 8개 기여 경로, 11개 구조 패밀리"
-        subtitle = "128편 전문 수사학 분석 · 20개 4단계 심층 구조 맵(S01–S20) · 4개 추출 프로토콜 기반 12편 본문 섹션 계측"
-        left_title = "기여 경로별 × 학회별 아카이브 구성 (n = 128)"
-        left_sub = "각 막대는 분석 노트의 일차 기여 경로와 게재 학회를 함께 표시함 (총량 내림차순)"
-        right_top_title = "11개 구조 패밀리 커버리지 (S01–S20, 20개 심층 맵)"
-        right_top_sub = "패밀리 내 변형 확장(S13–S20) · 단일 맵 개방 패밀리(S09, S10) 강조"
-        right_bot_title = "128편 분석 노트 내 주요 인식론적 · 구조적 가드레일 모티프"
-        award_pill = "수상 확인 42편 · 미확인 86편 · 연도 1992–2026 · 섹션 계측 12편"
-        footer = "범위 한정: 의도적으로 선정한 공개 전문 논문의 수사학 코딩 노트 분석이며, SIGCHI/ACM 전체 출판 비율이나 고정 분량 규범이 아닙니다."
-        other_label = "기타 (2)"
-    else:
-        eyebrow = "PURPOSIVE EVIDENCE ARCHIVE · NOT VENUE FREQUENCIES"
-        title = "HCI Writing Knowledge Map: 128 Papers, 8 Routes & 11 Structural Families"
-        subtitle = "128 full-text rhetorical analyses · 20 four-level structure maps (S01–S20) · 12 body-section profiles across 4 disclosed protocols"
-        left_title = "Archive Composition by Primary Route & Venue (n = 128)"
-        left_sub = "Each bar shows papers assigned to that primary writing route stacked by venue"
-        right_top_title = "11 Structural Families Covered by S01–S20 (20 Deep Maps)"
-        right_top_sub = "Contrasts added across RtD, empirical, synthesis, conceptual & method; single-map gaps flagged"
-        right_bot_title = "Recurring Epistemic & Structural Guardrails Coded in 128 Notes"
-        award_pill = "42 verified awards · 86 unverified · spans 1992–2026 · 12 body-measured PDFs"
-        footer = "Scope boundary: Counts reflect purposively sampled full-text analytical notes in this repository, not unbiased SIGCHI/ACM frequencies or target word budgets."
-        other_label = "Other (2)"
-
-    body: list[str] = []
-    # Eyebrow badge + Title + Subtitle
-    pill_w = 345 if not is_ko else 356
-    award_w = 450
-    body.append(f'  <rect x="40" y="30" width="{pill_w}" height="24" rx="12" fill="#e6efe9" stroke="#9fc3ad" stroke-width="1"/>')
-    body.append(text_el(40 + pill_w / 2, 46, eyebrow, size=11, weight="700", fill="#14532d", anchor="middle"))
-    body.append(f'  <rect x="{W - 40 - award_w}" y="30" width="{award_w}" height="24" rx="12" fill="{CARD_ALT}" stroke="{BORDER_CARD}" stroke-width="1"/>')
-    body.append(text_el(W - 40 - award_w / 2, 46, award_pill, size=11, weight="600", fill=INK_SEC, anchor="middle"))
-
-    body.append(text_el(40, 82, title, size=22, weight="700", fill=INK_DARK))
-    body.append(text_el(40, 104, subtitle, size=13, weight="400", fill=INK_SEC))
-
-    # Left Card
-    lx, ly, lw, lh = 40, 122, 536, 502
-    body.append(f'  <rect x="{lx}" y="{ly}" width="{lw}" height="{lh}" rx="14" fill="{CARD_FILL}" stroke="{BORDER_CARD}" stroke-width="1.2"/>')
-    body.append(text_el(lx + 20, ly + 28, left_title, size=15, weight="700", fill=INK_DARK))
-    body.append(text_el(lx + 20, ly + 47, left_sub, size=11.5, weight="400", fill=INK_MUTED))
-
-    # Bars: 8 routes
-    max_n = 30
-    bar_x = lx + (222 if is_ko else 192)
-    bar_max_w = 228 if is_ko else 258
-    row_y0 = ly + 74
-    row_h = 47
-
-    r_labels_ko = {
-        "artifact": "아티팩트 · 시스템 (Artifact)",
-        "qualitative": "질적 · 현장 (Qualitative)",
-        "quantitative": "양적 · 실험 (Quantitative)",
-        "conceptual": "개념 · 이론 (Conceptual)",
-        "review": "문헌 종합 (Review)",
-        "design": "디자인 · RtD (Design)",
-        "method": "방법 · 측정 (Method)",
-        "resource": "데이터셋 · 자원 (Resource)",
-    }
-    r_labels = r_labels_ko if is_ko else ROUTE_LABELS_EN
-    for idx, r in enumerate(routes):
-        ry = row_y0 + idx * row_h
-        n_r = route_totals[r]
-        # subtle alternating row band
-        if idx % 2 == 0:
-            body.append(f'  <rect x="{lx + 12}" y="{ry - 6}" width="{lw - 24}" height="38" rx="6" fill="#f7f4ec" opacity="0.75"/>')
-        body.append(f'  <circle cx="{lx + 24}" cy="{ry + 13}" r="5" fill="{ROUTE_COLORS[r]}"/>')
-        body.append(text_el(lx + 36, ry + 17, r_labels[r], size=12, weight="600", fill=INK_DARK))
-
-        # Stacked venue segments
-        cur_x = bar_x
-        counts_by_v = [(v, vbr[v][r]) for v in venues_main]
-        other_cnt = vbr["COMPASS"][r] + vbr["Findings of EMNLP"][r]
-        if other_cnt:
-            counts_by_v.append(("Other", other_cnt))
-        for v_name, cnt in counts_by_v:
-            if cnt <= 0:
-                continue
-            seg_w = (cnt / max_n) * bar_max_w
-            body.append(f'  <rect x="{cur_x:.1f}" y="{ry + 1}" width="{seg_w:.1f}" height="24" rx="2" fill="{VENUE_COLORS[v_name]}" stroke="{CARD_FILL}" stroke-width="0.8"/>')
-            if seg_w >= 17:
-                body.append(text_el(cur_x + seg_w / 2, ry + 17, str(cnt), size=10.5, weight="700", fill="#ffffff", anchor="middle"))
-            cur_x += seg_w
-        pct = round(100.0 * n_r / 128)
-        body.append(text_el(cur_x + 8, ry + 17, f"{n_r} ({pct}%)", size=12, weight="700", fill=INK_DARK))
-
-    # Venue Legend at bottom of Left Card
-    leg_y = ly + lh - 40
-    body.append(f'  <line x1="{lx + 18}" y1="{leg_y - 12}" x2="{lx + lw - 18}" y2="{leg_y - 12}" stroke="{BORDER_CARD}" stroke-width="1"/>')
-    leg_items = [
-        ("CHI", f"CHI ({comp['venues']['CHI']})"),
-        ("CSCW", f"CSCW ({comp['venues']['CSCW']})"),
-        ("DIS", f"DIS ({comp['venues']['DIS']})"),
-        ("IUI", f"IUI ({comp['venues']['IUI']})"),
-        ("UIST", f"UIST ({comp['venues']['UIST']})"),
-        ("Other", other_label),
-    ]
-    vx = lx + 20
-    for key, txt in leg_items:
-        body.append(f'  <rect x="{vx}" y="{leg_y}" width="11" height="11" rx="2" fill="{VENUE_COLORS[key]}"/>')
-        body.append(text_el(vx + 15, leg_y + 10, txt, size=11, weight="600", fill=INK_SEC))
-        vx += 82 if key != "Other" else 76
-
-    # Right Top Card: 11 Structural Families
-    rx, ry1, rw, rh1 = 590, 122, 570, 314
-    body.append(f'  <rect x="{rx}" y="{ry1}" width="{rw}" height="{rh1}" rx="14" fill="{CARD_FILL}" stroke="{BORDER_CARD}" stroke-width="1.2"/>')
-    body.append(text_el(rx + 20, ry1 + 28, right_top_title, size=15, weight="700", fill=INK_DARK))
-    body.append(text_el(rx + 20, ry1 + 47, right_top_sub, size=11.5, weight="400", fill=INK_MUTED))
-
-    fam_labels_ko = {
-        "artifact_capability": "아티팩트 · 역량 (2)",
-        "empirical_comparison": "실증 비교 · 순차 (2)",
-        "situated_sociotechnical": "사회기술 · 문헌기록 (2)",
-        "design_rtd": "디자인 · RtD (3)",
-        "participatory_action": "참여 · 실행연구 (1: 단일맵)",
-        "conceptual_theoretical": "개념 · 이론 비교 (2)",
-        "critical_normative_historical": "비판 · 계보학 (2)",
-        "method_measurement": "방법 · 평가 틀 (2)",
-        "resource_benchmark": "데이터셋 · 자원 (1: 단일맵)",
-        "literature_synthesis": "문헌 종합 · 메타분석 (3)",
-        "hybrids_multi_study": "다중연구 하이브리드 (S15 공유)",
-    }
-    fam_labels_en = {
-        "artifact_capability": "Artifact / capability",
-        "empirical_comparison": "Empirical / sequential",
-        "situated_sociotechnical": "Situated / documentary",
-        "design_rtd": "Design / RtD portfolio+prose",
-        "participatory_action": "Participatory (single-map open)",
-        "conceptual_theoretical": "Conceptual / comparative",
-        "critical_normative_historical": "Critical / historical genealogy",
-        "method_measurement": "Method / evaluation rubric",
-        "resource_benchmark": "Resource (single-map open)",
-        "literature_synthesis": "Literature synthesis",
-        "hybrids_multi_study": "Multi-study hybrid (S15 overlap)",
-    }
-
-    fams = comp["structure_maps_by_family"]
-    col_w = 260
-    fx0 = rx + 20
-    fy0 = ry1 + 66
-    for idx, fam in enumerate(fams):
-        col = idx // 6
-        row_i = idx % 6
-        cx = fx0 + col * 274
-        cy = fy0 + row_i * 39
-        is_single = fam["count"] == 1 and fam["family_id"] != "hybrids_multi_study"
-        is_hybrid = fam["family_id"] == "hybrids_multi_study"
-        box_fill = "#fef3c7" if is_single else ("#ede9fe" if is_hybrid else "#eef5f2")
-        box_stroke = "#d97706" if is_single else ("#8b5cf6" if is_hybrid else "#86b9a6")
-        lbl = (fam_labels_ko if is_ko else fam_labels_en)[fam["family_id"]]
-        maps_str = ", ".join(fam["maps"])
-        body.append(f'  <rect x="{cx}" y="{cy}" width="{col_w}" height="31" rx="7" fill="{box_fill}" stroke="{box_stroke}" stroke-width="1"/>')
-        body.append(text_el(cx + 10, cy + 20, lbl, size=11, weight="600", fill=INK_DARK))
-        body.append(text_el(cx + col_w - 10, cy + 20, maps_str, size=11, weight="700", fill="#0f766e" if not is_single else "#92400e", anchor="end"))
-
-    # Right Bottom Card: Top 4 Epistemic / Structural Guardrails
-    ry2, rh2 = 450, 174
-    body.append(f'  <rect x="{rx}" y="{ry2}" width="{rw}" height="{rh2}" rx="14" fill="{CARD_FILL}" stroke="{BORDER_CARD}" stroke-width="1.2"/>')
-    body.append(text_el(rx + 20, ry2 + 26, right_bot_title, size=14.5, weight="700", fill=INK_DARK))
-
-    motif_ko = {
-        "claim_evidence_calibration": "주장–근거–보증 범위 보정",
-        "paragraph_micro_handoff": "문단·문장 간 연결(handoff) 점검",
-        "dependency_first_order": "독자 이해 의존성 순서 배열",
-        "power_harm_accountability": "권력 · 피해 · 책임 관련 어휘",
-        "positionality_reflexivity": "위치성 · 성찰성 명시",
-        "negative_tension_disclosure": "부정 사례 · 긴장 공개",
-        "anti_ceremony_formative": "형식적 형성연구 · 사용성 지양",
-        "sample_version_boundary": "출처 버전 · 표본 범위 한정",
-        "non_prescription_guard": "비처방 · 레시피 지양",
-    }
-    motif_en = {
-        "claim_evidence_calibration": "Claim–evidence–warrant calibration",
-        "paragraph_micro_handoff": "Paragraph / sentence handoff analysis",
-        "dependency_first_order": "Reader-dependency section order",
-        "power_harm_accountability": "Power, harm & accountability terms",
-        "positionality_reflexivity": "Positionality / reflexivity named",
-        "negative_tension_disclosure": "Negative case & tension disclosure",
-        "anti_ceremony_formative": "Anti-ceremony (formative / usability)",
-        "sample_version_boundary": "Source-version / sample scope bound",
-        "non_prescription_guard": "Non-prescription / anti-recipe guard",
-    }
-    top4 = motifs[:4]
-    for idx, m in enumerate(top4):
-        my = ry2 + 44 + idx * 30
-        mlbl = (motif_ko if is_ko else motif_en)[m["id"]]
-        pct = m["pct_of_128_notes"]
-        cnt = m["note_count"]
-        track_x = rx + 258
-        track_w = 200
-        fill_w = (pct / 100.0) * track_w
-        body.append(text_el(rx + 20, my + 14, mlbl, size=11.5, weight="600", fill=INK_DARK))
-        body.append(f'  <rect x="{track_x}" y="{my + 3}" width="{track_w}" height="14" rx="4" fill="#ece8dc"/>')
-        body.append(f'  <rect x="{track_x}" y="{my + 3}" width="{fill_w:.1f}" height="14" rx="4" fill="#0f766e"/>')
-        body.append(text_el(track_x + track_w + 10, my + 14, f"{pct:.1f}% ({cnt}/128)", size=11.5, weight="700", fill=INK_SEC))
-
-    # Footer
-    body.append(text_el(40, H - 28, footer, size=11.5, weight="500", fill=INK_MUTED))
-    return svg_shell(W, H, title, footer, body)
-
-
-def lerp_color(hex1: str, hex2: str, t: float) -> str:
-    t = max(0.0, min(1.0, t))
-    r1, g1, b1 = int(hex1[1:3], 16), int(hex1[3:5], 16), int(hex1[5:7], 16)
-    r2, g2, b2 = int(hex2[1:3], 16), int(hex2[3:5], 16), int(hex2[5:7], 16)
-    r = round(r1 + (r2 - r1) * t)
-    g = round(g1 + (g2 - g1) * t)
-    b = round(b1 + (b2 - b1) * t)
-    return f"#{r:02x}{g:02x}{b:02x}"
-
-
-def build_rhetorical_map(data: dict) -> str:
-    W, H = 1200, 686
-    sim_data = data["route_similarity"]
-    routes = sim_data["routes"]
-    coords = sim_data["mds_coordinates"]
-    mat = sim_data["cosine_similarity_matrix"]
-    ve = sim_data["variance_explained_pct"]
-    stress = sim_data["kruskal_stress_1"]
-
-    title = "Rhetorical Similarity Across 8 Routes: 2D Classical MDS & TF-IDF Cosine Matrix"
-    desc = "Left panel shows 2D classical MDS projection of TF-IDF route centroids; right panel shows the full 8x8 cosine similarity matrix."
-
-    body: list[str] = []
-    body.append('  <rect x="40" y="28" width="356" height="24" rx="12" fill="#e6eff6" stroke="#9fc1d9" stroke-width="1"/>')
-    body.append(text_el(218, 44, "STDLIB NLP · TF-IDF CENTROIDS + CLASSICAL MDS", size=11, weight="700", fill="#075985", anchor="middle"))
-    body.append(text_el(40, 80, title, size=22, weight="700", fill=INK_DARK))
-    body.append(
-        text_el(
-            40,
-            102,
-            f"Sublinear L2 TF-IDF route centroids over cleaned analytical-note prose · Dim 1: {ve['dim1']}% · Dim 2: {ve['dim2']}% · Total 2D variance: {ve['total_2d']}% · Kruskal stress-1: {stress:.3f}",
-            size=12.5,
-            weight="400",
-            fill=INK_SEC,
-        )
-    )
-
-    # Left panel: MDS scatter
-    lx, ly, lw, lh = 40, 120, 560, 518
-    body.append(f'  <rect x="{lx}" y="{ly}" width="{lw}" height="{lh}" rx="14" fill="{CARD_FILL}" stroke="{BORDER_CARD}" stroke-width="1.2"/>')
-    body.append(text_el(lx + 20, ly + 28, "2D Classical MDS Projection of Route Vocabulary Centroids", size=15, weight="700", fill=INK_DARK))
-    body.append(text_el(lx + 20, ly + 46, "Node area scales with paper count (n = 6 to 30); edges mark pairs with cosine >= 0.54", size=11.5, weight="400", fill=INK_MUTED))
-
-    # Plot box inside left card
-    px0, py0, pw, ph = lx + 64, ly + 72, 450, 380
-    xmin, xmax = -0.82, 0.56
-    ymin, ymax = -0.44, 0.68
-
-    def map_x(x: float) -> float:
-        return px0 + (x - xmin) / (xmax - xmin) * pw
-
-    def map_y(y: float) -> float:
-        return py0 + (ymax - y) / (ymax - ymin) * ph
-
-    # Plot frame and zero crosshairs
-    body.append(f'  <rect x="{px0}" y="{py0}" width="{pw}" height="{ph}" rx="8" fill="#f8f6ef" stroke="{BORDER_CARD}" stroke-width="1"/>')
-    zx, zy = map_x(0.0), map_y(0.0)
-    body.append(f'  <line x1="{zx:.1f}" y1="{py0}" x2="{zx:.1f}" y2="{py0 + ph}" stroke="#c2baa8" stroke-dasharray="4 4" stroke-width="1"/>')
-    body.append(f'  <line x1="{px0}" y1="{zy:.1f}" x2="{px0 + pw}" y2="{zy:.1f}" stroke="#c2baa8" stroke-dasharray="4 4" stroke-width="1"/>')
-    body.append(text_el(px0 + pw / 2, py0 + ph + 26, f"MDS Dimension 1 ({ve['dim1']}% variance)  ← Systems/Resources | Interpretive/Inquiry →", size=11, weight="600", fill=INK_SEC, anchor="middle"))
-    body.append(f'  <text x="{px0 - 22}" y="{py0 + ph / 2:.1f}" font-family="{FONT_STACK}" font-size="11" font-weight="600" fill="{INK_SEC}" text-anchor="middle" transform="rotate(-90 {px0 - 22} {py0 + ph / 2:.1f})">MDS Dim 2 ({ve["dim2"]}% variance explained)</text>')
-
-    coord_by_r = {c["route"]: c for c in coords}
-    for i in range(len(routes)):
-        for j in range(i + 1, len(routes)):
-            c = mat[i][j]
-            if c >= 0.54:
-                c1 = coord_by_r[routes[i]]
-                c2 = coord_by_r[routes[j]]
-                x1, y1 = map_x(c1["x"]), map_y(c1["y"])
-                x2, y2 = map_x(c2["x"]), map_y(c2["y"])
-                body.append(f'  <line x1="{x1:.1f}" y1="{y1:.1f}" x2="{x2:.1f}" y2="{y2:.1f}" stroke="#9ca3af" stroke-width="{1.0 + (c - 0.53) * 18:.1f}" stroke-dasharray="3 3" opacity="0.65"/>')
-
-    label_offsets = {
-        "artifact": (-10, -26, "end"),
-        "quantitative": (4, 32, "middle"),
-        "qualitative": (-18, -22, "end"),
-        "conceptual": (22, 8, "start"),
-        "review": (0, -24, "middle"),
-        "design": (18, 16, "start"),
-        "method": (14, 24, "start"),
-        "resource": (18, 5, "start"),
-    }
-    for c in coords:
-        r = c["route"]
-        cx, cy = map_x(c["x"]), map_y(c["y"])
-        rad = 6.5 + math.sqrt(c["count"]) * 2.1
-        body.append(f'  <circle cx="{cx:.1f}" cy="{cy:.1f}" r="{rad:.1f}" fill="{ROUTE_COLORS[r]}" fill-opacity="0.86" stroke="#ffffff" stroke-width="2"/>')
-        dx, dy, anch = label_offsets[r]
-        body.append(text_el(cx + dx, cy + dy, f"{r} (n={c['count']})", size=12, weight="700", fill=INK_DARK, anchor=anch))
-
-    # Right panel: 8x8 Cosine Similarity Matrix (sized to fit inside card comfortably!)
-    rx, ry, rw, rh = 620, 120, 540, 518
-    body.append(f'  <rect x="{rx}" y="{ry}" width="{rw}" height="{rh}" rx="14" fill="{CARD_FILL}" stroke="{BORDER_CARD}" stroke-width="1.2"/>')
-    body.append(text_el(rx + 20, ry + 28, "Pairwise Cosine Similarity Matrix (Full Vector Space)", size=15, weight="700", fill=INK_DARK))
-    body.append(text_el(rx + 20, ry + 46, "Inspects exact full-space proximity alongside 2D projection residuals", size=11.5, weight="400", fill=INK_MUTED))
-
-    gx0, gy0, cell = rx + 122, ry + 112, 44
-    min_off, max_off = 0.30, 0.61
-    for j, rj in enumerate(routes):
-        tx = gx0 + j * cell + cell / 2
-        ty = gy0 - 10
-        body.append(f'  <text x="{tx:.1f}" y="{ty:.1f}" font-family="{FONT_STACK}" font-size="11.5" font-weight="700" fill="{INK_DARK}" text-anchor="start" transform="rotate(-38 {tx:.1f} {ty:.1f})">{esc(rj)}</text>')
-
-    for i, ri in enumerate(routes):
-        y = gy0 + i * cell
-        body.append(text_el(gx0 - 10, y + cell / 2 + 4, ri, size=11.5, weight="700", fill=INK_DARK, anchor="end"))
-        for j, rj in enumerate(routes):
-            x = gx0 + j * cell
-            val = mat[i][j]
-            if i == j:
-                cfill = "#2d3748"
-                tfill = "#ffffff"
-            else:
-                t = (val - min_off) / (max_off - min_off)
-                cfill = lerp_color("#f3efe4", "#0f766e", t)
-                tfill = "#ffffff" if t > 0.56 else INK_DARK
-            body.append(f'  <rect x="{x}" y="{y}" width="{cell - 2}" height="{cell - 2}" rx="4" fill="{cfill}" stroke="{CARD_FILL}" stroke-width="1"/>')
-            body.append(text_el(x + (cell - 2) / 2, y + (cell - 2) / 2 + 4, f"{val:.2f}" if i != j else "1.00", size=10.5, weight="700", fill=tfill, anchor="middle"))
-
-    cb_y = gy0 + 8 * cell + 22
-    for s in range(5):
-        sw = 42
-        sx = gx0 + 70 + s * sw
-        col = lerp_color("#f3efe4", "#0f766e", s / 4.0)
-        body.append(f'  <rect x="{sx}" y="{cb_y}" width="{sw}" height="12" fill="{col}" stroke="{BORDER_CARD}" stroke-width="0.6"/>')
-    body.append(text_el(gx0 + 62, cb_y + 10, "0.31 (low)", size=10.5, weight="600", fill=INK_MUTED, anchor="end"))
-    body.append(text_el(gx0 + 70 + 5 * 42 + 8, cb_y + 10, "0.60 (high off-diag)", size=10.5, weight="600", fill=INK_SEC))
-
-    body.append(
-        text_el(
-            40,
-            H - 20,
-            f"Caveats: stress-1 {stress:.3f} (2D flattens the space); centroid cosine rises with route size (Spearman {data['robustness']['bootstrap_similarity']['spearman_route_size_vs_mean_centroid_similarity']:.2f}), so small routes look far. See robustness-checks-en.svg.",
-            size=11.5,
-            weight="500",
-            fill=INK_MUTED,
-        )
-    )
-    return svg_shell(W, H, title, desc, body)
-
-
-def build_distinctive_terms(data: dict) -> str:
-    W, H = 1200, 780
-    dt = data["distinctive_terms_by_route"]
-    routes = list(dt["routes"].keys())
-    max_z = 13.0
-
-    title = "Distinctive Rhetorical Terms by Route (Monroe Informative Dirichlet Log-Odds)"
-    desc = "8 small-multiple panels displaying the top 6 positive log-odds z-score terms per writing route across 128 cleaned analytical notes."
-
-    body: list[str] = []
-    body.append(f'  <rect x="40" y="28" width="445" height="24" rx="12" fill="#fef3c7" stroke="#f59e0b" stroke-width="1"/>')
-    body.append(text_el(262.5, 44, "LEXICAL SIGNATURE · MONROE LOG-ODDS (DF >= 3, ROUTE DF >= 2)", size=11, weight="700", fill="#92400e", anchor="middle"))
-    body.append(text_el(40, 80, title, size=22, weight="700", fill=INK_DARK))
-    body.append(
-        text_el(
-            40,
-            102,
-            f"Over-represented terms in each route's cleaned analytical prose (prior alpha = {int(dt['prior_strength_tokens'])} tokens, vocab = {dt['filtered_vocab_size']} terms); boilerplate & IDs stripped.",
-            size=12.5,
-            weight="400",
-            fill=INK_SEC,
-        )
-    )
-
-    # 4 rows x 2 cols grid of cards
-    cw, ch = 550, 146
-    gx, gy = 20, 14
-    x0, y0 = 40, 120
-
-    for idx, r in enumerate(routes):
-        col = idx % 2
-        row_i = idx // 2
-        cx = x0 + col * (cw + gx)
-        cy = y0 + row_i * (ch + gy)
-        r_info = dt["routes"][r]
-        n_papers = data["corpus_composition"]["routes"][r]
-        color = ROUTE_COLORS[r]
-
-        body.append(f'  <rect x="{cx}" y="{cy}" width="{cw}" height="{ch}" rx="12" fill="{CARD_FILL}" stroke="{BORDER_CARD}" stroke-width="1.2"/>')
-        body.append(f'  <rect x="{cx}" y="{cy}" width="6" height="{ch}" rx="3" fill="{color}"/>')
-        body.append(text_el(cx + 18, cy + 23, f"{ROUTE_LABELS_EN[r]} ({r})", size=13.5, weight="700", fill=INK_DARK))
-        body.append(text_el(cx + cw - 16, cy + 23, f"n = {n_papers} notes · {r_info['route_tokens']:,} filtered tokens", size=11, weight="600", fill=INK_MUTED, anchor="end"))
-
-        terms = r_info["top_terms"][:6]
-        bar_x = cx + 132
-        bar_w = 278
-        for ti, item in enumerate(terms):
-            ty = cy + 38 + ti * 17
-            z = item["z_score"]
-            tw = (min(z, max_z) / max_z) * bar_w
-            body.append(text_el(cx + 124, ty + 9, item["term"], size=11.5, weight="600", fill=INK_DARK, anchor="end"))
-            body.append(f'  <rect x="{bar_x}" y="{ty + 1}" width="{bar_w}" height="10" rx="3" fill="#efeae0"/>')
-            body.append(f'  <rect x="{bar_x}" y="{ty + 1}" width="{tw:.1f}" height="10" rx="3" fill="{color}" opacity="0.88"/>')
-            body.append(text_el(bar_x + bar_w + 8, ty + 9, f"z={z:.2f} ({item['route_df']}/{n_papers} notes)", size=10.5, weight="600", fill=INK_SEC))
-
-    body.append(
-        text_el(
-            40,
-            H - 18,
-            "Note: terms describe the analysis notes; some restate route labels (review, resource, conceptual) or paper topics. Label-ablated lists: robustness-checks-en.svg.",
-            size=11.5,
-            weight="500",
-            fill=INK_MUTED,
-        )
-    )
-    return svg_shell(W, H, title, desc, body)
-
-
-def build_section_profiles(data: dict) -> str:
-    W, H = 1200, 690
-    sp = data["section_profiles_12"]
-    roles = sp["role_names"]
-    papers = sp["papers"]
-
-    title = "Extracted Body Allocations Across 12 Papers (Four Protocols — Never Pooled)"
-    desc = "Normalized six-role stacked bar chart grouped strictly by disclosure protocol A, B, C, and D across 12 measured corpus PDFs."
-
-    body: list[str] = []
-    body.append(f'  <rect x="40" y="28" width="474" height="24" rx="12" fill="#fee2e2" stroke="#fca5a5" stroke-width="1"/>')
-    body.append(text_el(277, 44, "INTERNAL SECTION SHARES BY PAPER · DO NOT POOL ACROSS PROTOCOLS", size=11, weight="700", fill="#991b1b", anchor="middle"))
-    body.append(text_el(40, 80, title, size=22, weight="700", fill=INK_DARK))
-    body.append(
-        text_el(
-            40,
-            102,
-            "Grouped by extraction protocol (A pilot · B bbox · C dual-col spans · D single-col spans). Asterisk (*) marks spans merged by PDF reading order.",
-            size=12.5,
-            weight="400",
-            fill=INK_SEC,
-        )
-    )
-
-    # Top Legend for 6 roles
-    leg_x = 40
-    leg_y = 118
-    for role in roles:
-        short_r = role.replace("Development", "Dev.")
-        body.append(f'  <rect x="{leg_x}" y="{leg_y}" width="12" height="12" rx="3" fill="{ROLE_COLORS[role]}"/>')
-        body.append(text_el(leg_x + 17, leg_y + 10, short_r, size=11.5, weight="600", fill=INK_DARK))
-        leg_x += 192 if "Artifact" in role or "Literature" in role else 172
-
-    # Main panel card
-    px, py, pw, ph = 40, 142, 1120, 496
-    body.append(f'  <rect x="{px}" y="{py}" width="{pw}" height="{ph}" rx="14" fill="{CARD_FILL}" stroke="{BORDER_CARD}" stroke-width="1.2"/>')
-
-    bar_x = px + 362
-    bar_w = 730
-    cur_y = py + 18
-    prev_proto = None
-
-    for p in papers:
-        proto = p["protocol"]
-        if proto != prev_proto:
-            if prev_proto is not None:
-                body.append(f'  <line x1="{px + 18}" y1="{cur_y - 2}" x2="{px + pw - 18}" y2="{cur_y - 2}" stroke="{BORDER_CARD}" stroke-dasharray="4 3" stroke-width="1"/>')
-                cur_y += 8
-            proto_tag = {
-                "Protocol A": "PROTOCOL A — Pilot (counts.json)",
-                "Protocol B": "PROTOCOL B — Bounding-box extraction (empirical-sections.json)",
-                "Protocol C": "PROTOCOL C — Multi-column character spans (additional-sections.json)",
-                "Protocol D": "PROTOCOL D — Single-column disjoint spans (single-column-sections.json)",
-            }[proto]
-            body.append(text_el(px + 20, cur_y + 11, proto_tag, size=10.5, weight="700", fill="#475569"))
-            cur_y += 18
-            prev_proto = proto
-
-        star = " *" if p["has_aggregated_sections"] else ""
-        label_left = f"{p['short_label']} · {p['venue']} · {p['primary_writing_route']}{star}"
-        label_sub = f"{p['extracted_body_tokens']:,} tok · {p['section_count']} sec"
-        body.append(text_el(px + 20, cur_y + 15, label_left, size=12, weight="700", fill=INK_DARK))
-        body.append(text_el(bar_x - 10, cur_y + 15, label_sub, size=11, weight="500", fill=INK_MUTED, anchor="end"))
-
-        sx = bar_x
-        shares = p["role_shares_pct"]
-        for role in roles:
-            pct = shares[role]
-            if pct <= 0.0:
-                continue
-            seg_w = (pct / 100.0) * bar_w
-            body.append(f'  <rect x="{sx:.1f}" y="{cur_y + 2}" width="{seg_w:.1f}" height="20" rx="2" fill="{ROLE_COLORS[role]}" stroke="{CARD_FILL}" stroke-width="0.7"/>')
-            if seg_w >= 34:
-                body.append(text_el(sx + seg_w / 2, cur_y + 16, f"{pct:.0f}%", size=10.5, weight="700", fill="#ffffff", anchor="middle"))
-            sx += seg_w
-        cur_y += 30
-
-    body.append(
-        text_el(
-            40,
-            H - 18,
-            "* Aggregated extraction spans: P07 merges Concept + Conclusion (72.1%); P64 pairs Analysis & Results/Summary; P80 merges Intro+Contributions+RW (26.6%).",
-            size=11.5,
-            weight="500",
-            fill=INK_MUTED,
-        )
-    )
-    return svg_shell(W, H, title, desc, body)
-
-
-def arrow_h(x1: float, y: float, x2: float, color: str = "#64748b", w: float = 1.6) -> list[str]:
-    tip = 6.0 if x2 > x1 else -6.0
-    return [
-        f'  <line x1="{x1:.1f}" y1="{y:.1f}" x2="{x2 - tip:.1f}" y2="{y:.1f}" stroke="{color}" stroke-width="{w}"/>',
-        f'  <polygon points="{x2:.1f},{y:.1f} {x2 - tip:.1f},{y - 3.6:.1f} {x2 - tip:.1f},{y + 3.6:.1f}" fill="{color}"/>',
-    ]
-
-
-def arrow_v(x: float, y1: float, y2: float, color: str = "#64748b", w: float = 1.6) -> list[str]:
-    tip = 6.0 if y2 > y1 else -6.0
-    return [
-        f'  <line x1="{x:.1f}" y1="{y1:.1f}" x2="{x:.1f}" y2="{y2 - tip:.1f}" stroke="{color}" stroke-width="{w}"/>',
-        f'  <polygon points="{x:.1f},{y2:.1f} {x - 3.6:.1f},{y2 - tip:.1f} {x + 3.6:.1f},{y2 - tip:.1f}" fill="{color}"/>',
-    ]
-
-
-def build_structuring_flow(lang: str) -> str:
-    """Schematic 4-stage visual blueprint showing how corpus claims organize manuscript spines."""
-    is_ko = lang == "ko"
-    W, H = 1200, 730
-
-    if is_ko:
-        eyebrow = "논문 구조화 도식도 · 학회 고정 틀이 아닌 조건부 출발점"
-        badge_r = "128편 분석 · S01–S20 11개 패밀리 기반"
-        title = "기여 중심 HCI 논문 구조화 청사진: 근거 입력에서 4단계 개요·검증까지"
-        subtitle = "고정 IMRaD 대신 독자가 다음 논증을 이해하기 위해 먼저 알아야 할 의존성 순서로 섹션 척추를 선택·점검합니다"
-        s1_tag = "1 · 입력 및 기여 분리"
-        s1_title = "자료 · 주장 입력"
-        c1_t, c1_s1, c1_s2 = "원자료 & 연구 노트", "코드 · 관찰 기록 · 인터뷰 · 수치", "(있는 근거와 빈틈을 먼저 구분)"
-        c2_t, c2_s1, c2_s2 = "지식 객체 분리", "방법 · 주제 · 학회 형식과 분리해", "핵심 기여(질문·해석·시스템) 특정"
-        c3_t, c3_s1, c3_s2 = "근거 계약 가드레일", "미확인 수치는 지어내지 않고", "% HCI-TODO[evidence]로 보류"
-        s1_bot1 = "8개 기여 경로 · 11개 패밀리 중"
-        s1_bot2 = "적합한 출발 경로 후보 선택"
-
-        s2_tag = "2 · 의존성 질문 관문 (Dependency Gate)"
-        s2_q = "핵심 질문: \"다음 장을 이해하기 위해 독자가 지금 반드시 먼저 알아야 할 것은 무엇인가?\""
-        s2_sub = "IMRaD 관습이 아니라 뒤의 주장이 필요로 하는 선행 지식 순서로 배치 (S01–S20 참고)"
-
-        s3_tag = "3 · 조건부 논증 척추 (S01–S20 대표 대조 6유형)"
-        s3_sub = "노드 색상은 6대 기능 역할(서론 · 문헌 · 방법 · 아티팩트/개념 · 결과 · 논의)을 뜻하며 필요에 따라 조합·생략"
-
-        s4_tag = "4 · 4단계 개요 및 검증 루프"
-        s4_title = "세부 설계 & 점검"
-        lvl_hdr = "4단계 계층 동시 설계"
-        lvls = [
-            "① 섹션: 독자가 얻는 지식",
-            "② 하위섹션: 답하는 핵심 질문",
-            "③ 문단: 주장 1개 + 로컬 근거",
-            "④ 문장: 연결 · 결론 후치 배치",
-        ]
-        vis_note = "+ 선택적 도식 개요 (Mermaid/화살표)로"
-        vis_note2 = "집필 전 작업 노트에 의존성 시각화"
-        gate_hdr = "필수 검증 관문 3단계"
-        gates = [
-            ("맞바꾸기 시험 (Swap Test)", "인접 섹션 순서를 바꿔도 논지가", "안 무너지면 통합·재배치"),
-            ("주장–근거 대조표", "초록·결론에서 측정 대상과", "한계 경계를 끝까지 유지"),
-            ("latex_audit.py --todos", "참조 키·레이블·미해결 TODO를", "자동 점검 후 저자가 최종 확정"),
-        ]
-        footer = "범위 한정: S01–S20 심층 구조 지도에서 도출한 조건부 출발 도식이며, 고정 학회 양식이나 분량 비율을 강제하지 않습니다."
-
-        archetypes = [
-            ("시스템 · 역량 선행형 (S01 P125)", "#1d4ed8", [
-                ("상호작용 모드 개요", "#64748b"),
-                ("생태 · 설계 근거", "#0369a1"),
-                ("계층적 구현", "#1d4ed8"),
-                ("역량별 평가", "#b45309"),
-            ]),
-            ("시스템 · 형성탐구 선행형 (S03 P134)", "#1d4ed8", [
-                ("형성적 인터뷰 · 문제", "#0f766e"),
-                ("근거 기반 설계 원칙", "#0369a1"),
-                ("시스템 워크스루", "#1d4ed8"),
-                ("역할 분리 평가", "#b45309"),
-            ]),
-            ("실증/하이브리드 · 순차 소거형 (S15 P55)", "#b45309", [
-                ("오류 인터뷰 (단계 1)", "#0f766e"),
-                ("대안 모델 대조 (단계 2)", "#0369a1"),
-                ("순차 가설 소거 (단계 3)", "#1d4ed8"),
-                ("신규 장치 검증 (단계 4)", "#b45309"),
-            ]),
-            ("디자인 · 산문/사변 RtD (S13, S14)", "#15803d", [
-                ("제작 사례 · 사변 객체", "#1d4ed8"),
-                ("배치(프라이밍) vs 워크숍", "#0f766e"),
-                ("관계적 성질 · 변증법", "#b45309"),
-                ("수평적 사례 맥락화", "#6d28d9"),
-            ]),
-            ("개념 · 비교 분석형 (S19 P68, S11)", "#6d28d9", [
-                ("정의 공백 · 시대 구분", "#64748b"),
-                ("7대 개념 비교표 / 차원", "#0369a1"),
-                ("효용 및 메타 기준 렌즈", "#1d4ed8"),
-                ("공통 맹점 · 딜레마", "#6d28d9"),
-            ]),
-            ("리뷰 · 방법론 정렬형 (S18 P62, S20 P12)", "#be185d", [
-                ("수식 · 툴킷 목표(G1–G5)", "#64748b"),
-                ("선별 · 개념 병합 규칙", "#0f766e"),
-                ("요인별 분포 / 4박자 해부", "#b45309"),
-                ("보고 체크리스트 · 제거 시험", "#6d28d9"),
-            ]),
-        ]
-    else:
-        eyebrow = "SCHEMATIC STRUCTURING BLUEPRINT · CONDITIONAL STARTING SPINES"
-        badge_r = "Grounded in 128 notes & S01–S20 (11 families)"
-        title = "Contribution-First HCI Structuring Blueprint: From Raw Evidence to Audited Outline"
-        subtitle = "Instead of habit-driven IMRaD headings, select the section spine from what readers must understand BEFORE the next claim makes sense"
-        s1_tag = "1 · INTAKE & TRIAGE"
-        s1_title = "Evidence & Claim Intake"
-        c1_t, c1_s1, c1_s2 = "Author Notes & Artifacts", "Code, transcripts, logs, figures", "(map real vs. missing inputs)"
-        c2_t, c2_s1, c2_s2 = "Isolate Knowledge Object", "Split contribution from method,", "venue label & format track"
-        c3_t, c3_s1, c3_s2 = "Evidence Contract Guard", "Never fabricate missing metrics;", "emit % HCI-TODO[evidence]"
-        s1_bot1 = "Route candidate from 8 routes"
-        s1_bot2 = "& 11 structural families"
-
-        s2_tag = "2 · DEPENDENCY GATE"
-        s2_q = "Organizing Test: \"What must readers grasp BEFORE the next section holds?\""
-        s2_sub = "Order sections by what later claims need first, not by IMRaD habit (see S01–S20)"
-
-        s3_tag = "3 · CONDITIONAL SPINE ARCHETYPES (CONTRASTED ACROSS S01–S20)"
-        s3_sub = "Colors follow the 6 functional roles (Opening, Literature, Methods, Artifact/Concept, Findings, Discussion)"
-
-        s4_tag = "4 · OUTLINE & VERIFY"
-        s4_title = "4-Level Plan & Checks"
-        lvl_hdr = "Plan All 4 Levels Together"
-        lvls = [
-            "1. Section: knowledge gained",
-            "2. Subsection: question answered",
-            "3. Paragraph: claim + evidence",
-            "4. Sentence: handoff & tail-claim",
-        ]
-        vis_note = "+ Optional schematic blueprint"
-        vis_note2 = "(Mermaid / arrows in working notes)"
-        gate_hdr = "Three Verification Gates"
-        gates = [
-            ("Swap Test (architectures.md)", "If reordering two sections changes", "nothing, consolidate or re-order"),
-            ("Claim–Evidence Ledger", "Keep construct & scope boundaries", "consistent Abstract → Conclusion"),
-            ("latex_audit.py --todos", "Verify cites, labels & HCI-TODOs", "with author review before submit"),
-        ]
-        footer = "Scope boundary: Schematic blueprint synthesized from S01–S20 and architectures.md; conditional starting spines, not fixed venue formulas or budgets."
-
-        archetypes = [
-            ("Artifact · Capability-First (S01 P125)", "#1d4ed8", [
-                ("Modes Preview", "#64748b"),
-                ("Design Rationale", "#0369a1"),
-                ("Implementation", "#1d4ed8"),
-                ("Capability Evals", "#b45309"),
-            ]),
-            ("Artifact · Formative-First (S03 P134)", "#1d4ed8", [
-                ("Formative Inquiry", "#0f766e"),
-                ("Design Commitments", "#0369a1"),
-                ("System Walkthrough", "#1d4ed8"),
-                ("Split-Role Eval", "#b45309"),
-            ]),
-            ("Empirical / Hybrid · Funnel (S15 P55)", "#b45309", [
-                ("Error Interviews (1)", "#0f766e"),
-                ("Competing Models (2)", "#0369a1"),
-                ("Elimination Tests (3)", "#1d4ed8"),
-                ("Fresh Validation (4)", "#b45309"),
-            ]),
-            ("Design / RtD · Prose & Speculative (S13, S14)", "#15803d", [
-                ("Craft Case / Object", "#1d4ed8"),
-                ("Priming vs. Workshop", "#0f766e"),
-                ("Qualities / Dialectics", "#b45309"),
-                ("Horizontal Grounding", "#6d28d9"),
-            ]),
-            ("Conceptual · Comparative Audit (S19 P68)", "#6d28d9", [
-                ("Gap / Eras", "#64748b"),
-                ("Unified Matrix (Tbl 1)", "#0369a1"),
-                ("Utility & Meta-Lens", "#1d4ed8"),
-                ("Blind Spots / Dilemma", "#6d28d9"),
-            ]),
-            ("Review / Method · Harmonized (S18, S20)", "#be185d", [
-                ("Equations / Goals", "#64748b"),
-                ("Screening & Rules", "#0f766e"),
-                ("Facet / 4-Beat Flow", "#b45309"),
-                ("Checklist / Removal", "#6d28d9"),
-            ]),
-        ]
-
-    body: list[str] = []
-    # Eyebrows & Titles
-    pill_l_w = 446 if not is_ko else 390
-    pill_r_w = 344 if not is_ko else 306
-    body.append(f'  <rect x="40" y="28" width="{pill_l_w}" height="24" rx="12" fill="#e6eff6" stroke="#9fc1d9" stroke-width="1"/>')
-    body.append(text_el(40 + pill_l_w / 2, 44, eyebrow, size=11, weight="700", fill="#075985", anchor="middle"))
-    body.append(f'  <rect x="{W - 40 - pill_r_w}" y="28" width="{pill_r_w}" height="24" rx="12" fill="{CARD_ALT}" stroke="{BORDER_CARD}" stroke-width="1"/>')
-    body.append(text_el(W - 40 - pill_r_w / 2, 44, badge_r, size=11, weight="600", fill=INK_SEC, anchor="middle"))
-
-    body.append(text_el(40, 80, title, size=22, weight="700", fill=INK_DARK))
-    body.append(text_el(40, 102, subtitle, size=12.5, weight="400", fill=INK_SEC))
-
-    # --- STAGE 1 CARD (LEFT) ---
-    s1x, s1y, s1w, s1h = 40, 122, 222, 558
-    body.append(f'  <rect x="{s1x}" y="{s1y}" width="{s1w}" height="{s1h}" rx="14" fill="{CARD_FILL}" stroke="{BORDER_CARD}" stroke-width="1.2"/>')
-    body.append(f'  <rect x="{s1x + 14}" y="{s1y + 14}" width="134" height="22" rx="11" fill="#edf2f7" stroke="#cbd5e1" stroke-width="1"/>')
-    body.append(text_el(s1x + 81, s1y + 29, s1_tag, size=10.5, weight="700", fill="#334155", anchor="middle"))
-    body.append(text_el(s1x + 16, s1y + 58, s1_title, size=15, weight="700", fill=INK_DARK))
-
-    sub_cards = [
-        (s1y + 76, "#f8fafc", "#cbd5e1", c1_t, c1_s1, c1_s2),
-        (s1y + 194, "#eef5f2", "#86b9a6", c2_t, c2_s1, c2_s2),
-        (s1y + 312, "#fef2f2", "#fca5a5", c3_t, c3_s1, c3_s2),
-    ]
-    for i, (cy, bg, st, ct, cs1, cs2) in enumerate(sub_cards):
-        body.append(f'  <rect x="{s1x + 14}" y="{cy}" width="{s1w - 28}" height="92" rx="10" fill="{bg}" stroke="{st}" stroke-width="1.1"/>')
-        body.append(text_el(s1x + 24, cy + 24, ct, size=12.5, weight="700", fill=INK_DARK))
-        body.append(text_el(s1x + 24, cy + 47, cs1, size=11, weight="500", fill=INK_SEC))
-        body.append(text_el(s1x + 24, cy + 65, cs2, size=11, weight="600", fill="#991b1b" if i == 2 else INK_MUTED))
-        if i < 2:
-            body.extend(arrow_v(s1x + s1w / 2, cy + 92, cy + 118, "#64748b", 1.5))
-
-    # Bottom route pill in Stage 1
-    body.extend(arrow_v(s1x + s1w / 2, s1y + 404, s1y + 430, "#64748b", 1.5))
-    body.append(f'  <rect x="{s1x + 14}" y="{s1y + 430}" width="{s1w - 28}" height="106" rx="10" fill="{CARD_ALT}" stroke="#b8af9e" stroke-width="1.1"/>')
-    body.append(text_el(s1x + s1w / 2, s1y + 474, s1_bot1, size=11.5, weight="700", fill=INK_DARK, anchor="middle"))
-    body.append(text_el(s1x + s1w / 2, s1y + 494, s1_bot2, size=11.5, weight="700", fill="#0f766e", anchor="middle"))
-
-    # Arrow Stage 1 -> Stage 2/3
-    body.extend(arrow_h(s1x + s1w, 160, 286, "#475569", 1.8))
-    body.extend(arrow_h(s1x + s1w, 444, 286, "#475569", 1.8))
-
-    # --- STAGE 2 BANNER (TOP CENTER) ---
-    s2x, s2y, s2w, s2h = 286, 122, 608, 76
-    s2_pill_w = 240 if is_ko else 174
-    body.append(f'  <rect x="{s2x}" y="{s2y}" width="{s2w}" height="{s2h}" rx="12" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.3"/>')
-    body.append(f'  <rect x="{s2x + 16}" y="{s2y + 10}" width="{s2_pill_w}" height="20" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="0.9"/>')
-    body.append(text_el(s2x + 16 + s2_pill_w / 2, s2y + 24, s2_tag, size=10.5, weight="700", fill="#92400e", anchor="middle"))
-    body.append(text_el(s2x + 16, s2y + 48, s2_q, size=12.5, weight="700", fill=INK_DARK))
-    body.append(text_el(s2x + 16, s2y + 66, s2_sub, size=11, weight="400", fill=INK_SEC))
-
-    # Downward arrow Stage 2 -> Stage 3
-    body.extend(arrow_v(s2x + s2w / 2, s2y + s2h, 218, "#d97706", 1.8))
-
-    # --- STAGE 3 CENTER CARD (6 SPINES) ---
-    s3x, s3y, s3w, s3h = 286, 218, 608, 462
-    body.append(f'  <rect x="{s3x}" y="{s3y}" width="{s3w}" height="{s3h}" rx="14" fill="{CARD_FILL}" stroke="{BORDER_CARD}" stroke-width="1.2"/>')
-    body.append(text_el(s3x + 18, s3y + 26, s3_tag, size=14, weight="700", fill=INK_DARK))
-    body.append(text_el(s3x + 18, s3y + 44, s3_sub, size=10.8, weight="400", fill=INK_MUTED))
-
-    lane_y0 = s3y + 58
-    lane_h = 66
-    node_w = 129
-    node_h = 30
-    gap = 18
-    nx0 = s3x + 18
-
-    for idx, (arch_lbl, accent, nodes) in enumerate(archetypes):
-        ly = lane_y0 + idx * lane_h
-        body.append(f'  <rect x="{s3x + 12}" y="{ly}" width="{s3w - 24}" height="58" rx="8" fill="#f7f4ec" stroke="#e5dfd2" stroke-width="0.9"/>')
-        body.append(f'  <circle cx="{s3x + 24}" cy="{ly + 12}" r="4" fill="{accent}"/>')
-        body.append(text_el(s3x + 34, ly + 16, arch_lbl, size=11, weight="700", fill=INK_DARK))
-
-        for ni, (ntxt, ncol) in enumerate(nodes):
-            bx = nx0 + ni * (node_w + gap)
-            by = ly + 22
-            body.append(f'  <rect x="{bx}" y="{by}" width="{node_w}" height="{node_h}" rx="6" fill="#ffffff" stroke="{ncol}" stroke-width="1.4"/>')
-            body.append(f'  <rect x="{bx}" y="{by}" width="5" height="{node_h}" rx="2" fill="{ncol}"/>')
-            body.append(text_el(bx + node_w / 2 + 2, by + 19, ntxt, size=10.5, weight="600", fill=INK_DARK, anchor="middle"))
-            if ni < 3:
-                body.extend(arrow_h(bx + node_w, by + node_h / 2, bx + node_w + gap, "#64748b", 1.4))
-
-    # Arrow Stage 3 -> Stage 4
-    body.extend(arrow_h(s3x + s3w, 444, 918, "#475569", 1.8))
-
-    # --- STAGE 4 CARD (RIGHT) ---
-    s4x, s4y, s4w, s4h = 918, 122, 242, 558
-    body.append(f'  <rect x="{s4x}" y="{s4y}" width="{s4w}" height="{s4h}" rx="14" fill="{CARD_FILL}" stroke="{BORDER_CARD}" stroke-width="1.2"/>')
-    body.append(f'  <rect x="{s4x + 14}" y="{s4y + 14}" width="140" height="22" rx="11" fill="#f3e8ff" stroke="#c084fc" stroke-width="1"/>')
-    body.append(text_el(s4x + 84, s4y + 29, s4_tag, size=10.5, weight="700", fill="#6b21a8", anchor="middle"))
-    body.append(text_el(s4x + 16, s4y + 58, s4_title, size=15, weight="700", fill=INK_DARK))
-
-    # Top block in Stage 4: 4-level cascade + optional visual blueprint
-    b4_y = s4y + 72
-    body.append(f'  <rect x="{s4x + 14}" y="{b4_y}" width="{s4w - 28}" height="184" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.1"/>')
-    body.append(text_el(s4x + 24, b4_y + 22, lvl_hdr, size=12, weight="700", fill=INK_DARK))
-    for li, lt in enumerate(lvls):
-        ly_i = b4_y + 34 + li * 26
-        body.append(f'  <rect x="{s4x + 22}" y="{ly_i}" width="{s4w - 44}" height="21" rx="5" fill="#ffffff" stroke="#d8dee6" stroke-width="0.9"/>')
-        body.append(text_el(s4x + 30, ly_i + 14, lt, size=10.5, weight="600", fill=INK_DARK))
-    body.append(text_el(s4x + 24, b4_y + 153, vis_note, size=10.2, weight="600", fill="#0369a1"))
-    body.append(text_el(s4x + 24, b4_y + 169, vis_note2, size=10.2, weight="500", fill=INK_MUTED))
-
-    body.extend(arrow_v(s4x + s4w / 2, b4_y + 184, b4_y + 206, "#64748b", 1.5))
-
-    # Verification Gates block in Stage 4
-    g_y0 = b4_y + 206
-    body.append(text_el(s4x + 16, g_y0 + 16, gate_hdr, size=12.5, weight="700", fill=INK_DARK))
-    for gi, (gt, gs1, gs2) in enumerate(gates):
-        gy = g_y0 + 26 + gi * 82
-        bg_g = "#ecfdf5" if gi == 0 else ("#f0f9ff" if gi == 1 else "#fefce8")
-        st_g = "#6ee7b7" if gi == 0 else ("#7dd3fc" if gi == 1 else "#fde047")
-        body.append(f'  <rect x="{s4x + 14}" y="{gy}" width="{s4w - 28}" height="72" rx="9" fill="{bg_g}" stroke="{st_g}" stroke-width="1.1"/>')
-        body.append(text_el(s4x + 24, gy + 21, gt, size=11.5, weight="700", fill=INK_DARK))
-        body.append(text_el(s4x + 24, gy + 41, gs1, size=10.3, weight="500", fill=INK_SEC))
-        body.append(text_el(s4x + 24, gy + 57, gs2, size=10.3, weight="600", fill=INK_SEC))
-
-    body.append(text_el(40, H - 20, footer, size=11.5, weight="500", fill=INK_MUTED))
-    return svg_shell(W, H, title, footer, body)
-
-
-def build_robustness(data: dict) -> str:
-    W, H = 1200, 740
-    rob = data["robustness"]
-    cls_full = rob["classification"]["full_vocabulary"]
-    cls_abl = rob["classification"]["route_labels_removed"]
-    boot = rob["bootstrap_similarity"]
-    ret = rob["log_odds_ablation"]["top6_retention"]
-    counts = data["corpus_composition"]["routes"]
-    routes = list(counts.keys())
-
-    title = "Robustness Checks: Do Route Vocabularies Survive Chance, Label Removal and Size?"
-    desc = (
-        "Leave-one-out nearest-centroid recall per route with and without route-label words, a permutation baseline, "
-        "route-size effects on centroid similarity, and top-term retention after label ablation."
-    )
-    body: list[str] = []
-    body.append('  <rect x="40" y="28" width="420" height="24" rx="12" fill="#ede9fe" stroke="#c4b5fd" stroke-width="1"/>')
-    body.append(text_el(250, 44, "ANALYSIS-NOTE VOCABULARY · NOT SOURCE-PAPER NORMS", size=11, weight="700", fill="#5b21b6", anchor="middle"))
-    body.append(text_el(40, 80, title, size=22, weight="700", fill=INK_DARK))
-    body.append(text_el(
-        40, 102,
-        f"Fixed seed {rob['seed']} · {rob['n_permutations']} label permutations · {rob['n_bootstrap']} within-route bootstrap resamples · IDF from all 128 notes",
-        size=12.5, fill=INK_SEC,
-    ))
-
-    # Panel A: per-route recall
-    ax, ay, aw, ah = 40, 120, 560, 410
-    body.append(f'  <rect x="{ax}" y="{ay}" width="{aw}" height="{ah}" rx="14" fill="{CARD_FILL}" stroke="{BORDER_CARD}" stroke-width="1.2"/>')
-    body.append(text_el(ax + 20, ay + 28, "A · Can a held-out note's route be recovered from its words?", size=14.5, weight="700"))
-    body.append(text_el(
-        ax + 20, ay + 48,
-        f"Balanced acc. {cls_full['balanced_accuracy'] * 100:.1f}% → {cls_abl['balanced_accuracy'] * 100:.1f}% without label words · "
-        f"null p95 {cls_full['permutation_null_balanced_accuracy_p95'] * 100:.1f}%, p = {cls_full['permutation_p_value']:.3f}",
-        size=11, fill=INK_SEC,
-    ))
-    bx, bw = ax + 170, 300
-    body.append(f'  <rect x="{ax + 20}" y="{ay + 62}" width="12" height="10" rx="2" fill="#94a3b8"/>')
-    body.append(text_el(ax + 38, ay + 71, "all words", size=10.5, weight="600", fill=INK_SEC))
-    body.append(f'  <rect x="{ax + 110}" y="{ay + 62}" width="12" height="10" rx="2" fill="#5b21b6"/>')
-    body.append(text_el(ax + 128, ay + 71, "route-label words removed", size=10.5, weight="600", fill=INK_SEC))
-    chance_x = bx + bw * cls_full["chance_balanced_accuracy"]
-    for i, r in enumerate(routes):
-        ry = ay + 92 + i * 38
-        f_val = cls_full["per_route_recall"][r]
-        a_val = cls_abl["per_route_recall"][r]
-        body.append(text_el(ax + 20, ry + 14, f"{r} (n={counts[r]})", size=11.5, weight="600"))
-        body.append(f'  <rect x="{bx}" y="{ry}" width="{bw}" height="11" rx="3" fill="#efeae0"/>')
-        body.append(f'  <rect x="{bx}" y="{ry}" width="{bw * f_val:.1f}" height="11" rx="3" fill="#94a3b8"/>')
-        body.append(f'  <rect x="{bx}" y="{ry + 13}" width="{bw}" height="11" rx="3" fill="#efeae0"/>')
-        body.append(f'  <rect x="{bx}" y="{ry + 13}" width="{bw * a_val:.1f}" height="11" rx="3" fill="#5b21b6"/>')
-        body.append(text_el(bx + bw + 8, ry + 10, f"{f_val * 100:.0f}%", size=10.5, weight="600", fill=INK_SEC))
-        body.append(text_el(bx + bw + 8, ry + 23, f"{a_val * 100:.0f}%", size=10.5, weight="700", fill="#5b21b6"))
-    body.append(f'  <line x1="{chance_x:.1f}" y1="{ay + 86}" x2="{chance_x:.1f}" y2="{ay + 92 + 8 * 38 - 6}" stroke="#b91c1c" stroke-width="1" stroke-dasharray="3 3"/>')
-    body.append(text_el(chance_x + 4, ay + 92 + 8 * 38 + 6, "chance 12.5%", size=10, weight="600", fill="#b91c1c"))
-
-    # Panel B: size effect
-    bxp, byp, bwp, bhp = 620, 120, 540, 410
-    body.append(f'  <rect x="{bxp}" y="{byp}" width="{bwp}" height="{bhp}" rx="14" fill="{CARD_FILL}" stroke="{BORDER_CARD}" stroke-width="1.2"/>')
-    body.append(text_el(bxp + 20, byp + 28, "B · Route size shapes centroid similarity", size=14.5, weight="700"))
-    body.append(text_el(
-        bxp + 20, byp + 48,
-        f"Spearman(size, mean centroid cosine) = {boot['spearman_route_size_vs_mean_centroid_similarity']:.2f}; "
-        f"size vs mean note-pair cosine = {boot['spearman_route_size_vs_mean_note_similarity']:.2f}",
-        size=11, fill=INK_SEC,
-    ))
-    body.append(text_el(bxp + 20, byp + 66, "Nearest neighbour by mean note-pair cosine, with bootstrap stability:", size=11, weight="600", fill=INK_DARK))
-    stab = boot["nearest_neighbor_stability"]
-    cent = data["route_similarity"]["nearest_neighbors"]
-    body.append(text_el(bxp + 20, byp + 92, "route", size=10.5, weight="700", fill=INK_MUTED))
-    body.append(text_el(bxp + 150, byp + 92, "centroid NN", size=10.5, weight="700", fill=INK_MUTED))
-    body.append(text_el(bxp + 280, byp + 92, "note-pair NN", size=10.5, weight="700", fill=INK_MUTED))
-    body.append(text_el(bxp + 410, byp + 92, "stable in", size=10.5, weight="700", fill=INK_MUTED))
-    for i, r in enumerate(routes):
-        ry = byp + 116 + i * 34
-        if i % 2 == 0:
-            body.append(f'  <rect x="{bxp + 12}" y="{ry - 16}" width="{bwp - 24}" height="28" rx="6" fill="{CARD_ALT}"/>')
-        st = stab[r]
-        same = cent[r][0]["route"] == st["nearest_neighbor"]
-        body.append(text_el(bxp + 20, ry + 3, f"{r} (n={counts[r]})", size=11.5, weight="600"))
-        body.append(text_el(bxp + 150, ry + 3, cent[r][0]["route"], size=11.5, fill=INK_SEC))
-        body.append(text_el(bxp + 280, ry + 3, st["nearest_neighbor"], size=11.5, weight="700", fill=INK_DARK if same else "#b45309"))
-        share = st["share_of_resamples_same_neighbor"]
-        body.append(f'  <rect x="{bxp + 410}" y="{ry - 7}" width="80" height="10" rx="3" fill="#efeae0"/>')
-        body.append(f'  <rect x="{bxp + 410}" y="{ry - 7}" width="{80 * share:.1f}" height="10" rx="3" fill="#0f766e"/>')
-        body.append(text_el(bxp + 496, ry + 3, f"{share * 100:.0f}%", size=10.5, weight="600", fill=INK_SEC))
-
-    # Panel C: log-odds retention
-    cy, ch = 546, 150
-    body.append(f'  <rect x="40" y="{cy}" width="1120" height="{ch}" rx="14" fill="{CARD_FILL}" stroke="{BORDER_CARD}" stroke-width="1.2"/>')
-    body.append(text_el(60, cy + 26, "C · Top-6 log-odds terms kept after removing route-label words and requiring route DF ≥ 25%", size=14.5, weight="700"))
-    for i, r in enumerate(routes):
-        col, row_i = i % 4, i // 4
-        tx = 60 + col * 276
-        ty = cy + 52 + row_i * 50
-        kept = len(ret[r]["retained"])
-        new_terms = [t for t in ret[r]["ablated_top6"] if t not in ret[r]["original_top6"]][:3]
-        color = ROUTE_COLORS[r]
-        body.append(f'  <rect x="{tx}" y="{ty - 12}" width="6" height="34" rx="3" fill="{color}"/>')
-        body.append(text_el(tx + 14, ty + 2, f"{r}: {kept}/6 kept", size=12, weight="700", fill=INK_DARK))
-        body.append(text_el(tx + 14, ty + 18, ("new: " + ", ".join(new_terms)) if new_terms else "no change", size=10.5, fill=INK_SEC))
-
-    body.append(text_el(
-        40, H - 22,
-        "Reading: routes are lexically separable well above chance, but method notes are not, resource separation depends on label words, and small-route distances are size-sensitive.",
-        size=11.5, weight="500", fill=INK_MUTED,
-    ))
-    return svg_shell(W, H, title, desc, body)
-
-
-SPINE_ROLE_COLORS = {
-    "O": "#64748b",
-    "L": "#0369a1",
-    "M": "#0f766e",
-    "A": "#1d4ed8",
-    "F": "#b45309",
-    "D": "#6d28d9",
-    "C": "#a8a29e",
-}
+LOCALES = ("en", "ko")
+W = 1200
+M = 40
+
+# Structural families in display order (ids match spines.json).
 SPINE_FAMILY_ORDER = [
     ("artifact_capability", "Artifact / capability"),
     ("empirical_comparison", "Empirical / sequential"),
@@ -1074,156 +56,160 @@ SPINE_FAMILY_ORDER = [
 ]
 
 
-def build_structure_spines(sp: dict) -> str:
-    rows = []
-    for fam, label in SPINE_FAMILY_ORDER:
-        for m in sp["maps"]:
-            if m["family"] == fam:
-                rows.append((label, m))
-    row_h = 27
-    top = 168
-    W = 1200
-    H = top + len(rows) * row_h + 92
-    ft = sp["family_test"]
-    summ = sp["summary"]
-
-    title = "Coded Section Spines of the 20 Structure Maps (S01–S20)"
-    desc = (
-        "One row per structure map; each block is a top-level section coded by functional role. "
-        "Right columns give the collapsed spine, its distance to a plain O-L-M-F-D-C sequence and its nearest map."
-    )
-    body: list[str] = []
-    body.append('  <rect x="40" y="28" width="380" height="24" rx="12" fill="#e7f3ef" stroke="#9cc9bb" stroke-width="1"/>')
-    body.append(text_el(230, 44, "SINGLE-ANALYST ROLE CODING · NOT A TEMPLATE", size=11, weight="700", fill="#0f5f53", anchor="middle"))
-    body.append(text_el(40, 80, title, size=22, weight="700"))
-    body.append(text_el(
-        40, 102,
-        f"{len(summ['maps_matching_OLMFDC_exactly'])} of 20 maps collapse to plain O-L-M-F-D-C; family label does not predict the top-level spine "
-        f"(within {ft['mean_within_family_distance']:.2f} vs between {ft['mean_between_family_distance']:.2f}, permutation p = {ft['permutation_p_value']:.2f}).",
-        size=12.5, fill=INK_SEC,
-    ))
-    lx = 40
-    for code, label in [("O", "Opening"), ("L", "Literature"), ("M", "Method"), ("A", "Artifact / concept"),
-                        ("F", "Findings"), ("D", "Discussion"), ("C", "Conclusion")]:
-        body.append(f'  <rect x="{lx}" y="118" width="16" height="14" rx="3" fill="{SPINE_ROLE_COLORS[code]}"/>')
-        body.append(text_el(lx + 8, 129, code, size=9.5, weight="700", fill="#ffffff", anchor="middle"))
-        body.append(text_el(lx + 22, 129, label, size=11, weight="600", fill=INK_SEC))
-        lx += 34 + len(label) * 6.6
-
-    card_h = len(rows) * row_h + 40
-    body.append(f'  <rect x="40" y="{top - 26}" width="1120" height="{card_h}" rx="14" fill="{CARD_FILL}" stroke="{BORDER_CARD}" stroke-width="1.2"/>')
-    body.append(text_el(60, top - 8, "map · family", size=10.5, weight="700", fill=INK_MUTED))
-    body.append(text_el(300, top - 8, "top-level sections in source order", size=10.5, weight="700", fill=INK_MUTED))
-    body.append(text_el(820, top - 8, "spine", size=10.5, weight="700", fill=INK_MUTED))
-    body.append(text_el(910, top - 8, "dist. to OLMFDC", size=10.5, weight="700", fill=INK_MUTED))
-    body.append(text_el(1040, top - 8, "nearest", size=10.5, weight="700", fill=INK_MUTED))
-    prev_label = None
-    for i, (label, m) in enumerate(rows):
-        y = top + i * row_h
-        if label != prev_label and i:
-            body.append(f'  <line x1="56" y1="{y - 2}" x2="1144" y2="{y - 2}" stroke="{BORDER_CARD}" stroke-width="1"/>')
-        body.append(text_el(60, y + 15, f"{m['id']} · {m['paper']}", size=11.5, weight="700"))
-        if label != prev_label:
-            body.append(text_el(150, y + 15, label, size=10.5, weight="600", fill=INK_SEC))
-        prev_label = label
-        bx = 300
-        for role in m["sequence"]:
-            body.append(f'  <rect x="{bx}" y="{y + 3}" width="44" height="18" rx="4" fill="{SPINE_ROLE_COLORS[role]}"/>')
-            body.append(text_el(bx + 22, y + 16, role, size=10.5, weight="700", fill="#ffffff", anchor="middle"))
-            bx += 48
-        body.append(text_el(820, y + 16, m["collapsed_spine"], size=11.5, weight="700", fill=INK_DARK,
-                            extra='letter-spacing="1"'))
-        d = m["distance_to_OLMFDC"]
-        body.append(f'  <rect x="910" y="{y + 7}" width="90" height="10" rx="3" fill="#efeae0"/>')
-        body.append(f'  <rect x="910" y="{y + 7}" width="{90 * d:.1f}" height="10" rx="3" fill="#0f766e"/>')
-        body.append(text_el(1006, y + 16, f"{d:.2f}", size=10.5, weight="600", fill=INK_SEC))
-        near = ", ".join(m["nearest"][:3]) + ("…" if len(m["nearest"]) > 3 else "")
-        body.append(text_el(1040, y + 16, near, size=10.5, fill=INK_SEC))
-
-    fy = top + len(rows) * row_h + 34
-    body.append(text_el(
-        40, fy,
-        f"No standalone literature: {', '.join(summ['maps_without_standalone_literature'])} · no method section: "
-        f"{', '.join(summ['maps_without_method_section'])} · no findings section: {', '.join(summ['maps_without_findings_section'])} · "
-        f"contribution object before method (or no method): {len(summ['maps_with_contribution_object_before_method_or_no_method'])}/20",
-        size=11.5, weight="600", fill=INK_SEC,
-    ))
-    body.append(text_el(
-        40, fy + 22,
-        "Top-level spines hide most within-family contrasts; the differences that matter for drafting sit in subsection and paragraph maps.",
-        size=11.5, weight="500", fill=INK_MUTED,
-    ))
-    return svg_shell(W, H, title, desc, body)
+def esc(s: str) -> str:
+    return html.escape(str(s), quote=True)
 
 
-def build_evidence_usage(u: dict) -> str:
-    W, H = 1200, 640
-    title = "Which Analyzed Papers Does the Skill Actually Cite?"
-    desc = "Per-route share of the 128 analysis notes cited by at least one skill file, most-cited papers, and uncited notes."
-    body: list[str] = []
-    body.append('  <rect x="40" y="28" width="410" height="24" rx="12" fill="#fdf2f8" stroke="#f9a8d4" stroke-width="1"/>')
-    body.append(text_el(245, 44, "SKILL-INTERNAL LINKS · NOT A QUALITY RANKING", size=11, weight="700", fill="#9d174d", anchor="middle"))
-    body.append(text_el(40, 80, title, size=22, weight="700"))
-    aw = u["by_award_status"]
-    body.append(text_el(
-        40, 102,
-        f"{u['papers_cited']} of {u['papers_total']} notes cited across {len(u['files_scanned'])} skill files (corpus-index.md excluded) · "
-        f"verified-award {aw['verified_award']['share_cited'] * 100:.0f}% vs unverified {aw['unverified']['share_cited'] * 100:.0f}% cited · "
-        f"top-10 papers hold {u['top10_share_of_file_citations'] * 100:.0f}% of file citations",
-        size=12.5, fill=INK_SEC,
-    ))
+# --------------------------------------------------------------------------
+# Colours and shared labels
+# --------------------------------------------------------------------------
+ROUTE_KEY = {"artifact": "artifact", "qualitative": "empirical-qualitative",
+             "quantitative": "empirical-quantitative", "conceptual": "conceptual", "review": "review",
+             "design": "design", "method": "method", "resource": "resource"}
+RC = {r: ROUTES[k]["c"] for r, k in ROUTE_KEY.items()}
+RT = {r: ROUTES[k]["tint"] for r, k in ROUTE_KEY.items()}
 
-    # Left: per-route cited share
-    lx, ly, lw, lh = 40, 120, 600, 470
-    body.append(f'  <rect x="{lx}" y="{ly}" width="{lw}" height="{lh}" rx="14" fill="{CARD_FILL}" stroke="{BORDER_CARD}" stroke-width="1.2"/>')
-    body.append(text_el(lx + 20, ly + 28, "Notes cited by the skill, per primary route", size=14.5, weight="700"))
-    body.append(text_el(lx + 20, ly + 48, "Filled = cited in ≥ 1 skill file; outline = analyzed but never cited", size=11, fill=INK_SEC))
-    bar_x, bar_w = lx + 170, 300
-    routes = list(u["by_route"].keys())
-    max_n = max(v["notes"] for v in u["by_route"].values())
-    for i, r in enumerate(routes):
-        v = u["by_route"][r]
-        y = ly + 74 + i * 48
-        color = ROUTE_COLORS[r]
-        w_total = bar_w * v["notes"] / max_n
-        w_cited = bar_w * v["cited_in_skill"] / max_n
-        body.append(text_el(lx + 20, y + 15, f"{r}", size=12, weight="700"))
-        body.append(text_el(lx + 20, y + 31, f"{v['file_citations']} file citations", size=10.5, fill=INK_MUTED))
-        body.append(f'  <rect x="{bar_x}" y="{y + 4}" width="{w_total:.1f}" height="18" rx="4" fill="none" stroke="{color}" stroke-width="1.2"/>')
-        body.append(f'  <rect x="{bar_x}" y="{y + 4}" width="{w_cited:.1f}" height="18" rx="4" fill="{color}" opacity="0.9"/>')
-        body.append(text_el(bar_x + w_total + 10, y + 18, f"{v['cited_in_skill']}/{v['notes']} ({v['share_cited'] * 100:.0f}%)", size=11.5, weight="700", fill=INK_SEC))
+ROUTE_LONG = {
+    "en": {"artifact": "Artifact & System", "qualitative": "Qualitative & Field",
+           "quantitative": "Quantitative & Exp.", "conceptual": "Conceptual & Essay",
+           "review": "Literature Review", "design": "Design / RtD", "method": "Method & Metric",
+           "resource": "Dataset & Resource"},
+    "ko": {"artifact": "아티팩트·시스템", "qualitative": "질적·현장 연구", "quantitative": "양적·실험 연구",
+           "conceptual": "개념·이론 에세이", "review": "문헌 리뷰", "design": "디자인·RtD",
+           "method": "방법·측정 도구", "resource": "데이터셋·자원"},
+}
+ROUTE_SHORT = {
+    "en": {r: r for r in ROUTE_KEY},
+    "ko": {"artifact": "아티팩트", "qualitative": "질적", "quantitative": "양적", "conceptual": "개념",
+           "review": "리뷰", "design": "디자인", "method": "방법", "resource": "자원"},
+}
 
-    # Right top: most cited
-    rx, ry, rw = 660, 120, 500
-    body.append(f'  <rect x="{rx}" y="{ry}" width="{rw}" height="250" rx="14" fill="{CARD_FILL}" stroke="{BORDER_CARD}" stroke-width="1.2"/>')
-    body.append(text_el(rx + 20, ry + 28, "Most-cited papers (number of skill files)", size=14.5, weight="700"))
-    for i, item in enumerate(u["most_cited"][:12]):
-        col, row_i = i // 6, i % 6
-        x = rx + 20 + col * 240
-        y = ry + 56 + row_i * 30
-        body.append(f'  <circle cx="{x + 6}" cy="{y + 6}" r="5" fill="{ROUTE_COLORS[item["route"]]}"/>')
-        body.append(text_el(x + 18, y + 10, item["id"], size=11.5, weight="600"))
-        body.append(text_el(x + 222, y + 10, str(item["skill_files_citing"]), size=11.5, weight="700", fill=INK_SEC, anchor="end"))
+VENUE_COLORS = {"CHI": "#6366f1", "CSCW": "#14b8a6", "DIS": "#f59e0b", "IUI": "#f43f5e",
+                "UIST": "#8b5cf6", "Other": "#94a3b8"}
 
-    # Right bottom: uncited
-    by = ry + 266
-    body.append(f'  <rect x="{rx}" y="{by}" width="{rw}" height="204" rx="14" fill="{CARD_FILL}" stroke="{BORDER_CARD}" stroke-width="1.2"/>')
-    body.append(text_el(rx + 20, by + 28, f"{len(u['papers_never_cited'])} analyzed notes never cited by the skill", size=14.5, weight="700"))
-    unc = collections_counter([p["route"] for p in u["papers"] if not p["skill_files_citing"]])
-    body.append(text_el(rx + 20, by + 50, " · ".join(f"{r} {unc[r]}" for r in routes if unc.get(r)), size=11, weight="600", fill=INK_SEC))
-    ids = [pid.split("-", 1)[0] for pid in u["papers_never_cited"]]
-    per_line = 13
-    for li in range(0, len(ids), per_line):
-        body.append(text_el(rx + 20, by + 76 + (li // per_line) * 20, "  ".join(ids[li:li + per_line]), size=11, fill=INK_DARK))
-    body.append(text_el(rx + 20, by + 186, "Candidates to integrate as contrasts, or to leave as background notes.", size=11, weight="500", fill=INK_MUTED))
+# Section-profile role names in nlp-analysis.json -> shared ROLES keys.
+PROFILE_ROLE = {"Opening / Framing": "opening", "Literature / Background": "literature",
+                "Methods / Formative": "method", "Artifact / Concept Development": "artifact",
+                "Findings / Evaluation": "findings", "Discussion / Closing": "discussion"}
+PROFILE_ROLE_LABEL = {
+    "en": {"opening": "Opening / Framing", "literature": "Literature / Background",
+           "method": "Methods / Formative", "artifact": "Artifact / Concept Dev.",
+           "findings": "Findings / Evaluation", "discussion": "Discussion / Closing"},
+    "ko": {"opening": "도입·프레이밍", "literature": "관련 연구·배경", "method": "방법·형성 연구",
+           "artifact": "아티팩트·개념 개발", "findings": "결과·평가", "discussion": "논의·마무리"},
+}
 
-    body.append(text_el(
-        40, H - 22,
-        "Larger routes (artifact, qualitative) are cited least in proportion; award status does not change citation rate. Unknown IDs found: "
-        + (", ".join(f"{k}: {v}" for k, v in u["unknown_ids"].items()) or "none") + ".",
-        size=11.5, weight="500", fill=INK_MUTED,
-    ))
-    return svg_shell(W, H, title, desc, body)
+# Spine codes -> role colours. C (conclusion) gets a neutral swatch.
+SPINE_CODE = {"O": "opening", "L": "literature", "M": "method", "A": "artifact", "F": "findings", "D": "discussion"}
+CONCLUSION = {"c": "#cbd5e1", "ink": "#475569"}
+
+FAMILY_LABEL = {
+    "en": dict(SPINE_FAMILY_ORDER),
+    "ko": {"artifact_capability": "아티팩트·역량", "empirical_comparison": "실증·순차 비교",
+           "situated_sociotechnical": "상황적·문헌기록", "design_rtd": "디자인·RtD",
+           "participatory_action": "참여·실행 연구", "conceptual_theoretical": "개념",
+           "critical_normative_historical": "비판·역사", "method_measurement": "방법·평가 틀",
+           "resource_benchmark": "자원", "literature_synthesis": "문헌 종합"},
+}
+
+
+# --------------------------------------------------------------------------
+# Small drawing helpers (local; design.py stays untouched)
+# --------------------------------------------------------------------------
+def rect(x: float, y: float, w: float, h: float, fill: str, rx: float = 0, extra: str = "") -> str:
+    return (f'<rect x="{x:.1f}" y="{y:.1f}" width="{max(w, 0):.1f}" height="{h:.1f}" rx="{rx}" '
+            f'fill="{fill}"{extra}/>')
+
+
+def line(x1: float, y1: float, x2: float, y2: float, color: str = LINE, w: float = 1, dash: str = "") -> str:
+    d = f' stroke-dasharray="{dash}"' if dash else ""
+    return (f'<line x1="{x1:.1f}" y1="{y1:.1f}" x2="{x2:.1f}" y2="{y2:.1f}" stroke="{color}" '
+            f'stroke-width="{w}"{d}/>')
+
+
+def caps(x: float, y: float, s: str, color: str = MUTED, size: float = 11, anchor: str = "start") -> str:
+    """Small panel label: uppercase + tracking for Latin text, plain semibold for Hangul."""
+    if not any("\uac00" <= ch <= "\ud7a3" for ch in s):
+        return t(x, y, s.upper(), size, color, 700, anchor, spacing=1.1)
+    return t(x, y, s, size + 0.5, color, 700, anchor, spacing=0.2)
+
+
+def card_head(x: float, y: float, w: float, label: str, title: str, sub: str = "",
+              color: str = ACCENT, title_size: float = 16.5, sub_size: float = 12.5) -> tuple[str, float]:
+    """Panel label, title and wrapped subtitle inside a card. Returns (svg, bottom y)."""
+    out = []
+    cy = y + 30
+    if label:
+        out.append(caps(x, cy, label, color))
+        cy += 25
+    for i, ln in enumerate(wrap(title, w, title_size)):
+        if i:
+            cy += title_size * 1.32
+        out.append(t(x, cy, ln, title_size, INK, 700, spacing=-0.1))
+    if sub:
+        for ln in wrap(sub, w, sub_size):
+            cy += sub_size * 1.5
+            out.append(t(x, cy, ln, sub_size, MUTED))
+    return "".join(out), cy + 8
+
+
+def chip(x: float, y: float, s: str, size: float = 12, fg: str = TEXT, fill: str = SURFACE,
+         stroke: str = LINE, dot: str | None = None, h: float = 26) -> tuple[str, float]:
+    pad = 12
+    dw = 14 if dot else 0
+    w = text_width(s, size) + 2 * pad + dw
+    out = [rect(x, y, w, h, fill, h / 2, f' stroke="{stroke}"')]
+    if dot:
+        out.append(f'<circle cx="{x + pad + 3.5:.1f}" cy="{y + h / 2:.1f}" r="3.5" fill="{dot}"/>')
+    out.append(t(x + pad + dw, y + h / 2 + size * 0.36, s, size, fg, 600))
+    return "".join(out), w
+
+
+def swatch_legend(x: float, y: float, items: list[tuple[str, str]], size: float = 12,
+                  gap: float = 22, max_x: float | None = None) -> tuple[str, float]:
+    """Inline legend of rounded swatches. Wraps if ``max_x`` is given. Returns (svg, bottom y)."""
+    out = []
+    cx, cy = x, y
+    for color, label in items:
+        w = 12 + 7 + text_width(label, size)
+        if max_x and cx > x and cx + w > max_x:
+            cx = x
+            cy += size + 12
+        out.append(rect(cx, cy - size * 0.78, 12, 12, color, 3.5))
+        out.append(t(cx + 19, cy + 0.5, label, size, TEXT, 500))
+        cx += w + gap
+    return "".join(out), cy + 6
+
+
+def clip_bar(cid: str, x: float, y: float, w: float, h: float, segs: list[tuple[float, str]],
+             gap_color: str = SURFACE) -> str:
+    """Horizontal stacked bar with rounded ends: segs = [(width, color), ...]."""
+    out = [f'<clipPath id="{cid}"><rect x="{x:.1f}" y="{y:.1f}" width="{max(w, 0.1):.1f}" height="{h}" rx="{min(h / 2, 6)}"/></clipPath>',
+           f'<g clip-path="url(#{cid})">']
+    cx = x
+    for sw, color in segs:
+        out.append(rect(cx, y, sw, h, color))
+        cx += sw
+    cx = x
+    for sw, _ in segs[:-1]:
+        cx += sw
+        out.append(line(cx, y, cx, y + h, gap_color, 1.5))
+    out.append("</g>")
+    return "".join(out)
+
+
+def lerp_color(hex1: str, hex2: str, k: float) -> str:
+    k = max(0.0, min(1.0, k))
+    a = [int(hex1[i:i + 2], 16) for i in (1, 3, 5)]
+    b = [int(hex2[i:i + 2], 16) for i in (1, 3, 5)]
+    return "#" + "".join(f"{round(p + (q - p) * k):02x}" for p, q in zip(a, b))
+
+
+def finish(body: list[str], y: float, note: str, title: str, desc: str, lang: str,
+           glow: tuple[str, str] = ("#6366f1", "#14b8a6")) -> str:
+    svg, h = footer(M, y, W - 2 * M, note, 12)
+    body.append(svg)
+    return document(W, y + h + 18, title, desc, "".join(body), lang, glow=glow)
 
 
 def collections_counter(items: list[str]) -> dict[str, int]:
@@ -1233,23 +219,1147 @@ def collections_counter(items: list[str]) -> dict[str, int]:
     return out
 
 
+# ==========================================================================
+# 1. Corpus landscape
+# ==========================================================================
+LANDSCAPE = {
+    "en": {
+        "eyebrow": "PURPOSIVE EVIDENCE ARCHIVE · NOT VENUE FREQUENCIES",
+        "title": "HCI Writing Knowledge Map: 128 Papers, 8 Routes & 11 Structural Families",
+        "subtitle": "128 full-text rhetorical analyses · 20 four-level structure maps (S01–S20) · 12 body-section profiles across 4 disclosed protocols",
+        "stats": ["42 verified awards", "86 unverified", "spans 1992–2026", "12 body-measured PDFs"],
+        "a": "A · Archive", "left_title": "Archive Composition by Primary Route & Venue (n = 128)",
+        "left_sub": "Each bar shows papers assigned to that primary writing route stacked by venue",
+        "b": "B · Structure maps", "rt_title": "11 Structural Families Covered by S01–S20 (20 Deep Maps)",
+        "rt_sub": "Contrasts added across RtD, empirical, synthesis, conceptual & method; single-map gaps flagged",
+        "c": "C · Guardrails", "rb_title": "Recurring Epistemic & Structural Guardrails Coded in 128 Notes",
+        "other": "Other (2)", "single": "single-map open", "overlap": "shared with S15",
+        "footer": "Scope boundary: Counts reflect purposively sampled full-text analytical notes in this repository, not unbiased SIGCHI/ACM frequencies or target word budgets.",
+        "fam": {"artifact_capability": "Artifact / capability", "empirical_comparison": "Empirical / sequential",
+                "situated_sociotechnical": "Situated / documentary", "design_rtd": "Design / RtD portfolio+prose",
+                "participatory_action": "Participatory (single-map open)", "conceptual_theoretical": "Conceptual / comparative",
+                "critical_normative_historical": "Critical / historical genealogy", "method_measurement": "Method / evaluation rubric",
+                "resource_benchmark": "Resource (single-map open)", "literature_synthesis": "Literature synthesis",
+                "hybrids_multi_study": "Multi-study hybrid (S15 overlap)"},
+        "motif": {"claim_evidence_calibration": "Claim–evidence–warrant calibration",
+                  "paragraph_micro_handoff": "Paragraph / sentence handoff analysis",
+                  "dependency_first_order": "Reader-dependency section order",
+                  "power_harm_accountability": "Power, harm & accountability terms",
+                  "positionality_reflexivity": "Positionality / reflexivity named",
+                  "negative_tension_disclosure": "Negative case & tension disclosure",
+                  "anti_ceremony_formative": "Anti-ceremony (formative / usability)",
+                  "sample_version_boundary": "Source-version / sample scope bound",
+                  "non_prescription_guard": "Non-prescription / anti-recipe guard"},
+    },
+    "ko": {
+        "eyebrow": "의도적 표본 근거 아카이브 · 학회 전체 분포 아님",
+        "title": "HCI 논문 작성 지식 맵: 128편 분석, 8개 기여 경로, 11개 구조 패밀리",
+        "subtitle": "128편 전문 수사학 분석 · 20개 4단계 심층 구조 지도(S01–S20) · 4개 추출 프로토콜 기반 12편 본문 섹션 계측",
+        "stats": ["수상 확인 42편", "미확인 86편", "연도 1992–2026", "섹션 계측 12편"],
+        "a": "A · 아카이브", "left_title": "기여 경로별 × 학회별 아카이브 구성 (n = 128)",
+        "left_sub": "각 막대는 분석 노트의 일차 기여 경로와 게재 학회를 함께 표시함 (총량 내림차순)",
+        "b": "B · 구조 지도", "rt_title": "11개 구조 패밀리 커버리지 (S01–S20, 20개 심층 지도)",
+        "rt_sub": "패밀리 내 변형 확장(S13–S20) · 단일 지도 개방 패밀리(S09, S10) 강조",
+        "c": "C · 가드레일", "rb_title": "128편 분석 노트 내 주요 인식론적·구조적 가드레일 모티프",
+        "other": "기타 (2)", "single": "단일 지도 개방", "overlap": "S15 공유",
+        "footer": "범위 한정: 의도적으로 선정한 공개 전문 논문의 수사학 코딩 노트 분석이며, SIGCHI/ACM 전체 출판 비율이나 고정 분량 규범이 아닙니다.",
+        "fam": {"artifact_capability": "아티팩트·역량 (2)", "empirical_comparison": "실증 비교·순차 (2)",
+                "situated_sociotechnical": "사회기술·문헌기록 (2)", "design_rtd": "디자인·RtD (3)",
+                "participatory_action": "참여·실행 연구 (1: 단일 지도)", "conceptual_theoretical": "개념·이론 비교 (2)",
+                "critical_normative_historical": "비판·계보학 (2)", "method_measurement": "방법·평가 틀 (2)",
+                "resource_benchmark": "데이터셋·자원 (1: 단일 지도)", "literature_synthesis": "문헌 종합·메타분석 (3)",
+                "hybrids_multi_study": "다중 연구 하이브리드 (S15 공유)"},
+        "motif": {"claim_evidence_calibration": "주장–근거–보증 범위 보정",
+                  "paragraph_micro_handoff": "문단·문장 간 연결(handoff) 점검",
+                  "dependency_first_order": "독자 이해 의존성 순서 배열",
+                  "power_harm_accountability": "권력·피해·책임 관련 어휘",
+                  "positionality_reflexivity": "위치성·성찰성 명시",
+                  "negative_tension_disclosure": "부정 사례·긴장 공개",
+                  "anti_ceremony_formative": "형식적 형성 연구·사용성 지양",
+                  "sample_version_boundary": "출처 버전·표본 범위 한정",
+                  "non_prescription_guard": "비처방·레시피 지양"},
+    },
+}
+
+
+def build_landscape(data: dict, lang: str) -> str:
+    S = LANDSCAPE[lang]
+    comp = data["corpus_composition"]
+    routes = list(comp["routes"].keys())
+    totals = comp["routes"]
+    vbr = comp["venue_by_route"]
+    venues_main = ["CHI", "CSCW", "DIS", "IUI", "UIST"]
+    motifs = data["guardrail_motifs"]["motifs"]
+
+    body: list[str] = []
+    hs, y = header(M, 36, W - 2 * M, S["eyebrow"], S["title"], S["subtitle"], ACCENT, 26)
+    body.append(hs)
+    y += 16
+    cx = M
+    for s in S["stats"]:
+        svg, w = chip(cx, y, s, 12)
+        body.append(svg)
+        cx += w + 8
+    top = y + 26 + 22
+
+    lx, lw = M, 548
+    rx, rw = M + lw + 16, W - 2 * M - lw - 16
+    pad = 24
+
+    # -- right top: structural families
+    fams = comp["structure_maps_by_family"]
+    rt_head, rt_y = card_head(rx + pad, top, rw - 2 * pad, S["b"], S["rt_title"], S["rt_sub"], ROUTES["design"]["c"])
+    col_w = (rw - 2 * pad - 12) / 2
+    ch_h, ch_g = 34, 8
+    fam_y0 = rt_y + 10
+    rt_h = fam_y0 - top + 6 * (ch_h + ch_g) - ch_g + 22
+    # -- right bottom: guardrail motifs
+    rb_top = top + rt_h + 16
+    rb_head, rb_y = card_head(rx + pad, rb_top, rw - 2 * pad, S["c"], S["rb_title"], "", "#0d9488")
+    m_row = 44
+    rb_h = rb_y - rb_top + 4 * m_row + 12
+    total_h = rt_h + 16 + rb_h
+
+    # -- left card
+    l_head, l_y = card_head(lx + pad, top, lw - 2 * pad, S["a"], S["left_title"], S["left_sub"], ACCENT)
+    legend_h = 58
+    row_y0 = l_y + 16
+    row_h = (top + total_h - legend_h - row_y0) / len(routes)
+    body.append(card(lx, top, lw, total_h))
+    body.append(l_head)
+    labels = ROUTE_LONG[lang]
+    bar_x = lx + pad + 186
+    bar_max_w = 236
+    max_n = 30
+    for i, r in enumerate(routes):
+        ry = row_y0 + i * row_h
+        mid = ry + row_h / 2
+        body.append(f'<circle cx="{lx + pad + 5:.1f}" cy="{mid:.1f}" r="5" fill="{RC[r]}"/>')
+        body.append(t(lx + pad + 18, mid + 4.5, labels[r], fit(labels[r], 160, 13, 11), INK, 600))
+        segs = [(vbr[v][r], v) for v in venues_main]
+        other = vbr["COMPASS"][r] + vbr["Findings of EMNLP"][r]
+        if other:
+            segs.append((other, "Other"))
+        segs = [(c, v) for c, v in segs if c > 0]
+        bh = 22
+        widths = [(c / max_n) * bar_max_w for c, _ in segs]
+        body.append(clip_bar(f"lsb{lang}{i}", bar_x, mid - bh / 2, sum(widths), bh,
+                             [(w, VENUE_COLORS[v]) for w, (_, v) in zip(widths, segs)]))
+        sx = bar_x
+        for w, (c, _) in zip(widths, segs):
+            if w >= 17:
+                body.append(t(sx + w / 2, mid + 4, str(c), 11, "#ffffff", 700, "middle"))
+            sx += w
+        n_r = totals[r]
+        pct = round(100.0 * n_r / 128)
+        body.append(t(sx + 10, mid + 4.5, str(n_r), 13.5, INK, 750))
+        body.append(t(sx + 10 + text_width(str(n_r), 13.5) + 5, mid + 4.5, f"({pct}%)", 12, MUTED, 500))
+    leg_y = top + total_h - legend_h
+    body.append(line(lx + pad, leg_y + 6, lx + lw - pad, leg_y + 6))
+    items = [(VENUE_COLORS[v], f"{v} ({comp['venues'][v]})") for v in venues_main] + [(VENUE_COLORS["Other"], S["other"])]
+    svg, _ = swatch_legend(lx + pad, leg_y + 34, items, 11.5, 15)
+    body.append(svg)
+
+    # -- right top render
+    body.append(card(rx, top, rw, rt_h))
+    body.append(rt_head)
+    for idx, fam in enumerate(fams):
+        col, row_i = idx // 6, idx % 6
+        fx = rx + pad + col * (col_w + 12)
+        fy = fam_y0 + row_i * (ch_h + ch_g)
+        is_single = fam["count"] == 1 and fam["family_id"] != "hybrids_multi_study"
+        is_hybrid = fam["family_id"] == "hybrids_multi_study"
+        if is_single:
+            fill, stroke, ink, dot = "#fffbeb", "#fcd34d", "#92400e", "#d97706"
+        elif is_hybrid:
+            fill, stroke, ink, dot = "#f5f3ff", "#c4b5fd", "#5b21b6", "#7c3aed"
+        else:
+            fill, stroke, ink, dot = SURFACE, LINE, MUTED, "#0d9488"
+        body.append(rect(fx, fy, col_w, ch_h, fill, 9, f' stroke="{stroke}"'))
+        body.append(f'<circle cx="{fx + 13:.1f}" cy="{fy + ch_h / 2:.1f}" r="3.5" fill="{dot}"/>')
+        maps_str = ", ".join(fam["maps"])
+        mw = text_width(maps_str, 11.5) + 12
+        lbl = S["fam"][fam["family_id"]]
+        body.append(t(fx + 24, fy + ch_h / 2 + 4.3, lbl, fit(lbl, col_w - 36 - mw, 12, 10), TEXT, 600))
+        body.append(t(fx + col_w - 11, fy + ch_h / 2 + 4.2, maps_str, 11.5, ink, 700, "end"))
+
+    # -- right bottom render
+    body.append(card(rx, rb_top, rw, rb_h))
+    body.append(rb_head)
+    track_w = rw - 2 * pad
+    for i, m in enumerate(motifs[:4]):
+        my = rb_y + 10 + i * m_row
+        pct, cnt = m["pct_of_128_notes"], m["note_count"]
+        body.append(t(rx + pad, my + 12, S["motif"][m["id"]], 12.5, TEXT, 600))
+        body.append(t(rx + rw - pad, my + 12, f"{pct:.1f}%", 12.5, INK, 750, "end"))
+        body.append(t(rx + rw - pad - text_width(f"{pct:.1f}%", 12.5) - 6, my + 12, f"{cnt}/128", 11.5, MUTED, 500, "end"))
+        body.append(rect(rx + pad, my + 20, track_w, 8, WASH, 4))
+        body.append(rect(rx + pad, my + 20, track_w * pct / 100.0, 8, "#0d9488", 4))
+
+    return finish(body, top + total_h + 30, S["footer"], S["title"], S["footer"], lang)
+
+
+# ==========================================================================
+# 2. Rhetorical map
+# ==========================================================================
+RHET = {
+    "en": {
+        "eyebrow": "STDLIB NLP · TF-IDF CENTROIDS + CLASSICAL MDS",
+        "title": "Rhetorical Similarity Across 8 Routes: 2D Classical MDS & TF-IDF Cosine Matrix",
+        "subtitle": "Sublinear L2 TF-IDF route centroids over cleaned analytical-note prose · Dim 1: {d1}% · Dim 2: {d2}% · Total 2D variance: {tot}% · Kruskal stress-1: {stress:.3f}",
+        "desc": "Left panel shows 2D classical MDS projection of TF-IDF route centroids; right panel shows the full 8x8 cosine similarity matrix.",
+        "a": "A · Projection", "l_title": "2D Classical MDS Projection of Route Vocabulary Centroids",
+        "l_sub": "Node area scales with paper count (n = 6 to 30); edges mark pairs with cosine >= 0.54",
+        "x": "MDS Dimension 1 ({d1}% variance)  ← Systems/Resources | Interpretive/Inquiry →",
+        "y": "MDS Dim 2 ({d2}% variance explained)",
+        "b": "B · Full space", "r_title": "Pairwise Cosine Similarity Matrix (Full Vector Space)",
+        "r_sub": "Inspects exact full-space proximity alongside 2D projection residuals",
+        "low": "0.31 (low)", "high": "0.60 (high off-diag)",
+        "footer": "Caveats: stress-1 {stress:.3f} (2D flattens the space); centroid cosine rises with route size (Spearman {sp:.2f}), so small routes look far. See robustness-checks-en.svg.",
+    },
+    "ko": {
+        "eyebrow": "표준 라이브러리 NLP · TF-IDF 중심 + 고전적 MDS",
+        "title": "8개 기여 경로의 수사적 유사도: 2D 고전적 MDS와 TF-IDF 코사인 행렬",
+        "subtitle": "정제된 분석 노트 산문의 sublinear L2 TF-IDF 경로 중심 · 차원 1: {d1}% · 차원 2: {d2}% · 2D 누적 분산: {tot}% · Kruskal stress-1: {stress:.3f}",
+        "desc": "왼쪽은 TF-IDF 기여 경로 중심을 2D 고전적 MDS로 투영한 그림, 오른쪽은 8x8 전체 코사인 유사도 행렬입니다.",
+        "a": "A · 투영", "l_title": "기여 경로 어휘 중심의 2D 고전적 MDS 투영",
+        "l_sub": "노드 면적은 논문 수에 비례 (n = 6–30) · 선은 코사인 ≥ 0.54인 쌍",
+        "x": "MDS 차원 1 (분산 {d1}%)  ← 시스템·자원 | 해석·탐구 →",
+        "y": "MDS 차원 2 (설명 분산 {d2}%)",
+        "b": "B · 전체 공간", "r_title": "쌍별 코사인 유사도 행렬 (전체 벡터 공간)",
+        "r_sub": "2D 투영의 잔차와 함께 전체 공간의 실제 근접도를 확인",
+        "low": "0.31 (낮음)", "high": "0.60 (비대각 최고)",
+        "footer": "주의: stress-1 {stress:.3f} (2D가 공간을 평탄화함). 중심 코사인은 기여 경로 크기와 함께 커지므로(Spearman {sp:.2f}) 작은 경로가 멀어 보입니다. robustness-checks-ko.svg 참고.",
+    },
+}
+HEAT_LO, HEAT_HI = "#f1f5f9", "#4338ca"
+
+
+def build_rhetorical_map(data: dict, lang: str) -> str:
+    S = RHET[lang]
+    sim = data["route_similarity"]
+    routes = sim["routes"]
+    coords = sim["mds_coordinates"]
+    mat = sim["cosine_similarity_matrix"]
+    ve = sim["variance_explained_pct"]
+    stress = sim["kruskal_stress_1"]
+    sp = data["robustness"]["bootstrap_similarity"]["spearman_route_size_vs_mean_centroid_similarity"]
+    short = ROUTE_SHORT[lang]
+
+    body: list[str] = []
+    sub = S["subtitle"].format(d1=ve["dim1"], d2=ve["dim2"], tot=ve["total_2d"], stress=stress)
+    hs, y = header(M, 36, W - 2 * M, S["eyebrow"], S["title"], sub, "#0284c7", 26)
+    body.append(hs)
+    top = y + 24
+    pad = 24
+    ch = 548
+
+    # ---- left: MDS scatter
+    lx, lw = M, 572
+    body.append(card(lx, top, lw, ch))
+    svg, hy = card_head(lx + pad, top, lw - 2 * pad, S["a"], S["l_title"], S["l_sub"], "#0284c7")
+    body.append(svg)
+    px0, py0 = lx + 56, hy + 14
+    pw, ph = lw - 56 - pad, top + ch - 46 - py0
+    xmin, xmax = -0.82, 0.56
+    ymin, ymax = -0.44, 0.68
+
+    def mx(v: float) -> float:
+        return px0 + (v - xmin) / (xmax - xmin) * pw
+
+    def my(v: float) -> float:
+        return py0 + (ymax - v) / (ymax - ymin) * ph
+
+    body.append(rect(px0, py0, pw, ph, "#fbfcfe", 10, f' stroke="{LINE}"'))
+    for gx in (-0.6, -0.4, -0.2, 0.2, 0.4):
+        body.append(line(mx(gx), py0, mx(gx), py0 + ph, "#eef2f6"))
+    for gy in (-0.2, 0.2, 0.4, 0.6):
+        body.append(line(px0, my(gy), px0 + pw, my(gy), "#eef2f6"))
+    body.append(line(mx(0), py0, mx(0), py0 + ph, "#cbd5e1", 1, "4 4"))
+    body.append(line(px0, my(0), px0 + pw, my(0), "#cbd5e1", 1, "4 4"))
+    body.append(t(px0 + pw / 2, py0 + ph + 26, S["x"].format(d1=ve["dim1"]), 11.5, MUTED, 600, "middle"))
+    yl = S["y"].format(d2=ve["dim2"])
+    body.append(f'<g transform="translate({px0 - 20:.1f} {py0 + ph / 2:.1f}) rotate(-90)">'
+                + t(0, 0, yl, 11.5, MUTED, 600, "middle") + "</g>")
+
+    cbr = {c["route"]: c for c in coords}
+    for i in range(len(routes)):
+        for j in range(i + 1, len(routes)):
+            c = mat[i][j]
+            if c >= 0.54:
+                a, b = cbr[routes[i]], cbr[routes[j]]
+                body.append(f'<line x1="{mx(a["x"]):.1f}" y1="{my(a["y"]):.1f}" x2="{mx(b["x"]):.1f}" y2="{my(b["y"]):.1f}" '
+                            f'stroke="#94a3b8" stroke-width="{1.0 + (c - 0.53) * 18:.1f}" stroke-dasharray="3 3" '
+                            f'stroke-linecap="round" opacity="0.7"/>')
+    offs = {"artifact": (-10, -26, "end"), "quantitative": (4, 32, "middle"), "qualitative": (-18, -22, "end"),
+            "conceptual": (22, 8, "start"), "review": (0, -24, "middle"), "design": (18, 16, "start"),
+            "method": (14, 24, "start"), "resource": (18, 5, "start")}
+    for c in coords:
+        r = c["route"]
+        cx, cy = mx(c["x"]), my(c["y"])
+        rad = 6.5 + math.sqrt(c["count"]) * 2.1
+        body.append(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{rad + 5:.1f}" fill="{RC[r]}" fill-opacity="0.12"/>')
+        body.append(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{rad:.1f}" fill="{RC[r]}" fill-opacity="0.92" stroke="#ffffff" stroke-width="2"/>')
+        dx, dy, anch = offs[r]
+        lab = f"{short[r]}"
+        nlab = f" (n={c['count']})"
+        body.append(f'<text x="{cx + dx:.1f}" y="{cy + dy:.1f}" font-size="12.5" text-anchor="{anch}">'
+                        f'<tspan fill="{INK}" font-weight="700">{esc(lab)}</tspan><tspan fill="{MUTED}" font-weight="500">{esc(nlab)}</tspan></text>')
+
+    # ---- right: cosine matrix
+    rx = lx + lw + 16
+    rw = W - M - rx
+    body.append(card(rx, top, rw, ch))
+    svg, hy = card_head(rx + pad, top, rw - 2 * pad, S["b"], S["r_title"], S["r_sub"], ACCENT)
+    body.append(svg)
+    cell = 44
+    lab_w = max(text_width(short[r], 12) for r in routes) + 14
+    gx0 = rx + max(pad + lab_w, (rw - 8 * cell) / 2 + lab_w / 2)
+    gx0 = min(gx0, rx + rw - pad - 8 * cell)
+    gy0 = hy + 70
+    lo_off, hi_off = 0.30, 0.61
+    for j, rj in enumerate(routes):
+        tx, ty = gx0 + j * cell + cell / 2 - 2, gy0 - 10
+        body.append(f'<g transform="translate({tx:.1f} {ty:.1f}) rotate(-38)">' + t(0, 0, short[rj], 12, TEXT, 650) + "</g>")
+    for i, ri in enumerate(routes):
+        yy = gy0 + i * cell
+        body.append(t(gx0 - 10, yy + cell / 2 + 3, short[ri], 12, TEXT, 650, "end"))
+        for j in range(len(routes)):
+            xx = gx0 + j * cell
+            val = mat[i][j]
+            if i == j:
+                cf, tf = INK, "#ffffff"
+            else:
+                k = (val - lo_off) / (hi_off - lo_off)
+                cf = lerp_color(HEAT_LO, HEAT_HI, k)
+                tf = "#ffffff" if k > 0.56 else TEXT
+            body.append(rect(xx, yy, cell - 3, cell - 3, cf, 7))
+            body.append(t(xx + (cell - 3) / 2, yy + (cell - 3) / 2 + 4, f"{val:.2f}" if i != j else "1.00", 11, tf, 650, "middle"))
+    cb_y = gy0 + 8 * cell + 22
+    cb_w = 200
+    cb_x = gx0 + (8 * cell - cb_w) / 2
+    body.append(f'<defs><linearGradient id="heat{lang}" x1="0" x2="1" y1="0" y2="0">'
+                f'<stop offset="0" stop-color="{HEAT_LO}"/><stop offset="1" stop-color="{HEAT_HI}"/></linearGradient></defs>')
+    body.append(rect(cb_x, cb_y, cb_w, 10, f"url(#heat{lang})", 5, f' stroke="{LINE}"'))
+    body.append(t(cb_x - 8, cb_y + 9, S["low"], 11, MUTED, 600, "end"))
+    body.append(t(cb_x + cb_w + 8, cb_y + 9, S["high"], 11, MUTED, 600))
+
+    note = S["footer"].format(stress=stress, sp=sp)
+    return finish(body, top + ch + 30, note, S["title"], S["desc"], lang, ("#0ea5e9", "#6366f1"))
+
+
+# ==========================================================================
+# 3. Distinctive terms
+# ==========================================================================
+TERMS = {
+    "en": {
+        "eyebrow": "LEXICAL SIGNATURE · MONROE LOG-ODDS (DF ≥ 3, ROUTE DF ≥ 2)",
+        "title": "Distinctive Rhetorical Terms by Route (Monroe Informative Dirichlet Log-Odds)",
+        "subtitle": "Over-represented terms in each route's cleaned analytical prose (prior alpha = {a} tokens, vocab = {v} terms); boilerplate & IDs stripped.",
+        "desc": "8 small-multiple panels displaying the top 6 positive log-odds z-score terms per writing route across 128 cleaned analytical notes.",
+        "meta": "n = {n} notes · {tok:,} filtered tokens", "z": "z={z:.2f}", "df": "({d}/{n} notes)",
+        "footer": "Note: terms describe the analysis notes; some restate route labels (review, resource, conceptual) or paper topics. Label-ablated lists: robustness-checks-en.svg.",
+    },
+    "ko": {
+        "eyebrow": "어휘 서명 · Monroe log-odds (DF ≥ 3, 경로 DF ≥ 2)",
+        "title": "기여 경로별 특징 어휘 (Monroe informative Dirichlet log-odds)",
+        "subtitle": "각 기여 경로의 정제된 분석 노트 산문에서 과대 출현한 용어 (사전 alpha = {a} 토큰, 어휘 {v}개). 상투 문구와 ID는 제거했습니다.",
+        "desc": "128편의 정제된 분석 노트에서 기여 경로마다 양의 log-odds z 점수 상위 6개 용어를 보여 주는 8개 소형 다중 패널입니다.",
+        "meta": "노트 {n}편 · 필터 토큰 {tok:,}개", "z": "z={z:.2f}", "df": "({d}/{n}편)",
+        "footer": "참고: 용어는 분석 노트를 묘사합니다. 일부는 경로 레이블(review, resource, conceptual)이나 논문 주제를 되풀이합니다. 레이블 제거 목록: robustness-checks-ko.svg.",
+    },
+}
+
+
+def build_distinctive_terms(data: dict, lang: str) -> str:
+    S = TERMS[lang]
+    dt = data["distinctive_terms_by_route"]
+    routes = list(dt["routes"].keys())
+    max_z = 13.0
+    body: list[str] = []
+    sub = S["subtitle"].format(a=int(dt["prior_strength_tokens"]), v=dt["filtered_vocab_size"])
+    hs, y = header(M, 36, W - 2 * M, S["eyebrow"], S["title"], sub, "#d97706", 26)
+    body.append(hs)
+    top = y + 24
+    gx, gy = 16, 16
+    cw = (W - 2 * M - gx) / 2
+    ch = 176
+    for idx, r in enumerate(routes):
+        col, row = idx % 2, idx // 2
+        cx, cy = M + col * (cw + gx), top + row * (ch + gy)
+        info = dt["routes"][r]
+        n = data["corpus_composition"]["routes"][r]
+        color = RC[r]
+        body.append(card(cx, cy, cw, ch))
+        body.append(rect(cx + 20, cy + 18, 4, 18, color, 2))
+        name = ROUTE_LONG[lang][r]
+        body.append(t(cx + 32, cy + 32, name, 14.5, INK, 700))
+        body.append(t(cx + 32 + text_width(name, 14.5) * 1.1 + 10, cy + 32, r, 11.5, MUTED, 500, family=MONO))
+        body.append(t(cx + cw - 20, cy + 32, S["meta"].format(n=n, tok=info["route_tokens"]), 11.5, MUTED, 500, "end"))
+        bar_x, bar_w = cx + 148, cw - 148 - 150
+        for ti, item in enumerate(info["top_terms"][:6]):
+            ty = cy + 54 + ti * 19.5
+            z = item["z_score"]
+            tw = (min(z, max_z) / max_z) * bar_w
+            body.append(t(cx + 136, ty + 9.5, item["term"], 12.5, TEXT, 600, "end"))
+            body.append(rect(bar_x, ty, bar_w, 12, WASH, 6))
+            body.append(rect(bar_x, ty, tw, 12, color, 6, ' fill-opacity="0.9"'))
+            zt = S["z"].format(z=z)
+            body.append(t(bar_x + bar_w + 10, ty + 10, zt, 11.5, INK, 700))
+            body.append(t(bar_x + bar_w + 10 + text_width(zt, 11.5) + 5, ty + 10,
+                          S["df"].format(d=item["route_df"], n=n), 11, MUTED, 500))
+    yb = top + 4 * (ch + gy) - gy + 30
+    return finish(body, yb, S["footer"], S["title"], S["desc"], lang, ("#f59e0b", "#6366f1"))
+
+
+# ==========================================================================
+# 4. Section profiles
+# ==========================================================================
+PROFILES = {
+    "en": {
+        "eyebrow": "INTERNAL SECTION SHARES BY PAPER · DO NOT POOL ACROSS PROTOCOLS",
+        "title": "Extracted Body Allocations Across 12 Papers (Four Protocols — Never Pooled)",
+        "subtitle": "Grouped by extraction protocol (A pilot · B bbox · C dual-col spans · D single-col spans). Asterisk (*) marks spans merged by PDF reading order.",
+        "desc": "Normalized six-role stacked bar chart grouped strictly by disclosure protocol A, B, C, and D across 12 measured corpus PDFs.",
+        "proto": {"Protocol A": ("A", "Pilot", "counts.json"),
+                  "Protocol B": ("B", "Bounding-box extraction", "empirical-sections.json"),
+                  "Protocol C": ("C", "Multi-column character spans", "additional-sections.json"),
+                  "Protocol D": ("D", "Single-column disjoint spans", "single-column-sections.json")},
+        "proto_word": "Protocol", "sub": "{tok:,} tok · {n} sec",
+        "footer": "* Aggregated extraction spans: P07 merges Concept + Conclusion (72.1%); P64 pairs Analysis & Results/Summary; P80 merges Intro+Contributions+RW (26.6%).",
+    },
+    "ko": {
+        "eyebrow": "논문별 내부 섹션 비중 · 프로토콜 간 합산 금지",
+        "title": "12편 논문의 추출 본문 배분 (4개 프로토콜, 서로 합산하지 않음)",
+        "subtitle": "추출 프로토콜별로 묶음 (A 파일럿 · B 경계 상자 · C 다단 스팬 · D 1단 스팬). 별표(*)는 PDF 읽기 순서상 병합된 스팬입니다.",
+        "desc": "계측한 코퍼스 PDF 12편의 본문을 6개 기능 역할 비중으로 정규화한 누적 막대 그래프이며, 공개한 추출 프로토콜 A·B·C·D별로 엄격히 나누어 묶었습니다.",
+        "proto": {"Protocol A": ("A", "파일럿", "counts.json"),
+                  "Protocol B": ("B", "경계 상자 추출", "empirical-sections.json"),
+                  "Protocol C": ("C", "다단 문자 스팬", "additional-sections.json"),
+                  "Protocol D": ("D", "1단 비중첩 스팬", "single-column-sections.json")},
+        "proto_word": "프로토콜", "sub": "{tok:,} 토큰 · {n}개 섹션",
+        "footer": "* 병합된 추출 스팬: P07은 개념 + 결론 병합 (72.1%), P64는 분석과 결과/요약을 한 쌍으로 묶음, P80은 서론+기여+관련 연구 병합 (26.6%).",
+    },
+}
+
+
+def build_section_profiles(data: dict, lang: str) -> str:
+    S = PROFILES[lang]
+    sp = data["section_profiles_12"]
+    roles = sp["role_names"]
+    papers = sp["papers"]
+    body: list[str] = []
+    hs, y = header(M, 36, W - 2 * M, S["eyebrow"], S["title"], S["subtitle"], WARN, 26)
+    body.append(hs)
+    y += 30
+    items = [(ROLES[PROFILE_ROLE[r]]["c"], PROFILE_ROLE_LABEL[lang][PROFILE_ROLE[r]]) for r in roles]
+    svg, y = swatch_legend(M, y, items, 12.5, 26, W - M)
+    body.append(svg)
+    top = y + 14
+    pad = 24
+    bar_x = M + 392
+    bar_w = W - M - pad - bar_x
+    rows: list[str] = []
+    cy = top + 22
+    prev = None
+    k = 0
+    for p in papers:
+        proto = p["protocol"]
+        if proto != prev:
+            if prev is not None:
+                rows.append(line(M + pad, cy + 2, W - M - pad, cy + 2, LINE))
+                cy += 18
+            letter, name, src = S["proto"][proto]
+            rows.append(rect(M + pad, cy, 22, 22, "#334155", 6))
+            rows.append(t(M + pad + 11, cy + 15.5, letter, 12, "#ffffff", 750, "middle"))
+            lab = f"{S['proto_word']} {letter} · {name}"
+            rows.append(t(M + pad + 32, cy + 15.5, lab, 12.5, INK, 700))
+            rows.append(t(M + pad + 32 + text_width(lab, 12.5) + 10, cy + 15.5, src, 11, MUTED, 500, family=MONO))
+            cy += 34
+            prev = proto
+        star = " *" if p["has_aggregated_sections"] else ""
+        route = ROUTE_SHORT[lang][p["primary_writing_route"]]
+        rows.append(f'<text x="{M + pad:.1f}" y="{cy + 15:.1f}" font-size="12.5">'
+                    f'<tspan fill="{INK}" font-weight="750">{esc(p["short_label"])}</tspan>'
+                    f'<tspan fill="{TEXT}" font-weight="500">{esc(" · " + p["venue"] + " · " + route)}</tspan>'
+                    f'<tspan fill="{WARN}" font-weight="750">{esc(star)}</tspan></text>')
+        rows.append(t(bar_x - 14, cy + 15, S["sub"].format(tok=p["extracted_body_tokens"], n=p["section_count"]),
+                      11.5, MUTED, 500, "end"))
+        segs = []
+        for role in roles:
+            pct = p["role_shares_pct"][role]
+            if pct > 0.0:
+                segs.append(((pct / 100.0) * bar_w, ROLES[PROFILE_ROLE[role]]["c"], pct))
+        rows.append(clip_bar(f"sp{lang}{k}", bar_x, cy + 1, sum(s[0] for s in segs), 20, [(w, c) for w, c, _ in segs]))
+        sx = bar_x
+        for w, _, pct in segs:
+            if w >= 34:
+                rows.append(t(sx + w / 2, cy + 15, f"{pct:.0f}%", 11, "#ffffff", 700, "middle"))
+            sx += w
+        k += 1
+        cy += 32
+    ch = cy - top + 6
+    body.append(card(M, top, W - 2 * M, ch))
+    body.extend(rows)
+    return finish(body, top + ch + 30, S["footer"], S["title"], S["desc"], lang, ("#f43f5e", "#6366f1"))
+
+
+# ==========================================================================
+# 5. Paper-structuring flow (schematic)
+# ==========================================================================
+FLOW = {
+    "en": {
+        "eyebrow": "SCHEMATIC STRUCTURING BLUEPRINT · CONDITIONAL STARTING SPINES",
+        "badge": "Grounded in 128 notes & S01–S20 (11 families)",
+        "title": "Contribution-First HCI Structuring Blueprint: From Raw Evidence to Audited Outline",
+        "subtitle": "Instead of habit-driven IMRaD headings, select the section spine from what readers must understand BEFORE the next claim makes sense",
+        "s1_tag": "Intake & triage", "s1_title": "Evidence & Claim Intake",
+        "s1_cards": [("doc", "Author Notes & Artifacts", "Code, transcripts, logs, figures", "(map real vs. missing inputs)"),
+                     ("target", "Isolate Knowledge Object", "Split contribution from method,", "venue label & format track"),
+                     ("warn", "Evidence Contract Guard", "Never fabricate missing metrics;", "emit % HCI-TODO[evidence]")],
+        "s1_bot": ("Route candidate from 8 routes", "& 11 structural families"),
+        "s2_tag": "Dependency gate",
+        "s2_q": "Organizing Test: \"What must readers grasp BEFORE the next section holds?\"",
+        "s2_sub": "Order sections by what later claims need first, not by IMRaD habit (see S01–S20)",
+        "s3_tag": "Conditional spine archetypes (contrasted across S01–S20)",
+        "s3_sub": "Colors follow the 6 functional roles (Opening, Literature, Methods, Artifact/Concept, Findings, Discussion)",
+        "s4_tag": "Outline & verify", "s4_title": "4-Level Plan & Checks",
+        "lvl_hdr": "Plan All 4 Levels Together",
+        "lvls": ["Section: knowledge gained", "Subsection: question answered", "Paragraph: claim + evidence", "Sentence: handoff & tail-claim"],
+        "vis": ("+ Optional schematic blueprint", "(Mermaid / arrows in working notes)"),
+        "gate_hdr": "Three Verification Gates",
+        "gates": [("Swap Test (architectures.md)", "If reordering two sections changes nothing, consolidate or re-order"),
+                  ("Claim–Evidence Ledger", "Keep construct & scope boundaries consistent Abstract → Conclusion"),
+                  ("latex_audit.py --todos", "Verify cites, labels & HCI-TODOs with author review before submit")],
+        "footer": "Scope boundary: Schematic blueprint synthesized from S01–S20 and architectures.md; conditional starting spines, not fixed venue formulas or budgets.",
+        "arch": [
+            ("Artifact · Capability-First (S01 P125)", "artifact", [("Modes Preview", "opening"), ("Design Rationale", "literature"), ("Implementation", "artifact"), ("Capability Evals", "findings")]),
+            ("Artifact · Formative-First (S03 P134)", "artifact", [("Formative Inquiry", "method"), ("Design Commitments", "literature"), ("System Walkthrough", "artifact"), ("Split-Role Eval", "findings")]),
+            ("Empirical / Hybrid · Funnel (S15 P55)", "quantitative", [("Error Interviews (1)", "method"), ("Competing Models (2)", "literature"), ("Elimination Tests (3)", "artifact"), ("Fresh Validation (4)", "findings")]),
+            ("Design / RtD · Prose & Speculative (S13, S14)", "design", [("Craft Case / Object", "artifact"), ("Priming vs. Workshop", "method"), ("Qualities / Dialectics", "findings"), ("Horizontal Grounding", "discussion")]),
+            ("Conceptual · Comparative Audit (S19 P68)", "conceptual", [("Gap / Eras", "opening"), ("Unified Matrix (Tbl 1)", "literature"), ("Utility & Meta-Lens", "artifact"), ("Blind Spots / Dilemma", "discussion")]),
+            ("Review / Method · Harmonized (S18, S20)", "review", [("Equations / Goals", "opening"), ("Screening & Rules", "method"), ("Facet / 4-Beat Flow", "findings"), ("Checklist / Removal", "discussion")]),
+        ],
+    },
+    "ko": {
+        "eyebrow": "논문 구조화 도식 · 고정 학회 틀이 아닌 조건부 출발점",
+        "badge": "128편 분석 · S01–S20 11개 구조 패밀리 기반",
+        "title": "기여 중심 HCI 논문 구조화 청사진: 근거 입력에서 4단계 개요·검증까지",
+        "subtitle": "고정 IMRaD 대신, 독자가 다음 논증을 이해하기 위해 먼저 알아야 할 의존성 순서로 섹션 구조 골격을 고르고 점검합니다",
+        "s1_tag": "입력 및 기여 분리", "s1_title": "자료·주장 입력",
+        "s1_cards": [("doc", "원자료와 연구 노트", "코드 · 관찰 기록 · 인터뷰 · 수치", "(있는 근거와 빈틈을 먼저 구분)"),
+                     ("target", "지식 객체 분리", "방법 · 주제 · 학회 형식과 분리해", "핵심 기여(질문·해석·시스템) 특정"),
+                     ("warn", "근거 계약 가드레일", "미확인 수치는 지어내지 않고", "% HCI-TODO[evidence]로 보류")],
+        "s1_bot": ("8개 기여 경로 · 11개 패밀리 중", "적합한 출발 경로 후보 선택"),
+        "s2_tag": "의존성 질문 관문",
+        "s2_q": "핵심 질문: \"다음 장을 이해하려면 독자가 지금 무엇을 먼저 알아야 하는가?\"",
+        "s2_sub": "IMRaD 관습이 아니라 뒤의 주장이 필요로 하는 선행 지식 순서로 배치 (S01–S20 참고)",
+        "s3_tag": "조건부 구조 골격 (S01–S20 대표 대조 6유형)",
+        "s3_sub": "노드 색상은 6대 기능 역할(도입 · 관련 연구 · 방법 · 아티팩트·개념 · 결과 · 논의)을 뜻하며 필요에 따라 조합·생략합니다",
+        "s4_tag": "4단계 개요 및 검증", "s4_title": "세부 설계와 점검",
+        "lvl_hdr": "4단계 계층을 함께 설계",
+        "lvls": ["섹션: 독자가 얻는 지식", "하위섹션: 답하는 핵심 질문", "문단: 주장 1개 + 로컬 근거", "문장: 연결 · 결론 후치 배치"],
+        "vis": ("+ 선택적 도식 개요(Mermaid/화살표)로", "집필 전 작업 노트에 의존성 시각화"),
+        "gate_hdr": "필수 검증 관문 3단계",
+        "gates": [("맞바꾸기 시험 (Swap Test)", "인접 섹션 순서를 바꿔도 논지가 안 무너지면 통합·재배치"),
+                  ("주장–근거 대조표", "초록·결론에서 측정 대상과 한계 경계를 끝까지 유지"),
+                  ("latex_audit.py --todos", "참조 키·레이블·미해결 TODO를 자동 점검 후 저자가 최종 확정")],
+        "footer": "범위 한정: S01–S20 심층 구조 지도에서 도출한 조건부 출발 도식이며, 고정 학회 양식이나 분량 비율을 강제하지 않습니다.",
+        "arch": [
+            ("시스템 · 역량 선행형 (S01 P125)", "artifact", [("상호작용 모드 개요", "opening"), ("생태 · 설계 근거", "literature"), ("계층적 구현", "artifact"), ("역량별 평가", "findings")]),
+            ("시스템 · 형성 탐구 선행형 (S03 P134)", "artifact", [("형성적 인터뷰 · 문제", "method"), ("근거 기반 설계 원칙", "literature"), ("시스템 워크스루", "artifact"), ("역할 분리 평가", "findings")]),
+            ("실증/하이브리드 · 순차 소거형 (S15 P55)", "quantitative", [("오류 인터뷰 (단계 1)", "method"), ("대안 모델 대조 (단계 2)", "literature"), ("순차 가설 소거 (단계 3)", "artifact"), ("신규 장치 검증 (단계 4)", "findings")]),
+            ("디자인 · 산문/사변 RtD (S13, S14)", "design", [("제작 사례 · 사변 객체", "artifact"), ("배치(프라이밍) vs 워크숍", "method"), ("관계적 성질 · 변증법", "findings"), ("수평적 사례 맥락화", "discussion")]),
+            ("개념 · 비교 분석형 (S19 P68, S11)", "conceptual", [("정의 공백 · 시대 구분", "opening"), ("7대 개념 비교표 / 차원", "literature"), ("효용 및 메타 기준 렌즈", "artifact"), ("공통 맹점 · 딜레마", "discussion")]),
+            ("리뷰 · 방법론 정렬형 (S18 P62, S20 P12)", "review", [("수식 · 툴킷 목표(G1–G5)", "opening"), ("선별 · 개념 병합 규칙", "method"), ("요인별 분포 / 4박자 해부", "findings"), ("보고 체크리스트 · 제거 시험", "discussion")]),
+        ],
+    },
+}
+
+
+def stage_tag(x: float, y: float, n: int, label: str, color: str) -> str:
+    return badge(x + 11, y + 11, str(n), color, 11, 12) + caps(x + 30, y + 15, label, color, 11)
+
+
+def node_label(x: float, y: float, w: float, h: float, s: str, color: str) -> str:
+    size = fit(s, w - 18, 11.5, 10)
+    if text_width(s, size) <= w - 18:
+        return t(x + w / 2 + 2, y + h / 2 + size * 0.36, s, size, color, 650, "middle")
+    words = s.split(" ")
+    best = None
+    for i in range(1, len(words)):
+        a, b = " ".join(words[:i]), " ".join(words[i:])
+        score = max(text_width(a, 10.5), text_width(b, 10.5))
+        if words[i] in ("·", "/", "&", "vs", "vs.") or words[i - 1] in ("·", "/", "&"):
+            score += 1000  # never start or end a line on a separator
+        if best is None or score < best[0]:
+            best = (score, [a, b])
+    lines = best[1] if best else wrap(s, w - 16, 10.5)[:2]
+    y0 = y + h / 2 - 6.5 + 3.8
+    return "".join(t(x + w / 2 + 2, y0 + i * 13, ln, 10.5, color, 650, "middle") for i, ln in enumerate(lines))
+
+
+def build_structuring_flow(lang: str) -> str:
+    S = FLOW[lang]
+    body: list[str] = []
+    hs, y = header(M, 36, W - 2 * M, S["eyebrow"], S["title"], S["subtitle"], ACCENT, 25)
+    body.append(hs)
+    svg, bw = chip(0, 0, S["badge"], 12, MUTED)
+    body.append(f'<g transform="translate({W - M - bw:.1f} 36)">{svg}</g>')
+    top = y + 26
+    gap = 36
+    s1x, s1w = M, 228
+    s4w = 248
+    s4x = W - M - s4w
+    s3x = s1x + s1w + gap
+    s3w = s4x - gap - s3x
+    pad = 18
+    c_amber = ROLES["findings"]["c"]
+    c_ind = ACCENT
+    c_teal = ROLES["method"]["c"]
+    c_pink = ROLES["discussion"]["c"]
+
+    # ---- stage 2 (dependency gate banner)
+    q_lines = wrap(S["s2_q"], s3w - 2 * pad, 14)
+    sub_lines = wrap(S["s2_sub"], s3w - 2 * pad, 12)
+    s2h = 50 + len(q_lines) * 20 + len(sub_lines) * 17 + 12
+    body.append(card(s3x, top, s3w, s2h, "#fffbeb", "#fcd34d"))
+    body.append(stage_tag(s3x + pad, top + 14, 2, S["s2_tag"], "#b45309"))
+    yy = top + 62
+    for ln in q_lines:
+        body.append(t(s3x + pad, yy, ln, 14, INK, 700))
+        yy += 20
+    for ln in sub_lines:
+        body.append(t(s3x + pad, yy + 2, ln, 12, "#92400e"))
+        yy += 17
+
+    # ---- stage 3 (spines)
+    s3y = top + s2h + 30
+    body.append(arrow(s3x + s3w / 2, top + s2h + 4, s3x + s3w / 2, s3y - 5, c_amber, 1.8, "amb"))
+    s3_inner = s3w - 2 * pad
+    sub3 = wrap(S["s3_sub"], s3_inner, 12)
+    lane_y0 = s3y + 50 + len(sub3) * 17 + 40
+    lane_h = 74
+    s3h = lane_y0 - s3y + len(S["arch"]) * lane_h + 6
+    body.append(card(s3x, s3y, s3w, s3h))
+    body.append(stage_tag(s3x + pad, s3y + 16, 3, S["s3_tag"], c_ind))
+    yy = s3y + 62
+    for ln in sub3:
+        body.append(t(s3x + pad, yy, ln, 12, MUTED))
+        yy += 17
+    lx = s3x + pad
+    for rk in ("opening", "literature", "method", "artifact", "findings", "discussion"):
+        lab = ROLES[rk][lang]
+        w = text_width(lab, 11) + 20
+        body.append(rect(lx, yy - 6, w, 20, ROLES[rk]["tint"], 10))
+        body.append(t(lx + 10, yy + 8, lab, 11, ROLES[rk]["ink"], 650))
+        lx += w + 6
+    ngap = 16
+    nw = (s3_inner - 3 * ngap) / 4
+    nh = 34
+    for i, (lab, rk, nodes) in enumerate(S["arch"]):
+        ly = lane_y0 + i * lane_h
+        if i:
+            body.append(line(s3x + pad, ly - 8, s3x + s3w - pad, ly - 8, "#eef2f6"))
+        body.append(f'<circle cx="{s3x + pad + 4:.1f}" cy="{ly + 6:.1f}" r="4" fill="{RC[rk]}"/>')
+        body.append(t(s3x + pad + 14, ly + 10.5, lab, 12, INK, 700))
+        for ni, (ntxt, role) in enumerate(nodes):
+            bx = s3x + pad + ni * (nw + ngap)
+            by = ly + 22
+            R = ROLES[role]
+            body.append(rect(bx, by, nw, nh, R["tint"], 8))
+            body.append(rect(bx, by + 7, 3.5, nh - 14, R["c"], 1.75))
+            body.append(node_label(bx, by, nw, nh, ntxt, R["ink"]))
+            if ni < 3:
+                body.append(arrow(bx + nw + 3, by + nh / 2, bx + nw + ngap - 3, by + nh / 2, FAINT, 1.5))
+
+    bottom = s3y + s3h
+
+    # ---- stage 1 column
+    s1h = bottom - top
+    body.append(card(s1x, top, s1w, s1h))
+    body.append(stage_tag(s1x + pad, top + 16, 1, S["s1_tag"], "#475569"))
+    body.append(t(s1x + pad, top + 66, S["s1_title"], 16, INK, 700))
+    cw = s1w - 2 * pad
+    cy = top + 86
+    sc_h = 104
+    bot_fixed = 132
+    s1_gap = (top + s1h - pad - bot_fixed - cy - 3 * sc_h) / 3
+    colors = [("#475569", WASH, LINE), (c_teal, "#f0fdfa", "#99f6e4"), (WARN, WARN_TINT, "#fecdd3")]
+    for i, (ic, ttl, l1, l2) in enumerate(S["s1_cards"]):
+        col, fill, stroke = colors[i]
+        body.append(rect(s1x + pad, cy, cw, sc_h, fill, 12, f' stroke="{stroke}"'))
+        body.append(icon(ic, s1x + pad + 12, cy + 18, col, 15))
+        body.append(t(s1x + pad + 34, cy + 30.5, ttl, fit(ttl, cw - 44, 13, 11), INK, 700))
+        body.append(t(s1x + pad + 12, cy + 60, l1, fit(l1, cw - 22, 11.5, 10), TEXT))
+        body.append(t(s1x + pad + 12, cy + 79, l2, fit(l2, cw - 22, 11.5, 10),
+                      WARN if i == 2 else MUTED, 600 if i == 2 else 400,
+                      family=MONO if i == 2 and lang == "en" else None))
+        body.append(arrow(s1x + s1w / 2, cy + sc_h + 5, s1x + s1w / 2, cy + sc_h + s1_gap - 5, FAINT, 1.6))
+        cy += sc_h + s1_gap
+    bot_y = cy
+    bot_h = top + s1h - pad - bot_y
+    body.append(rect(s1x + pad, bot_y, cw, bot_h, "#eef2ff", 12, ' stroke="#c7d2fe"'))
+    body.append(icon("layers", s1x + s1w / 2 - 9, bot_y + bot_h / 2 - 38, c_ind, 18))
+    body.append(t(s1x + s1w / 2, bot_y + bot_h / 2 + 4, S["s1_bot"][0], fit(S["s1_bot"][0], cw - 16, 12.5, 10.5), INK, 700, "middle"))
+    body.append(t(s1x + s1w / 2, bot_y + bot_h / 2 + 24, S["s1_bot"][1], fit(S["s1_bot"][1], cw - 16, 12.5, 10.5), c_ind, 700, "middle"))
+
+    # stage connectors 1 -> 2/3, 3 -> 4
+    body.append(arrow(s1x + s1w + 4, top + s2h / 2, s3x - 4, top + s2h / 2, "#64748b", 1.8, "dk"))
+    mid3 = s3y + s3h / 2
+    body.append(arrow(s1x + s1w + 4, mid3, s3x - 4, mid3, "#64748b", 1.8, "dk"))
+    body.append(arrow(s3x + s3w + 4, mid3, s4x - 4, mid3, "#64748b", 1.8, "dk"))
+
+    # ---- stage 4 column
+    body.append(card(s4x, top, s4w, s1h))
+    body.append(stage_tag(s4x + pad, top + 16, 4, S["s4_tag"], "#7c3aed"))
+    body.append(t(s4x + pad, top + 66, S["s4_title"], 16, INK, 700))
+    cw4 = s4w - 2 * pad
+    by = top + 86
+    blk_h = 200
+    body.append(rect(s4x + pad, by, cw4, blk_h, WASH, 12, f' stroke="{LINE}"'))
+    body.append(t(s4x + pad + 12, by + 24, S["lvl_hdr"], fit(S["lvl_hdr"], cw4 - 24, 12.5, 10.5), INK, 700))
+    for li, lt in enumerate(S["lvls"]):
+        ly = by + 38 + li * 28
+        body.append(rect(s4x + pad + 10, ly, cw4 - 20, 23, SURFACE, 7, f' stroke="{LINE}"'))
+        body.append(f'<circle cx="{s4x + pad + 22:.1f}" cy="{ly + 11.5:.1f}" r="7.5" fill="#7c3aed"/>')
+        body.append(t(s4x + pad + 22, ly + 15.3, str(li + 1), 10, "#ffffff", 750, "middle"))
+        body.append(t(s4x + pad + 36, ly + 15.5, lt, fit(lt, cw4 - 52, 11.5, 9.5), TEXT, 600))
+    body.append(t(s4x + pad + 12, by + 168, S["vis"][0], fit(S["vis"][0], cw4 - 24, 11, 9.5), "#0284c7", 650))
+    body.append(t(s4x + pad + 12, by + 185, S["vis"][1], fit(S["vis"][1], cw4 - 24, 11, 9.5), MUTED))
+    gy = by + blk_h + 12
+    body.append(arrow(s4x + s4w / 2, gy - 8, s4x + s4w / 2, gy + 12, FAINT, 1.6))
+    body.append(t(s4x + pad, gy + 36, S["gate_hdr"], 13, INK, 700))
+    g_top = gy + 50
+    g_gap = 10
+    g_h = (top + s1h - pad - g_top - 2 * g_gap) / 3
+    gcols = [("#059669", "#ecfdf5", "#a7f3d0"), ("#0284c7", "#f0f9ff", "#bae6fd"), ("#ca8a04", "#fefce8", "#fde68a")]
+    for gi, (gt, gs) in enumerate(S["gates"]):
+        col, fill, stroke = gcols[gi]
+        gy_i = g_top + gi * (g_h + g_gap)
+        body.append(rect(s4x + pad, gy_i, cw4, g_h, fill, 12, f' stroke="{stroke}"'))
+        g_lines = wrap(gs, cw4 - 24, 11.5)[:3]
+        off = (g_h - (26 + len(g_lines) * 17)) / 2
+        body.append(icon("check", s4x + pad + 11, gy_i + off + 1, col, 15))
+        mono = gi == 2
+        body.append(t(s4x + pad + 32, gy_i + off + 13.5, gt, fit(gt, cw4 - 42, 12.5, 10), INK, 700, family=MONO if mono else None))
+        for li, ln in enumerate(g_lines):
+            body.append(t(s4x + pad + 12, gy_i + off + 38 + li * 17, ln, 11.5, TEXT))
+
+    extra = marker("amb", c_amber) + marker("dk", "#64748b")
+    note_svg, nh_ = footer(M, bottom + 30, W - 2 * M, S["footer"], 12)
+    body.append(note_svg)
+    return document(W, bottom + 30 + nh_ + 18, S["title"], S["footer"], "".join(body), lang, extra_defs=extra)
+
+
+# ==========================================================================
+# 6. Robustness checks
+# ==========================================================================
+ROBUST = {
+    "en": {
+        "eyebrow": "ANALYSIS-NOTE VOCABULARY · NOT SOURCE-PAPER NORMS",
+        "title": "Robustness Checks: Do Route Vocabularies Survive Chance, Label Removal and Size?",
+        "subtitle": "Fixed seed {seed} · {perm} label permutations · {boot} within-route bootstrap resamples · IDF from all 128 notes",
+        "desc": ("Leave-one-out nearest-centroid recall per route with and without route-label words, a permutation baseline, "
+                 "route-size effects on centroid similarity, and top-term retention after label ablation."),
+        "a_lab": "A · Separability", "a_title": "Can a held-out note's route be recovered from its words?",
+        "a_sub": "Balanced acc. {full:.1f}% → {abl:.1f}% without label words · null p95 {p95:.1f}%, p = {p:.3f}",
+        "all": "all words", "abl": "route-label words removed", "chance": "chance {c:.1f}%",
+        "b_lab": "B · Size effect", "b_title": "Route size shapes centroid similarity",
+        "b_sub": "Spearman(size, mean centroid cosine) = {a:.2f}; size vs mean note-pair cosine = {b:.2f}",
+        "b_sub2": "Nearest neighbour by mean note-pair cosine, with bootstrap stability:",
+        "cols": ["route", "centroid NN", "note-pair NN", "stable in"],
+        "c_lab": "C · Label ablation",
+        "c_title": "Top-6 log-odds terms kept after removing route-label words and requiring route DF ≥ 25%",
+        "kept": "{k}/6 kept", "new": "new: ", "nochange": "no change",
+        "footer": "Reading: routes are lexically separable well above chance, but method notes are not, resource separation depends on label words, and small-route distances are size-sensitive.",
+    },
+    "ko": {
+        "eyebrow": "분석 노트 어휘 · 원 논문의 규범 아님",
+        "title": "견고성 점검: 기여 경로 어휘는 우연·레이블 제거·크기 효과를 견디는가?",
+        "subtitle": "고정 시드 {seed} · 레이블 순열 {perm}회 · 경로 내 부트스트랩 재표집 {boot}회 · IDF는 128편 전체 노트 기준",
+        "desc": ("기여 경로 레이블 단어 포함·제거 조건별 leave-one-out 최근접 중심 재현율, 순열 기준선, "
+                 "경로 크기가 중심 유사도에 미치는 효과, 레이블 제거 후 상위 용어 유지율을 보여 줍니다."),
+        "a_lab": "A · 분리 가능성", "a_title": "보류한 노트의 기여 경로를 단어만으로 복원할 수 있는가?",
+        "a_sub": "균형 정확도 {full:.1f}% → 레이블 단어 제거 시 {abl:.1f}% · 귀무 분포 p95 {p95:.1f}%, p = {p:.3f}",
+        "all": "전체 단어", "abl": "경로 레이블 단어 제거", "chance": "우연 수준 {c:.1f}%",
+        "b_lab": "B · 크기 효과", "b_title": "기여 경로 크기가 중심 유사도를 좌우한다",
+        "b_sub": "Spearman(크기, 평균 중심 코사인) = {a:.2f} · 크기 대 평균 노트 쌍 코사인 = {b:.2f}",
+        "b_sub2": "평균 노트 쌍 코사인 기준 최근접 경로와 부트스트랩 안정성:",
+        "cols": ["기여 경로", "중심 최근접", "노트 쌍 최근접", "안정 비율"],
+        "c_lab": "C · 레이블 제거",
+        "c_title": "경로 레이블 단어를 빼고 경로 DF ≥ 25%를 요구한 뒤 남은 상위 6개 log-odds 용어",
+        "kept": "6개 중 {k}개 유지", "new": "새 용어: ", "nochange": "변화 없음",
+        "footer": "해석: 기여 경로는 우연보다 훨씬 높게 어휘로 구분되지만 방법 노트는 그렇지 않고, 자원 경로의 구분은 레이블 단어에 의존하며, 작은 경로 간 거리는 크기에 민감합니다.",
+    },
+}
+
+
+def build_robustness(data: dict, lang: str) -> str:
+    S = ROBUST[lang]
+    rob = data["robustness"]
+    full = rob["classification"]["full_vocabulary"]
+    abl = rob["classification"]["route_labels_removed"]
+    boot = rob["bootstrap_similarity"]
+    ret = rob["log_odds_ablation"]["top6_retention"]
+    counts = data["corpus_composition"]["routes"]
+    routes = list(counts.keys())
+    short = ROUTE_SHORT[lang]
+    c_abl = "#7c3aed"
+    body: list[str] = []
+    sub = S["subtitle"].format(seed=rob["seed"], perm=rob["n_permutations"], boot=rob["n_bootstrap"])
+    hs, y = header(M, 36, W - 2 * M, S["eyebrow"], S["title"], sub, c_abl, 26)
+    body.append(hs)
+    top = y + 24
+    pad = 24
+    ph = 470
+
+    # ---- A
+    ax, aw = M, 572
+    body.append(card(ax, top, aw, ph))
+    a_sub = S["a_sub"].format(full=full["balanced_accuracy"] * 100, abl=abl["balanced_accuracy"] * 100,
+                              p95=full["permutation_null_balanced_accuracy_p95"] * 100, p=full["permutation_p_value"])
+    svg, hy = card_head(ax + pad, top, aw - 2 * pad, S["a_lab"], S["a_title"], a_sub, c_abl, 15.5, 12)
+    body.append(svg)
+    svg, hy = swatch_legend(ax + pad, hy + 14, [("#cbd5e1", S["all"]), (c_abl, S["abl"])], 11.5, 20)
+    body.append(svg)
+    bx, bw = ax + pad + 140, 300
+    chance = full["chance_balanced_accuracy"]
+    rows_top = hy + 10
+    row_h = (top + ph - 34 - rows_top) / len(routes)
+    for i, r in enumerate(routes):
+        ry = rows_top + i * row_h + (row_h - 24) / 2
+        fv, av = full["per_route_recall"][r], abl["per_route_recall"][r]
+        body.append(f'<circle cx="{ax + pad + 4:.1f}" cy="{ry + 12:.1f}" r="4" fill="{RC[r]}"/>')
+        body.append(f'<text x="{ax + pad + 14:.1f}" y="{ry + 16:.1f}" font-size="12.5"><tspan fill="{INK}" font-weight="650">{esc(short[r])}</tspan>'
+                    f'<tspan fill="{MUTED}" font-weight="400">{esc(f" (n={counts[r]})")}</tspan></text>')
+        body.append(rect(bx, ry, bw, 10, WASH, 5))
+        body.append(rect(bx, ry, bw * fv, 10, "#cbd5e1", 5))
+        body.append(rect(bx, ry + 13, bw, 10, WASH, 5))
+        body.append(rect(bx, ry + 13, bw * av, 10, c_abl, 5))
+        body.append(t(bx + bw + 10, ry + 9.5, f"{fv * 100:.0f}%", 11, MUTED, 600))
+        body.append(t(bx + bw + 10, ry + 22.5, f"{av * 100:.0f}%", 11, c_abl, 750))
+    chx = bx + bw * chance
+    body.append(line(chx, rows_top - 4, chx, top + ph - 40, WARN, 1.2, "3 3"))
+    body.append(t(chx + 5, top + ph - 24, S["chance"].format(c=chance * 100), 11, WARN, 650))
+
+    # ---- B
+    bxp = ax + aw + 16
+    bwp = W - M - bxp
+    body.append(card(bxp, top, bwp, ph))
+    b_sub = S["b_sub"].format(a=boot["spearman_route_size_vs_mean_centroid_similarity"],
+                              b=boot["spearman_route_size_vs_mean_note_similarity"])
+    svg, hy = card_head(bxp + pad, top, bwp - 2 * pad, S["b_lab"], S["b_title"], b_sub, "#0d9488", 15.5, 12)
+    body.append(svg)
+    body.append(t(bxp + pad, hy + 14, S["b_sub2"], 12, INK, 600))
+    stab = boot["nearest_neighbor_stability"]
+    cent = data["route_similarity"]["nearest_neighbors"]
+    cxs = [bxp + pad, bxp + pad + 140, bxp + pad + 250, bxp + pad + 366]
+    hy2 = hy + 44
+    for cxx, lab in zip(cxs, S["cols"]):
+        body.append(caps(cxx, hy2, lab, MUTED, 10))
+    body.append(line(bxp + pad, hy2 + 9, bxp + bwp - pad, hy2 + 9))
+    r_top = hy2 + 14
+    rh = (top + ph - 16 - r_top) / len(routes)
+    for i, r in enumerate(routes):
+        ry = r_top + i * rh
+        mid = ry + rh / 2
+        if i % 2 == 0:
+            body.append(rect(bxp + pad - 8, ry + 2, bwp - 2 * pad + 16, rh - 4, "#f8fafc", 8))
+        st = stab[r]
+        same = cent[r][0]["route"] == st["nearest_neighbor"]
+        body.append(f'<circle cx="{cxs[0] + 4:.1f}" cy="{mid:.1f}" r="4" fill="{RC[r]}"/>')
+        body.append(f'<text x="{cxs[0] + 14:.1f}" y="{mid + 4.3:.1f}" font-size="12.5"><tspan fill="{INK}" font-weight="650">{esc(short[r])}</tspan>'
+                    f'<tspan fill="{MUTED}">{esc(f" (n={counts[r]})")}</tspan></text>')
+        body.append(t(cxs[1], mid + 4.3, short[cent[r][0]["route"]], 12.5, MUTED))
+        nn = st["nearest_neighbor"]
+        body.append(t(cxs[2], mid + 4.3, short[nn], 12.5, INK if same else "#b45309", 750))
+        share = st["share_of_resamples_same_neighbor"]
+        body.append(rect(cxs[3], mid - 4, 80, 8, WASH, 4))
+        body.append(rect(cxs[3], mid - 4, 80 * share, 8, "#0d9488", 4))
+        body.append(t(cxs[3] + 90, mid + 4.3, f"{share * 100:.0f}%", 11.5, TEXT, 650))
+
+    # ---- C
+    cy0 = top + ph + 16
+    c_w = W - 2 * M
+    svg, hy = card_head(M + pad, cy0, c_w - 2 * pad, S["c_lab"], S["c_title"], "", "#db2777", 15.5)
+    ch_ = hy - cy0 + 2 * 58 + 8
+    body.append(card(M, cy0, c_w, ch_))
+    body.append(svg)
+    colw = (c_w - 2 * pad) / 4
+    for i, r in enumerate(routes):
+        col, row = i % 4, i // 4
+        tx = M + pad + col * colw
+        ty = hy + 8 + row * 58
+        kept = len(ret[r]["retained"])
+        new_terms = [w for w in ret[r]["ablated_top6"] if w not in ret[r]["original_top6"]][:3]
+        body.append(rect(tx, ty, 4, 40, RC[r], 2))
+        body.append(t(tx + 14, ty + 15, short[r], 13, INK, 700))
+        kt = S["kept"].format(k=kept)
+        kx = tx + 14 + text_width(short[r], 13) + 8
+        kcol = "#059669" if kept == 6 else ("#b45309" if kept >= 4 else WARN)
+        body.append(rect(kx, ty + 1, text_width(kt, 11) + 14, 19, kcol, 9.5, ' fill-opacity="0.1"'))
+        body.append(t(kx + 7, ty + 14.5, kt, 11, kcol, 700))
+        nt = (S["new"] + ", ".join(new_terms)) if new_terms else S["nochange"]
+        body.append(t(tx + 14, ty + 35, nt, fit(nt, colw - 24, 11.5, 9.5), MUTED))
+    return finish(body, cy0 + ch_ + 30, S["footer"], S["title"], S["desc"], lang, ("#8b5cf6", "#14b8a6"))
+
+
+# ==========================================================================
+# 7. Structure spines
+# ==========================================================================
+SPINES = {
+    "en": {
+        "eyebrow": "SINGLE-ANALYST ROLE CODING · NOT A TEMPLATE",
+        "title": "Coded Section Spines of the 20 Structure Maps (S01–S20)",
+        "subtitle": "{k} of 20 maps collapse to plain O-L-M-F-D-C; family label does not predict the top-level spine (within {w:.2f} vs between {b:.2f}, permutation p = {p:.2f}).",
+        "desc": ("One row per structure map; each block is a top-level section coded by functional role. "
+                 "Right columns give the collapsed spine, its distance to a plain O-L-M-F-D-C sequence and its nearest map."),
+        "conclusion": "Conclusion",
+        "cols": ["map · family", "top-level sections in source order", "spine", "dist. to OLMFDC", "nearest"],
+        "sum": ("No standalone literature: {a} · no method section: {b} · no findings section: {c} · "
+                "contribution object before method (or no method): {d}/20"),
+        "read": "Top-level spines hide most within-family contrasts; the differences that matter for drafting sit in subsection and paragraph maps.",
+    },
+    "ko": {
+        "eyebrow": "단일 분석자 역할 코딩 · 템플릿 아님",
+        "title": "구조 지도 20개(S01–S20)의 섹션 구조 골격 코딩",
+        "subtitle": "20개 중 {k}개가 O-L-M-F-D-C 그대로 축약됩니다. 구조 패밀리 레이블은 최상위 구조 골격을 예측하지 못합니다 (패밀리 내 {w:.2f} vs 패밀리 간 {b:.2f}, 순열 p = {p:.2f}).",
+        "desc": ("구조 지도마다 한 행이며, 각 블록은 기능 역할로 코딩한 최상위 섹션입니다. "
+                 "오른쪽 열은 축약한 구조 골격, O-L-M-F-D-C 순서와의 거리, 가장 가까운 지도를 보여 줍니다."),
+        "conclusion": "결론",
+        "cols": ["지도 · 패밀리", "원문 순서의 최상위 섹션", "구조 골격", "OLMFDC와의 거리", "최근접"],
+        "sum": ("독립 관련 연구 섹션 없음: {a} · 방법 섹션 없음: {b} · 결과 섹션 없음: {c} · "
+                "기여 대상이 방법보다 앞섬(또는 방법 없음): {d}/20"),
+        "read": "최상위 구조 골격은 패밀리 내 대조 대부분을 가립니다. 집필에 중요한 차이는 하위섹션·문단 지도에 있습니다.",
+    },
+}
+
+
+def spine_style(code: str) -> tuple[str, str]:
+    if code in SPINE_CODE:
+        return ROLES[SPINE_CODE[code]]["c"], "#ffffff"
+    return CONCLUSION["c"], CONCLUSION["ink"]
+
+
+def build_structure_spines(sp: dict, lang: str) -> str:
+    S = SPINES[lang]
+    rows = []
+    for fam, _ in SPINE_FAMILY_ORDER:
+        for m in sp["maps"]:
+            if m["family"] == fam:
+                rows.append((fam, m))
+    ft = sp["family_test"]
+    summ = sp["summary"]
+    body: list[str] = []
+    sub = S["subtitle"].format(k=len(summ["maps_matching_OLMFDC_exactly"]), w=ft["mean_within_family_distance"],
+                               b=ft["mean_between_family_distance"], p=ft["permutation_p_value"])
+    hs, y = header(M, 36, W - 2 * M, S["eyebrow"], S["title"], sub, "#0d9488", 26)
+    body.append(hs)
+    y += 30
+    lx = M
+    for code in "OLMAFDC":
+        c, fg = spine_style(code)
+        lab = ROLES[SPINE_CODE[code]][lang] if code in SPINE_CODE else S["conclusion"]
+        body.append(rect(lx, y - 13, 22, 18, c, 5))
+        body.append(t(lx + 11, y + 0.5, code, 10.5, fg, 750, "middle"))
+        body.append(t(lx + 29, y + 0.5, lab, 12.5, TEXT, 500))
+        lx += 29 + text_width(lab, 12.5) + 24
+    top = y + 22
+    pad = 24
+    row_h = 28
+    col_x = [M + pad, M + pad + 96, M + 312, M + 806, M + 900, M + 1018]
+    head_y = top + 30
+    rows_svg = []
+    for cx_, lab in zip([col_x[0], col_x[2], col_x[3], col_x[4], col_x[5]], S["cols"]):
+        rows_svg.append(caps(cx_, head_y, lab, MUTED, 10))
+    rows_svg.append(line(M + pad, head_y + 10, W - M - pad, head_y + 10))
+    r0 = head_y + 20
+    prev = None
+    for i, (fam, m) in enumerate(rows):
+        yy = r0 + i * row_h
+        if fam != prev and i:
+            rows_svg.append(line(M + pad, yy - 1, W - M - pad, yy - 1, "#eef2f6"))
+        rows_svg.append(t(col_x[0], yy + 17, m["id"], 12.5, INK, 750))
+        rows_svg.append(t(col_x[0] + 34, yy + 17, m["paper"], 11.5, MUTED, 500))
+        if fam != prev:
+            fl = FAMILY_LABEL[lang][fam]
+            rows_svg.append(t(col_x[1], yy + 17, fl, fit(fl, 196, 12, 10), TEXT, 600))
+        prev = fam
+        bx = col_x[2]
+        for code in m["sequence"]:
+            c, fg = spine_style(code)
+            rows_svg.append(rect(bx, yy + 4, 44, 19, c, 5))
+            rows_svg.append(t(bx + 22, yy + 17.5, code, 11, fg, 750, "middle"))
+            bx += 48
+        rows_svg.append(t(col_x[3], yy + 18, m["collapsed_spine"], 12, INK, 700, spacing=1, family=MONO))
+        d = m["distance_to_OLMFDC"]
+        rows_svg.append(rect(col_x[4], yy + 9.5, 76, 8, WASH, 4))
+        if d > 0:
+            rows_svg.append(rect(col_x[4], yy + 9.5, 76 * d, 8, "#0d9488", 4))
+        rows_svg.append(t(col_x[4] + 84, yy + 17.5, f"{d:.2f}", 11.5, TEXT, 600))
+        near = ", ".join(m["nearest"][:3]) + ("…" if len(m["nearest"]) > 3 else "")
+        rows_svg.append(t(col_x[5], yy + 17.5, near, 11.5, MUTED))
+    ch = r0 + len(rows) * row_h + 14 - top
+    body.append(card(M, top, W - 2 * M, ch))
+    body.extend(rows_svg)
+    yb = top + ch + 30
+    s1 = S["sum"].format(a=", ".join(summ["maps_without_standalone_literature"]),
+                         b=", ".join(summ["maps_without_method_section"]),
+                         c=", ".join(summ["maps_without_findings_section"]),
+                         d=len(summ["maps_with_contribution_object_before_method_or_no_method"]))
+    for ln in wrap(s1, W - 2 * M, 12.5):
+        body.append(t(M, yb, ln, 12.5, TEXT, 600))
+        yb += 19
+    return finish(body, yb + 4, S["read"], S["title"], S["desc"], lang, ("#14b8a6", "#6366f1"))
+
+
+# ==========================================================================
+# 8. Evidence usage
+# ==========================================================================
+USAGE = {
+    "en": {
+        "eyebrow": "SKILL-INTERNAL LINKS · NOT A QUALITY RANKING",
+        "title": "Which Analyzed Papers Does the Skill Actually Cite?",
+        "subtitle": ("{c} of {t} notes cited across {f} skill files (corpus-index.md excluded) · verified-award {va:.0f}% vs "
+                     "unverified {vu:.0f}% cited · top-10 papers hold {top:.0f}% of file citations"),
+        "desc": "Per-route share of the 128 analysis notes cited by at least one skill file, most-cited papers, and uncited notes.",
+        "a_lab": "A · Coverage", "a_title": "Notes cited by the skill, per primary route",
+        "a_sub": "Filled = cited in ≥ 1 skill file; outline = analyzed but never cited",
+        "fc": "{n} file citations",
+        "b_lab": "B · Most cited", "b_title": "Most-cited papers (number of skill files)",
+        "c_lab": "C · Gaps", "c_title": "{n} analyzed notes never cited by the skill",
+        "cand": "Candidates to integrate as contrasts, or to leave as background notes.",
+        "footer": "Larger routes (artifact, qualitative) are cited least in proportion; award status does not change citation rate. Unknown IDs found: {u}.",
+        "none": "none",
+    },
+    "ko": {
+        "eyebrow": "스킬 내부 인용 · 품질 순위 아님",
+        "title": "스킬은 분석한 논문 중 무엇을 실제로 인용하는가?",
+        "subtitle": ("{t}편 중 {c}편이 스킬 파일 {f}개에서 인용됨 (corpus-index.md 제외) · 수상 확인 {va:.0f}% vs "
+                     "미확인 {vu:.0f}% 인용 · 상위 10편이 파일 인용의 {top:.0f}% 차지"),
+        "desc": "128편 분석 노트 중 스킬 파일이 한 번 이상 인용한 비율(기여 경로별), 가장 많이 인용된 논문, 인용되지 않은 노트를 보여 줍니다.",
+        "a_lab": "A · 커버리지", "a_title": "기여 경로별, 스킬이 인용한 노트",
+        "a_sub": "채움 = 1개 이상의 스킬 파일에서 인용 · 윤곽선 = 분석했으나 인용되지 않음",
+        "fc": "파일 인용 {n}회",
+        "b_lab": "B · 최다 인용", "b_title": "가장 많이 인용된 논문 (인용한 스킬 파일 수)",
+        "c_lab": "C · 공백", "c_title": "스킬이 한 번도 인용하지 않은 분석 노트 {n}편",
+        "cand": "대조 사례로 통합하거나 배경 노트로 둘 후보입니다.",
+        "footer": "큰 기여 경로(아티팩트, 질적)는 비율상 가장 적게 인용되며, 수상 여부는 인용률을 바꾸지 않습니다. 확인되지 않은 ID: {u}.",
+        "none": "없음",
+    },
+}
+
+
+def build_evidence_usage(u: dict, lang: str) -> str:
+    S = USAGE[lang]
+    short = ROUTE_SHORT[lang]
+    aw = u["by_award_status"]
+    body: list[str] = []
+    sub = S["subtitle"].format(c=u["papers_cited"], t=u["papers_total"], f=len(u["files_scanned"]),
+                               va=aw["verified_award"]["share_cited"] * 100, vu=aw["unverified"]["share_cited"] * 100,
+                               top=u["top10_share_of_file_citations"] * 100)
+    hs, y = header(M, 36, W - 2 * M, S["eyebrow"], S["title"], sub, "#db2777", 26)
+    body.append(hs)
+    top = y + 24
+    pad = 24
+    total_h = 530
+
+    # ---- A
+    lx, lw = M, 580
+    body.append(card(lx, top, lw, total_h))
+    svg, hy = card_head(lx + pad, top, lw - 2 * pad, S["a_lab"], S["a_title"], S["a_sub"], "#db2777", 15.5, 12)
+    body.append(svg)
+    routes = list(u["by_route"].keys())
+    max_n = max(v["notes"] for v in u["by_route"].values())
+    bar_x, bar_w = lx + pad + 150, 290
+    r_top = hy + 8
+    rh = (top + total_h - 14 - r_top) / len(routes)
+    for i, r in enumerate(routes):
+        v = u["by_route"][r]
+        mid = r_top + i * rh + rh / 2
+        color = RC[r]
+        wt = bar_w * v["notes"] / max_n
+        wc = bar_w * v["cited_in_skill"] / max_n
+        body.append(f'<circle cx="{lx + pad + 4:.1f}" cy="{mid - 6:.1f}" r="4" fill="{color}"/>')
+        body.append(t(lx + pad + 14, mid - 2, short[r], 13, INK, 700))
+        body.append(t(lx + pad + 14, mid + 14, S["fc"].format(n=v["file_citations"]), 11, MUTED))
+        body.append(rect(bar_x, mid - 9, wt, 18, RT[r], 9, f' stroke="{color}" stroke-opacity="0.55" stroke-width="1.2"'))
+        body.append(rect(bar_x, mid - 9, wc, 18, color, 9))
+        lab = f"{v['cited_in_skill']}/{v['notes']}"
+        body.append(t(bar_x + wt + 10, mid + 4.5, lab, 12.5, INK, 750))
+        body.append(t(bar_x + wt + 10 + text_width(lab, 12.5) + 5, mid + 4.5, f"({v['share_cited'] * 100:.0f}%)", 11.5, MUTED, 500))
+
+    # ---- B
+    rx = lx + lw + 16
+    rw = W - M - rx
+    bh = 270
+    body.append(card(rx, top, rw, bh))
+    svg, hy = card_head(rx + pad, top, rw - 2 * pad, S["b_lab"], S["b_title"], "", ACCENT, 15.5)
+    body.append(svg)
+    colw = (rw - 2 * pad - 20) / 2
+    for i, item in enumerate(u["most_cited"][:12]):
+        col, row = i // 6, i % 6
+        x = rx + pad + col * (colw + 20)
+        yy = hy + 22 + row * 29
+        body.append(f'<circle cx="{x + 4:.1f}" cy="{yy:.1f}" r="4" fill="{RC[item["route"]]}"/>')
+        pid, _, slug = item["id"].partition("-")
+        body.append(f'<text x="{x + 14:.1f}" y="{yy + 4.3:.1f}" font-size="12.5"><tspan fill="{INK}" font-weight="700">{esc(pid)}</tspan>'
+                    f'<tspan fill="{MUTED}">{esc(" " + slug)}</tspan></text>')
+        n = str(item["skill_files_citing"])
+        body.append(rect(x + colw - 24, yy - 10, 24, 20, WASH, 10))
+        body.append(t(x + colw - 12, yy + 4.2, n, 11.5, INK, 750, "middle"))
+
+    # ---- C
+    cy = top + bh + 16
+    chh = total_h - bh - 16
+    body.append(card(rx, cy, rw, chh, "#fff7fb", "#fbcfe8"))
+    svg, hy = card_head(rx + pad, cy, rw - 2 * pad, S["c_lab"], S["c_title"].format(n=len(u["papers_never_cited"])), "", "#db2777", 15.5)
+    body.append(svg)
+    unc = collections_counter([p["route"] for p in u["papers"] if not p["skill_files_citing"]])
+    xx, ry_ = rx + pad, hy + 13
+    for r in routes:
+        if unc.get(r):
+            s = f"{short[r]} {unc[r]}"
+            w = 11 + text_width(s, 11.5)
+            if xx + w > rx + rw - pad:
+                xx, ry_ = rx + pad, ry_ + 20
+            body.append(f'<circle cx="{xx + 3.5:.1f}" cy="{ry_ - 4:.1f}" r="3.5" fill="{RC[r]}"/>')
+            body.append(t(xx + 11, ry_, s, 11.5, TEXT, 600))
+            xx += w + 14
+    ids = [pid.split("-", 1)[0] for pid in u["papers_never_cited"]]
+    ix, iy = rx + pad, ry_ + 16
+    for pid in ids:
+        w = text_width(pid, 11) + 12
+        if ix + w > rx + rw - pad:
+            ix = rx + pad
+            iy += 24
+        body.append(rect(ix, iy, w, 19, SURFACE, 6, ' stroke="#fbcfe8"'))
+        body.append(t(ix + 6, iy + 13.5, pid, 11, TEXT, 500, family=MONO))
+        ix += w + 5
+    body.append(t(rx + pad, max(iy + 42, cy + chh - 18), S["cand"], 11.5, MUTED, 500, italic=True))
+
+    unknown = ", ".join(f"{k}: {v}" for k, v in u["unknown_ids"].items()) or S["none"]
+    return finish(body, top + total_h + 30, S["footer"].format(u=unknown), S["title"], S["desc"], lang, ("#ec4899", "#6366f1"))
+
+
+# ==========================================================================
 def render_all(data: dict, spines: dict, usage: dict) -> dict[str, str]:
-    return {
-        "corpus-landscape-en.svg": build_landscape(data, "en"),
-        "corpus-landscape-ko.svg": build_landscape(data, "ko"),
-        "rhetorical-map-en.svg": build_rhetorical_map(data),
-        "route-distinctive-terms-en.svg": build_distinctive_terms(data),
-        "section-profiles-en.svg": build_section_profiles(data),
-        "paper-structuring-flow-en.svg": build_structuring_flow("en"),
-        "paper-structuring-flow-ko.svg": build_structuring_flow("ko"),
-        "robustness-checks-en.svg": build_robustness(data),
-        "structure-spines-en.svg": build_structure_spines(spines),
-        "evidence-usage-en.svg": build_evidence_usage(usage),
-    }
+    out: dict[str, str] = {}
+    for lang in LOCALES:
+        out[f"corpus-landscape-{lang}.svg"] = build_landscape(data, lang)
+        out[f"rhetorical-map-{lang}.svg"] = build_rhetorical_map(data, lang)
+        out[f"route-distinctive-terms-{lang}.svg"] = build_distinctive_terms(data, lang)
+        out[f"section-profiles-{lang}.svg"] = build_section_profiles(data, lang)
+        out[f"paper-structuring-flow-{lang}.svg"] = build_structuring_flow(lang)
+        out[f"robustness-checks-{lang}.svg"] = build_robustness(data, lang)
+        out[f"structure-spines-{lang}.svg"] = build_structure_spines(spines, lang)
+        out[f"evidence-usage-{lang}.svg"] = build_evidence_usage(usage, lang)
+    return out
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Build or check the editorial SVG assets.")
+    parser = argparse.ArgumentParser(description="Build or check the corpus-analysis SVG assets.")
     parser.add_argument("--check", action="store_true", help="Verify committed SVGs match generated output and parse as valid XML.")
     args = parser.parse_args()
 
@@ -1258,7 +1368,7 @@ def main() -> int:
     usage = json.loads(USAGE_JSON.read_text(encoding="utf-8"))
     rendered = render_all(data, spines, usage)
 
-    for fname, svg_text in rendered.items():
+    for svg_text in rendered.values():
         ET.fromstring(svg_text)  # Always validate well-formed XML
 
     if args.check:
