@@ -32,6 +32,14 @@
 않습니다. 한국어에서 생략된 주어는 영어에서 명시합니다. 메모에서 행위자가 불분명하면 하나를
 고르지 말고 `% HCI-TODO[evidence]: ...` 주석에 질문으로 남깁니다.
 
+번역 과정에서 "AI식 과장 다듬기"를 피합니다. 평이한 한국어 동사와 수식어를 영어로 옮길 때
+흔히 LLM 유행어로 부풀리기 쉽습니다. `살펴본다`는 *delve into*가 아니라 *examine*,
+`보여준다/드러낸다`는 *underscore/shed light on*이 아니라 *show/indicate*, `중요하다`는
+*crucial/pivotal*이 아니라 *central* 또는 구체적 이유, `활용한다`는 *leverage/harness*가 아니라
+*use*로 담백하게 옮깁니다. 한국어 메모에 없던 *It is worth noting that*, *Not merely X, but Y*,
+*quietly*, 분사구문 `-ing` 의미 꼬리 같은 수사적 포장을 덧붙이지 않습니다. 자세한 기준은
+[담백하고 읽기 쉬운 학술 문장](prose-style.ko.md)을 참고합니다.
+
 ## 인용문과 참여자 자료
 
 참여자(participant) 인용문은 충실하게 번역하고, 학회·저널(venue)이나 저자의 관례가 요구하면 번역문임을

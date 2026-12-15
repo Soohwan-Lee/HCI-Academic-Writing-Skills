@@ -217,3 +217,8 @@ Do not blacklist every transition, passive sentence, first-person pronoun or
 three-item list: each can be the right choice. The diagnostic question is whether
 the prose makes the reasoning precise and readable, not whether it resembles a
 stereotype of human or AI writing.
+
+For concrete diagnosis of AI/Claude syntactic tics (such as contrastive binaries,
+empty significance wind-ups, trailing `-ing` significance clauses and hollow buzzwords),
+unpacking dense nominalizations, and plain academic phrasing across HCI moves, load
+[plain academic prose](prose-style.md).

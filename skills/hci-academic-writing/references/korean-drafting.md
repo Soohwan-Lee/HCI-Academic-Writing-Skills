@@ -34,6 +34,15 @@ hedges that the Korean claim did not have. Keep subjects explicit in English whe
 Korean omitted them; if the actor is unclear in the notes, leave the question in a
 `% HCI-TODO[evidence]: ...` comment rather than choosing one.
 
+Avoid "AI-polishing inflation" during translation. Plain Korean verbs and qualifiers
+often get inflated into generic LLM buzzwords when turned into English: keep
+`살펴본다` as *examine* (not *delve into*), `보여준다/드러낸다` as *show/indicate*
+(not *underscore/shed light on*), `중요하다` as *matters for [reason]* or *central*
+(not *crucial/pivotal*), and `활용한다` as *use* (not *leverage/harness*). Do not
+inject rhetorical wrappers that were absent from the Korean notes—such as *It is
+worth noting that*, *Not merely X, but Y*, *quietly*, or trailing *-ing* significance
+clauses; see [plain academic prose](prose-style.md).
+
 ## Quotations and participant material
 
 Translate participant quotations faithfully and mark them as translated where the

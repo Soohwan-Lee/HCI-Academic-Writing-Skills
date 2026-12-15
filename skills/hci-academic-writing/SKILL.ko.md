@@ -21,8 +21,10 @@
 기여, 방법, 원고 형식은 서로 별개의 선택으로 다룹니다. 시스템을 평가하기 위해 수행한 연구가
 있다고 해서 논문이 자동으로 실증 우선(empirical-first) 논문이 되지는 않습니다.
 
-문장·문단 다듬기에는 문단 흐름 가이드만 불러옵니다. 수정이 주장(claim)의 종류나 범위를
-바꾼다면 기여 경로(route)도 추가합니다. 섹션 초안 작성에는 섹션 가이드와 해당 경로를
+문장·문단 다듬기에는 [문단 흐름](references/paragraphs.ko.md)과
+[담백하고 읽기 쉬운 학술 문장](references/prose-style.ko.md)을 불러옵니다. 수정이
+주장(claim)의 종류나 범위를 바꾼다면 기여 경로(route)도 추가합니다. 섹션 초안 작성에는
+섹션 가이드, [담백하고 읽기 쉬운 학술 문장](references/prose-style.ko.md), 해당 경로를
 불러옵니다. 여러 문단으로 된 섹션을 쓸 때는
 [문단 흐름](references/paragraphs.ko.md)도 함께 불러오고, 하위 섹션·문단 순서를 정하거나
 고칠 때는 [아키텍처 선택](references/architectures.ko.md)을 불러옵니다. 저자가 명시적으로
@@ -74,9 +76,11 @@
   완료하고, 새 분석·연구 요청은 글쓰기로 정직하게 해결할 수 있는 변경과 구분합니다. 실질적인
   반박문(rebuttal)이나 수정 과업에는 [리뷰 대응](references/review-responses.ko.md)을 사용합니다.
 
-초록·서론·관련 연구·논의 작업에는 [섹션 아키텍처](references/sections.ko.md)를, 국소적
-수정에는 [문단 흐름](references/paragraphs.ko.md)을, 분량 계획에는 [분량 배분](references/word-budgets.ko.md)을,
-파일을 수정하기 전에는 [LaTeX 워크플로](references/latex-workflow.ko.md)를 읽습니다.
+초록·서론·관련 연구·논의 작업에는 [섹션 아키텍처](references/sections.ko.md)를, 초안 작성과
+국소적 수정에는 [문단 흐름](references/paragraphs.ko.md)과
+[담백하고 읽기 쉬운 학술 문장](references/prose-style.ko.md)을, 분량 계획에는
+[분량 배분](references/word-budgets.ko.md)을, 파일을 수정하기 전에는
+[LaTeX 워크플로](references/latex-workflow.ko.md)를 읽습니다.
 저자가 한국어 메모를 제공하거나 한국어로 영어 원고 텍스트를 요청하면
 [한국어 자료로 영어 원고 쓰기](references/korean-drafting.ko.md)도 읽습니다.
 
@@ -114,8 +118,11 @@ BibTeX 항목은 그 내용도, 거기에 붙은 주장도 검증해 주지 않�
 `[venue]`도 사용할 수 있습니다. 번들된 `latex_audit.py --todos`는 이 형식의 마커만 나열합니다.
 근거 없는 사실 주장을 완성된 것처럼 보이는 산문으로 다듬어 남기지 않습니다.
 
-일관성이 유지되는 한 저자의 용어와 인식론적 입장을 보존합니다. 상투적인 열광이나 경직된 문장 수
-규칙보다 분명한 주어, 구체적인 동사, 연결된 추론, 다양한 문단 구조를 선호합니다. 주제 우선
+일관성이 유지되는 한 저자의 용어와 인식론적 입장을 보존합니다. 상투적인 열광, 부풀린
+AI·Claude 특유 말투(반복되는 `not merely X, but Y` 이분법, `It is worth noting` 앞머리,
+분사구문 `-ing` 의미 꼬리, 극적인 콜론 반전, 빈 유행어), 방어적인 단서 나열, 경직된 문장 수
+규칙보다 분명한 주어, 구체적인 동사, 담백한 표현, 연결된 추론, 다양한 문단 구조를 선호합니다.
+세부 기준은 [담백하고 읽기 쉬운 학술 문장](references/prose-style.ko.md)을 참고합니다. 주제 우선
 글쓰기는 독자가 주장을 즉시 이해할 수 있을 때 유용하지만 필수는 아닙니다.
 
 참고 문서 전반에서 P-ID 예시는 목적 표집된, 버전별 분석을 가리킵니다. "hypothetical" 예시는 명시된

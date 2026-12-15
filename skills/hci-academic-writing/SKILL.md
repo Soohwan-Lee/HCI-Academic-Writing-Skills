@@ -24,10 +24,11 @@ do or reconsider after reading it, and what evidence supports that change? Treat
 venue, contribution, method and manuscript form as separate choices. A study used
 to evaluate a system does not automatically make the paper empirical-first.
 
-For sentence/paragraph polish, load paragraph flow only; add a route if the edit
-changes the kind or scope of a claim. For section drafting, load section guidance
-and the relevant route. When drafting a multi-paragraph section, also load
-[paragraph flow](references/paragraphs.md); load
+For sentence/paragraph polish, load [paragraph flow](references/paragraphs.md) and
+[plain academic prose](references/prose-style.md); add a route if the edit
+changes the kind or scope of a claim. For section drafting, load section guidance,
+[plain academic prose](references/prose-style.md) and the relevant route. When
+drafting a multi-paragraph section, also load [paragraph flow](references/paragraphs.md); load
 [architecture choices](references/architectures.md) when choosing or revising its
 subsection/paragraph order. Keep an explicitly fixed author outline unless the task
 authorizes changing it. For whole-paper framing, load
@@ -86,7 +87,8 @@ Load only the matching support route(s):
   for substantive rebuttal or revision tasks.
 
 Read [section architecture](references/sections.md) for abstract/intro/RW/discussion
-work, [paragraph flow](references/paragraphs.md) for local revision, [word budgets](references/word-budgets.md)
+work, [paragraph flow](references/paragraphs.md) and [plain academic prose](references/prose-style.md)
+for drafting and local revision, [word budgets](references/word-budgets.md)
 for length planning, and [LaTeX workflow](references/latex-workflow.md) before file edits.
 When the author supplies Korean notes or asks in Korean for English manuscript text,
 also read [Korean-to-English drafting](references/korean-drafting.md).
@@ -131,9 +133,13 @@ asks the author to resolve something as `% HCI-TODO[category]: ...`, for example
 Do not leave unsupported factual assertions polished into apparently final prose.
 
 Preserve the author's terminology and epistemological commitments where coherent.
-Prefer clear subjects, specific verbs, connected reasoning and varied paragraph
-structures over stock enthusiasm or rigid sentence counts. Topic-first writing is
-useful when readers can understand the claim immediately; it is not mandatory.
+Prefer clear subjects, specific verbs, plain wording, connected reasoning and varied
+paragraph structures over stock enthusiasm, inflated AI/Claude phrasing (such as
+repeated `not merely X, but Y` binaries, `It is worth noting` wind-ups, trailing
+`-ing` significance tags, dramatic colon reveals, or hollow buzzwords), defensive
+disclaimer stacking or rigid sentence counts; see [plain academic prose](references/prose-style.md).
+Topic-first writing is useful when readers can understand the claim immediately; it
+is not mandatory.
 
 Throughout the references, P-ID examples identify purposive, version-specific analyses;
 “hypothetical” examples assume their stated evidence and are structural illustrations.
