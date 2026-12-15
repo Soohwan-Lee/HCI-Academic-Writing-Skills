@@ -12,7 +12,7 @@ manuscript prose. It targets two opposite failures: **verbose, plausible-soundin
 AI/LLM prose** (including habits especially common in Claude outputs) and **overly
 dense or defensive academese**.
 
-## What the evidence shows—and what is editorial craft
+## Evidence vs. editorial craft
 
 Keep empirical findings distinct from editorial heuristics:
 
@@ -34,7 +34,7 @@ Keep empirical findings distinct from editorial heuristics:
 - **Observed community and model-specific patterns (editorial heuristics, not measured venue rates):**
   - Community field guides such as Wikipedia's *Signs of AI writing* (`WP:AISIGNS`) and
     editorial analyses of Claude outputs ("Claudespeak") identify recurring syntactic
-    habits—contrastive binaries, empty significance wind-ups, understated "magic
+    habits, including contrastive binaries, empty significance wind-ups, understated "magic
     adverbs," dramatic colon reveals and reflexive both-sides hedges.
   - Even human-authored Best Papers can contain promotional wording that should not be
     copied: [P25, UI X-Ray](https://doi.org/10.1145/3025171.3025190) (see
@@ -48,8 +48,8 @@ Keep empirical findings distinct from editorial heuristics:
 
 **Do not turn this guide into a mechanical word blacklist.** A passive verb, an em dash,
 a `not only ... but also` contrast or a three-item list can be the right choice when it
-carries real analytical work. The test is never "will an AI detector flag this?"—the test
-is **"does this phrasing name a concrete mechanism, actor, contrast or boundary, or does
+carries real analytical work. The test is never "will an AI detector flag this?" Instead,
+ask: **"does this phrasing name a concrete mechanism, actor, contrast or boundary, or does
 it merely decorate the claim to sound impressive?"**
 
 ## Well-written academic prose vs. AI/Claude default style
@@ -80,14 +80,14 @@ recurring syntactic patterns:
 | **Lazy `in doing so` / `by doing so` bridges**<br>`The tool hid scores, in doing so empowering users to...` | Chains an action to an unverified effect inside one stretched sentence | Split into two sentences or use a direct causal/means verb only when warranted: *"Hiding scores prevented early anchoring."* |
 | **Dramatic colon / fragment reveals**<br>`The result: ...` · `The catch: ...` · `The takeaway: ...` · `The tension: ...` | Newsletter/blog pacing; feels theatrical in formal HCI prose | Write a complete clause: *"However, this speed gain came with higher reported effort."* |
 | **Reflexive both-sides hedges**<br>`That said, ...` · `That being said, ...` · `On the one hand... on the other hand...` · `It is a delicate balance...` · `Whether considering X or Y...` | Performs neutrality instead of specifying when each outcome occurs | State the actual condition or trade-off: *"In routine cases X held, whereas under time pressure Y occurred."* |
-| **Compulsive section wrap-ups**<br>`Taken together, these findings...` · `Overall, our work demonstrates...` · `Looking ahead, ...` | Pads the final sentence of every subsection with redundant summary | Close with the concrete synthesis point, unresolved tension or handoff to the next section—only once per actual shift. |
+| **Compulsive section wrap-ups**<br>`Taken together, these findings...` · `Overall, our work demonstrates...` · `Looking ahead, ...` | Pads the final sentence of every subsection with redundant summary | Close with the concrete synthesis point, unresolved tension or handoff to the next section, and do so only when the argument actually shifts. |
 | **Rule-of-three padding & false ranges**<br>`clear, robust, and actionable` · `from everyday routines to global systems` | Adds redundant synonyms to reach three items or stretches scope with poetic boundaries | Keep only items that carry distinct meaning (one or two is often stronger). Name the actual endpoints observed in your study. |
 | **Repetitive em-dash (`—`) & bold-lead bullet walls**<br>Multiple `—` interruptions per paragraph; `**Theme:** ...` bullets for ordinary prose | Fragments syntax or turns an argument into a slide outline | Use commas, parentheses or a second sentence; keep prose in connected paragraphs unless enumerating parallel items. |
 
 ## Inflated AI lexicon ("excess words") → plain alternatives
 
 Do not swap every word below blindly; check whether the sentence actually needs a simpler,
-more exact word—or whether the whole phrase should be cut.
+more exact word, or whether the whole phrase should be cut.
 
 | Category | Frequently inflated AI wording | Plain, specific academic alternatives |
 |---|---|---|
@@ -114,7 +114,7 @@ habits make HCI papers easier to read without lowering rigor:
    *"an interface for sharing rationales during group review."*
 3. **Explain technical concepts plainly before reusing their label.**
    Keep precise disciplinary terms (*affordance, latency, articulation work, ecological
-   validity*) once defined—do not replace them with vague synonyms. When introducing a
+   validity*) once defined, and do not replace them with vague synonyms. When introducing a
    mechanism, state what it does in everyday words in one sentence before attaching the
    shorter term or acronym.
 4. **Cut empty padding phrases.**
@@ -127,7 +127,7 @@ habits make HCI papers easier to read without lowering rigor:
    - `played a pivotal role in enabling` → `enabled` / `allowed`
 5. **Keep sentences focused and vary rhythm naturally.**
    One sentence should usually carry one main clause and one turn (a condition, contrast
-   or reason)—not three nested qualifiers plus a trailing participial summary. Pair a
+   or reason), rather than three nested qualifiers plus a trailing participial summary. Pair a
    concise 10–15 word claim sentence with a fuller 20–30 word evidence or explanation
    sentence when the reasoning needs it.
 
@@ -159,7 +159,7 @@ and scope to the supplied evidence.
   - *"These accounts point to a tension between [A] and [B]."*
   - *"This pattern fits [prior explanation] [cite], though [alternative] remains possible."*
   - *"We interpret [practice] as a way to manage [constraint] rather than as [simpler reading]."*
-- **Stating limits and scope cleanly—without defensive clutter:**
+- **Stating limits and scope cleanly (without defensive clutter):**
   - *"Our data speak to [what was observed] rather than [what was not]."*
   - *"Because participants used [system] in a single [duration] session, these findings capture initial use rather than sustained adoption."*
   - *"Whether this trade-off persists in [other setting] remains an open question."*
