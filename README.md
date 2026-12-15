@@ -276,12 +276,12 @@ This is a purposive teaching collection analyzed with AI assistance and reviewed
 
 What the corpus analyses add, with their limits ([report](research/analysis-report.md)):
 
-- **Routes are distinguishable, unevenly.** A held-out analysis note's route can be recovered from its words with 76% balanced accuracy (65% after removing route-label words; chance 12.5%). Method notes are not separable, and resource notes are separable only through label words ([robustness checks](assets/robustness-checks.svg)).
+- **Routes are distinguishable, unevenly.** A held-out analysis note's route can be recovered from its words with 76% balanced accuracy (65% after removing route-label words; chance 12.5%). Method notes are not separable, and resource notes are separable only through label words ([robustness checks](assets/robustness-checks-en.svg)).
 - **Similarity maps carry a size effect.** Centroid similarity rises with route size (Spearman 0.79), so small routes look farther apart than they are.
-- **Top-level headings hide the contrasts.** Six of the 20 maps collapse to the same Opening–Literature–Method–Findings–Discussion–Conclusion spine across different families; family does not predict the top-level spine (p = 0.33). The differences that matter sit at subsection and paragraph level ([coded spines](assets/structure-spines.svg)).
+- **Top-level headings hide the contrasts.** Six of the 20 maps collapse to the same Opening–Literature–Method–Findings–Discussion–Conclusion spine across different families; family does not predict the top-level spine (p = 0.33). The differences that matter sit at subsection and paragraph level ([coded spines](assets/structure-spines-en.svg)).
 - **Introductions share a grammar, not an order.** The gap precedes the response in 38/38 primary-coded introductions (and >93% under a blind second AI coder across 75 shared and 125 eligible notes), while 75 introductions follow 59 orders; what varies with contribution type is whether method or findings are previewed ([introduction anatomy](assets/intro-anatomy-en.svg)).
 - **AI-to-AI coding agrees on roles, less on condensation and screening.** An independent blind AI coder matched top-level section roles at κ = 0.961 (145/150; 4 of 5 differences in RtD) and fixed flow-step roles at κ = 0.940 (101/106), versus κ = 0.668 on introduction move presence and κ = 0.574 on end-to-end flow condensation; human inter-rater validation has not been performed ([§5e](research/analysis-report.md#5e-ai-to-ai-inter-coder-reliability-cohens-κ-across-spines-flows-and-introductions)).
-- **The skill draws on 89 of 128 notes.** Artifact and qualitative notes are used least in proportion; verified-award and unverified papers are cited at the same rate ([evidence use](assets/evidence-usage.svg)).
+- **The skill draws on 89 of 128 notes.** Artifact and qualitative notes are used least in proportion; verified-award and unverified papers are cited at the same rate ([evidence use](assets/evidence-usage-en.svg)).
 
 ## What has been tested
 

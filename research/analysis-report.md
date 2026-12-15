@@ -55,7 +55,7 @@ non-sequential mixed-methods hybrids open for future expansion.
 
 ## 2. Rhetorical Similarity Map Across Writing Routes
 
-![2D Classical MDS projection and 8x8 TF-IDF cosine similarity matrix](../assets/rhetorical-map.svg)
+![2D Classical MDS projection and 8x8 TF-IDF cosine similarity matrix](../assets/rhetorical-map-en.svg)
 
 To examine how rhetorical vocabularies overlap or diverge across routes without relying on
 subjective impression, [analyze_corpus_nlp.py](../scripts/analyze_corpus_nlp.py) strips paper
@@ -87,7 +87,7 @@ classical multidimensional scaling (MDS).
 
 ## 3. Distinctive Vocabulary Signatures (Monroe Log-Odds)
 
-![Monroe Informative Dirichlet Log-Odds distinctive terms across 8 routes](../assets/route-distinctive-terms.svg)
+![Monroe Informative Dirichlet Log-Odds distinctive terms across 8 routes](../assets/route-distinctive-terms-en.svg)
 
 Applying Monroe et al.'s (2008) Informative Dirichlet Log-Odds (`prior = 500` tokens,
 requiring global document frequency `DF >= 3` and within-route document frequency
@@ -160,7 +160,7 @@ not as a finding about the source papers.
 
 ## 4b. Robustness Checks: Chance, Route Labels and Route Size
 
-![Leave-one-out route recovery, size effects on centroid similarity, and label-ablated log-odds retention](../assets/robustness-checks.svg)
+![Leave-one-out route recovery, size effects on centroid similarity, and label-ablated log-odds retention](../assets/robustness-checks-en.svg)
 
 Three checks test whether §§2–4 describe more than artifacts of the method
 (`robustness` in [nlp-analysis.json](measurements/nlp-analysis.json); seed `20261212`,
@@ -195,7 +195,7 @@ language. Pairwise distances in §2 should not be read without the size caveat.
 
 ## 5. Internal Section Allocation Profiles Across 12 Measured Papers
 
-![Normalized 6-role body allocations across 12 measured papers grouped by protocol](../assets/section-profiles.svg)
+![Normalized 6-role body allocations across 12 measured papers grouped by protocol](../assets/section-profiles-en.svg)
 
 To avoid fabricating an "average CHI paper budget,"
 [section_profiles_12](measurements/nlp-analysis.json) groups the **12 PDF-verified body
@@ -224,7 +224,7 @@ extractions** strictly by their four disclosed extraction protocols (`A` pilot, 
 
 ## 5b. Coded Section Spines Across the 20 Structure Maps
 
-![Top-level section spines of S01–S20 coded by functional role](../assets/structure-spines.svg)
+![Top-level section spines of S01–S20 coded by functional role](../assets/structure-spines-en.svg)
 
 To compare architectures rather than vocabulary, the top-level sections recorded in each
 map's *Actual hierarchy* were coded into seven roles (Opening, Literature, Method,
@@ -263,7 +263,7 @@ relevant map rather than top-level labels.
 
 ## 5c. Which Analyzed Papers the Skill Actually Cites
 
-![Per-route share of analysis notes cited by the skill, most-cited papers and uncited notes](../assets/evidence-usage.svg)
+![Per-route share of analysis notes cited by the skill, most-cited papers and uncited notes](../assets/evidence-usage-en.svg)
 
 [analyze_evidence_usage.py](../scripts/analyze_evidence_usage.py)
 ([evidence-usage.json](measurements/evidence-usage.json)) scans the 19 Markdown files of the

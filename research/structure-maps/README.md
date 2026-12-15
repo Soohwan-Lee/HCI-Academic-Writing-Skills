@@ -12,7 +12,7 @@ with `python3 scripts/assets/build_flow_atlas.py`.
 ![Contribution flow atlas of S01–S20 grouped by structural family](../../assets/contribution-flows-en.svg)
 
 Korean version: [contribution-flows-ko.svg](../../assets/contribution-flows-ko.svg). Heading-level
-spines and their comparison: [structure-spines.svg](../../assets/structure-spines.svg).
+spines and their comparison: [structure-spines-en.svg](../../assets/structure-spines-en.svg).
 Introduction move coding for 75 notes, including fifteen of these maps' Introduction rows, is in
 [intro-moves.json](intro-moves.json) ([figure](../../assets/intro-anatomy-en.svg)). Independent
 blind AI second-coder annotations (without modifying the primary files) live in

@@ -4,13 +4,13 @@
 Outputs:
 - assets/corpus-landscape-en.svg
 - assets/corpus-landscape-ko.svg
-- assets/rhetorical-map.svg
-- assets/route-distinctive-terms.svg
-- assets/section-profiles.svg
+- assets/rhetorical-map-en.svg
+- assets/route-distinctive-terms-en.svg
+- assets/section-profiles-en.svg
 - assets/paper-structuring-flow-{en,ko}.svg
-- assets/robustness-checks.svg
-- assets/structure-spines.svg (from structure-spines.json)
-- assets/evidence-usage.svg (from evidence-usage.json)
+- assets/robustness-checks-en.svg
+- assets/structure-spines-en.svg (from structure-spines.json)
+- assets/evidence-usage-en.svg (from evidence-usage.json)
 
 All figures share the repository's `#f7f5ef` archival paper canvas, `#dedad0` border,
 subtle `#dfd9cd` dot grid, accessible `<title>`/`<desc>` elements, and explicit
@@ -478,7 +478,7 @@ def build_rhetorical_map(data: dict) -> str:
         text_el(
             40,
             H - 20,
-            f"Caveats: stress-1 {stress:.3f} (2D flattens the space); centroid cosine rises with route size (Spearman {data['robustness']['bootstrap_similarity']['spearman_route_size_vs_mean_centroid_similarity']:.2f}), so small routes look far. See robustness-checks.svg.",
+            f"Caveats: stress-1 {stress:.3f} (2D flattens the space); centroid cosine rises with route size (Spearman {data['robustness']['bootstrap_similarity']['spearman_route_size_vs_mean_centroid_similarity']:.2f}), so small routes look far. See robustness-checks-en.svg.",
             size=11.5,
             weight="500",
             fill=INK_MUTED,
@@ -546,7 +546,7 @@ def build_distinctive_terms(data: dict) -> str:
         text_el(
             40,
             H - 18,
-            "Note: terms describe the analysis notes; some restate route labels (review, resource, conceptual) or paper topics. Label-ablated lists: robustness-checks.svg.",
+            "Note: terms describe the analysis notes; some restate route labels (review, resource, conceptual) or paper topics. Label-ablated lists: robustness-checks-en.svg.",
             size=11.5,
             weight="500",
             fill=INK_MUTED,
@@ -1237,14 +1237,14 @@ def render_all(data: dict, spines: dict, usage: dict) -> dict[str, str]:
     return {
         "corpus-landscape-en.svg": build_landscape(data, "en"),
         "corpus-landscape-ko.svg": build_landscape(data, "ko"),
-        "rhetorical-map.svg": build_rhetorical_map(data),
-        "route-distinctive-terms.svg": build_distinctive_terms(data),
-        "section-profiles.svg": build_section_profiles(data),
+        "rhetorical-map-en.svg": build_rhetorical_map(data),
+        "route-distinctive-terms-en.svg": build_distinctive_terms(data),
+        "section-profiles-en.svg": build_section_profiles(data),
         "paper-structuring-flow-en.svg": build_structuring_flow("en"),
         "paper-structuring-flow-ko.svg": build_structuring_flow("ko"),
-        "robustness-checks.svg": build_robustness(data),
-        "structure-spines.svg": build_structure_spines(spines),
-        "evidence-usage.svg": build_evidence_usage(usage),
+        "robustness-checks-en.svg": build_robustness(data),
+        "structure-spines-en.svg": build_structure_spines(spines),
+        "evidence-usage-en.svg": build_evidence_usage(usage),
     }
 
 

@@ -42,7 +42,7 @@ Full-text rhetorical notes cover 128 papers. Numeric body/section extraction cov
 ## Use of analyzed papers in the skill
 
 Of the 128 notes, 89 are cited by at least one skill file and 39 are not
-([evidence-usage.json](../measurements/evidence-usage.json); [figure](../../assets/evidence-usage.svg)).
+([evidence-usage.json](../measurements/evidence-usage.json); [figure](../../assets/evidence-usage-en.svg)).
 The largest routes are used least in proportion — artifact 17/30 and qualitative
 14/25 — while design (10/11) and resource (6/6) are nearly fully used. Coverage gaps
 in the skill therefore differ from coverage gaps in the corpus: more artifact and qualitative papers
